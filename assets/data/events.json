@@ -1019,7 +1019,8 @@
             "التواصل المهني"
           ]
         }
-      }
+      },
+      "allDay": true
     },
     {
       "slug": "garanti-bbva-global-expansion-day-2026",
@@ -1095,7 +1096,8 @@
             "التواصل المهني"
           ]
         }
-      }
+      },
+      "allDay": true
     },
     {
       "slug": "tuyafed-yazilim-startup-zirvesi-2026",
@@ -1171,7 +1173,8 @@
             "جناح AlbaSpace"
           ]
         }
-      }
+      },
+      "allDay": true
     }
   ]
 }
