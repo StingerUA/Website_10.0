@@ -97,10 +97,10 @@
 
   var activeFilter = 'upcoming';
 
-  function fmtDateRange(startAt, endAt) {
+  function fmtDateRange(startAt, endAt, allDay) {
     try {
       var start = new Date(startAt);var end = new Date(endAt);
-      var dateFmt = new Intl.DateTimeFormat(LOCALE === 'tr' ? 'tr-TR' : LOCALE === 'en' ? 'en-US' : LOCALE === 'ru' ? 'ru-RU' : 'ar-SA', {day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+      var dateOptions = allDay ? {day:'2-digit',month:'long',year:'numeric'} : {day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'};var dateFmt = new Intl.DateTimeFormat(LOCALE === 'tr' ? 'tr-TR' : LOCALE === 'en' ? 'en-US' : LOCALE === 'ru' ? 'ru-RU' : 'ar-SA', dateOptions);
       return dateFmt.formatRange(start, end);
     } catch (e) { return ''; }
   }
@@ -142,7 +142,7 @@
       if (!events.length) {grid.innerHTML = '<p class="events-empty">' + (filter === 'past' ? UI.emptyPast : UI.emptyUpcoming) + '</p>';return;}
       grid.innerHTML = events.map(function (event) {
         var loc = localizedEvent(event);var coverClass = event.coverFit === 'contain' ? ' events-card-cover--contain' : '';
-        return '<a class="events-card" href="' + loc.url + '"><div class="events-card-cover' + coverClass + '"><img src="' + event.cover + '" alt="' + escapeHtml(loc.title) + '" loading="lazy"></div><div class="events-card-body"><span class="events-card-tag">' + escapeHtml(categoryLabel(data, event.category)) + '</span><h3 class="events-card-title">' + escapeHtml(loc.title) + '</h3><p class="events-card-excerpt">' + escapeHtml(loc.excerpt) + '</p><div class="events-card-meta">' + escapeHtml(fmtDateRange(event.startAt, event.endAt)) + '</div></div></a>';
+        return '<a class="events-card" href="' + loc.url + '"><div class="events-card-cover' + coverClass + '"><img src="' + event.cover + '" alt="' + escapeHtml(loc.title) + '" loading="lazy"></div><div class="events-card-body"><span class="events-card-tag">' + escapeHtml(categoryLabel(data, event.category)) + '</span><h3 class="events-card-title">' + escapeHtml(loc.title) + '</h3><p class="events-card-excerpt">' + escapeHtml(loc.excerpt) + '</p><div class="events-card-meta">' + escapeHtml(fmtDateRange(event.startAt, event.endAt, event.allDay)) + '</div></div></a>';
       }).join('');
 
     }).catch(function () {grid.innerHTML = '<p class="events-empty">' + UI.empty + '</p>';});
