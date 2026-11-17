@@ -118,6 +118,32 @@
     routeGrid.append(card);
   }
 
+
+  const researchLabels = {
+    ru: { title: "Исследовательский центр", description: "Аппараты, приборы, история миссий и открытый архив NASA в интерактивном атласе.", nav: "Исследования" },
+    en: { title: "Research centre", description: "Explore spacecraft, instruments, mission history and NASA's open image archive.", nav: "Research" },
+    tr: { title: "Araştırma merkezi", description: "Uzay araçlarını, cihazları, görev tarihini ve NASA'nın açık görsel arşivini keşfedin.", nav: "Araştırma" }
+  };
+  const research = researchLabels[locale] || researchLabels.ru;
+  const researchNav = document.querySelector(".oa-contextnav__links");
+  if (researchNav && !researchNav.querySelector("[data-orbital-research]")) {
+    const link = document.createElement("a");
+    link.dataset.orbitalResearch = "true";
+    link.href = locale === "ru" ? "/orbital-research.html" : `/${localePath}/orbital-research.html`;
+    link.textContent = research.nav;
+    if (location.pathname.endsWith("/orbital-research.html")) link.classList.add("is-active");
+    researchNav.append(link);
+  }
+  const researchGrid = document.querySelector(".oa-route-grid");
+  if (location.pathname.endsWith("/orbital-atlas.html") && researchGrid && !researchGrid.querySelector("[data-orbital-research-route]")) {
+    const card = document.createElement("a");
+    card.className = "oa-route-card";
+    card.dataset.orbitalResearchRoute = "true";
+    card.href = locale === "ru" ? "/orbital-research.html" : `/${localePath}/orbital-research.html`;
+    card.innerHTML = `<span class="oa-route-card__number">07</span><h3>${research.title}</h3><p>${research.description}</p><span class="oa-route-card__go">${t.browse}</span>`;
+    researchGrid.append(card);
+  }
+
   function unwrapOverview(payload) {
     const entry = Array.isArray(payload) ? payload[0] : payload;
     return entry?.result?.data?.json || entry?.result?.data || entry || {};
