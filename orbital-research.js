@@ -27,7 +27,7 @@ const M=[
 ["lunokhod2","moon",1973,1973,"ended",25.83233,30.92211,"rover","Mare Serenitatis","Lunokhod 2","lunarRover",37,"https://nssdc.gsfc.nasa.gov/planetary/lunar/lunokhod.html"],
 ["venera9","venus",1975,1975,"ended",31.01,-68.36,"lander","NE slope of Beta Regio","Venera 9 lander","venusLander",null,"https://nssdc.gsfc.nasa.gov/planetary/venera.html",true],
 ["viking1","mars",1976,1982,"ended",22.27,-47.95,"lander","Chryse Planitia","Viking 1 lander","marsLander",null,"https://nssdc.gsfc.nasa.gov/planetary/viking.html"],
-["viking2","mars",1976,1980,"ended",47.64,134.29,"lander","Utopia Planitia","Viking 2 lander","marsLander",null,"https://nssdc.gsfc.nasa.gov/planetary/viking.html"],
+["viking2","mars",1976,1980,"ended",47.64,-134.29,"lander","Utopia Planitia","Viking 2 lander","marsLander",null,"https://nssdc.gsfc.nasa.gov/planetary/viking.html"],
 ["venera13","venus",1982,1982,"ended",-7.55,-56.31,"lander","Navka Planitia, east of Phoebe Regio","Venera 13 lander","venusLander",null,"https://nssdc.gsfc.nasa.gov/planetary/venera.html",true],
 ["venera14","venus",1982,1982,"ended",-13.05,-49.81,"lander","Navka Planitia, east of Phoebe Regio","Venera 14 lander","venusLander",null,"https://nssdc.gsfc.nasa.gov/planetary/venera.html",true],
 ["sojourner","mars",1997,1997,"ended",19.13,-33.22,"rover","Ares Vallis","Sojourner","marsFirst",.1,"https://science.nasa.gov/mission/pathfinder/"],
