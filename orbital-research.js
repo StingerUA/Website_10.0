@@ -44,21 +44,259 @@ const M=[
 ["huygens","titan",2005,2005,"ended",-10.3,167.7,"lander","Southern hemisphere (approx.)","Huygens probe","titanLander",null,"https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens"]
 ].map(a=>({id:a[0],body:a[1],year:a[2],end:a[3],state:a[4],lat:a[5],lon:a[6],kind:a[7],place:a[8],name:a[9],about:a[10],km:a[11],src:a[12],approx:!!a[13]}));
 const byId=Object.fromEntries(M.map(m=>[m.id,m])),n=m=>m.name,bodyName=b=>t.body[b],kindName=m=>t.kinds[m.kind],status=m=>m.state==="active"?t.live:m.state==="stationary"?t.landed:m.state==="uncertain"?t.unknown:t.ended,statusClass=m=>m.state==="active"?"active":m.state==="uncertain"?"uncertain":m.state==="stationary"?"stationary":"ended",about=m=>t.about[m.about]||"";
-let body="moon",selected="apollo11",tab="planets",fBody="all",fState="all",query="",year=2026,rotation=0,tilt=-.13,zoom=1,spinning=true,hits=[],drag=null,canvas,ctx;
+let body="moon",selected="apollo11",tab="planets",fBody="all",fState="all",query="",year=2026,rotation=0,tilt=-.13,zoom=1,spinning=true,renderer=null,scene=null,camera=null,globeRoot=null,globeMesh=null,globeRaycaster=null,globePointer=null,globeTextures={},globeAtmosphere=null,markerRecords=[];
 const tabKeys=["planets","machines","timeline","science","figures","nasa","sources"],bodies=["moon","mars","venus","titan"];
 function showTab(k){if(!tabKeys.includes(k))return;tab=k;document.querySelectorAll("[data-or-tab]").forEach(b=>{let on=b.dataset.orTab===k;b.classList.toggle("is-active",on);b.setAttribute("aria-selected",String(on));});document.querySelectorAll("[data-or-panel]").forEach(p=>p.hidden=p.dataset.orPanel!==k);if(k==="planets")draw();if(k==="machines")renderMachines();if(k==="timeline")renderTimeline();if(k==="science")renderScience();if(k==="figures")renderFigures();if(k==="sources")renderSources();if(k==="nasa"&&!nasa.loaded)loadNASA();}
 function renderDetail(){let m=byId[selected],host=$("or-machine-detail");if(!host)return;if(!m){host.innerHTML="<h3>"+esc(t.choose)+"</h3>";return;}let km=m.km==null?"—":"≈ "+String(m.km).replace(".",L==="en"?".":",")+" "+(L==="ru"?"км":"km"),coord=Math.abs(m.lat).toFixed(3)+"° "+(m.lat>=0?"N":"S")+" · "+Math.abs(m.lon).toFixed(3)+"° "+(m.lon>=0?"E":"W");host.innerHTML='<div class="or-detail-top"><span class="or-status '+statusClass(m)+'">'+esc(status(m))+'</span><span class="or-kicker">'+esc(bodyName(m.body))+' · '+m.year+'</span></div><h3>'+esc(n(m))+'</h3><p class="or-detail-copy">'+esc(about(m))+'</p><dl class="or-facts"><div><dt>'+esc(t.loc)+'</dt><dd>'+esc(m.place)+'</dd></div><div><dt>'+esc(t.year)+'</dt><dd>'+m.year+(m.end?" – "+m.end:"")+'</dd></div><div><dt>'+esc(t.kind)+'</dt><dd>'+esc(kindName(m))+'</dd></div><div><dt>'+esc(t.distance)+'</dt><dd>'+esc(km)+'</dd></div><div><dt>'+esc(t.coordinates)+'</dt><dd>'+esc(coord)+(m.approx?' · '+esc(t.estimated):'')+'</dd></div></dl><a class="or-source-link" href="'+esc(m.src)+'" target="_blank" rel="noopener noreferrer">'+esc(t.source)+'</a>';}
 function renderPlanetList(){let list=$("or-planet-machines");if(!list)return;let label=$("or-planet-name");if(label)label.textContent=bodyName(body);let found=M.filter(m=>m.body===body).sort((a,b)=>a.year-b.year);$("or-planet-count").textContent=found.length;list.innerHTML=found.map(m=>'<button class="or-mini-machine '+(m.id===selected?"is-selected":"")+'" data-or-open="'+m.id+'" type="button"><span>'+esc(n(m))+'</span><small>'+m.year+' · '+esc(status(m))+'</small></button>').join("");}
-const palette={moon:["#8998a8","#d3dce4","#536579"],mars:["#b85e43","#e49a6b","#5a302f"],venus:["#bd9451","#e6d09a","#785831"],titan:["#bd793e","#e1a34a","#6b4329"]};
-function point(m,cx,cy,r){let a=m.lat*Math.PI/180,l=m.lon*Math.PI/180+rotation,x=Math.cos(a)*Math.sin(l),y=Math.sin(a),z=Math.cos(a)*Math.cos(l),yy=y*Math.cos(tilt)-z*Math.sin(tilt),zz=y*Math.sin(tilt)+z*Math.cos(tilt);return zz<-.02?null:{x:cx+x*r,y:cy-yy*r};}
-function draw(){canvas=$("or-globe");if(!canvas)return;ctx=canvas.getContext("2d");if(!ctx)return;let b=canvas.getBoundingClientRect(),w=Math.max(280,b.width||520),h=Math.max(320,b.height||440),dpr=Math.min(2,devicePixelRatio||1);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);let bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#071a31");bg.addColorStop(1,"#020714");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);for(let i=0;i<64;i++){ctx.fillStyle="rgba(210,231,255,"+(.12+(i%5)*.065)+")";ctx.beginPath();ctx.arc((i*97%997)/997*w,(i*193%991)/991*h,i%4===0?1.2:.65,0,Math.PI*2);ctx.fill();}
-let cx=w/2,cy=h/2,r=Math.min(w*.37,h*.39)*zoom,p=palette[body];ctx.save();ctx.shadowColor=p[1];ctx.shadowBlur=27;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle=p[0];ctx.fill();ctx.restore();ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();let g=ctx.createRadialGradient(cx-r*.35,cy-r*.4,r*.04,cx,cy,r*1.2);g.addColorStop(0,p[1]);g.addColorStop(.58,p[0]);g.addColorStop(1,p[2]);ctx.fillStyle=g;ctx.fillRect(cx-r,cy-r,2*r,2*r);
-for(let i=0;i<54;i++){let a=i*2.399+rotation*.17,rr=Math.sqrt((i*37%53)/53)*r*.9,x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.9,s=r*(.02+(i%7)*.008);ctx.beginPath();ctx.ellipse(x,y,s*1.6,s*.75,a*.3,0,Math.PI*2);ctx.fillStyle=i%3?"rgba(255,235,198,.09)":"rgba(17,31,50,.17)";ctx.fill();if(body==="moon"&&i%3===0){ctx.beginPath();ctx.arc(x,y,s*.7,0,Math.PI*2);ctx.strokeStyle="rgba(30,42,58,.18)";ctx.lineWidth=2;ctx.stroke();}}
-if(body==="mars")for(let i=0;i<11;i++){ctx.beginPath();ctx.arc(cx+Math.sin(i*7.2)*r*.7,cy+Math.cos(i*4.4)*r*.6,r*(.025+(i%4)*.01),0,Math.PI*2);ctx.fillStyle="rgba(76,28,27,.2)";ctx.fill();}
-let sh=ctx.createRadialGradient(cx-r*.35,cy-r*.4,r*.12,cx+r*.38,cy+r*.4,r*1.2);sh.addColorStop(0,"rgba(255,255,255,.07)");sh.addColorStop(.65,"rgba(4,13,28,.04)");sh.addColorStop(1,"rgba(0,0,0,.7)");ctx.fillStyle=sh;ctx.fillRect(cx-r,cy-r,2*r,2*r);ctx.restore();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle="rgba(196,230,255,.35)";ctx.lineWidth=1;ctx.stroke();hits=[];M.filter(m=>m.body===body).forEach(m=>{let p=point(m,cx,cy,r);if(!p)return;hits.push({id:m.id,x:p.x,y:p.y});let on=m.id===selected;ctx.beginPath();ctx.arc(p.x,p.y,on?6.5:4.3,0,Math.PI*2);ctx.fillStyle=on?"#fff":m.state==="active"?"#59efc3":"#60d0ff";ctx.shadowColor=on?"#fff":"#4ccfff";ctx.shadowBlur=on?16:8;ctx.fill();ctx.shadowBlur=0;if(on){ctx.beginPath();ctx.arc(p.x,p.y,11,0,Math.PI*2);ctx.strokeStyle="#fff";ctx.stroke();}});ctx.fillStyle="rgba(204,222,242,.74)";ctx.font="11px sans-serif";ctx.textAlign="center";ctx.fillText(bodyName(body).toUpperCase(),cx,h-19);}
-function chooseMachine(id,go){let m=byId[id];if(!m)return;selected=id;body=m.body;document.querySelectorAll("[data-or-body]").forEach(b=>{let on=b.dataset.orBody===body;b.classList.toggle("is-active",on);b.setAttribute("aria-pressed",String(on));});renderPlanetList();renderDetail();draw();if(go!==false)showTab("planets");}
-function setBody(v){if(!bodies.includes(v))return;body=v;let m=M.find(x=>x.body===v);if(m)selected=m.id;document.querySelectorAll("[data-or-body]").forEach(b=>{let on=b.dataset.orBody===v;b.classList.toggle("is-active",on);b.setAttribute("aria-pressed",String(on));});renderPlanetList();renderDetail();draw();}
-function initGlobe(){canvas=$("or-globe");if(!canvas)return;canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,rot:rotation,tilt:tilt,moved:false};canvas.setPointerCapture(e.pointerId);});canvas.addEventListener("pointermove",e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;rotation=drag.rot+dx*.008;tilt=Math.max(-1.05,Math.min(1.05,drag.tilt+dy*.006));draw();});canvas.addEventListener("pointerup",e=>{if(!drag)return;let moved=drag.moved;drag=null;if(!moved){let r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,hit=null,min=20;hits.forEach(p=>{let d=Math.hypot(p.x-x,p.y-y);if(d<min){min=d;hit=p;}});if(hit)chooseMachine(hit.id,false);}});canvas.addEventListener("pointercancel",()=>drag=null);canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.35,zoom+(e.deltaY<0?.07:-.07)));draw();},{passive:false});$("or-zoom-in").addEventListener("click",()=>{zoom=Math.min(1.35,zoom+.12);draw();});$("or-zoom-out").addEventListener("click",()=>{zoom=Math.max(.72,zoom-.12);draw();});$("or-reset").addEventListener("click",()=>{rotation=0;tilt=-.13;zoom=1;draw();});$("or-spin").addEventListener("click",e=>{spinning=!spinning;e.currentTarget.textContent=spinning?t.spin:t.pause;e.currentTarget.setAttribute("aria-pressed",String(spinning));});let last=0;function frame(now){if(spinning&&!drag&&tab==="planets"){if(last)rotation+=(now-last)*.0001;draw();}last=now;requestAnimationFrame(frame);}requestAnimationFrame(frame);window.addEventListener("resize",draw,{passive:true});}
+const TEXTURES={
+moon:"https://www.solarsystemscope.com/textures/download/2k_moon.jpg",
+mars:"https://www.solarsystemscope.com/textures/download/2k_mars.jpg",
+venus:"https://www.solarsystemscope.com/textures/download/2k_venus_surface.jpg",
+titan:"https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/p/i/a/PIA22770-1.jpg?crop=faces%2Cfocalpoint&fit=clip&h=2880&w=5760"
+};
+const BODY_GLOW={moon:0x9db8d2,mars:0xf18a5f,venus:0xe8b76c,titan:0xe4a04c};
+function globeVector(lat,lon,radius){
+ const latRad=lat*Math.PI/180;
+ const phi=(lon+180)*Math.PI/180;
+ const theta=Math.PI/2-latRad;
+ return new THREE.Vector3(-Math.sin(theta)*Math.cos(phi),Math.cos(theta),Math.sin(theta)*Math.sin(phi)).multiplyScalar(radius);
+}
+function addGlobeStars(){
+ const vertices=[];
+ for(let i=0;i<1150;i++){
+  const y=1-2*(i+.5)/1150;
+  const radius=Math.sqrt(1-y*y);
+  const angle=i*2.399963229728653;
+  const distance=3.8+(i%9)*.31;
+  vertices.push(Math.cos(angle)*radius*distance,y*distance,Math.sin(angle)*radius*distance);
+ }
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));
+ const material=new THREE.PointsMaterial({color:0xc7d9f4,size:.012,transparent:true,opacity:.78,sizeAttenuation:true});
+ scene.add(new THREE.Points(geometry,material));
+}
+function rebuildMarkers(){
+ if(!globeRoot)return;
+ markerRecords.forEach(record=>{
+  globeRoot.remove(record.group);
+  record.dot.geometry.dispose();
+  record.dot.material.dispose();
+  record.ring.geometry.dispose();
+  record.ring.material.dispose();
+ });
+ markerRecords=[];
+ M.filter(m=>m.body===body).forEach(m=>{
+  const normal=globeVector(m.lat,m.lon,1.052).normalize();
+  const group=new THREE.Group();
+  group.position.copy(normal.clone().multiplyScalar(1.052));
+  group.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),normal);
+  const active=m.id===selected;
+  const dot=new THREE.Mesh(
+   new THREE.SphereGeometry(.014,16,12),
+   new THREE.MeshStandardMaterial({
+    color:active?0xffffff:(m.state==="active"?0x5df0bd:0x60d0ff),
+    emissive:active?0xffffff:(m.state==="active"?0x26b88e:0x168cb7),
+    emissiveIntensity:active?1.5:1.1,roughness:.28,metalness:.05
+   })
+  );
+  dot.position.z=.012;
+  dot.userData.machineId=m.id;
+  group.add(dot);
+  const ring=new THREE.Mesh(
+   new THREE.TorusGeometry(.028,.0028,6,28),
+   new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95})
+  );
+  ring.position.z=.014;
+  ring.visible=active;
+  group.add(ring);
+  globeRoot.add(group);
+  markerRecords.push({id:m.id,group,dot,ring});
+ });
+}
+function updateMarkerSelection(){
+ markerRecords.forEach(record=>{
+  const machine=byId[record.id];
+  const active=record.id===selected;
+  record.dot.scale.setScalar(active?1.55:1);
+  record.dot.material.color.set(active?0xffffff:(machine.state==="active"?0x5df0bd:0x60d0ff));
+  record.dot.material.emissive.set(active?0xffffff:(machine.state==="active"?0x26b88e:0x168cb7));
+  record.ring.visible=active;
+ });
+}
+function setGlobeBody(value){
+ body=value;
+ if(!globeMesh||!THREE)return;
+ const applyTexture=texture=>{
+  if(body!==value||!globeMesh)return;
+  globeMesh.material.map=texture||null;
+  globeMesh.material.color.set(texture?0xffffff:BODY_GLOW[value]);
+  globeMesh.material.needsUpdate=true;
+  if(globeAtmosphere)globeAtmosphere.material.color.set(BODY_GLOW[value]);
+  draw();
+ };
+ if(globeTextures[value])applyTexture(globeTextures[value]);
+ else{
+  applyTexture(null);
+  const loader=new THREE.TextureLoader();
+  loader.setCrossOrigin("anonymous");
+  loader.load(TEXTURES[value],texture=>{
+   texture.colorSpace=THREE.SRGBColorSpace;
+   texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+   texture.wrapS=THREE.ClampToEdgeWrapping;
+   texture.wrapT=THREE.ClampToEdgeWrapping;
+   globeTextures[value]=texture;
+   applyTexture(texture);
+  },undefined,error=>{
+   console.warn("[Orbital Research] Surface texture unavailable:",value,error);
+  });
+ }
+ rebuildMarkers();
+ draw();
+}
+function draw(){
+ if(!renderer||!scene||!camera)return;
+ updateMarkerSelection();
+ renderer.render(scene,camera);
+}
+function chooseMachine(id,go){let m=byId[id];if(!m)return;selected=id;if(body!==m.body){body=m.body;setGlobeBody(body);}document.querySelectorAll("[data-or-body]").forEach(b=>{let on=b.dataset.orBody===body;b.classList.toggle("is-active",on);b.setAttribute("aria-pressed",String(on));});renderPlanetList();renderDetail();draw();if(go!==false)showTab("planets");}
+function setBody(v){if(!bodies.includes(v))return;body=v;setGlobeBody(body);let m=M.find(x=>x.body===v);if(m)selected=m.id;document.querySelectorAll("[data-or-body]").forEach(b=>{let on=b.dataset.orBody===v;b.classList.toggle("is-active",on);b.setAttribute("aria-pressed",String(on));});renderPlanetList();renderDetail();draw();}
+function initGlobe(){
+ const mount=$("or-globe");
+ if(!mount)return;
+ if(!window.THREE){
+  mount.textContent="3D globe library is unavailable. Please reload the page.";
+  return;
+ }
+ try{
+  scene=new THREE.Scene();
+  scene.background=new THREE.Color(0x020817);
+  camera=new THREE.PerspectiveCamera(36,1,.1,100);
+  camera.position.set(0,0,4.15);
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setSize(mount.clientWidth||520,mount.clientHeight||440,false);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.domElement.setAttribute("aria-label","Interactive 3D globe with mission landing markers");
+  renderer.domElement.style.width="100%";
+  renderer.domElement.style.height="100%";
+  renderer.domElement.style.display="block";
+  renderer.domElement.style.touchAction="none";
+  mount.replaceChildren(renderer.domElement);
+  scene.add(new THREE.HemisphereLight(0xc4dcff,0x152033,1.35));
+  const sun=new THREE.DirectionalLight(0xffffff,2.3);
+  sun.position.set(-3.5,2.8,4.5);
+  scene.add(sun);
+  const fill=new THREE.DirectionalLight(0x648ac7,.38);
+  fill.position.set(3,-2,-3);
+  scene.add(fill);
+  addGlobeStars();
+  globeRoot=new THREE.Group();
+  globeRoot.rotation.set(tilt,-Math.PI/2+rotation,0);
+  scene.add(globeRoot);
+  globeMesh=new THREE.Mesh(
+   new THREE.SphereGeometry(1,128,96),
+   new THREE.MeshStandardMaterial({color:BODY_GLOW[body],roughness:.94,metalness:0})
+  );
+  globeRoot.add(globeMesh);
+  globeAtmosphere=new THREE.Mesh(
+   new THREE.SphereGeometry(1.025,80,64),
+   new THREE.MeshBasicMaterial({color:BODY_GLOW[body],transparent:true,opacity:.07,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false})
+  );
+  globeRoot.add(globeAtmosphere);
+  globeRaycaster=new THREE.Raycaster();
+  const pointer=new THREE.Vector2();
+  const element=renderer.domElement;
+  element.addEventListener("pointerdown",event=>{
+   if(event.button!==undefined&&event.button!==0)return;
+   globePointer={x:event.clientX,y:event.clientY,rotation:rotation,tilt:tilt,moved:false};
+   element.setPointerCapture(event.pointerId);
+  });
+  element.addEventListener("pointermove",event=>{
+   if(!globePointer)return;
+   const dx=event.clientX-globePointer.x;
+   const dy=event.clientY-globePointer.y;
+   if(Math.abs(dx)+Math.abs(dy)>4)globePointer.moved=true;
+   rotation=globePointer.rotation+dx*.006;
+   tilt=Math.max(-1.25,Math.min(1.25,globePointer.tilt+dy*.005));
+   globeRoot.rotation.x=tilt;
+   globeRoot.rotation.y=-Math.PI/2+rotation;
+   draw();
+  });
+  const release=event=>{
+   if(!globePointer)return;
+   const moved=globePointer.moved;
+   globePointer=null;
+   if(!moved){
+    const rect=element.getBoundingClientRect();
+    pointer.set(((event.clientX-rect.left)/rect.width)*2-1,-((event.clientY-rect.top)/rect.height)*2+1);
+    globeRaycaster.setFromCamera(pointer,camera);
+    const targets=[globeMesh].concat(markerRecords.map(record=>record.dot));
+    const hit=globeRaycaster.intersectObjects(targets,false)[0];
+    if(hit&&hit.object.userData.machineId)chooseMachine(hit.object.userData.machineId,false);
+   }
+  };
+  element.addEventListener("pointerup",release);
+  element.addEventListener("pointercancel",()=>{globePointer=null;});
+  element.addEventListener("wheel",event=>{
+   event.preventDefault();
+   zoom=Math.max(.72,Math.min(1.48,zoom+(event.deltaY<0?.07:-.07)));
+   camera.position.z=4.15/zoom;
+   draw();
+  },{passive:false});
+  const resize=()=>{
+   if(!renderer||!camera)return;
+   const width=Math.max(280,mount.clientWidth||520);
+   const height=Math.max(350,mount.clientHeight||440);
+   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+   renderer.setSize(width,height,false);
+   camera.aspect=width/height;
+   camera.updateProjectionMatrix();
+   draw();
+  };
+  if("ResizeObserver" in window){
+   const observer=new ResizeObserver(resize);
+   observer.observe(mount);
+  }else window.addEventListener("resize",resize,{passive:true});
+  $("or-zoom-in").addEventListener("click",()=>{
+   zoom=Math.min(1.48,zoom+.12);
+   camera.position.z=4.15/zoom;
+   draw();
+  });
+  $("or-zoom-out").addEventListener("click",()=>{
+   zoom=Math.max(.72,zoom-.12);
+   camera.position.z=4.15/zoom;
+   draw();
+  });
+  $("or-reset").addEventListener("click",()=>{
+   rotation=0;tilt=-.13;zoom=1;
+   globeRoot.rotation.set(tilt,-Math.PI/2,0);
+   camera.position.z=4.15;
+   draw();
+  });
+  $("or-spin").addEventListener("click",event=>{
+   spinning=!spinning;
+   event.currentTarget.textContent=spinning?t.spin:t.pause;
+   event.currentTarget.setAttribute("aria-pressed",String(spinning));
+  });
+  setGlobeBody(body);
+  let last=0;
+  function frame(now){
+   const delta=last?Math.min(.05,(now-last)/1000):0;
+   last=now;
+   if(spinning&&!globePointer&&tab==="planets"){
+    rotation+=delta*.035;
+    globeRoot.rotation.y=-Math.PI/2+rotation;
+   }
+   if(renderer&&scene&&camera&&!document.hidden)renderer.render(scene,camera);
+   requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+ }catch(error){
+  console.error("[Orbital Research] 3D globe initialisation failed",error);
+  mount.textContent="3D globe could not be started in this browser.";
+ }
+}
 function renderMachines(){let host=$("or-machine-grid");let list=M.filter(m=>(fBody==="all"||m.body===fBody)&&(fState==="all"||m.state===fState)&&(!query||[n(m),m.place,bodyName(m.body),kindName(m)].join(" ").toLowerCase().includes(query.toLowerCase())));$("or-machine-count").textContent=list.length;host.innerHTML=list.map(m=>'<article class="or-machine-card"><div class="or-machine-card__top"><span>'+esc(bodyName(m.body))+' · '+m.year+'</span><span class="or-status '+statusClass(m)+'">'+esc(status(m))+'</span></div><h3>'+esc(n(m))+'</h3><p>'+esc(m.place)+' · '+esc(kindName(m))+'</p><p class="or-machine-summary">'+esc(about(m))+'</p><button class="or-text-button" type="button" data-or-open="'+m.id+'">'+esc(t.open)+' ↗</button></article>').join("");$("or-no-machines").hidden=list.length>0;}
 function stateAt(m,y){if(y<m.year)return {label:t.future,cls:"future"};if(m.state==="active")return {label:t.live,cls:"active"};if(m.state==="stationary")return {label:t.landed,cls:"stationary"};if(m.state==="uncertain")return {label:t.unknown,cls:"uncertain"};if(m.end&&y>=m.end)return {label:t.ended,cls:"ended"};return {label:t.onSurface,cls:""};}
 function renderTimeline(){let el=$("or-year");if(el){year=Number(el.value);$("or-year-value").textContent=year;}$("or-timeline-count").textContent=M.filter(m=>m.year<=year).length;$("or-timeline-list").innerHTML=[...M].sort((a,b)=>a.year-b.year).map(m=>{let s=stateAt(m,year);return '<button class="or-timeline-row '+(year<m.year?"is-future":"")+'" type="button" data-or-open="'+m.id+'"><span class="or-timeline-year">'+m.year+'</span><span class="or-timeline-main"><strong>'+esc(n(m))+'</strong><small>'+esc(bodyName(m.body))+' · '+esc(m.place)+'</small></span><span class="or-status '+s.cls+'">'+esc(s.label)+'</span></button>';}).join("");$("or-eras").innerHTML=t.eras.map(e=>'<article class="or-era"><span>'+esc(e[0])+'</span><h3>'+esc(e[1])+'</h3><p>'+esc(e[2])+'</p></article>').join("");}
