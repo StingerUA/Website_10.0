@@ -246,11 +246,12 @@ function initGlobe(){
   },{passive:false});
   const resize=()=>{
    if(!renderer||!camera)return;
-   const width=Math.max(280,mount.clientWidth||520);
-   const height=Math.max(350,mount.clientHeight||440);
+   const width=mount.clientWidth||440;
+   const height=mount.clientHeight||width;
+   const size=Math.max(240,Math.min(width,height));
    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-   renderer.setSize(width,height,false);
-   camera.aspect=width/height;
+   renderer.setSize(size,size,false);
+   camera.aspect=1;
    camera.updateProjectionMatrix();
    draw();
   };
