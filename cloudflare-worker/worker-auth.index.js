@@ -383,14 +383,64 @@ async function handleRequest(request, env) {
     return json({ access: hasAccess ? "premium" : "preview" }, 200, cors);
   }
 
+  // Short-lived, model-specific handoff for native AR viewers. The token
+  // grants access to exactly one purchased GLB and never exposes the account
+  // session token to Scene Viewer / Quick Look.
+  if (url.pathname === "/ar-handoff" && request.method === "POST") {
+    let body;
+    try { body = await request.json(); }
+    catch { return json({ error: "Invalid JSON" }, 400, { ...cors, "Cache-Control": "no-store" }); }
+    const slug = String(body?.slug || "").trim().toLowerCase();
+    if (!/^atlas-[a-z0-9-]{1,72}$/.test(slug)) {
+      return json({ error: "Invalid model slug" }, 400, { ...cors, "Cache-Control": "no-store" });
+    }
+    const user = await getSessionUser(request, env);
+    if (!user) return json({ error: "Authentication required" }, 401, { ...cors, "Cache-Control": "no-store" });
+    if (!(await checkAccess(env, user, slug))) {
+      return json({ error: "Premium access required" }, 403, { ...cors, "Cache-Control": "no-store" });
+    }
+    const now = Math.floor(Date.now() / 1000);
+    const expiresAt = now + 15 * 60;
+    const token = randomToken();
+    await env.DB.prepare(
+      "INSERT INTO ar_model_handoffs (token, slug, user_id, expires_at, created_at) VALUES (?, ?, ?, ?, ?)"
+    ).bind(token, slug, user.id, expiresAt, now).run();
+    // Opportunistic pruning keeps the table bounded without a cron change.
+    await env.DB.prepare("DELETE FROM ar_model_handoffs WHERE expires_at < ?").bind(now - 86400).run();
+    const baseUrl = String(env.PUBLIC_BASE_URL || "https://api.albaspace.com.tr").replace(/\/$/, "");
+    const modelUrl = baseUrl + "/model?slug=" + encodeURIComponent(slug) + "&ar_token=" + encodeURIComponent(token);
+    return json({ url: modelUrl, expires_at: expiresAt }, 200, { ...cors, "Cache-Control": "no-store" });
+  }
+
   // =========================
   // 📦 MODEL DELIVERY
   // =========================
   if (url.pathname === "/model") {
-    const slug      = url.searchParams.get("slug");
-    const user      = await getSessionUser(request, env);
-    const hasAccess = user ? await checkAccess(env, user, slug) : false;
-    console.log("MODEL ACCESS:", hasAccess, "slug:", slug, "user:", user?.email || "anon");
+    const slug = String(url.searchParams.get("slug") || "").trim().toLowerCase();
+    if (!/^[a-z0-9-]{1,80}$/.test(slug)) {
+      return new Response("Invalid model slug", { status: 400, headers: cors });
+    }
+
+    const handoffToken = url.searchParams.get("ar_token");
+    let hasAccess = false;
+    let user = null;
+    if (handoffToken) {
+      const now = Math.floor(Date.now() / 1000);
+      const grant = await env.DB.prepare(
+        "SELECT slug, expires_at FROM ar_model_handoffs WHERE token = ? LIMIT 1"
+      ).bind(handoffToken).first();
+      if (!grant || grant.slug !== slug || Number(grant.expires_at) <= now) {
+        return new Response("AR model link expired or invalid", {
+          status: 410,
+          headers: { ...cors, "Cache-Control": "no-store" }
+        });
+      }
+      hasAccess = true;
+    } else {
+      user = await getSessionUser(request, env);
+      hasAccess = user ? await checkAccess(env, user, slug) : false;
+    }
+    console.log("MODEL ACCESS:", hasAccess, "slug:", slug, "user:", user?.email || (handoffToken ? "ar-handoff" : "anon"));
 
     if (!hasAccess) {
       const placeholder = await env.MODELS.get("zaglushka.glb");
@@ -400,7 +450,7 @@ async function handleRequest(request, env) {
       });
     }
 
-    const path   = `${slug.replace(/^atlas-/, "")}.glb`;
+    const path = `${slug.replace(/^atlas-/, "")}.glb`;
     const object = await env.MODELS.get(path);
     if (!object) return new Response("Model not found", { status: 404, headers: cors });
     return new Response(object.body, {
