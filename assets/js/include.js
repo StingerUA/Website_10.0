@@ -1,6 +1,20 @@
 // Unified include.js for Alba Space website (Turkish)
 // Includes: Dynamic Header/Footer,   l AI Widget (Text+Voice), Analytics (GA4 + Yandex)
 runAfterDomReady(() => {
+  // Native AR applications cannot fetch premium model data from a tab-scoped blob: URL.
+  // Atlas pages replace it with a short-lived, model-specific HTTPS handoff URL.
+  const _atlasParts = window.location.pathname.split('/').filter(Boolean);
+  const _atlasIndex = _atlasParts.findIndex(part => part.toLowerCase() === 'atlas');
+  if (document.querySelector('model-viewer') &&
+      _atlasIndex >= 0 &&
+      /^atlas-[a-z0-9-]{1,72}$/i.test(_atlasParts[_atlasIndex + 1] || '') &&
+      !document.querySelector('script[data-alba-ar-handoff]')) {
+    const _arHandoff = document.createElement('script');
+    _arHandoff.src = '/assets/js/atlas-ar-handoff.js?v=20261119-1';
+    _arHandoff.defer = true;
+    _arHandoff.dataset.albaArHandoff = 'true';
+    document.head.appendChild(_arHandoff);
+  }
   // Android-only: use native Scene Viewer first and show a recovery hint on AR failures.
   if (document.querySelector('model-viewer') &&
       !document.querySelector('script[data-alba-android-ar-recovery]')) {
