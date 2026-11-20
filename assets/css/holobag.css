@@ -72,3 +72,13 @@ main.holobag-page{margin-top:0!important}
 .holo-team-photo img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid rgba(107,222,255,.28);box-shadow:0 20px 64px rgba(0,0,0,.42);object-fit:contain}
 .holo-team-photo + .holo-contact{margin-top:clamp(30px,4vw,56px)}
 @media(max-width:480px){.holo-team-photo{margin-top:42px}.holo-team-photo img{border-radius:14px}}
+
+/* Six square brand showcase videos, separate from the four vertical demo clips. */
+.holo-brand-videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.7vw,22px);max-width:1080px;margin-inline:auto}
+.holo-brand-video-card{min-width:0;margin:0}
+.holo-brand-video-frame{position:relative;aspect-ratio:1/1;width:100%;overflow:hidden;border:1px solid rgba(107,222,255,.34);border-radius:18px;background:radial-gradient(ellipse at 42% 39%,rgba(55,101,179,.48),transparent 56%),linear-gradient(150deg,#122a47,#080b22 53%,#181239);box-shadow:0 20px 65px rgba(0,0,0,.38),inset 0 0 55px rgba(45,141,230,.08)}
+.holo-brand-video-frame:before{content:"";position:absolute;inset:8px;pointer-events:none;border:1px solid rgba(170,218,255,.10);border-radius:12px}
+.holo-brand-video-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050b18;display:block}
+.holo-brand-video-card figcaption{text-align:center;margin-top:12px;color:#c5deef;font-size:.9rem;font-weight:650}
+@media(max-width:900px){.holo-brand-videos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:730px}}
+@media(max-width:480px){.holo-brand-videos{gap:10px}.holo-brand-video-frame{border-radius:12px}.holo-brand-video-card figcaption{font-size:.78rem}}
