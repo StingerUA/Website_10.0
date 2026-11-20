@@ -1,25 +1,36 @@
-# Holo-bag sample videos / Holo-bag örnek videoları
+# Holo-bag video galleries / Holo-bag video galerileri
 
-Four vertical clips appear in the Holo-bag service page at:
-- https://albaspace.com.tr/holobag.html
-- https://albaspace.com.tr/eng/holobag.html
-- https://albaspace.com.tr/rus/holobag.html
+All files belong in this folder: `assets/videos/holobag/`.
 
-Add these **exact filenames** to this folder:
+## 4 vertical demo videos
+
+These appear in the first gallery on the Holo-bag page.
+
 1. `holobag-01.mp4`
 2. `holobag-02.mp4`
 3. `holobag-03.mp4`
 4. `holobag-04.mp4`
 
-Export recommendations:
-- Aspect ratio: **9:16** (portrait)
-- Resolution: **1080 × 1920** (or 720 × 1280 for smaller files)
-- Duration: **~15 seconds per video**
-- Video: H.264 / AVC, MP4 container, yuv420p
-- Audio: AAC (optional)
-- Web delivery: enable Fast Start / moov atom at start
-- Keep individual files reasonably small for mobile viewing.
+Recommended format: **9:16**, 1080 × 1920 (or 720 × 1280), H.264/AVC MP4, yuv420p. Audio is optional.
 
-No sample files are present yet. The landing page renders four clear placeholders until the matching MP4s exist. `/assets/js/holobag-videos.js` checks file availability and automatically replaces placeholders with HTML5 players. No changes to the page templates are required when the MP4s are added.
+## 6 square brand example videos
 
-**Important:** These are product showcase videos, not shop products. The WhatsApp button opens a pre-filled rental/pricing inquiry; it does not checkout or charge anyone.
+These appear in the new **Holobag Örnek Marka Videoları** gallery.
+
+1. `brand-01.mp4`
+2. `brand-02.mp4`
+3. `brand-03.mp4`
+4. `brand-04.mp4`
+5. `brand-05.mp4`
+6. `brand-06.mp4`
+
+Recommended format: **1:1 square**, 1080 × 1080 (or 720 × 720), H.264/AVC MP4, yuv420p. Audio is optional. Enable Fast Start / place the moov atom at the beginning of each file.
+
+The player script checks whether each expected file exists. Until an MP4 is uploaded, its square or vertical placeholder remains visible. Once you add a file with the exact matching name and deploy the repository, the placeholder is automatically replaced by a video player.
+
+The galleries are available in Turkish, English and Russian:
+- https://albaspace.com.tr/holobag.html
+- https://albaspace.com.tr/eng/holobag.html
+- https://albaspace.com.tr/rus/holobag.html
+
+These are showcase videos, not shop products. The WhatsApp button remains a rental/pricing inquiry and does not initiate payment.
