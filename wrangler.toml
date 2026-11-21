@@ -7,3 +7,7 @@ workers_dev = true
 [[r2_buckets]]
 binding = "SITE_BUCKET"
 bucket_name = "albaspace-site"
+
+[[r2_buckets]]
+binding = "MODELS"
+bucket_name = "albaspace-models"
