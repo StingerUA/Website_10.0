@@ -34,4 +34,24 @@ jobs:
             --exclude "cloudflare-site/*" \
             --exclude "wrangler.toml" \
             --exclude "README.md"
+          # Add only the five root-level models missing from albaspace-models.
+          # Existing Atlas model objects are left untouched.
+          for model in earth.glb exomars.glb gokturk-1.glb maze1.glb zhurong.glb; do
+            if [ -f "assets/models/$model" ]; then
+              aws s3 cp "assets/models/$model" "s3://albaspace-models/$model" \
+                --endpoint-url "https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com"
+            else
+              echo "::error::Expected model not found: assets/models/$model"
+              exit 1
+            fi
+          done
+
+          # Preserve directory structure and include model dependencies (GLB/GLTF,
+          # BIN, textures, JSON catalogs and archives). No --delete: existing R2
+          # objects are never removed by these sync operations.
+          aws s3 sync assets/models/interior/ s3://albaspace-models/interior/ \
+            --endpoint-url "https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          aws s3 sync assets/models/restaurant/ s3://albaspace-models/restaurant/ \
+            --endpoint-url "https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com"
+
           npx wrangler deploy --config wrangler.toml
