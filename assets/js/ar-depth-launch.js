@@ -14,8 +14,8 @@
 
   const copy = {
     tr: ['AR · Gerçekçi derinlik', 'Kamerada gerçek nesnelerin 3D modelin önünde görünmesini dener. Desteklenen Android cihaz gerekir.', 'Google AR hemen kapanırsa yukarıdaki standart AR düğmesini (WebXR) deneyin ve Google uygulamasını güncelleyin.'],
-    en: ['AR · Realistic depth', 'Tries real-world occlusion in AR. Requires a compatible Android phone.', 'If Google AR closes immediately, use the standard AR button above (WebXR) and update the Google app.'],
-    ru: ['AR · Реальная глубина', 'В AR реальные объекты смогут перекрывать модель. Требуется совместимый Android.', 'Если Google AR сразу закрывается, используйте обычную кнопку AR выше (WebXR) и обновите приложение Google.']
+    en: ['AR · Realistic depth', 'Tries real-world occlusion in AR. Requires a compatible Android phone.', 'If Google AR closes immediately, use the standard AR button above or try WebXR in Chrome, then update the Google app.'],
+    ru: ['AR · Реальная глубина', 'В AR реальные объекты смогут перекрывать модель. Требуется совместимый Android.', 'Если Google AR сразу закрывается, используйте обычную кнопку AR выше или попробуйте WebXR в Chrome; также обновите приложение Google.']
   };
   const lang = (document.documentElement.lang || 'tr').slice(0, 2);
   const t = copy[lang] || copy.tr;
