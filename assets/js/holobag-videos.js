@@ -52,8 +52,130 @@
     const isBrand = frame.hasAttribute('data-holobag-brand-video');
     const path = frame.getAttribute(isBrand ? 'data-holobag-brand-video' : 'data-holobag-video');
     const validPath = isBrand
-      ? /^\\/assets\\/videos\\/holobag\\/brand-0[1-6]\\.mp4$/.test(path || '')
-      : /^\\/assets\\/videos\\/holobag\\/holobag-0[1-4]\\.mp4$/.test(path || '');
+      ? new RegExp('^/assets/videos/holobag/brand-0[1-6]\\.mp4;
+    if (!validPath) return;
+
+    try {
+      const response = await fetch(path, {
+        method: 'HEAD',
+        cache: 'no-store',
+        credentials: 'omit'
+      });
+      if (!response.ok || !frame.isConnected) return;
+
+      const mime = response.headers.get('content-type') || '';
+      if (mime && !mime.toLowerCase().startsWith('video/') && !/octet-stream/i.test(mime)) return;
+
+      const video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.preload = 'none';
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('loop', '');
+      video.setAttribute('aria-label', frame.dataset.videoLabel || 'Holo-bag video ' + (index + 1));
+      video.src = path;
+
+      video.addEventListener('play', () => {
+        otherVideos().forEach(other => {
+          if (other !== video) other.pause();
+        });
+        activeVideo = video;
+      });
+      video.addEventListener('pause', () => {
+        if (activeVideo === video) activeVideo = null;
+      });
+      video.addEventListener('error', () => {
+        if (visibilityObserver) visibilityObserver.unobserve(video);
+        if (activeVideo === video) activeVideo = null;
+        video.remove();
+        frame.querySelector('.holo-video-placeholder')?.removeAttribute('hidden');
+      });
+
+      frame.querySelector('.holo-video-placeholder')?.setAttribute('hidden', '');
+      frame.appendChild(video);
+
+      if (visibilityObserver) {
+        visibilityObserver.observe(video);
+      } else if (index === 0) {
+        // Older-browser fallback: autoplay the first available clip.
+        startVideo(video);
+      }
+    } catch (_) {
+      // Network/CDN error: retain the placeholder instead of a broken player.
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && activeVideo) stopVideo(activeVideo);
+  });
+})();
+).test(path || '')
+      : new RegExp('^/assets/videos/holobag/holobag-0[1-4]\\.mp4;
+    if (!validPath) return;
+
+    try {
+      const response = await fetch(path, {
+        method: 'HEAD',
+        cache: 'no-store',
+        credentials: 'omit'
+      });
+      if (!response.ok || !frame.isConnected) return;
+
+      const mime = response.headers.get('content-type') || '';
+      if (mime && !/video\\//i.test(mime) && !/octet-stream/i.test(mime)) return;
+
+      const video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.preload = 'none';
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('loop', '');
+      video.setAttribute('aria-label', frame.dataset.videoLabel || 'Holo-bag video ' + (index + 1));
+      video.src = path;
+
+      video.addEventListener('play', () => {
+        otherVideos().forEach(other => {
+          if (other !== video) other.pause();
+        });
+        activeVideo = video;
+      });
+      video.addEventListener('pause', () => {
+        if (activeVideo === video) activeVideo = null;
+      });
+      video.addEventListener('error', () => {
+        if (visibilityObserver) visibilityObserver.unobserve(video);
+        if (activeVideo === video) activeVideo = null;
+        video.remove();
+        frame.querySelector('.holo-video-placeholder')?.removeAttribute('hidden');
+      });
+
+      frame.querySelector('.holo-video-placeholder')?.setAttribute('hidden', '');
+      frame.appendChild(video);
+
+      if (visibilityObserver) {
+        visibilityObserver.observe(video);
+      } else if (index === 0) {
+        // Older-browser fallback: autoplay the first available clip.
+        startVideo(video);
+      }
+    } catch (_) {
+      // Network/CDN error: retain the placeholder instead of a broken player.
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && activeVideo) stopVideo(activeVideo);
+  });
+})();
+).test(path || '');
     if (!validPath) return;
 
     try {
