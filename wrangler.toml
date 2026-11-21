@@ -1,0 +1,9 @@
+name = "albaspace-static"
+main = "cloudflare-site/worker.js"
+compatibility_date = "2026-11-21"
+
+workers_dev = true
+
+[[r2_buckets]]
+binding = "SITE_BUCKET"
+bucket_name = "albaspace-site"
