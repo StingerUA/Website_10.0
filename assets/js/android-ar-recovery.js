@@ -1,13 +1,13 @@
 /**
  * AlbaSpace: Android AR fallback, 2026-10-30.
- * WebXR is primary while an Oct 2026 Google app regression breaks Scene Viewer.
+ * Scene Viewer is tried first; WebXR remains the browser fallback. iOS Quick Look is unchanged.
  * A direct Scene Viewer fallback is also available. iOS is untouched.
  */
 (() => {
   'use strict';
   if (!/Android/i.test(navigator.userAgent)) return;
   const NATIVE = 'scene-viewer quick-look';
-  const WEBXR = 'webxr scene-viewer quick-look';
+  const WEBXR = 'scene-viewer webxr quick-look';
   const translations = {
     tr: ['AR açılmadı mı? Chrome ile açın ve Google Play Hizmetleri (AR) uygulamasını güncelleyin.', 'AR başlatılamadı. Chrome ve Google Play Hizmetleri (AR) uygulamasını kontrol edin.', 'Google AR ile dene', 'Kapat', 'Tarayıcıda AR aç', 'Bu tarayıcı WebXR desteklemiyor. Chrome kullanın.'],
     en: ['AR did not open? Open this page in Chrome and update Google Play Services for AR.', 'AR could not start. Check Chrome and Google Play Services for AR.', 'Try Google AR', 'Dismiss', 'Open AR in browser', 'This browser does not support WebXR AR. Open this page in Chrome.'],
