@@ -1,5 +1,9 @@
 name: Deploy AlbaSpace to Cloudflare R2 + Worker
 
+concurrency:
+  group: albaspace-cloudflare-deploy
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
