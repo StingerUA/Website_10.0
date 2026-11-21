@@ -8,9 +8,19 @@ export default {
     while (key.startsWith("/")) key = key.slice(1);
     if (!key || key.endsWith("/")) key += "index.html";
     if (key.split("/").includes("..")) return new Response("Bad Request", { status: 400 });
-    let object = await env.SITE_BUCKET.get(key);
+
+    let object = null;
+    // Serve model assets from the dedicated model bucket while preserving the
+    // existing website URLs (/assets/models/...). Fall back to SITE_BUCKET
+    // during migration if an object has not yet been copied to MODELS.
+    if (key.startsWith("assets/models/") && env.MODELS) {
+      const modelKey = key.slice("assets/models/".length);
+      object = await env.MODELS.get(modelKey);
+    }
+    if (!object) object = await env.SITE_BUCKET.get(key);
     if (!object && !key.includes(".")) object = await env.SITE_BUCKET.get(key + "/index.html");
     if (!object) return new Response("Not Found", { status: 404 });
+
     const headers = new Headers();
     object.writeHttpMetadata(headers);
     headers.set("etag", object.httpEtag);
