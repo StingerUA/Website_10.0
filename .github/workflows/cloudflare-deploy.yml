@@ -37,7 +37,30 @@ jobs:
             --exclude ".github/*" \
             --exclude "cloudflare-site/*" \
             --exclude "wrangler.toml" \
-            --exclude "README.md"
+            --exclude "README.md" \\
+            --exclude "assets/video/home-hero-original.mp4"
+          # Upload the large home hero video separately with conservative multipart settings.
+          if [ -f "assets/video/home-hero-original.mp4" ]; then
+            aws configure set default.s3.multipart_chunksize 64MB
+            aws configure set default.s3.max_concurrent_requests 2
+            export AWS_RETRY_MODE=adaptive
+            export AWS_MAX_ATTEMPTS=10
+            uploaded=false
+            for attempt in 1 2 3; do
+              echo "Uploading home hero video (attempt $attempt/3)..."
+              if aws s3 cp "assets/video/home-hero-original.mp4" "s3://albaspace-site/assets/video/home-hero-original.mp4" \\
+                --endpoint-url "https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com"; then
+                uploaded=true
+                break
+              fi
+              echo "::warning::Home hero video upload attempt $attempt failed."
+              sleep $((attempt * 10))
+            done
+            if [ "$uploaded" != true ]; then
+              echo "::error::Home hero video upload failed after 3 attempts."
+              exit 1
+            fi
+          fi
           # Add only the five root-level models missing from albaspace-models.
           # Existing Atlas model objects are left untouched.
           for model in earth.glb exomars.glb gokturk-1.glb maze1.glb zhurong.glb; do
