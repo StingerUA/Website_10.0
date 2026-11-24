@@ -37,7 +37,7 @@ jobs:
             --exclude ".github/*" \
             --exclude "cloudflare-site/*" \
             --exclude "wrangler.toml" \
-            --exclude "README.md" \\
+            --exclude "README.md" \
             --exclude "assets/video/home-hero-original.mp4"
           # Upload the large home hero video separately with conservative multipart settings.
           if [ -f "assets/video/home-hero-original.mp4" ]; then
@@ -48,7 +48,7 @@ jobs:
             uploaded=false
             for attempt in 1 2 3; do
               echo "Uploading home hero video (attempt $attempt/3)..."
-              if aws s3 cp "assets/video/home-hero-original.mp4" "s3://albaspace-site/assets/video/home-hero-original.mp4" \\
+            if aws s3 cp "assets/video/home-hero-original.mp4" "s3://albaspace-site/assets/video/home-hero-original.mp4" \
                 --endpoint-url "https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com"; then
                 uploaded=true
                 break
