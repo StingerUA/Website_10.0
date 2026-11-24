@@ -35,6 +35,9 @@ export default {
       object = await env.MODELS.get(modelKey);
     }
     if (!object) object = await env.SITE_BUCKET.get(key);
+    // Support clean URLs for root-level HTML pages (for example /hyperclub -> hyperclub.html).
+    if (!object && !key.includes(".")) object = await env.SITE_BUCKET.get(key + ".html");
+    // Directory-style URLs continue to resolve to their index.html files.
     if (!object && !key.includes(".")) object = await env.SITE_BUCKET.get(key + "/index.html");
     if (!object) return new Response("Not Found", { status: 404, headers: corsHeaders });
 
