@@ -49,6 +49,11 @@ export default {
     headers.set("cache-control", key.toLowerCase().endsWith(".html") ? "public, max-age=60, stale-while-revalidate=300" : "public, max-age=3600");
     for (const [name, value] of Object.entries(corsHeaders)) headers.set(name, value);
 
+    // Serve BIMI SVG with its required media type.
+    if (key === ".well-known/albaspace-bimi.svg") {
+      headers.set("content-type", "image/svg+xml; charset=utf-8");
+    }
+
     // Google Scene Viewer expects a GLB resource served with its glTF MIME type.
     // The browser viewer can render application/octet-stream, but native Android
     // AR handoff may reject it. Override upload-tool defaults for GLB assets.
