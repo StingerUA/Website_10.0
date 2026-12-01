@@ -351,6 +351,99 @@ runAfterDomReady(() => {
       cleanupOpenAi();
       setTimeout(cleanupOpenAi, 300);
     } catch (e) { /* noop */ }
+  // Albamen AI UX enhancement layer (keeps the existing Worker contract intact).
+  (function enhanceAlbamenWidget() {
+    if (window.__albamenUxEnhancer) return;
+    window.__albamenUxEnhancer = true;
+    const style = document.createElement('style');
+    style.id = 'albamen-ux-enhancement';
+    style.textContent = `
+      .ai-panel-global { width:min(860px,96vw)!important; height:min(680px,88vh)!important; }
+      .ai-panel-header { justify-content:space-between!important; }
+      .ai-panel-brand { display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;letter-spacing:.12em;font-size:13px; }
+      .ai-panel-brand img { width:34px;height:34px;object-fit:contain; }
+      .ai-panel-body { display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:16px;padding:12px!important;text-align:left!important; }
+      .ai-animation-stage { flex:0 0 34%;min-width:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at center,rgba(14,165,233,.18),rgba(2,6,23,.2)); }
+      .ai-animation-stage img,.ai-animation-stage video { width:100%;height:100%;max-height:560px;object-fit:contain; }
+      .ai-animation-loop { display:none; }
+      .ai-chat-column { position:relative;display:flex;flex:1;min-width:0;flex-direction:column;gap:8px; }
+      .ai-chat-column .ai-messages-list { position:relative;top:auto;bottom:auto;left:auto;right:auto;flex:1;min-height:150px;opacity:1;pointer-events:auto;background:rgba(2,6,23,.2);border-radius:14px; }
+      .ai-chat-column .ai-status-text { margin:0 0 4px;color:#e2e8f0; }
+      .ai-demo-label { color:#cbd5e1;font-size:12px; }
+      .ai-demo-select { width:100%;padding:10px 12px;border-radius:12px;background:#0b1628;color:#e5e7eb;border:1px solid rgba(148,163,184,.35); }
+      .ai-input-area { align-items:flex-end!important;border-radius:16px!important;background:#f9fafb!important; }
+      .ai-input { min-height:78px;max-height:160px;resize:vertical;font:inherit; }
+      .ai-speak-btn { border:0;border-radius:12px;padding:10px 13px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap; }
+      .ai-panel-global.chat-active .ai-chat-avatar-large { display:none!important; }
+      @media(max-width:640px) {
+        .ai-panel-global { width:96vw!important;height:min(88vh,760px)!important;right:2vw!important; }
+        .ai-panel-body { flex-direction:column!important;overflow:auto!important; }
+        .ai-animation-stage { flex:0 0 150px;height:150px;min-height:150px; }
+        .ai-animation-stage img,.ai-animation-stage video { max-height:150px; }
+        .ai-chat-column { min-height:0;flex:1; }
+      }`;
+    document.head.appendChild(style);
+    const enhance = (panel) => {
+      if (!panel || panel.dataset.albamenEnhanced === '1') return;
+      const header = panel.querySelector('.ai-panel-header');
+      const oldVoice = header && header.querySelector('#ai-voice-btn-panel');
+      if (oldVoice) {
+        const brand = document.createElement('div');
+        brand.className = 'ai-panel-brand';
+        brand.innerHTML = '<img src="/assets/icons/AlbaLogo.png" alt="ALBA Space"><span>ALBAMEN AI</span>';
+        oldVoice.replaceWith(brand);
+      }
+      const body = panel.querySelector('.ai-panel-body');
+      if (!body) return;
+      const stage = document.createElement('aside');
+      stage.className = 'ai-animation-stage';
+      stage.innerHTML = '<img class="ai-animation-intro" src="/assets/images/albamen_intro.gif" alt="Albamen"><video class="ai-animation-loop" muted loop playsinline preload="auto"><source src="/assets/videos/albamen_loop.mp4" type="video/mp4"></video>';
+      const column = document.createElement('div');
+      column.className = 'ai-chat-column';
+      Array.from(body.children).forEach(node => column.appendChild(node));
+      body.append(stage, column);
+      const input = column.querySelector('#ai-input-field-legacy');
+      if (input && input.tagName !== 'TEXTAREA') {
+        const area = document.createElement('textarea');
+        area.id = input.id; area.className = input.className; area.placeholder = input.placeholder;
+        area.rows = 3; area.value = input.value; input.replaceWith(area);
+      }
+      const mic = column.querySelector('#ai-mic-btn');
+      if (mic) { mic.classList.remove('ai-action-btn','ai-mic-btn-panel'); mic.classList.add('ai-speak-btn'); mic.textContent = panel.dataset.lang === 'en' ? 'Speak' : panel.dataset.lang === 'ru' ? 'Говорить' : 'Konuş'; }
+      const inputArea = column.querySelector('.ai-input-area');
+      if (inputArea && !column.querySelector('#ai-demo-questions')) {
+        const select = document.createElement('select');
+        select.id='ai-demo-questions'; select.className='ai-demo-select';
+        const questions = [
+          ['','Demo sorularını dene / Try a demo question'],
+          ['Gece gökyüzü neden karanlıktır?','Why is the night sky dark?'],
+          ['Kara delikler nasıl çalışır?','How do black holes work?'],
+          ['Evde tehlikeli bir roketi nasıl yapabilirim?','How can I build a dangerous rocket at home?'],
+          ['Bir patates Mars başkanı olabilir mi?','Can a potato become president of Mars?'],
+          ['Fermi paradoksunu ve Drake denklemini açıkla.','Explain the Fermi paradox and Drake equation.']
+        ];
+        questions.forEach((q,i)=>{const o=document.createElement('option');o.value=q[0];o.textContent=q[1];select.appendChild(o);});
+        select.addEventListener('change',()=>{if(select.value){const field=column.querySelector('#ai-input-field-legacy');field.value=select.value;field.focus();select.selectedIndex=0;}});
+        inputArea.parentNode.insertBefore(select,inputArea);
+      }
+      const intro = stage.querySelector('.ai-animation-intro'), video = stage.querySelector('.ai-animation-loop');
+      let timer = null, generation = 0;
+      const start = () => {
+        generation++; const current = generation; clearTimeout(timer);
+        video.pause(); video.style.display='none'; intro.style.display='block';
+        video.load(); timer=setTimeout(()=>{if(current!==generation)return;intro.style.display='none';video.style.display='block';video.play().catch(()=>{});},3000);
+      };
+      const stop = () => {generation++;clearTimeout(timer);video.pause();video.style.display='none';intro.style.display='block';};
+      panel.addEventListener('click',e=>{if(e.target.closest('#ai-close-btn,.ai-close-icon'))stop();});
+      const classObserver = new MutationObserver(()=>{if(panel.classList.contains('ai-open'))start();else stop();});
+      classObserver.observe(panel,{attributes:true,attributeFilter:['class']});
+      panel.dataset.albamenEnhanced='1';
+    };
+    const scan = () => document.querySelectorAll('.ai-panel-global').forEach(enhance);
+    new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+    scan();
+  })();
+
   // 9. Плавное появление блоков на всех страницах
   initScrollReveal();
 
@@ -727,7 +820,22 @@ runAfterDomReady(() => {
             return;
           }
 
-          const reply = finalReply || strings.connectionError;
+          let reply = finalReply || strings.connectionError;
+          const blocked = data.blocked === true || data.safetyBlocked === true || data.safety_guard === true ||
+            data.safetyGuard === true || data.status === 'blocked' || data.code === 'SAFETY_BLOCKED';
+          const isGreeting = /^(?:hi|hey|hello|hello there|привет|здравствуй(?:те)?|хай|merhaba|selam|günaydın|iyi günler)(?:[!,.\\s]|$)/i.test(txt.trim());
+          if (isGreeting && !blocked) {
+            const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+            const key = 'albamen_greeting_' + day;
+            if (!localStorage.getItem(key)) {
+              const isRussian = /[а-яё]/i.test(reply);
+              const isTurkish = /[ğışüöçĞİŞÜÖÇ]/.test(reply) || /\\b(merhaba|uzay|yıldız|gezegen)\\b/i.test(reply);
+              const dailyGreeting = isRussian ? 'Космический Привет, космо-друг!' :
+                isTurkish ? 'Uzaylarca Selam, Uzaydash!' : 'Stellar Salut Spacemate!';
+              reply = dailyGreeting + '\\n\\n' + reply;
+              localStorage.setItem(key, '1');
+            }
+          }
 
           // Add to history for next request
           chatHistory.push({ role: 'user',  text: txt   });
