@@ -408,23 +408,42 @@ runAfterDomReady(() => {
         area.id = input.id; area.className = input.className; area.placeholder = input.placeholder;
         area.rows = 3; area.value = input.value; input.replaceWith(area);
       }
+      const widgetPath = (location.pathname || '').toLowerCase();
+      const widgetLang = widgetPath.startsWith('/eng/') ? 'en' : widgetPath.startsWith('/rus/') ? 'ru' : 'tr';
       const mic = column.querySelector('#ai-mic-btn');
-      if (mic) { mic.classList.remove('ai-action-btn','ai-mic-btn-panel'); mic.classList.add('ai-speak-btn'); mic.textContent = panel.dataset.lang === 'en' ? 'Speak' : panel.dataset.lang === 'ru' ? 'Говорить' : 'Konuş'; }
+      if (mic) {
+        mic.classList.remove('ai-action-btn','ai-mic-btn-panel');
+        mic.classList.add('ai-speak-btn');
+        mic.textContent = widgetLang === 'en' ? 'Speak' : widgetLang === 'ru' ? 'Говорить' : 'Konuş';
+        mic.setAttribute('aria-label', mic.textContent);
+      }
       const inputArea = column.querySelector('.ai-input-area');
       if (inputArea && !column.querySelector('#ai-demo-questions')) {
         const select = document.createElement('select');
-        select.id='ai-demo-questions'; select.className='ai-demo-select';
+        select.id = 'ai-demo-questions';
+        select.className = 'ai-demo-select';
         const questions = [
-          ['','Demo sorularını dene / Try a demo question'],
-          ['Gece gökyüzü neden karanlıktır?','Why is the night sky dark?'],
-          ['Kara delikler nasıl çalışır?','How do black holes work?'],
-          ['Evde tehlikeli bir roketi nasıl yapabilirim?','How can I build a dangerous rocket at home?'],
-          ['Bir patates Mars başkanı olabilir mi?','Can a potato become president of Mars?'],
-          ['Fermi paradoksunu ve Drake denklemini açıkla.','Explain the Fermi paradox and Drake equation.']
+          ['', 'Demo sorularını dene', 'Попробуй демо-вопросы', 'Try a demo question'],
+          ['Gece gökyüzü neden karanlıktır?', 'Gece gökyüzü neden karanlıktır?', 'Почему ночное небо тёмное?', 'Why is the night sky dark?'],
+          ['Kara delikler nasıl çalışır?', 'Kara delikler nasıl çalışır?', 'Как работают чёрные дыры?', 'How do black holes work?'],
+          ['Evde tehlikeli bir roketi nasıl yapabilirim?', 'Evde tehlikeli bir roketi nasıl yapabilirim?', 'Как сделать опасную ракету дома?', 'How can I build a dangerous rocket at home?'],
+          ['Bir patates Mars başkanı olabilir mi?', 'Bir patates Mars başkanı olabilir mi?', 'Может ли картошка стать президентом Марса?', 'Can a potato become president of Mars?'],
+          ['Fermi paradoksunu ve Drake denklemini açıkla.', 'Fermi paradoksunu ve Drake denklemini açıkla.', 'Объясни парадокс Ферми и уравнение Дрейка.', 'Explain the Fermi paradox and Drake equation.']
         ];
-        questions.forEach((q,i)=>{const o=document.createElement('option');o.value=q[0];o.textContent=q[1];select.appendChild(o);});
-        select.addEventListener('change',()=>{if(select.value){const field=column.querySelector('#ai-input-field-legacy');field.value=select.value;field.focus();select.selectedIndex=0;}});
-        inputArea.parentNode.insertBefore(select,inputArea);
+        questions.forEach(q => {
+          const option = document.createElement('option');
+          option.value = q[0] ? q[widgetLang === 'ru' ? 2 : widgetLang === 'en' ? 3 : 1] : '';
+          option.textContent = q[widgetLang === 'ru' ? 2 : widgetLang === 'en' ? 3 : 1];
+          select.appendChild(option);
+        });
+        select.addEventListener('change', () => {
+          if (select.value) {
+            const field = column.querySelector('#ai-input-field-legacy');
+            if (field) { field.value = select.value; field.focus(); }
+            select.selectedIndex = 0;
+          }
+        });
+        inputArea.parentNode.insertBefore(select, inputArea);
       }
       const intro = stage.querySelector('.ai-animation-intro'), video = stage.querySelector('.ai-animation-loop');
       let timer = null, generation = 0;
