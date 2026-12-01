@@ -594,9 +594,9 @@ runAfterDomReady(() => {
       panel.style.setProperty('bottom',   '80px',  'important');
       panel.style.setProperty('right',    '20px',  'important');
       panel.style.setProperty('z-index',  '2147481000', 'important');
-      panel.style.setProperty('width',    '380px', 'important');
+      panel.style.setProperty('width',    'min(860px, 96vw)', 'important');
       panel.style.setProperty('max-width','92vw',  'important');
-      panel.style.setProperty('height',   '520px', 'important');
+      panel.style.setProperty('height',   'min(680px, 88vh)', 'important');
       panel.style.setProperty('max-height','85vh', 'important');
       // Re-append as last body child to escape any stacking context
       if (document.body.lastChild !== panel) document.body.appendChild(panel);
