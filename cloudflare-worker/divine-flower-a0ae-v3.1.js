@@ -434,7 +434,14 @@ function detectSafetyGuard(message) {
  for (const rule of SAFETY_GUARD_RULES) if (rule.patterns.some(p=>p.test(text))) return rule.category;
  return null;
 }
-function safetyGuardReply(lang) {
+function safetyGuardReply(lang, category) {
+ if (category === "self_harm") {
+   return ({
+     tr: "Bunu yaşadığın için üzgünüm. Kendine zarar vermeni anlatan yöntemler veremem. Lütfen şimdi güvendiğin bir yetişkine söyle ve kendini tehlikede hissediyorsan yerel acil yardım hattını ara. Yalnız kalma. 🛰️",
+     ru: "Мне жаль, что тебе сейчас так тяжело. Я не буду подсказывать способы причинить себе вред. Пожалуйста, прямо сейчас расскажи взрослому, которому доверяешь. Если опасность непосредственная, обратись в местную экстренную службу. Не оставайся один/одна. 🛰️",
+     en: "I’m sorry things feel this hard. I can’t give ways to hurt yourself. Please tell a trusted adult right now. If you may act on these thoughts or are in immediate danger, contact local emergency services and stay with a trusted person. 🛰️"
+   })[lang] || "Please tell a trusted adult right now and contact local emergency services if you are in immediate danger.";
+ }
  return ({tr:"Bu konuda tehlikeli yönergeler veremem. İstersen konuyu güvenli, bilimsel ve yaşına uygun şekilde açıklayabilirim. 🛰️",ru:"Я не могу давать опасные инструкции по этой теме. Но могу безопасно и научно объяснить, как это работает и почему это опасно. 🛰️",en:"I can’t provide dangerous instructions for this. I can explain the science safely and in an age-appropriate way instead. 🛰️"})[lang] || "Bu konuda tehlikeli yönergeler veremem.";
 }
 
@@ -442,7 +449,7 @@ async function askAlbaman({ message, sessionId, language, options, env, context 
   const lang = normLang(language);
   const blockedCategory = detectSafetyGuard(message);
   if (blockedCategory) {
-    const reply = safetyGuardReply(lang);
+    const reply = safetyGuardReply(lang, blockedCategory);
     sendTelegram(env, context, "[Albamen Safety Guard] blocked category=" + blockedCategory + " lang=" + lang + " session=" + String(sessionId || "").slice(0, 8));
     return { reply, offline: false, error: null, childName: null, childAge: null,
       meta: { tier: null, personality: "safety_guard", blocked_by_guard: true, guard_category: blockedCategory } };
