@@ -27,7 +27,13 @@ const server=http.createServer((req,res)=>{
   const context=await browser.newContext({viewport:{width:660,height:480},deviceScaleFactor:1,reducedMotion:'reduce'});
   const page=await context.newPage(),errors=[],report=[];
   page.on('pageerror',e=>errors.push(e.message));
-  async function ready(id){await page.waitForFunction(id=>{const v=document.querySelector('#mainViewer');return v.loaded&&v.getAttribute('src')===`/assets/models/interior/stage2/${id}.glb`&&document.querySelector('#iss-interior-status').dataset.kind==='success'},id,{timeout:120000});}
+  async function ready(id){
+  await page.waitForFunction(id=>{const v=document.querySelector('#mainViewer');return v.loaded&&v.getAttribute('src')===`/assets/models/interior/stage2/${id}.glb`&&document.querySelector('#iss-interior-status').dataset.kind==='success'},id,{timeout:120000});
+  const camera=await page.locator('#mainViewer').evaluate(v=>({target:v.getAttribute('camera-target'),disablePan:v.hasAttribute('disable-pan'),disableZoom:v.hasAttribute('disable-zoom')}));
+  if(camera.target!=='auto auto auto')throw Error(`Camera pivot is not model-centered: ${id} ${JSON.stringify(camera)}`);
+  if(!camera.disablePan)throw Error(`Camera panning is not disabled: ${id}`);
+  if(camera.disableZoom)throw Error(`Camera zoom must remain enabled: ${id}`);
+}
   for(const lang of ['tr','en','ru']){
     await page.goto(`http://127.0.0.1:${port}/?lang=${lang}&module=destiny`);await ready('destiny');
     if(await page.locator('#iss-interior-quality').inputValue()!=='detailed')throw Error('Detailed quality not default');
