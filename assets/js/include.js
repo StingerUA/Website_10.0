@@ -397,7 +397,7 @@ runAfterDomReady(() => {
       if (!body) return;
       const stage = document.createElement('aside');
       stage.className = 'ai-animation-stage';
-      stage.innerHTML = '<img class="ai-animation-intro" src="/assets/images/albamen_intro.gif" alt="Albamen"><video class="ai-animation-loop" muted loop playsinline preload="auto"><source src="/assets/videos/albamen_loop.mp4" type="video/mp4"></video>';
+      stage.innerHTML = '<img class="ai-animation-intro" src="/assets/images/albamen-intro.gif" alt="Albamen"><video class="ai-animation-loop" muted loop playsinline preload="auto"><source src="/assets/video/albamen-loop.mp4" type="video/mp4"></video>';
       const column = document.createElement('div');
       column.className = 'ai-chat-column';
       Array.from(body.children).forEach(node => column.appendChild(node));
@@ -435,7 +435,14 @@ runAfterDomReady(() => {
       };
       const stop = () => {generation++;clearTimeout(timer);video.pause();video.style.display='none';intro.style.display='block';};
       panel.addEventListener('click',e=>{if(e.target.closest('#ai-close-btn,.ai-close-icon'))stop();});
-      const classObserver = new MutationObserver(()=>{if(panel.classList.contains('ai-open'))start();else stop();});
+      let wasOpen = panel.classList.contains('ai-open');
+      if (wasOpen) start();
+      const classObserver = new MutationObserver(() => {
+        const isOpen = panel.classList.contains('ai-open');
+        if (isOpen && !wasOpen) start();
+        else if (!isOpen && wasOpen) stop();
+        wasOpen = isOpen;
+      });
       classObserver.observe(panel,{attributes:true,attributeFilter:['class']});
       panel.dataset.albamenEnhanced='1';
     };
@@ -770,6 +777,7 @@ runAfterDomReady(() => {
         body: JSON.stringify({
           message: txt,
           sessionId,
+          language: isEn ? 'en' : isRu ? 'ru' : 'tr',
           savedName: currentName,
           savedAge: currentAge,
           history: historySlice
@@ -821,9 +829,10 @@ runAfterDomReady(() => {
           }
 
           let reply = finalReply || strings.connectionError;
-          const blocked = data.blocked === true || data.safetyBlocked === true || data.safety_guard === true ||
-            data.safetyGuard === true || data.status === 'blocked' || data.code === 'SAFETY_BLOCKED';
-          const isGreeting = /^(?:hi|hey|hello|hello there|привет|здравствуй(?:те)?|хай|merhaba|selam|günaydın|iyi günler)(?:[!,.\\s]|$)/i.test(txt.trim());
+          const blocked = data.blocked_by_guard === true || data.blocked === true || data.safetyBlocked === true ||
+            data.safety_guard === true || data.safetyGuard === true || data.status === 'blocked' ||
+            data.code === 'SAFETY_BLOCKED' || data.guard_category != null;
+          const isGreeting = /^(?:hi|hey|hello(?: there)?|привет|здравствуй(?:те)?|здравствуйте|хай|merhaba|selam|günaydın|iyi günler)(?:[!,.\\s]|$)/i.test(txt.trim());
           if (isGreeting && !blocked) {
             const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
             const key = 'albamen_greeting_' + day;
