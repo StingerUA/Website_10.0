@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>محطة الفضاء الدولية – Alba Space</title>
+<link href="/favicon.png" rel="icon" type="image/png"/>
+<!-- model-viewer -->
+<script crossorigin="anonymous" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js" type="module"></script>
+<style> :root { --header-bg: #020617; --accent: #00c2ff; } * { box-sizing: border-box; margin: 0; padding: 0; } body { font-family: Arial, sans-serif; background-size: cover; color: #fff; opacity: 0; animation: fadeInBody 0.8s ease-out forwards; } @keyframes fadeInBody { to { opacity: 1; } } /* КОНТЕНТ СТРАНИЦЫ */ h1 { text-align: center; margin-top: 100px; margin-bottom: 15px; font-size: 32px; text-shadow: 0 0 15px #000; } .container { width: 90%; max-width: 1200px; margin: auto; padding-bottom: 50px; backdrop-filter: blur(2px); } p { text-align: center; font-size: 18px; text-shadow: 0 0 8px #000; max-width: 900px; margin: 20px auto; } /* ОБЁРТКА для model-viewer + прелоадера */ .viewer-wrapper{ position: relative; width: 100%; margin-top: 30px; border-radius: 12px; overflow: hidden; /* чтобы оверлей не вылезал за скругления */ box-shadow: 0 0 30px rgba(0, 150, 255, 0.5); } model-viewer { width: 100%; height: 600px; display: block; } @media (max-width: 768px) { h1 { font-size: 26px; margin-top: 90px; } model-viewer { height: 420px; } } 
+    html, body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      position: relative !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    * {
+      box-sizing: border-box !important;
+    }
+    </style>
+<link href="/assets/css/site.css" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/fix-layout.css">
+  <link rel="stylesheet" href="/assets/css/iss-interiors.css?v=20261024-stage1" />
+  <link rel="stylesheet" href="/assets/css/iss-holographic-hud.css" />
+<script defer="" src="/assets/js/include.js"></script>
+<script defer="" src="/assets/js/menu-toggle.js"></script>
+<script defer="" src="/assets/js/model-viewer-debug.js"></script>
+  <script src="/assets/js/model-viewer-controls-visibility.js" defer></script>
+  <script src="/assets/js/iss-deep-zoom.js" defer></script>
+</head>
+<body>
+<div data-include="/header-ar.html"></div>
+<h1>محطة الفضاء الدولية</h1>
+<div class="container">
+<p style="text-align:left;white-space:pre-line;line-height:1.85;margin:24px auto;max-width:900px">مرحبًا يا أصدقاء الفضاء!
+
+هيا نكتشف معًا محطة الفضاء الدولية، وهي مختبر وبيت حقيقي يدور حول الأرض على ارتفاع يقارب 400 كيلومتر.
+
+يعيش رواد الفضاء ويعملون ويجرون التجارب العلمية داخل هذه المحطة. وتربطها وحدات متعددة صُممت بالتعاون بين دول ووكالات فضاء مختلفة.
+
+تستطيعون الآن استكشاف شكل المحطة الخارجي، ثم اختيار إحدى وحداتها الثماني عشرة للتعرّف على مهمتها ومشاهدة تصميمها الداخلي ثلاثي الأبعاد.
+
+انطلقوا في رحلة الاستكشاف!</p>
+
+    <model-viewer id="mainViewer" data-track="model_view" data-model-name="iss" data-src="/assets/models/iss.glb"
+      src="/assets/models/iss.glb" camera-controls ar ar-modes="webxr scene-viewer quick-look">
+    </model-viewer>
+
+    <section id="iss-interior-explorer" class="iss-explorer" aria-labelledby="iss-explorer-title">
+      <header class="iss-explorer-heading">
+        <div class="iss-explorer-brand">
+          <span class="iss-explorer-emblem" aria-hidden="true">✦</span>
+          <div>
+            <div class="iss-explorer-eyebrow">ALBASPACE / مستكشف المدار</div>
+            <h2 id="iss-explorer-title">استكشف المحطة من الداخل</h2>
+          </div>
+        </div>
+        <div class="iss-explorer-actions">
+          <span class="iss-explorer-counter"><span class="iss-counter-led"></span><b id="iss-ready-count">—</b> وحدة متاحة</span>
+          <label class="iss-explorer-quality">جودة النموذج
+            <select id="iss-interior-quality" aria-label="3D model quality">
+              <option value="optimized">محسّن</option>
+              <option value="detailed">تفصيلي</option>
+            </select>
+          </label>
+          <button type="button" id="iss-interior-outside" class="iss-exterior-button">↶ العرض الخارجي</button>
+        </div>
+      </header>
+      <div class="iss-explorer-layout">
+        <aside class="iss-explorer-sidebar">
+          <div class="iss-explorer-section-label">الوحدات المتاحة <span class="iss-side-dot">●</span></div>
+          <div id="iss-available-list" class="iss-available-list" aria-label="Available modules">
+            <div class="iss-explorer-placeholder">جارٍ تحميل الوحدات ثلاثية الأبعاد…</div>
+          </div>
+          <div id="iss-interior-status" class="iss-explorer-status" aria-live="polite" role="status">جارٍ فحص الوحدات…</div>
+          <div id="iss-tranquility-route" class="iss-tranquility-route" hidden aria-label="التنقل بين Tranquility وCupola">
+            <button type="button" id="iss-look-cupola">↓ انظر إلى Cupola</button>
+            <button type="button" id="iss-back-corridor">↶ العودة إلى الممر</button>
+          </div>
+        </aside>
+        <div class="iss-explorer-schematic">
+          <div class="iss-schematic-top"><span><span class="iss-schematic-beacon">◆</span> شبكة وحدات المحطة</span><span class="iss-schematic-kicker">رسم تخطيطي · ليس بمقياس رسم</span></div>
+          <div class="iss-schematic-scroll">
+            <svg class="iss-station-map" viewBox="0 0 950 625" xmlns="http://www.w3.org/2000/svg" aria-label="روابط وحدات المحطة">
+<defs><linearGradient id="iss-ready-surface"><stop stop-color="#174b6b"/><stop offset="1" stop-color="#0d263d"/></linearGradient><linearGradient id="iss-hover-surface"><stop stop-color="#177b9c"/><stop offset="1" stop-color="#154b68"/></linearGradient><pattern id="iss-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#28506b" stroke-opacity=".25"/></pattern></defs><rect width="950" height="625" fill="url(#iss-grid)"/>
+<path d="M100 270 L260 270" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M260 270 L420 270" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M420 270 L610 270" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M610 270 L820 270" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M100 270 L100 160" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M100 270 L100 395" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M100 395 L100 515" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M260 270 L260 395" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M420 270 L420 160" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M420 270 L420 435" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M420 435 L290 560" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M420 435 L455 560" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M420 435 L620 560" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M420 435 L615 435" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M820 270 L820 160" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M820 160 L820 60" fill="none" stroke="#537d94" stroke-width="4"/>
+<path d="M820 270 L820 390" fill="none" stroke="#537d94" stroke-width="4"/>
+<g class="iss-node" data-iss-module="zvezda" role="button" tabindex="0"><rect class="iss-node-shadow" x="32" y="248" width="140" height="58" rx="12"/><rect class="iss-node-body" x="30" y="242" width="140" height="56" rx="12"/><text class="iss-node-name" x="100" y="268">ZVEZDA</text><text class="iss-node-sub" x="100" y="284">SERVICE</text></g>
+<g class="iss-node" data-iss-module="zarya" role="button" tabindex="0"><rect class="iss-node-shadow" x="192" y="248" width="140" height="58" rx="12"/><rect class="iss-node-body" x="190" y="242" width="140" height="56" rx="12"/><text class="iss-node-name" x="260" y="268">ZARYA</text><text class="iss-node-sub" x="260" y="284">FGB</text></g>
+<g class="iss-node" data-iss-module="unity" role="button" tabindex="0"><rect class="iss-node-shadow" x="352" y="248" width="140" height="58" rx="12"/><rect class="iss-node-body" x="350" y="242" width="140" height="56" rx="12"/><text class="iss-node-name" x="420" y="268">UNITY</text><text class="iss-node-sub" x="420" y="284">NODE 1</text></g>
+<g class="iss-node" data-iss-module="destiny" role="button" tabindex="0"><rect class="iss-node-shadow" x="542" y="248" width="140" height="58" rx="12"/><rect class="iss-node-body" x="540" y="242" width="140" height="56" rx="12"/><text class="iss-node-name" x="610" y="268">DESTINY</text><text class="iss-node-sub" x="610" y="284">US LAB</text></g>
+<g class="iss-node" data-iss-module="harmony" role="button" tabindex="0"><rect class="iss-node-shadow" x="752" y="248" width="140" height="58" rx="12"/><rect class="iss-node-body" x="750" y="242" width="140" height="56" rx="12"/><text class="iss-node-name" x="820" y="268">HARMONY</text><text class="iss-node-sub" x="820" y="284">NODE 2</text></g>
+<g class="iss-node" data-iss-module="poisk" role="button" tabindex="0"><rect class="iss-node-shadow" x="32" y="138" width="140" height="58" rx="12"/><rect class="iss-node-body" x="30" y="132" width="140" height="56" rx="12"/><text class="iss-node-name" x="100" y="158">POISK</text><text class="iss-node-sub" x="100" y="174">MRM-2</text></g>
+<g class="iss-node" data-iss-module="nauka" role="button" tabindex="0"><rect class="iss-node-shadow" x="32" y="373" width="140" height="58" rx="12"/><rect class="iss-node-body" x="30" y="367" width="140" height="56" rx="12"/><text class="iss-node-name" x="100" y="393">NAUKA</text><text class="iss-node-sub" x="100" y="409">MLM</text></g>
+<g class="iss-node" data-iss-module="prichal" role="button" tabindex="0"><rect class="iss-node-shadow" x="32" y="493" width="140" height="58" rx="12"/><rect class="iss-node-body" x="30" y="487" width="140" height="56" rx="12"/><text class="iss-node-name" x="100" y="513">PRICHAL</text><text class="iss-node-sub" x="100" y="529">DOCKING</text></g>
+<g class="iss-node" data-iss-module="rassvet" role="button" tabindex="0"><rect class="iss-node-shadow" x="192" y="373" width="140" height="58" rx="12"/><rect class="iss-node-body" x="190" y="367" width="140" height="56" rx="12"/><text class="iss-node-name" x="260" y="393">RASSVET</text><text class="iss-node-sub" x="260" y="409">MRM-1</text></g>
+<g class="iss-node" data-iss-module="quest" role="button" tabindex="0"><rect class="iss-node-shadow" x="352" y="138" width="140" height="58" rx="12"/><rect class="iss-node-body" x="350" y="132" width="140" height="56" rx="12"/><text class="iss-node-name" x="420" y="158">QUEST</text><text class="iss-node-sub" x="420" y="174">AIRLOCK</text></g>
+<g class="iss-node" data-iss-module="tranquility" role="button" tabindex="0"><rect class="iss-node-shadow" x="352" y="413" width="140" height="58" rx="12"/><rect class="iss-node-body" x="350" y="407" width="140" height="56" rx="12"/><text class="iss-node-name" x="420" y="433">TRANQUILITY</text><text class="iss-node-sub" x="420" y="449">NODE 3</text></g>
+<g class="iss-node" data-iss-module="leonardo" role="button" tabindex="0"><rect class="iss-node-shadow" x="222" y="538" width="140" height="58" rx="12"/><rect class="iss-node-body" x="220" y="532" width="140" height="56" rx="12"/><text class="iss-node-name" x="290" y="558">LEONARDO</text><text class="iss-node-sub" x="290" y="574">PMM</text></g>
+<g class="iss-node" data-iss-module="beam" role="button" tabindex="0"><rect class="iss-node-shadow" x="387" y="538" width="140" height="58" rx="12"/><rect class="iss-node-body" x="385" y="532" width="140" height="56" rx="12"/><text class="iss-node-name" x="455" y="558">BEAM</text><text class="iss-node-sub" x="455" y="574">EXPANDABLE</text></g>
+<g class="iss-node" data-iss-module="bishop" role="button" tabindex="0"><rect class="iss-node-shadow" x="552" y="538" width="140" height="58" rx="12"/><rect class="iss-node-body" x="550" y="532" width="140" height="56" rx="12"/><text class="iss-node-name" x="620" y="558">BISHOP</text><text class="iss-node-sub" x="620" y="574">AIRLOCK</text></g>
+<g class="iss-node" data-iss-module="cupola" role="button" tabindex="0"><rect class="iss-node-shadow" x="547" y="413" width="140" height="58" rx="12"/><rect class="iss-node-body" x="545" y="407" width="140" height="56" rx="12"/><text class="iss-node-name" x="615" y="433">CUPOLA</text><text class="iss-node-sub" x="615" y="449">OBSERVATORY</text></g>
+<g class="iss-node" data-iss-module="kibo" role="button" tabindex="0"><rect class="iss-node-shadow" x="752" y="138" width="140" height="58" rx="12"/><rect class="iss-node-body" x="750" y="132" width="140" height="56" rx="12"/><text class="iss-node-name" x="820" y="158">KIBO</text><text class="iss-node-sub" x="820" y="174">JEM LAB</text></g>
+<g class="iss-node" data-iss-module="kibo_elm" role="button" tabindex="0"><rect class="iss-node-shadow" x="752" y="38" width="140" height="58" rx="12"/><rect class="iss-node-body" x="750" y="32" width="140" height="56" rx="12"/><text class="iss-node-name" x="820" y="58">KIBO LOGISTICS</text><text class="iss-node-sub" x="820" y="74">JEM ELM-PS</text></g>
+<g class="iss-node" data-iss-module="columbus" role="button" tabindex="0"><rect class="iss-node-shadow" x="752" y="368" width="140" height="58" rx="12"/><rect class="iss-node-body" x="750" y="362" width="140" height="56" rx="12"/><text class="iss-node-name" x="820" y="388">COLUMBUS</text><text class="iss-node-sub" x="820" y="404">ESA LAB</text></g>
+<text class="iss-map-orbit-label" x="30" y="612">ALBASPACE / 18 MODULES / STAGE 1</text></svg>
+          </div>
+          <footer class="iss-schematic-legend">
+            <span><i class="iss-legend-dot is-live"></i> 3D available</span>
+            <span class="iss-map-legend-hint">اختر وحدة لعرض تفاصيلها</span>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+      
+    </div>
+</div>
+<div data-include="/footer-ar.html"></div>
+<!-- Model Viewer Fix Script - Direct initialization -->
+<script>
+    (function() {
+      console.log('[Model-Viewer Init] Checking model-viewer status...');
+      
+      // Wait for model-viewer to be loaded
+      const checkModelViewer = () => {
+        const viewer = document.querySelector('model-viewer');
+        if (!viewer) {
+          console.log('[Model-Viewer Init] No model-viewer element found');
+          return;
+        }
+        
+        // Check if custom element is registered
+        if (window.customElements && window.customElements.get('model-viewer')) {
+          console.log('[Model-Viewer Init] model-viewer element is registered ✓');
+          return;
+        }
+        
+        // If not registered yet, check again in 500ms
+        setTimeout(checkModelViewer, 500);
+      };
+      
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkModelViewer);
+      } else {
+        setTimeout(checkModelViewer, 100);
+      }
+    })();
+  </script>
+
+  <script src="/assets/js/iss-interiors.js?v=20261202-ar-localized" defer></script>
+</body>
+</html>
