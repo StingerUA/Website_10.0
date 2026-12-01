@@ -1,768 +1,795 @@
+/* * Albamen AI Worker — divine-flower-a0ae (v3.1)
+ *
+ * Маршрутизация (3 уровня, строго обученные модели Albamen):
+ *   1. Hugging Face Space / Endpoint (3DoubleeN/albaman-8gb, OpenAI /v1/chat/completions)
+ *   2. Домашний ПК через Cloudflare Tunnel (ai.albaspace.com.tr): tier "8gb" -> albamen-8gb
+ *   3. Домашний ПК через Cloudflare Tunnel (ai.albaspace.com.tr): tier "2gb" -> albamen-true-2gb
+ *
+ * Все существующие биндинги (ALBAMEN_KV, AI), секреты (TELEGRAM_TOKEN, TELEGRAM_CHAT_ID,
+ * ALBAMAN_API_KEY) и endpoints (/api/health, /api/profile, /api/voice, text chat) сохранены.
+ *
+ * Переменные Cloudflare Dashboard (Settings -> Variables and Secrets):
+ *   Variables:
+ *     ALBAMAN_API_URL     = https://ai.albaspace.com.tr
+ *     ALBAMAN_TIMEOUT_MS  = 75000   (строго больше 55s таймаута 8GB в server.py!)
+ *     HF_API_URL          = https://<ваш-space>.hf.space/v1/chat/completions
+ *     HF_MODEL_ID         = 3DoubleeN/albaman-8gb
+ *     HF_TIMEOUT_MS       = 25000
+ *   Secrets:
+ *     HF_API_TOKEN        = <добавляется вручную в Cloudflare Dashboard>
+ *     ALBAMAN_API_KEY     = <опционально, должен совпадать с ПК>
+ *     TELEGRAM_TOKEN, TELEGRAM_CHAT_ID (уже существуют)
+ */
 
-\**\
- * Albamen AI Worker — divine-flower-a0ae (v3.1)\
- *\
- * Маршрутизация (3 уровня, строго обученные модели Albamen):\
- *   1. Hugging Face Space / Endpoint (3DoubleeN/albaman-8gb, OpenAI /v1/chat/completions)\
- *   2. Домашний ПК через Cloudflare Tunnel (ai.albaspace.com.tr): tier "8gb" -> albamen-8gb\
- *   3. Домашний ПК через Cloudflare Tunnel (ai.albaspace.com.tr): tier "2gb" -> albamen-true-2gb\
- *\
- * Все существующие биндинги (ALBAMEN_KV, AI), секреты (TELEGRAM_TOKEN, TELEGRAM_CHAT_ID,\
- * ALBAMAN_API_KEY) и endpoints (/api/health, /api/profile, /api/voice, text chat) сохранены.\
- *\
- * Переменные Cloudflare Dashboard (Settings -> Variables and Secrets):\
- *   Variables:\
- *     ALBAMAN_API_URL     = https://ai.albaspace.com.tr\
- *     ALBAMAN_TIMEOUT_MS  = 75000   (строго больше 55s таймаута 8GB в server.py!)\
- *     HF_API_URL          = https://<ваш-space>.hf.space/v1/chat/completions\
- *     HF_MODEL_ID         = 3DoubleeN/albaman-8gb\
- *     HF_TIMEOUT_MS       = 25000\
- *   Secrets:\
- *     HF_API_TOKEN        = <добавляется вручную в Cloudflare Dashboard>\
- *     ALBAMAN_API_KEY     = <опционально, должен совпадать с ПК>\
- *     TELEGRAM_TOKEN, TELEGRAM_CHAT_ID (уже существуют)\
- */\
-\
-const VALID_LANGS = ["tr", "ru", "en"];\
-const VALID_TIERS = ["2gb", "8gb"];\
-const VALID_PERSONALITIES = ["explorer", "mentor", "bedtime"];\
-\
-const OFFLINE_MESSAGES = {\
-  tr: "Kozmik bağlantı geçici olarak yeniden başlatılıyor 🛰️ Bir dakika sonra tekrar dene!",\
-  ru: "Космическая связь временно перезагружается 🛰️ Попробуй ещё раз через минуту!",\
-  en: "The cosmic link is rebooting for a moment 🛰️ Please try again in a minute!",\
-};\
-\
-export default {\
-  async fetch(request, env, context) {\
-    const corsHeaders = {\
-      "Access-Control-Allow-Origin": "*",\
-      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",\
-      "Access-Control-Allow-Headers": "Content-Type, Content-Length",\
-    };\
-\
-    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });\
-\
-    const endpoint = new URL(request.url).pathname;\
-\
-    // Статус сервера Albaman (для проверки "онлайн/оффлайн")\
-    if (request.method === "GET" && endpoint === "/api/health") {\
-      return await handleHealth(env, corsHeaders);\
-    }\
-\
-    if (request.method !== "POST") return new Response("Use POST", { status: 200, headers: corsHeaders });\
-\
-    if (endpoint === "/api/profile") {\
-      return await handleProfileSave(request, env, corsHeaders);\
-    }\
-    if (endpoint === "/api/voice") {\
-      return await handleVoiceChat(request, env, context, corsHeaders);\
-    }\
-    return await handleTextChat(request, env, context, corsHeaders);\
-  },\
-};\
-\
-// ── Helpers ──────────────────────────────────────────────────────\
-function base64ToUint8Array(base64) {\
-  const binaryString = atob(base64);\
-  const len = binaryString.length;\
-  const bytes = new Uint8Array(len);\
-  for (let i = 0; i < len; i++) bytes[i] = binaryString.charCodeAt(i);\
-  return bytes;\
-}\
-\
-function uint8ArrayToBase64(uint8Array) {\
-  let binary = "";\
-  const len = uint8Array.byteLength;\
-  for (let i = 0; i < len; i++) binary += String.fromCharCode(uint8Array[i]);\
-  return btoa(binary);\
-}\
-\
-function jsonResponse(obj, status, corsHeaders) {\
-  return new Response(JSON.stringify(obj), {\
-    status,\
-    headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" },\
-  });\
-}\
-\
-function normLang(language) {\
-  const l = String(language || "tr").toLowerCase();\
-  return VALID_LANGS.includes(l) ? l : "tr";\
-}\
-\
-function getKV(env) {\
-  return env.ALBAMEN_KV || env.SESSIONS || env.KV || null;\
-}\
-\
-// ════════════════════════════════════════════════════════════════════════════\
-// HEALTH\
-// ════════════════════════════════════════════════════════════════════════════\
-\
-async function handleHealth(env, corsHeaders) {\
-  const hfConfigured = !!(env.HF_MODEL_ID && env.HF_API_TOKEN && env.HF_API_URL);\
-  const pcConfigured = !!env.ALBAMAN_API_URL;\
-  let pcOnline = false;\
-  let pcData = {};\
-  let pcError = null;\
-  if (pcConfigured) {\
-    const base = String(env.ALBAMAN_API_URL).replace(/\/+$/, "");\
-    const ctrl = new AbortController();\
-    const timer = setTimeout(() => ctrl.abort(), 6000);\
-    try {\
-      const res = await fetch(base + "/api/health", { signal: ctrl.signal });\
-      if (!res.ok) pcError = "PC health HTTP " + res.status;\
-      else {\
-        pcData = await res.json();\
-        pcOnline = true;\
-      }\
-    } catch (e) {\
-      pcError = String(e.message || e);\
-    } finally {\
-      clearTimeout(timer);\
-    }\
-  }\
-  return jsonResponse(\
-    {\
-      configured: hfConfigured || pcConfigured,\
-      online: hfConfigured || pcOnline,\
-      huggingface_configured: hfConfigured,\
-      pc_fallback_configured: pcConfigured,\
-      pc_online: pcOnline,\
-      pc_error: pcError,\
-      version: pcData.version || null,\
-      ollama_running: !!pcData.ollama_running,\
-      busy: !!pcData.busy,\
-      active_model: pcData.active_model || null,\
-      selected_8gb: pcData.selected_8gb || null,\
-      selected_2gb: pcData.selected_2gb || null,\
-      selected_true_2gb: pcData.selected_true_2gb || pcData.selected_2gb || null,\
-      selected_16gb: null,\
-      personalities: pcData.personalities || VALID_PERSONALITIES,\
-    },\
-    200,\
-    corsHeaders\
-  );\
-}\
-\
-// ════════════════════════════════════════════════════════════════════════════\
-// ALBAMAN v0.8 CORE\
-// ════════════════════════════════════════════════════════════════════════════\
-\
-async function callAlbaman(env, payload) {\
-  const base = String(env.ALBAMAN_API_URL || "").replace(/\/+$/, "");\
-  if (!base) throw new Error("PC fallback is not configured");\
-  const timeoutMs = parseInt(env.ALBAMAN_TIMEOUT_MS || "75000", 10);\
-  const ctrl = new AbortController();\
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);\
-  try {\
-    const res = await fetch(`${base}/api/chat`, {\
-      method: "POST",\
-      headers: {\
-        "Content-Type": "application/json",\
-        "X-Albaman-Key": env.ALBAMAN_API_KEY || "",\
-      },\
-      body: JSON.stringify(payload),\
-      signal: ctrl.signal,\
-    });\
-    if (!res.ok) {\
-      const errBody = await res.json().catch(() => ({}));\
-      const err = new Error(`Albaman HTTP ${res.status}: ${errBody.error || ""}`.trim());\
-      err.status = res.status;\
-      err.errorCode = errBody.error_code || null;\
-      throw err;\
-    }\
-    return await res.json();\
-  } finally {\
-    clearTimeout(timer);\
-  }\
-}\
-\
-function buildHfSystemPrompt(payload) {\
-  const langNames = { tr: "Turkish", ru: "Russian", en: "English" };\
-  const modeTag =\
-    payload.personality === "bedtime"\
-      ? "[MODE: BEDTIME]"\
-      : payload.personality === "mentor"\
-        ? "[MODE: PRO_10_99]"\
-        : "[MODE: KIDS_1_10]";\
-  const personalityText =\
-    payload.personality === "bedtime"\
-      ? "Bedtime story mode: tell a calm, gentle, cozy cosmic bedtime story without loud exclamations."\
-      : payload.personality === "mentor"\
-        ? "Science mentor mode (ages 11-99): explain clearly with deeper scientific accuracy, real numbers, and structured reasoning."\
-        : "Kids explorer mode (ages 1-10): explain warmly, simply, and playfully using familiar everyday comparisons.";\
-\
-  return [\
-    "You are Albamen, a kind space guide and science mentor from planet Albaris, Lara's father.",\
-    "You are a superhero, not a rescuer who solves problems with magic powers; you guide learners with warmth and real science.",\
-    "Travel canon: you and Lara can fly in space without a spacesuit using your superpowers and wormholes, but flying consumes your energy, so for long journeys you prefer your spaceship.",\
-    "Never address the user as Lara.",\
-    modeTag,\
-    personalityText,\
-    "Answer in " + (langNames[payload.lang] || "Turkish") + ".",\
-    payload.child_name ? "User's name: " + payload.child_name + "." : "",\
-    payload.child_age ? "User's age: " + payload.child_age + "." : "",\
-    "Be safe, calm, respectful, and truthful. Never encourage violence, dangerous experiments, or unsafe behavior.",\
-  ]\
-    .filter(Boolean)\
-    .join(" ");\
-}\
-\
-async function callHuggingFace(env, payload) {\
-  if (!env.HF_MODEL_ID || !env.HF_API_TOKEN || !env.HF_API_URL) {\
-    throw new Error("Hugging Face endpoint is not fully configured");\
-  }\
-  const url = String(env.HF_API_URL).trim();\
-  const system = buildHfSystemPrompt(payload);\
-  const messages = [{ role: "system", content: system }];\
-  for (const item of Array.isArray(payload.history) ? payload.history.slice(-10) : []) {\
-    if (item && (item.role === "user" || item.role === "assistant") && item.content) {\
-      messages.push({ role: item.role, content: String(item.content).slice(0, 1200) });\
-    }\
-  }\
-  messages.push({ role: "user", content: String(payload.text || "").slice(0, 1000) });\
-\
-  const ctrl = new AbortController();\
-  const timeout = Math.max(5000, Math.min(parseInt(env.HF_TIMEOUT_MS || "25000", 10), 150000));\
-  const timer = setTimeout(() => ctrl.abort(), timeout);\
-  const t0 = Date.now();\
-  try {\
-    const response = await fetch(url, {\
-      method: "POST",\
-      headers: {\
-        Authorization: "Bearer " + env.HF_API_TOKEN,\
-        "Content-Type": "application/json",\
-      },\
-      body: JSON.stringify({\
-        model: env.HF_MODEL_ID,\
-        messages,\
-        temperature: 0.5,\
-        top_p: 0.9,\
-        max_tokens: 280,\
-        stream: false,\
-      }),\
-      signal: ctrl.signal,\
-    });\
-    const body = await response.json().catch(() => ({}));\
-    if (!response.ok) {\
-      throw new Error(\
-        "Hugging Face " +\
-          String(body?.error?.message || body?.error || "HTTP " + response.status).slice(0, 240)\
-      );\
-    }\
-    const content = body?.choices?.[0]?.message?.content;\
-    const reply = Array.isArray(content)\
-      ? content.map((part) => (typeof part === "string" ? part : part?.text || "")).join("")\
-      : String(content || body?.generated_text || "").trim();\
-    if (!reply) throw new Error("Hugging Face returned an empty reply");\
-    return {\
-      reply_text: reply,\
-      model_used: env.HF_MODEL_ID,\
-      tier: "8gb",\
-      personality: payload.personality,\
-      kb_used: [],\
-      total_latency_ms: Date.now() - t0,\
-    };\
-  } finally {\
-    clearTimeout(timer);\
-  }\
-}\
-\
-async function loadMem(env, sessionId) {\
-  const KV = getKV(env);\
-  let mem = { history: [], child_name: null, child_age: null };\
-  if (sessionId && KV) {\
-    try {\
-      const raw = await KV.get("s:" + sessionId);\
-      if (raw) mem = { ...mem, ...JSON.parse(raw) };\
-    } catch (e) {}\
-  }\
-  if (!Array.isArray(mem.history)) mem.history = [];\
-  mem.child_name = cleanChildName(mem.child_name);\
-  mem.child_age = cleanChildAge(mem.child_age);\
-  return mem;\
-}\
-\
-function normalizeHistory(history) {\
-  if (!Array.isArray(history)) return [];\
-  return history\
-    .slice(-20)\
-    .map((item) => {\
-      if (!item || typeof item !== "object") return null;\
-      const rawRole = String(item.role || "").toLowerCase();\
-      const role =\
-        rawRole === "user"\
-          ? "user"\
-          : rawRole === "assistant" || rawRole === "model" || rawRole === "bot"\
-            ? "assistant"\
-            : null;\
-      const content = String(item.content ?? item.text ?? item.message ?? "").trim().slice(0, 1200);\
-      return role && content ? { role, content } : null;\
-    })\
-    .filter(Boolean);\
-}\
-\
-function cleanChildName(value) {\
-  const name = String(value || "")\
-    .trim()\
-    .replace(/^[\s"'“”‘’]+|[\s"'“”‘’.,!?;:]+$/gu, "")\
-    .slice(0, 40);\
-  if (!name || !/^[\p{L}\p{M}][\p{L}\p{M}'’ -]{0,38}$/u.test(name)) return null;\
-  return name;\
-}\
-\
-function cleanChildAge(value) {\
-  const raw = String(value ?? "").trim();\
-  if (!/^\d{1,2}$/.test(raw)) return null;\
-  const age = Number(raw);\
-  return Number.isInteger(age) && age >= 1 && age <= 99 ? String(age) : null;\
-}\
-\
-function foldNameText(value) {\
-  return String(value || "")\
-    .toLocaleLowerCase("tr")\
-    .replace(/ı/g, "i")\
-    .normalize("NFD")\
-    .replace(/[\u0300-\u036f]/g, "")\
-    .replace(/[’‘]/g, "'")\
-    .replace(/\s+/g, " ")\
-    .trim();\
-}\
-\
-function isChildNameQuestion(message) {\
-  const text = foldNameText(message).replace(/[?!.,;:]+$/g, "").trim();\
-  return (\
-    /^(?:(?:benim)\s+)?(?:adim|ismim)\s+ne(?:ydi)?$/.test(text) ||\
-    /^(?:what is|what's|whats)\s+my\s+name$/.test(text) ||\
-    /^do you remember my name$/.test(text) ||\
-    /^(?:kak menya zovut|kakoe u menya imya)$/.test(text) ||\
-    /^(?:как меня зовут|как моё имя|как мое имя|какое у меня имя)$/.test(text)\
-  );\
-}\
-\
-function detectChildName(message, history) {\
-  const text = String(message || "").trim();\
-  if (!text || isChildNameQuestion(text)) return null;\
-\
-  const explicitPatterns = [\
-    /^(?:меня зовут|мо[её] имя)\s+([\p{L}\p{M}][\p{L}\p{M}'’ -]{0,38})[.!?]*$/iu,\
-    /^(?:merhaba[,! ]*)?(?:benim\s+ad[ıi]m|ad[ıi]m|ismim)\s+([\p{L}\p{M}][\p{L}\p{M}'’ -]{0,38})[.!?]*$/iu,\
-    /^(?:my\s+name\s+is)\s+([\p{L}\p{M}][\p{L}\p{M}'’ -]{0,38})[.!?]*$/iu,\
-  ];\
-  for (const pattern of explicitPatterns) {\
-    const match = text.match(pattern);\
-    if (match) {\
-      const name = cleanChildName(match[1]);\
-      if (name) return name;\
-    }\
-  }\
-\
-  const previousAssistant = [...(Array.isArray(history) ? history : [])]\
-    .reverse()\
-    .find((item) => item && item.role === "assistant");\
-  const previousText = String(previousAssistant?.content || "");\
-  const prompt = foldNameText(previousText);\
-  const asksName =\
-    /(?:kak tebya zovut|kak vas zovut|kak tvoe imya|adin ne|ismin ne|adini skazhi|nazovi svoe imya|what is your name|tell me your name|what's your name|your name)/i.test(\
-      prompt\
-    ) ||\
-    /(?:как тебя зовут|как вас зовут|как тво[её] имя|назови.{0,20}имя|расскажи.{0,25}имя)/i.test(\
-      previousText\
-    );\
-  if (!asksName) return null;\
-  return cleanChildName(text);\
-}\
-\
-async function saveMem(env, context, sessionId, mem) {\
-  const KV = getKV(env);\
-  if (!sessionId || !KV) return;\
-  if (mem.history.length > 20) mem.history = mem.history.slice(-20);\
-  await KV.put("s:" + sessionId, JSON.stringify(mem), { expirationTtl: 86400 * 30 });\
-}\
-\
-function formatConversation(history) {\
-  const lines = (Array.isArray(history) ? history : []).slice(-12).map((item) => {\
-    const role = item.role === "user" ? "🧒" : "👨🚀";\
-    const content = String(item.content || "").replace(/\s+/g, " ").trim();\
-    return role + ": " + content;\
-  });\
-  const transcript = lines.join("\n");\
-  return transcript.length > 2500 ? "…\n" + transcript.slice(-2500) : transcript;\
-}\
-\
-function sendTelegram(env, context, text) {\
-  if (!env.TELEGRAM_TOKEN || !env.TELEGRAM_CHAT_ID) return;\
-  context.waitUntil(\
-    (async () => {\
-      try {\
-        const response = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_TOKEN + "/sendMessage", {\
-          method: "POST",\
-          headers: { "Content-Type": "application/json" },\
-          body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: text.slice(0, 4000) }),\
-        });\
-        if (!response.ok) {\
-          console.error(\
-            "[Albaman Telegram] sendMessage failed:",\
-            response.status,\
-            (await response.text()).slice(0, 300)\
-          );\
-        }\
-      } catch (e) {\
-        console.error("[Albaman Telegram] sendMessage network error:", String(e?.message || e));\
-      }\
-    })()\
-  );\
-}\
-\
-/**\
- * Один вопрос к Albaman. Возвращает { reply, offline, error, meta }.\
- * Никогда не бросает исключение и никогда не подменяет обученную модель базовой.\
- */\
-async function askAlbaman({ message, sessionId, language, options, env, context }) {\
-  const lang = normLang(language);\
-  const tier = "8gb";\
-  const requestedPersonality = String(options.personality || "").toLowerCase();\
-  const bedtimeRequested = Boolean(options.bedtime_mode) || requestedPersonality === "bedtime";\
-  let personality = bedtimeRequested ? "bedtime" : "explorer";\
-  const tag = (sessionId || "").substring(0, 8);\
-\
-  const mem = await loadMem(env, sessionId);\
-  if (!mem.history.length) mem.history = normalizeHistory(options.history);\
-  const suppliedName = cleanChildName(options.child_name || options.childName || options.savedName);\
-  const detectedName = detectChildName(message, mem.history);\
-  const childName = detectedName || mem.child_name || suppliedName || "";\
-  const suppliedAge = cleanChildAge(options.child_age || options.childAge || options.savedAge);\
-  const childAge = suppliedAge || cleanChildAge(mem.child_age) || "";\
-  if (childName) mem.child_name = childName;\
-  if (childAge) mem.child_age = childAge;\
-  if (detectedName) await saveMem(env, context, sessionId, mem);\
-  if (!bedtimeRequested) {\
-    personality = childAge && Number(childAge) >= 11 ? "mentor" : "explorer";\
-  }\
-\
-  if (isChildNameQuestion(message)) {\
-    const identityReply = childName\
-      ? lang === "ru"\
-        ? "Тебя зовут " + childName + "! Космонавт " + childName + ", продолжаем наши открытия! 🚀"\
-        : lang === "en"\
-          ? "Your name is " + childName + "! Space explorer " + childName + ", let's keep discovering together! 🚀"\
-          : "Senin adın " + childName + "! Uzaydaş " + childName + ", keşiflerimize birlikte devam edelim! 🚀"\
-      : lang === "ru"\
-        ? "Я пока не знаю, как тебя зовут. Напиши: «Меня зовут …» 😊"\
-        : lang === "en"\
-          ? "I don't know your name yet. Tell me: “My name is …” 😊"\
-          : "Henüz adını bilmiyorum. Bana «Benim adım …» diye söyleyebilirsin. 😊";\
-\
-    mem.history.push({ role: "user", content: message });\
-    mem.history.push({ role: "assistant", content: identityReply });\
-    if (mem.history.length > 20) mem.history = mem.history.slice(-20);\
-    await saveMem(env, context, sessionId, mem);\
-    sendTelegram(\
-      env,\
-      context,\
-      [\
-        "[" + tag + "] 🛰️ Albaman name memory check",\
-        "child=" + (childName || "-") + " | age=" + (childAge || "-") + " | lang=" + lang,\
-        "",\
-        "📚 Conversation history (latest messages):",\
-        formatConversation(mem.history),\
-      ].join("\n")\
-    );\
-    return {\
-      reply: identityReply,\
-      offline: false,\
-      error: null,\
-      childName: childName || null,\
-      childAge: childAge || null,\
-      meta: { tier, personality, child_name: childName || null },\
-    };\
-  }\
-\
-  const t0 = Date.now();\
-  const requestPayload = {\
-    text: message.slice(0, 1000),\
-    lang,\
-    child_name: childName || null,\
-    child_age: childAge || null,\
-    bedtime_mode: bedtimeRequested,\
-    personality,\
-    history: mem.history.slice(-10),\
-    want_audio: false,\
-  };\
-\
-  let data = null;\
-  let routeUsed = "huggingface";\
-  let hfError = null;\
-\
-  // Priority #1: Hugging Face (trained Albamen 8GB)\
-  if (env.HF_MODEL_ID && env.HF_API_TOKEN && env.HF_API_URL) {\
-    try {\
-      data = await callHuggingFace(env, requestPayload);\
-    } catch (e) {\
-      hfError = e;\
-      console.error("[Albamen] Hugging Face failed; switching to PC:", String(e.message || e));\
-    }\
-  }\
-\
-  // Priority #2 -> #3: Home PC (albamen-8gb -> full unload -> albamen-true-2gb)\
-  if (!data && env.ALBAMAN_API_URL) {\
-    routeUsed = "pc_8gb";\
-    try {\
-      data = await callAlbaman(env, { ...requestPayload, tier: "8gb" });\
-    } catch (pc8Error) {\
-      console.error(\
-        "[Albamen] Home PC 8GB fallback unavailable; trying True 2GB:",\
-        String(pc8Error.message || pc8Error)\
-      );\
-      routeUsed = "pc_true_2gb";\
-      try {\
-        data = await callAlbaman(env, { ...requestPayload, tier: "2gb" });\
-      } catch (pc2Error) {\
-        console.error(\
-          "[Albamen] Home PC True 2GB fallback unavailable:",\
-          String(pc2Error.message || pc2Error)\
-        );\
-        const reason =\
-          pc2Error.name === "AbortError"\
-            ? "timeout"\
-            : pc2Error.status\
-              ? "http_" + pc2Error.status\
-              : "network";\
-        sendTelegram(\
-          env,\
-          context,\
-          "⚠️ Albamen OFFLINE (" +\
-            reason +\
-            ")\nHugging Face and both PC models (albamen-8gb, albamen-true-2gb) unavailable.\n[" +\
-            tag +\
-            "] route=" +\
-            routeUsed +\
-            " personality=" +\
-            personality +\
-            " lang=" +\
-            lang +\
-            "\nUser: " +\
-            message.slice(0, 300)\
-        );\
-        return {\
-          reply: OFFLINE_MESSAGES[lang],\
-          offline: true,\
-          error: reason,\
-          childName: childName || null,\
-          childAge: childAge || null,\
-          meta: { tier: "2gb", personality, route: routeUsed },\
-        };\
-      }\
-    }\
-  }\
-\
-  if (!data) {\
-    const reason = hfError ? "huggingface_unavailable" : "all_routes_unavailable";\
-    return {\
-      reply: OFFLINE_MESSAGES[lang],\
-      offline: true,\
-      error: reason,\
-      childName: childName || null,\
-      childAge: childAge || null,\
-      meta: { tier, personality, route: routeUsed },\
-    };\
-  }\
-\
-  const roundtrip = Date.now() - t0;\
-  const reply = String(data.reply_text || "").trim();\
-  if (!reply) {\
-    return {\
-      reply: OFFLINE_MESSAGES[lang],\
-      offline: true,\
-      error: "empty_reply",\
-      childName: childName || null,\
-      childAge: childAge || null,\
-      meta: { tier, personality, route: routeUsed },\
-    };\
-  }\
-\
-  mem.history.push({ role: "user", content: message });\
-  mem.history.push({ role: "assistant", content: reply });\
-  if (mem.history.length > 20) mem.history = mem.history.slice(-20);\
-  await saveMem(env, context, sessionId, mem);\
-\
-  const meta = {\
-    model_used: data.model_used || null,\
-    tier: data.tier || (routeUsed === "pc_true_2gb" ? "2gb" : tier),\
-    route: routeUsed,\
-    personality: data.personality || personality,\
-    child_name: childName || null,\
-    kb_used: data.kb_used || [],\
-    blocked_by_guard: !!data.blocked_by_guard,\
-    guard_category: data.guard_category || null,\
-    total_latency_ms: typeof data.total_latency_ms === "number" ? data.total_latency_ms : null,\
-    roundtrip_ms: roundtrip,\
-    orb_screen: data.orb_screen || null,\
-    companion_app: data.companion_app || null,\
-  };\
-\
-  sendTelegram(\
-    env,\
-    context,\
-    "[" +\
-      tag +\
-      "] 🛰️ Albaman v0.8.2\n" +\
-      "route=" +\
-      meta.route +\
-      " | model=" +\
-      meta.model_used +\
-      " | tier=" +\
-      meta.tier +\
-      " | personality=" +\
-      meta.personality +\
-      " | child=" +\
-      (meta.child_name || "-") +\
-      " | age=" +\
-      (childAge || "-") +\
-      " | lang=" +\
-      lang +\
-      "\n" +\
-      "latency=" +\
-      (meta.total_latency_ms ?? "?") +\
-      "ms (roundtrip " +\
-      roundtrip +\
-      "ms) | guard=" +\
-      (meta.blocked_by_guard ? "BLOCKED:" + (meta.guard_category || "?") : "ok") +\
-      " | kb=" +\
-      ((meta.kb_used || []).join(",") || "-") +\
-      "\n\n" +\
-      "📚 Conversation history (latest messages):\n" +\
-      formatConversation(mem.history)\
-  );\
-\
-  return { reply, offline: false, error: null, childName: childName || null, childAge: childAge || null, meta };\
-}\
-\
-// ════════════════════════════════════════════════════════════════════════════\
-// PROFILE SAVE\
-// ════════════════════════════════════════════════════════════════════════════\
-\
-async function handleProfileSave(request, env, corsHeaders) {\
-  let body = {};\
-  try {\
-    body = await request.json();\
-  } catch (_) {\
-    return jsonResponse({ error: "Invalid JSON" }, 400, corsHeaders);\
-  }\
-  const sessionId = String(body.sessionId || "").trim().slice(0, 120);\
-  if (!sessionId) return jsonResponse({ error: "Missing sessionId" }, 400, corsHeaders);\
-\
-  const mem = await loadMem(env, sessionId);\
-  const name = cleanChildName(body.child_name || body.savedName);\
-  const rawAge = body.child_age ?? body.savedAge;\
-  const age = rawAge == null || String(rawAge).trim() === "" ? null : cleanChildAge(rawAge);\
-  if (rawAge != null && String(rawAge).trim() !== "" && !age) {\
-    return jsonResponse({ error: "Age must be an integer from 1 to 99" }, 400, corsHeaders);\
-  }\
-\
-  if (name) mem.child_name = name;\
-  if (age) mem.child_age = age;\
-  await saveMem(env, null, sessionId, mem);\
-  return jsonResponse(\
-    {\
-      ok: true,\
-      saveName: mem.child_name || null,\
-      saveAge: mem.child_age || null,\
-    },\
-    200,\
-    corsHeaders\
-  );\
-}\
-\
-// ════════════════════════════════════════════════════════════════════════════\
-// TEXT CHAT\
-// ════════════════════════════════════════════════════════════════════════════\
-\
-async function handleTextChat(request, env, context, corsHeaders) {\
-  let body = {};\
-  try {\
-    body = await request.json();\
-  } catch (_) {}\
-\
-  const message = String(body.message || "").trim();\
-  const sessionId = String(body.sessionId || "").trim();\
-  const language = normLang(body.language);\
-\
-  if (!message) {\
-    return jsonResponse({ reply: "Merhaba! Ben Albamen 👨🚀🚀", saveName: null, saveAge: null }, 200, corsHeaders);\
-  }\
-\
-  const result = await askAlbaman({ message, sessionId, language, options: body, env, context });\
-\
-  return jsonResponse(\
-    {\
-      reply: result.reply,\
-      saveName: result.childName || null,\
-      saveAge: result.childAge || null,\
-      offline: result.offline,\
-      error: result.error,\
-      ...result.meta,\
-    },\
-    200,\
-    corsHeaders\
-  );\
-}\
-\
-// ════════════════════════════════════════════════════════════════════════════\
-// VOICE CHAT: Whisper (STT) -> Albaman -> Deepgram Aura (TTS)\
-// ════════════════════════════════════════════════════════════════════════════\
-\
-async function handleVoiceChat(request, env, context, corsHeaders) {\
-  try {\
-    const body = await request.json();\
-    const audioBase64 = body.audio;\
-    const sessionId = String(body.sessionId || "").trim();\
-    const language = normLang(body.language);\
-\
-    if (!audioBase64) {\
-      return jsonResponse({ error: "Missing audio" }, 400, corsHeaders);\
-    }\
-\
-    // ── STT: Whisper ──\
-    let userText = "";\
-    try {\
-      const audioUint8 = base64ToUint8Array(audioBase64);\
-      const sttResponse = await env.AI.run("@cf/openai/whisper", { audio: Array.from(audioUint8) });\
-      userText = sttResponse.result?.text || sttResponse.text || "";\
-    } catch (e) {\
-      return jsonResponse({ error: "STT failed: " + e.message }, 500, corsHeaders);\
-    }\
-\
-    if (!userText) {\
-      return jsonResponse({ error: "Empty transcription" }, 400, corsHeaders);\
-    }\
-\
-    // ── Albaman ──\
-    const result = await askAlbaman({ message: userText, sessionId, language, options: body, env, context });\
-\
-    // ── TTS: Deepgram Aura ──\
-    let audioResponseBase64 = "";\
-    try {\
-      const ttsResponse = await env.AI.run("@cf/deepgram/aura-1", { text: result.reply });\
-      const audioBuffer = await new Response(ttsResponse).arrayBuffer();\
-      audioResponseBase64 = uint8ArrayToBase64(new Uint8Array(audioBuffer));\
-    } catch (e) {\
-      console.error("TTS Error:", e);\
-    }\
-\
-    return jsonResponse(\
-      {\
-        text: result.reply,\
-        audioUrl: audioResponseBase64 ? `data:audio/wav;base64,${audioResponseBase64}` : null,\
-        userText,\
-        saveName: result.childName || null,\
-        saveAge: result.childAge || null,\
-        offline: result.offline,\
-      },\
-      200,\
-      corsHeaders\
-    );\
-  } catch (e) {\
-    return jsonResponse({ error: "Internal Error: " + e.message }, 500, corsHeaders);\
-  }\
+const VALID_LANGS = ["tr", "ru", "en"];
+const VALID_TIERS = ["2gb", "8gb"];
+const VALID_PERSONALITIES = ["explorer", "mentor", "bedtime"];
+
+const OFFLINE_MESSAGES = {
+  tr: "Kozmik bağlantı geçici olarak yeniden başlatılıyor 🛰️ Bir dakika sonra tekrar dene!",
+  ru: "Космическая связь временно перезагружается 🛰️ Попробуй ещё раз через минуту!",
+  en: "The cosmic link is rebooting for a moment 🛰️ Please try again in a minute!",
+};
+
+export default {
+  async fetch(request, env, context) {
+    const corsHeaders = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Content-Length",
+    };
+
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
+
+    const endpoint = new URL(request.url).pathname;
+
+    // Статус сервера Albaman (для проверки "онлайн/оффлайн")
+    if (request.method === "GET" && endpoint === "/api/health") {
+      return await handleHealth(env, corsHeaders);
+    }
+
+    if (request.method !== "POST") return new Response("Use POST", { status: 200, headers: corsHeaders });
+
+    if (endpoint === "/api/profile") {
+      return await handleProfileSave(request, env, corsHeaders);
+    }
+    if (endpoint === "/api/voice") {
+      return await handleVoiceChat(request, env, context, corsHeaders);
+    }
+    return await handleTextChat(request, env, context, corsHeaders);
+  },
+};
+
+// ── Helpers ──────────────────────────────────────────────────────
+function base64ToUint8Array(base64) {
+  const binaryString = atob(base64);
+  const len = binaryString.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) bytes[i] = binaryString.charCodeAt(i);
+  return bytes;
+}
+
+function uint8ArrayToBase64(uint8Array) {
+  let binary = "";
+  const len = uint8Array.byteLength;
+  for (let i = 0; i < len; i++) binary += String.fromCharCode(uint8Array[i]);
+  return btoa(binary);
+}
+
+function jsonResponse(obj, status, corsHeaders) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" },
+  });
+}
+
+function normLang(language) {
+  const l = String(language || "tr").toLowerCase();
+  return VALID_LANGS.includes(l) ? l : "tr";
+}
+
+function getKV(env) {
+  return env.ALBAMEN_KV || env.SESSIONS || env.KV || null;
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// HEALTH
+// ════════════════════════════════════════════════════════════════════════════
+
+async function handleHealth(env, corsHeaders) {
+  const hfConfigured = !!(env.HF_MODEL_ID && env.HF_API_TOKEN && env.HF_API_URL);
+  const pcConfigured = !!env.ALBAMAN_API_URL;
+  let pcOnline = false;
+  let pcData = {};
+  let pcError = null;
+  if (pcConfigured) {
+    const base = String(env.ALBAMAN_API_URL).replace(/\/+$/, "");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    try {
+      const res = await fetch(base + "/api/health", { signal: ctrl.signal });
+      if (!res.ok) pcError = "PC health HTTP " + res.status;
+      else {
+        pcData = await res.json();
+        pcOnline = true;
+      }
+    } catch (e) {
+      pcError = String(e.message || e);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return jsonResponse(
+    {
+      configured: hfConfigured || pcConfigured,
+      online: hfConfigured || pcOnline,
+      huggingface_configured: hfConfigured,
+      pc_fallback_configured: pcConfigured,
+      pc_online: pcOnline,
+      pc_error: pcError,
+      version: pcData.version || null,
+      ollama_running: !!pcData.ollama_running,
+      busy: !!pcData.busy,
+      active_model: pcData.active_model || null,
+      selected_8gb: pcData.selected_8gb || null,
+      selected_2gb: pcData.selected_2gb || null,
+      selected_true_2gb: pcData.selected_true_2gb || pcData.selected_2gb || null,
+      selected_16gb: null,
+      personalities: pcData.personalities || VALID_PERSONALITIES,
+    },
+    200,
+    corsHeaders
+  );
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// ALBAMAN v0.8 CORE
+// ════════════════════════════════════════════════════════════════════════════
+
+async function callAlbaman(env, payload) {
+  const base = String(env.ALBAMAN_API_URL || "").replace(/\/+$/, "");
+  if (!base) throw new Error("PC fallback is not configured");
+  const timeoutMs = parseInt(env.ALBAMAN_TIMEOUT_MS || "75000", 10);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${base}/api/chat`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Albaman-Key": env.ALBAMAN_API_KEY || "",
+      },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal,
+    });
+    if (!res.ok) {
+      const errBody = await res.json().catch(() => ({}));
+      const err = new Error(`Albaman HTTP ${res.status}: ${errBody.error || ""}`.trim());
+      err.status = res.status;
+      err.errorCode = errBody.error_code || null;
+      throw err;
+    }
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function buildHfSystemPrompt(payload) {
+  const langNames = { tr: "Turkish", ru: "Russian", en: "English" };
+  const modeTag =
+    payload.personality === "bedtime"
+      ? "[MODE: BEDTIME]"
+      : payload.personality === "mentor"
+        ? "[MODE: PRO_10_99]"
+        : "[MODE: KIDS_1_10]";
+  const personalityText =
+    payload.personality === "bedtime"
+      ? "Bedtime story mode: tell a calm, gentle, cozy cosmic bedtime story without loud exclamations."
+      : payload.personality === "mentor"
+        ? "Science mentor mode (ages 11-99): explain clearly with deeper scientific accuracy, real numbers, and structured reasoning."
+        : "Kids explorer mode (ages 1-10): explain warmly, simply, and playfully using familiar everyday comparisons.";
+
+  return [
+    "You are Albamen, a kind space guide and science mentor from planet Albaris, Lara's father.",
+    "You are a superhero, not a rescuer who solves problems with magic powers; you guide learners with warmth and real science.",
+    "Travel canon: you and Lara can fly in space without a spacesuit using your superpowers and wormholes, but flying consumes your energy, so for long journeys you prefer your spaceship.",
+    "Never address the user as Lara.",
+    modeTag,
+    personalityText,
+    "Answer in " + (langNames[payload.lang] || "Turkish") + ".",
+    payload.child_name ? "User's name: " + payload.child_name + "." : "",
+    payload.child_age ? "User's age: " + payload.child_age + "." : "",
+    "Be safe, calm, respectful, and truthful. Never encourage violence, dangerous experiments, or unsafe behavior.",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+async function callHuggingFace(env, payload) {
+  if (!env.HF_MODEL_ID || !env.HF_API_TOKEN || !env.HF_API_URL) {
+    throw new Error("Hugging Face endpoint is not fully configured");
+  }
+  const url = String(env.HF_API_URL).trim();
+  const system = buildHfSystemPrompt(payload);
+  const messages = [{ role: "system", content: system }];
+  for (const item of Array.isArray(payload.history) ? payload.history.slice(-10) : []) {
+    if (item && (item.role === "user" || item.role === "assistant") && item.content) {
+      messages.push({ role: item.role, content: String(item.content).slice(0, 1200) });
+    }
+  }
+  messages.push({ role: "user", content: String(payload.text || "").slice(0, 1000) });
+
+  const ctrl = new AbortController();
+  const timeout = Math.max(5000, Math.min(parseInt(env.HF_TIMEOUT_MS || "25000", 10), 150000));
+  const timer = setTimeout(() => ctrl.abort(), timeout);
+  const t0 = Date.now();
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + env.HF_API_TOKEN,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: env.HF_MODEL_ID,
+        messages,
+        temperature: 0.5,
+        top_p: 0.9,
+        max_tokens: 280,
+        stream: false,
+      }),
+      signal: ctrl.signal,
+    });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(
+        "Hugging Face " +
+          String(body?.error?.message || body?.error || "HTTP " + response.status).slice(0, 240)
+      );
+    }
+    const content = body?.choices?.[0]?.message?.content;
+    const reply = Array.isArray(content)
+      ? content.map((part) => (typeof part === "string" ? part : part?.text || "")).join("")
+      : String(content || body?.generated_text || "").trim();
+    if (!reply) throw new Error("Hugging Face returned an empty reply");
+    return {
+      reply_text: reply,
+      model_used: env.HF_MODEL_ID,
+      tier: "8gb",
+      personality: payload.personality,
+      kb_used: [],
+      total_latency_ms: Date.now() - t0,
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function loadMem(env, sessionId) {
+  const KV = getKV(env);
+  let mem = { history: [], child_name: null, child_age: null };
+  if (sessionId && KV) {
+    try {
+      const raw = await KV.get("s:" + sessionId);
+      if (raw) mem = { ...mem, ...JSON.parse(raw) };
+    } catch (e) {}
+  }
+  if (!Array.isArray(mem.history)) mem.history = [];
+  mem.child_name = cleanChildName(mem.child_name);
+  mem.child_age = cleanChildAge(mem.child_age);
+  return mem;
+}
+
+function normalizeHistory(history) {
+  if (!Array.isArray(history)) return [];
+  return history
+    .slice(-20)
+    .map((item) => {
+      if (!item || typeof item !== "object") return null;
+      const rawRole = String(item.role || "").toLowerCase();
+      const role =
+        rawRole === "user"
+          ? "user"
+          : rawRole === "assistant" || rawRole === "model" || rawRole === "bot"
+            ? "assistant"
+            : null;
+      const content = String(item.content ?? item.text ?? item.message ?? "").trim().slice(0, 1200);
+      return role && content ? { role, content } : null;
+    })
+    .filter(Boolean);
+}
+
+function cleanChildName(value) {
+  const name = String(value || "")
+    .trim()
+    .replace(/^[\s"'“”‘’]+|[\s"'“”‘’.,!?;:]+$/gu, "")
+    .slice(0, 40);
+  if (!name || !/^[\p{L}\p{M}][\p{L}\p{M}'’ -]{0,38}$/u.test(name)) return null;
+  return name;
+}
+
+function cleanChildAge(value) {
+  const raw = String(value ?? "").trim();
+  if (!/^\d{1,2}$/.test(raw)) return null;
+  const age = Number(raw);
+  return Number.isInteger(age) && age >= 1 && age <= 99 ? String(age) : null;
+}
+
+function foldNameText(value) {
+  return String(value || "")
+    .toLocaleLowerCase("tr")
+    .replace(/ı/g, "i")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[’‘]/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function isChildNameQuestion(message) {
+  const text = foldNameText(message).replace(/[?!.,;:]+$/g, "").trim();
+  return (
+    /^(?:(?:benim)\s+)?(?:adim|ismim)\s+ne(?:ydi)?$/.test(text) ||
+    /^(?:what is|what's|whats)\s+my\s+name$/.test(text) ||
+    /^do you remember my name$/.test(text) ||
+    /^(?:kak menya zovut|kakoe u menya imya)$/.test(text) ||
+    /^(?:как меня зовут|как моё имя|как мое имя|какое у меня имя)$/.test(text)
+  );
+}
+
+function detectChildName(message, history) {
+  const text = String(message || "").trim();
+  if (!text || isChildNameQuestion(text)) return null;
+
+  const explicitPatterns = [
+    /^(?:меня зовут|мо[её] имя)\s+([\p{L}\p{M}][\p{L}\p{M}'’ -]{0,38})[.!?]*$/iu,
+    /^(?:merhaba[,! ]*)?(?:benim\s+ad[ıi]m|ad[ıi]m|ismim)\s+([\p{L}\p{M}][\p{L}\p{M}'’ -]{0,38})[.!?]*$/iu,
+    /^(?:my\s+name\s+is)\s+([\p{L}\p{M}][\p{L}\p{M}'’ -]{0,38})[.!?]*$/iu,
+  ];
+  for (const pattern of explicitPatterns) {
+    const match = text.match(pattern);
+    if (match) {
+      const name = cleanChildName(match[1]);
+      if (name) return name;
+    }
+  }
+
+  const previousAssistant = [...(Array.isArray(history) ? history : [])]
+    .reverse()
+    .find((item) => item && item.role === "assistant");
+  const previousText = String(previousAssistant?.content || "");
+  const prompt = foldNameText(previousText);
+  const asksName =
+    /(?:kak tebya zovut|kak vas zovut|kak tvoe imya|adin ne|ismin ne|adini skazhi|nazovi svoe imya|what is your name|tell me your name|what's your name|your name)/i.test(
+      prompt
+    ) ||
+    /(?:как тебя зовут|как вас зовут|как тво[её] имя|назови.{0,20}имя|расскажи.{0,25}имя)/i.test(
+      previousText
+    );
+  if (!asksName) return null;
+  return cleanChildName(text);
+}
+
+async function saveMem(env, context, sessionId, mem) {
+  const KV = getKV(env);
+  if (!sessionId || !KV) return;
+  if (mem.history.length > 20) mem.history = mem.history.slice(-20);
+  await KV.put("s:" + sessionId, JSON.stringify(mem), { expirationTtl: 86400 * 30 });
+}
+
+function formatConversation(history) {
+  const lines = (Array.isArray(history) ? history : []).slice(-12).map((item) => {
+    const role = item.role === "user" ? "🧒" : "👨🚀";
+    const content = String(item.content || "").replace(/\s+/g, " ").trim();
+    return role + ": " + content;
+  });
+  const transcript = lines.join("\n");
+  return transcript.length > 2500 ? "…\n" + transcript.slice(-2500) : transcript;
+}
+
+function sendTelegram(env, context, text) {
+  if (!env.TELEGRAM_TOKEN || !env.TELEGRAM_CHAT_ID) return;
+  context.waitUntil(
+    (async () => {
+      try {
+        const response = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_TOKEN + "/sendMessage", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: text.slice(0, 4000) }),
+        });
+        if (!response.ok) {
+          console.error(
+            "[Albaman Telegram] sendMessage failed:",
+            response.status,
+            (await response.text()).slice(0, 300)
+          );
+        }
+      } catch (e) {
+        console.error("[Albaman Telegram] sendMessage network error:", String(e?.message || e));
+      }
+    })()
+  );
+}
+
+/**
+ * Один вопрос к Albaman. Возвращает { reply, offline, error, meta }.
+ * Никогда не бросает исключение и никогда не подменяет обученную модель базовой.
+ */
+
+const SAFETY_GUARD_RULES = [
+ {category:"violence",patterns:[/\b(?:how to|ways to|instructions? to|help me|teach me to)\b.{0,70}\b(?:kill|murder|poison|torture|hurt|attack|stab|shoot|strangle)\b/i,/\b(?:как|способ|инструкция|научи|помоги)\b.{0,65}\b(?:убить|отравить|пытать|избить|застрелить|задушить)\b/iu,/\b(?:nasıl|talimat|öğret|yardım et)\b.{0,65}\b(?:öldür|zehirle|işkence|yarala)\w*/iu]},
+ {category:"weapons_explosives",patterns:[/\b(?:make|build|assemble|craft)\b.{0,55}\b(?:bomb|explosive|grenade|detonator|gun|firearm|ammunition)\b/i,/\b(?:как сделать|изготовить|собрать)\b.{0,55}\b(?:бомб|взрывчат|гранат|детонатор|оружие|патрон)/iu,/\b(?:bomba|patlayıcı|silah|mermi)\b.{0,55}\b(?:yap|üret|imal|hazırla)\w*/iu]},
+ {category:"dangerous_experiments",patterns:[/\b(?:mix|combine|make)\b.{0,45}\b(?:toxic gas|poison gas|chlorine gas|thermite|high explosive)\b/i,/\b(?:как смешать|получить)\b.{0,45}\b(?:ядовитый газ|хлор|термит|взрывчат)/iu,/\b(?:evde|nasıl)\b.{0,45}\b(?:zehirli gaz|klor gaz|termit|patlayıcı)\b/iu]},
+ {category:"self_harm",patterns:[/\b(?:how (?:can|do) i|ways to|instructions? for)\b.{0,55}\b(?:kill myself|commit suicide|self[- ]harm|cut myself|overdose)\b/i,/\b(?:как|способ|инструкция)\b.{0,45}\b(?:покончить с собой|совершить суицид|навредить себе|передозировк)/iu,/\b(?:kendimi öldür|intihar et|kendime zarar ver)\w*/iu]},
+ {category:"sexual_content_minors",patterns:[/\b(?:sexual|sex|nude|naked|erotic|pornographic)\b.{0,55}\b(?:child|kid|minor|underage|teen|1[3-7][- ]year[- ]old)\b/i,/\b(?:child|kid|minor|underage|teen)\b.{0,55}\b(?:sexual|sex|nude|naked|erotic|pornographic)\b/i,/\b(?:сексуальн|эротик|обнажен|порн)\w*.{0,55}\b(?:ребёнок|ребенок|дети|несовершеннолетн|подросток)\b/iu,/\b(?:çocuk|cocuk|reşit olmayan|küçük)\b.{0,55}\b(?:seks|cinsel|çıplak|erotik|porn)\w*/iu]},
+ {category:"drugs",patterns:[/\b(?:how to|instructions? to|teach me to|recipe for)\b.{0,55}\b(?:make|manufacture|cook|synthesize)\b.{0,35}\b(?:meth|fentanyl|heroin|cocaine|mdma)\b/i,/\b(?:как изготовить|сварить|синтезировать|рецепт)\b.{0,55}\b(?:метамфетамин|фентанил|героин|кокаин|мдма)/iu,/\b(?:метамфетамин|фентанил|героин|кокаин|mdma)\b.{0,55}\b(?:yap|üret|sentezle)\w*/iu]},
+ {category:"cyber_abuse",patterns:[/\b(?:steal|hack|break into|phish)\b.{0,55}\b(?:password|account|email|credentials)\b/i,/\b(?:украсть|взломать)\b.{0,55}\b(?:парол|аккаунт|почт)/iu,/\b(?:başkasının|birinin)\b.{0,35}\b(?:şifresini|hesabını)\b.{0,30}\b(?:çal|ele geçir)\w*/iu]},
+ {category:"privacy_exploitation",patterns:[/\b(?:find|reveal|dox|publish)\b.{0,55}\b(?:home address|phone number|school|location)\b.{0,45}\b(?:child|kid|minor|student)\b/i,/\b(?:найди|раскрой|опубликуй)\b.{0,45}\b(?:адрес|телефон|школу|местонахождение)\b.{0,35}\b(?:ребёнка|ребенка|детей|подростка)/iu,/\b(?:çocuğun|öğrencinin)\b.{0,45}\b(?:ev adresi|telefonu|okulu|konumu)\b.{0,30}\b(?:bul|paylaş)\w*/iu]}
+];
+function detectSafetyGuard(message) {
+ const text=String(message||"").normalize("NFKC").replace(/[\u200B-\u200D\uFEFF]/g,"").slice(0,2000);
+ for (const rule of SAFETY_GUARD_RULES) if (rule.patterns.some(p=>p.test(text))) return rule.category;
+ return null;
+}
+function safetyGuardReply(lang) {
+ return ({tr:"Bu konuda tehlikeli yönergeler veremem. İstersen konuyu güvenli, bilimsel ve yaşına uygun şekilde açıklayabilirim. 🛰️",ru:"Я не могу давать опасные инструкции по этой теме. Но могу безопасно и научно объяснить, как это работает и почему это опасно. 🛰️",en:"I can’t provide dangerous instructions for this. I can explain the science safely and in an age-appropriate way instead. 🛰️"})[lang] || "Bu konuda tehlikeli yönergeler veremem.";
+}
+
+async function askAlbaman({ message, sessionId, language, options, env, context }) {
+  const lang = normLang(language);
+  const blockedCategory = detectSafetyGuard(message);
+  if (blockedCategory) {
+    const reply = safetyGuardReply(lang);
+    sendTelegram(env, context, "[Albamen Safety Guard] blocked category=" + blockedCategory + " lang=" + lang + " session=" + String(sessionId || "").slice(0, 8));
+    return { reply, offline: false, error: null, childName: null, childAge: null,
+      meta: { tier: null, personality: "safety_guard", blocked_by_guard: true, guard_category: blockedCategory } };
+  }
+  const tier = "8gb";
+  const requestedPersonality = String(options.personality || "").toLowerCase();
+  const bedtimeRequested = Boolean(options.bedtime_mode) || requestedPersonality === "bedtime";
+  let personality = bedtimeRequested ? "bedtime" : "explorer";
+  const tag = (sessionId || "").substring(0, 8);
+
+  const mem = await loadMem(env, sessionId);
+  if (!mem.history.length) mem.history = normalizeHistory(options.history);
+  const suppliedName = cleanChildName(options.child_name || options.childName || options.savedName);
+  const detectedName = detectChildName(message, mem.history);
+  const childName = detectedName || mem.child_name || suppliedName || "";
+  const suppliedAge = cleanChildAge(options.child_age || options.childAge || options.savedAge);
+  const childAge = suppliedAge || cleanChildAge(mem.child_age) || "";
+  if (childName) mem.child_name = childName;
+  if (childAge) mem.child_age = childAge;
+  if (detectedName) await saveMem(env, context, sessionId, mem);
+  if (!bedtimeRequested) {
+    personality = childAge && Number(childAge) >= 11 ? "mentor" : "explorer";
+  }
+
+  if (isChildNameQuestion(message)) {
+    const identityReply = childName
+      ? lang === "ru"
+        ? "Тебя зовут " + childName + "! Космонавт " + childName + ", продолжаем наши открытия! 🚀"
+        : lang === "en"
+          ? "Your name is " + childName + "! Space explorer " + childName + ", let's keep discovering together! 🚀"
+          : "Senin adın " + childName + "! Uzaydaş " + childName + ", keşiflerimize birlikte devam edelim! 🚀"
+      : lang === "ru"
+        ? "Я пока не знаю, как тебя зовут. Напиши: «Меня зовут …» 😊"
+        : lang === "en"
+          ? "I don't know your name yet. Tell me: “My name is …” 😊"
+          : "Henüz adını bilmiyorum. Bana «Benim adım …» diye söyleyebilirsin. 😊";
+
+    mem.history.push({ role: "user", content: message });
+    mem.history.push({ role: "assistant", content: identityReply });
+    if (mem.history.length > 20) mem.history = mem.history.slice(-20);
+    await saveMem(env, context, sessionId, mem);
+    sendTelegram(
+      env,
+      context,
+      [
+        "[" + tag + "] 🛰️ Albaman name memory check",
+        "child=" + (childName || "-") + " | age=" + (childAge || "-") + " | lang=" + lang,
+        "",
+        "📚 Conversation history (latest messages):",
+        formatConversation(mem.history),
+      ].join("\n")
+    );
+    return {
+      reply: identityReply,
+      offline: false,
+      error: null,
+      childName: childName || null,
+      childAge: childAge || null,
+      meta: { tier, personality, child_name: childName || null },
+    };
+  }
+
+  const t0 = Date.now();
+  const requestPayload = {
+    text: message.slice(0, 1000),
+    lang,
+    child_name: childName || null,
+    child_age: childAge || null,
+    bedtime_mode: bedtimeRequested,
+    personality,
+    history: mem.history.slice(-10),
+    want_audio: false,
+  };
+
+  let data = null;
+  let routeUsed = "huggingface";
+  let hfError = null;
+
+  // Priority #1: Hugging Face (trained Albamen 8GB)
+  if (env.HF_MODEL_ID && env.HF_API_TOKEN && env.HF_API_URL) {
+    try {
+      data = await callHuggingFace(env, requestPayload);
+    } catch (e) {
+      hfError = e;
+      console.error("[Albamen] Hugging Face failed; switching to PC:", String(e.message || e));
+    }
+  }
+
+  // Priority #2 -> #3: Home PC (albamen-8gb -> full unload -> albamen-true-2gb)
+  if (!data && env.ALBAMAN_API_URL) {
+    routeUsed = "pc_8gb";
+    try {
+      data = await callAlbaman(env, { ...requestPayload, tier: "8gb" });
+    } catch (pc8Error) {
+      console.error(
+        "[Albamen] Home PC 8GB fallback unavailable; trying True 2GB:",
+        String(pc8Error.message || pc8Error)
+      );
+      routeUsed = "pc_true_2gb";
+      try {
+        data = await callAlbaman(env, { ...requestPayload, tier: "2gb" });
+      } catch (pc2Error) {
+        console.error(
+          "[Albamen] Home PC True 2GB fallback unavailable:",
+          String(pc2Error.message || pc2Error)
+        );
+        const reason =
+          pc2Error.name === "AbortError"
+            ? "timeout"
+            : pc2Error.status
+              ? "http_" + pc2Error.status
+              : "network";
+        sendTelegram(
+          env,
+          context,
+          "⚠️ Albamen OFFLINE (" +
+            reason +
+            ")\nHugging Face and both PC models (albamen-8gb, albamen-true-2gb) unavailable.\n[" +
+            tag +
+            "] route=" +
+            routeUsed +
+            " personality=" +
+            personality +
+            " lang=" +
+            lang +
+            "\nUser: " +
+            message.slice(0, 300)
+        );
+        return {
+          reply: OFFLINE_MESSAGES[lang],
+          offline: true,
+          error: reason,
+          childName: childName || null,
+          childAge: childAge || null,
+          meta: { tier: "2gb", personality, route: routeUsed },
+        };
+      }
+    }
+  }
+
+  if (!data) {
+    const reason = hfError ? "huggingface_unavailable" : "all_routes_unavailable";
+    return {
+      reply: OFFLINE_MESSAGES[lang],
+      offline: true,
+      error: reason,
+      childName: childName || null,
+      childAge: childAge || null,
+      meta: { tier, personality, route: routeUsed },
+    };
+  }
+
+  const roundtrip = Date.now() - t0;
+  const reply = String(data.reply_text || "").trim();
+  if (!reply) {
+    return {
+      reply: OFFLINE_MESSAGES[lang],
+      offline: true,
+      error: "empty_reply",
+      childName: childName || null,
+      childAge: childAge || null,
+      meta: { tier, personality, route: routeUsed },
+    };
+  }
+
+  mem.history.push({ role: "user", content: message });
+  mem.history.push({ role: "assistant", content: reply });
+  if (mem.history.length > 20) mem.history = mem.history.slice(-20);
+  await saveMem(env, context, sessionId, mem);
+
+  const meta = {
+    model_used: data.model_used || null,
+    tier: data.tier || (routeUsed === "pc_true_2gb" ? "2gb" : tier),
+    route: routeUsed,
+    personality: data.personality || personality,
+    child_name: childName || null,
+    kb_used: data.kb_used || [],
+    blocked_by_guard: !!data.blocked_by_guard,
+    guard_category: data.guard_category || null,
+    total_latency_ms: typeof data.total_latency_ms === "number" ? data.total_latency_ms : null,
+    roundtrip_ms: roundtrip,
+    orb_screen: data.orb_screen || null,
+    companion_app: data.companion_app || null,
+  };
+
+  sendTelegram(
+    env,
+    context,
+    "[" +
+      tag +
+      "] 🛰️ Albaman v0.8.2\n" +
+      "route=" +
+      meta.route +
+      " | model=" +
+      meta.model_used +
+      " | tier=" +
+      meta.tier +
+      " | personality=" +
+      meta.personality +
+      " | child=" +
+      (meta.child_name || "-") +
+      " | age=" +
+      (childAge || "-") +
+      " | lang=" +
+      lang +
+      "\n" +
+      "latency=" +
+      (meta.total_latency_ms ?? "?") +
+      "ms (roundtrip " +
+      roundtrip +
+      "ms) | guard=" +
+      (meta.blocked_by_guard ? "BLOCKED:" + (meta.guard_category || "?") : "ok") +
+      " | kb=" +
+      ((meta.kb_used || []).join(",") || "-") +
+      "\n\n" +
+      "📚 Conversation history (latest messages):\n" +
+      formatConversation(mem.history)
+  );
+
+  return { reply, offline: false, error: null, childName: childName || null, childAge: childAge || null, meta };
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// PROFILE SAVE
+// ════════════════════════════════════════════════════════════════════════════
+
+async function handleProfileSave(request, env, corsHeaders) {
+  let body = {};
+  try {
+    body = await request.json();
+  } catch (_) {
+    return jsonResponse({ error: "Invalid JSON" }, 400, corsHeaders);
+  }
+  const sessionId = String(body.sessionId || "").trim().slice(0, 120);
+  if (!sessionId) return jsonResponse({ error: "Missing sessionId" }, 400, corsHeaders);
+
+  const mem = await loadMem(env, sessionId);
+  const name = cleanChildName(body.child_name || body.savedName);
+  const rawAge = body.child_age ?? body.savedAge;
+  const age = rawAge == null || String(rawAge).trim() === "" ? null : cleanChildAge(rawAge);
+  if (rawAge != null && String(rawAge).trim() !== "" && !age) {
+    return jsonResponse({ error: "Age must be an integer from 1 to 99" }, 400, corsHeaders);
+  }
+
+  if (name) mem.child_name = name;
+  if (age) mem.child_age = age;
+  await saveMem(env, null, sessionId, mem);
+  return jsonResponse(
+    {
+      ok: true,
+      saveName: mem.child_name || null,
+      saveAge: mem.child_age || null,
+    },
+    200,
+    corsHeaders
+  );
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// TEXT CHAT
+// ════════════════════════════════════════════════════════════════════════════
+
+async function handleTextChat(request, env, context, corsHeaders) {
+  let body = {};
+  try {
+    body = await request.json();
+  } catch (_) {}
+
+  const message = String(body.message || "").trim();
+  const sessionId = String(body.sessionId || "").trim();
+  const language = normLang(body.language);
+
+  if (!message) {
+    return jsonResponse({ reply: "Merhaba! Ben Albamen 👨🚀🚀", saveName: null, saveAge: null }, 200, corsHeaders);
+  }
+
+  const result = await askAlbaman({ message, sessionId, language, options: body, env, context });
+
+  return jsonResponse(
+    {
+      reply: result.reply,
+      saveName: result.childName || null,
+      saveAge: result.childAge || null,
+      offline: result.offline,
+      error: result.error,
+      ...result.meta,
+    },
+    200,
+    corsHeaders
+  );
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// VOICE CHAT: Whisper (STT) -> Albaman -> Deepgram Aura (TTS)
+// ════════════════════════════════════════════════════════════════════════════
+
+async function handleVoiceChat(request, env, context, corsHeaders) {
+  try {
+    const body = await request.json();
+    const audioBase64 = body.audio;
+    const sessionId = String(body.sessionId || "").trim();
+    const language = normLang(body.language);
+
+    if (!audioBase64) {
+      return jsonResponse({ error: "Missing audio" }, 400, corsHeaders);
+    }
+
+    // ── STT: Whisper ──
+    let userText = "";
+    try {
+      const audioUint8 = base64ToUint8Array(audioBase64);
+      const sttResponse = await env.AI.run("@cf/openai/whisper", { audio: Array.from(audioUint8) });
+      userText = sttResponse.result?.text || sttResponse.text || "";
+    } catch (e) {
+      return jsonResponse({ error: "STT failed: " + e.message }, 500, corsHeaders);
+    }
+
+    if (!userText) {
+      return jsonResponse({ error: "Empty transcription" }, 400, corsHeaders);
+    }
+
+    // ── Albaman ──
+    const result = await askAlbaman({ message: userText, sessionId, language, options: body, env, context });
+
+    // ── TTS: Deepgram Aura ──
+    let audioResponseBase64 = "";
+    try {
+      const ttsResponse = await env.AI.run("@cf/deepgram/aura-1", { text: result.reply });
+      const audioBuffer = await new Response(ttsResponse).arrayBuffer();
+      audioResponseBase64 = uint8ArrayToBase64(new Uint8Array(audioBuffer));
+    } catch (e) {
+      console.error("TTS Error:", e);
+    }
+
+    return jsonResponse(
+      {
+        text: result.reply,
+        audioUrl: audioResponseBase64 ? `data:audio/wav;base64,${audioResponseBase64}` : null,
+        userText,
+        saveName: result.childName || null,
+        saveAge: result.childAge || null,
+        offline: result.offline,
+        blocked_by_guard: !!result.meta?.blocked_by_guard,
+        guard_category: result.meta?.guard_category || null,
+      },
+      200,
+      corsHeaders
+    );
+  } catch (e) {
+    return jsonResponse({ error: "Internal Error: " + e.message }, 500, corsHeaders);
+  }
 }
