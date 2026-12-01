@@ -577,7 +577,7 @@ runAfterDomReady(() => {
               <line x1="8" y1="23" x2="16" y2="23"></line>
             </svg>
           </button>
-          <input type="text" class="ai-input" id="ai-input-field-legacy" placeholder="${strings.placeholder}">
+          <textarea class="ai-input" id="ai-input-field-legacy" rows="3" placeholder="${strings.placeholder}"></textarea>
           <button class="ai-action-btn ai-send-btn-panel" id="ai-send-btn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="22" y1="2" x2="11" y2="13"></line>
