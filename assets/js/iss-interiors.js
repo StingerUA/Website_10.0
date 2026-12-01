@@ -15,7 +15,7 @@ quality.replaceChildren(new Option(ui.base,'optimized'),new Option(ui.next,'deta
 const note=document.createElement('p');note.className='iss-stage-note';note.textContent=ui.note;panel.querySelector('.iss-explorer-heading').insertAdjacentElement('afterend',note);
 $('#iss-look-cupola').textContent=ui.cupola;$('#iss-back-corridor').textContent=ui.corridor;
 const renderLink=document.createElement('a');renderLink.className='iss-render-link';renderLink.textContent=ui.render;renderLink.target='_blank';renderLink.rel='noopener';renderLink.hidden=true;status.insertAdjacentElement('afterend',renderLink);
-const saved={};for(const a of ['camera-orbit','camera-target','field-of-view','min-field-of-view','max-field-of-view','max-camera-orbit','min-camera-orbit','exposure','shadow-intensity','environment-image','ar-scale','auto-rotate'])saved[a]=viewer.getAttribute(a);
+const saved={};for(const a of ['disable-pan','camera-orbit','camera-target','field-of-view','min-field-of-view','max-field-of-view','max-camera-orbit','min-camera-orbit','exposure','shadow-intensity','environment-image','ar-scale','auto-rotate'])saved[a]=viewer.getAttribute(a);
 function repaint(){
  for(const el of panel.querySelectorAll('[data-iss-go],[data-iss-module]')){const key=el.dataset.issGo||el.dataset.issModule;el.classList.toggle('is-active',key===current);if(el.matches('button'))el.setAttribute('aria-pressed',String(key===current));}
  outside.setAttribute('aria-pressed',String(current==='exterior'));route.hidden=!['tranquility','cupola'].includes(current);renderLink.hidden=current==='exterior';if(current!=='exterior')renderLink.href=quality.value==='detailed'?modules.get(current).render:(modules.get(current).baseRender||modules.get(current).render);
@@ -25,7 +25,13 @@ function position(key){
   for(const [a,v] of Object.entries(saved)){if(v===null)viewer.removeAttribute(a);else viewer.setAttribute(a,v);}
   viewer.setAttribute('camera-target','auto auto auto');viewer.setAttribute('camera-orbit','35deg 65deg 110%');viewer.setAttribute('field-of-view','45deg');viewer.setAttribute('min-camera-orbit','auto auto 0.005m');
  }else{
-  const m=modules.get(key);viewer.setAttribute('camera-target',m.cameraTarget);viewer.setAttribute('camera-orbit',m.cameraOrbit);viewer.setAttribute('min-field-of-view','35deg');viewer.setAttribute('max-field-of-view','90deg');viewer.setAttribute('field-of-view',quality.value==='detailed'?'65deg':'82deg');viewer.setAttribute('min-camera-orbit','auto auto 0.005m');viewer.setAttribute('max-camera-orbit','auto auto 0.5m');viewer.setAttribute('exposure',quality.value==='detailed'?'0.95':'1.15');viewer.setAttribute('shadow-intensity','0');viewer.setAttribute('ar-scale','fixed');viewer.removeAttribute('auto-rotate');
+  const m=modules.get(key);
+  // Always orbit around the actual bounding-box center of the currently loaded GLB.
+  // This avoids stale or hand-entered per-model pivots when switching interiors.
+  viewer.setAttribute('camera-target','auto auto auto');
+  // Keep orbit and zoom, but prevent camera translation/panning.
+  viewer.setAttribute('disable-pan','');
+  viewer.setAttribute('camera-orbit',m.cameraOrbit);viewer.setAttribute('min-field-of-view','35deg');viewer.setAttribute('max-field-of-view','90deg');viewer.setAttribute('field-of-view',quality.value==='detailed'?'65deg':'82deg');viewer.setAttribute('min-camera-orbit','auto auto 0.005m');viewer.setAttribute('max-camera-orbit','auto auto 0.5m');viewer.setAttribute('exposure',quality.value==='detailed'?'0.95':'1.15');viewer.setAttribute('shadow-intensity','0');viewer.setAttribute('ar-scale','fixed');viewer.removeAttribute('auto-rotate');
  }
  viewer.jumpCameraToGoal?.();viewer.dispatchEvent(new CustomEvent('iss-explorer-camera-changed'));
 }
