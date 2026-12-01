@@ -90,7 +90,7 @@ function mountAR(){
  viewer.addEventListener('error',update);
  viewer.addEventListener('ar-status',event=>{
   const value=event.detail&&event.detail.status;
-  if(value==='failed')setStatus(ui.arFailed);
+  if(value==='failed'){update();setStatus(ui.arFailed);}
   if(value==='session-started'||value==='object-placed')setStatus('');
   if(value==='not-presenting')update();
  });
