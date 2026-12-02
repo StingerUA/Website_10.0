@@ -30,6 +30,13 @@ jobs:
             echo "::warning::Cloudflare deployment secrets are not configured yet. Add R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, CF_ACCOUNT_ID and CF_API_TOKEN to GitHub repository secrets."
             exit 0
           fi
+          # Generate the local Three.js runtime for the Meta Quest browser demo.
+          if [ -d "vr-spike" ]; then
+            (cd vr-spike && sh ./get-vendor.sh)
+            test -s "vr-spike/vendor/three.module.min.js"
+            test -s "vr-spike/vendor/three.core.min.js"
+          fi
+
           aws s3 sync . s3://albaspace-site \
             --endpoint-url "https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com" \
             --delete \
@@ -38,7 +45,9 @@ jobs:
             --exclude "cloudflare-site/*" \
             --exclude "wrangler.toml" \
             --exclude "README.md" \
-            --exclude "assets/video/home-hero-original.mp4"
+            --exclude "assets/video/home-hero-original.mp4" \
+            --exclude "vr-spike/get-vendor.sh" \
+            --exclude "vr-spike/README.md"
           # Upload the large home hero video separately with conservative multipart settings.
           if [ -f "assets/video/home-hero-original.mp4" ]; then
             aws configure set default.s3.multipart_chunksize 64MB
