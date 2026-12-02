@@ -1,13 +1,18 @@
 import * as THREE from './vendor/three.module.min.js';
 
 // ---------- настройки ----------
-const CACHE_NAME = 'albamen-vr-demo-v1';          // должно совпадать с sw.js
-const STORE_KEY = 'albamen-vr-demo-progress';
+const CACHE_NAME = 'albamen-spike-v2';          // должно совпадать с sw.js
+const STORE_KEY = 'albamen-spike-progress';
 const PROGRESS_TTL_MS = 5 * 60 * 1000;          // прогресс живёт 5 минут
 const START_POS = [0, 1.3, -0.5];
-const PINCH_ON = 0.025;                         // м: щипок начался
-const PINCH_OFF = 0.045;                        // м: щипок закончился
-const GRAB_RADIUS = 0.12;                       // м: насколько близко к кубу можно схватить
+
+// Щипок: расстояние большой–указательный, в метрах.
+// Сглаживаем по времени и используем гистерезис, чтобы офлайн-дрожание не срывало захват.
+const PINCH_ON = 0.035;                         // щипок начался (было 0.025)
+const PINCH_OFF = 0.055;                        // щипок закончился (было 0.045)
+const SMOOTH = 0.5;                             // 0..1, чем меньше, тем плавнее
+const GRAB_RADIUS = 0.14;                       // радиус захвата центра щипка
+const TIP_GRAB_RADIUS = 0.10;                   // радиус захвата кончиком указательного пальца
 
 const $ = (id) => document.getElementById(id);
 const ui = { enter: $('enter'), reset: $('reset'), net: $('net'), cache: $('cache'), xr: $('xrstate') };
@@ -32,8 +37,7 @@ const sun = new THREE.DirectionalLight(0xffffff, 1.4);
 sun.position.set(1, 3, 1);
 scene.add(sun);
 
-const grid = new THREE.GridHelper(6, 24, 0x4f7bff, 0x22305f);
-scene.add(grid);
+scene.add(new THREE.GridHelper(6, 24, 0x4f7bff, 0x22305f));
 
 // звёзды
 {
@@ -58,6 +62,7 @@ const cube = new THREE.Mesh(
 cube.position.fromArray(START_POS);
 scene.add(cube);
 let grabs = 0;
+let holder = -1;                                // 0 = левая, 1 = правая, -1 = никто
 
 // ---------- прогресс (5 минут) ----------
 function saveProgress() {
@@ -78,6 +83,7 @@ function resetProgress() {
   try { localStorage.removeItem(STORE_KEY); } catch (e) {}
   cube.position.fromArray(START_POS);
   cube.quaternion.identity();
+  cube.material.color.setHex(CUBE_COLOR);
   grabs = 0;
   holder = -1;
 }
@@ -90,9 +96,9 @@ function progressSecondsLeft() {
   const p = loadProgress();
   if (p) { cube.position.fromArray(p.pos); grabs = p.grabs || 0; }
 }
-setInterval(() => { loadProgress(); }, 5000); // просроченный прогресс удаляется при проверке
+setInterval(loadProgress, 5000);                // просроченный прогресс удаляется при проверке
 
-// ---------- кнопка сброса в VR (нажимается пальцем) ----------
+// ---------- кнопка сброса в VR ----------
 function makeLabelTexture(text, bg, fg) {
   const c = document.createElement('canvas');
   c.width = 256; c.height = 128;
@@ -113,38 +119,56 @@ resetBtn.rotation.y = -0.4;
 scene.add(resetBtn);
 let lastResetPress = 0;
 
-// ---------- информационная панель в VR ----------
+// ---------- отладочная панель в VR ----------
+const PANEL_W = 640, PANEL_H = 420;
 const panelCanvas = document.createElement('canvas');
-panelCanvas.width = 640; panelCanvas.height = 320;
+panelCanvas.width = PANEL_W; panelCanvas.height = PANEL_H;
 const pctx = panelCanvas.getContext('2d');
 const panelTex = new THREE.CanvasTexture(panelCanvas);
 panelTex.colorSpace = THREE.SRGBColorSpace;
 const panel = new THREE.Mesh(
-  new THREE.PlaneGeometry(0.64, 0.32),
+  new THREE.PlaneGeometry(0.64, 0.42),
   new THREE.MeshBasicMaterial({ map: panelTex, transparent: true })
 );
-panel.position.set(-0.55, 1.4, -0.7);
+panel.position.set(-0.55, 1.45, -0.7);
 panel.rotation.y = 0.45;
 scene.add(panel);
 
-const state = { online: navigator.onLine, cache: 'проверяю…', cacheOk: false, hands: 0, controllers: 0 };
+const state = {
+  online: navigator.onLine, cache: 'проверяю…', cacheOk: false,
+  hands: 0, controllers: 0,
+  joints: [0, 0], jointsTotal: [0, 0],
+  dist: [null, null], pinching: [false, false]
+};
 
 function drawPanel() {
-  pctx.clearRect(0, 0, 640, 320);
-  pctx.fillStyle = 'rgba(11,16,38,0.88)';
-  pctx.fillRect(0, 0, 640, 320);
-  pctx.strokeStyle = '#4f7bff'; pctx.lineWidth = 4; pctx.strokeRect(2, 2, 636, 316);
-  pctx.font = 'bold 34px sans-serif'; pctx.textBaseline = 'middle';
+  pctx.clearRect(0, 0, PANEL_W, PANEL_H);
+  pctx.fillStyle = 'rgba(11,16,38,0.9)';
+  pctx.fillRect(0, 0, PANEL_W, PANEL_H);
+  pctx.strokeStyle = '#4f7bff'; pctx.lineWidth = 4; pctx.strokeRect(2, 2, PANEL_W - 4, PANEL_H - 4);
+  pctx.font = 'bold 30px sans-serif'; pctx.textBaseline = 'middle';
+
   const left = progressSecondsLeft();
   const mm = left == null ? '—' : Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+  const fmtHand = (i) => {
+    const name = i === 0 ? 'Л' : 'П';
+    const d = state.dist[i] == null ? '—' : (state.dist[i] * 100).toFixed(1) + ' см';
+    return name + ': суставы ' + state.joints[i] + '/' + state.jointsTotal[i] +
+      '  щипок ' + d + (state.pinching[i] ? ' ✔' : '');
+  };
+  const holdName = holder === -1 ? '—' : (holder === 0 ? 'левая' : 'правая');
+
   const lines = [
     [state.online ? 'Сеть: ONLINE' : 'Сеть: OFFLINE', state.online ? '#6ef0a0' : '#ff7b7b'],
     ['Кэш: ' + state.cache, state.cacheOk ? '#6ef0a0' : '#ffd166'],
-    [state.hands > 0 ? 'Руки видны: ' + state.hands + '/2' : (state.controllers > 0 ? 'Положи контроллер — нужны руки' : 'Руки не найдены'), state.hands > 0 ? '#6ef0a0' : '#ffd166'],
-    ['Захватов куба: ' + grabs, '#e8ecff'],
+    [state.hands > 0 ? 'Руки в сессии: ' + state.hands + '/2' : 'Руки не найдены', state.hands > 0 ? '#6ef0a0' : '#ffd166'],
+    [fmtHand(0), '#e8ecff'],
+    [fmtHand(1), '#e8ecff'],
+    ['Держит: ' + holdName + '   Захватов: ' + grabs, '#e8ecff'],
+    ['Порог ON/OFF: ' + (PINCH_ON * 100).toFixed(1) + '/' + (PINCH_OFF * 100).toFixed(1) + ' см', '#9aa3c7'],
     ['Прогресс сбросится: ' + mm, '#e8ecff']
   ];
-  lines.forEach(([t, color], i) => { pctx.fillStyle = color; pctx.fillText(t, 28, 44 + i * 58); });
+  lines.forEach(([t, color], i) => { pctx.fillStyle = color; pctx.fillText(t, 24, 40 + i * 46); });
   panelTex.needsUpdate = true;
 }
 
@@ -184,31 +208,57 @@ function readPinch(hand) {
   if (!t || !i || !t.visible || !i.visible) return null;
   t.getWorldPosition(vA);
   i.getWorldPosition(vB);
-  return { dist: vA.distanceTo(vB), mid: vA.clone().add(vB).multiplyScalar(0.5), tip: vB.clone() };
+  return {
+    dist: vA.distanceTo(vB),
+    mid: vA.clone().add(vB).multiplyScalar(0.5),
+    tip: vB.clone()
+  };
 }
 
-let holder = -1;                       // какая рука держит куб (-1 = никакая)
-const pinching = [false, false];
+const smoothDist = [null, null];
 const grabOffset = new THREE.Vector3();
 
 function updateHands() {
   hands.forEach((hand, idx) => {
     decorateJoints(hand);
+
+    // счётчик видимых суставов для панели
+    let vis = 0, total = 0;
+    for (const name of JOINT_NAMES) {
+      const j = hand.joints && hand.joints[name];
+      if (j) { total++; if (j.visible) vis++; }
+    }
+    state.joints[idx] = vis;
+    state.jointsTotal[idx] = total;
+
     const p = readPinch(hand);
-    if (!p) { if (holder === idx) release(); pinching[idx] = false; return; }
+    if (!p) {
+      smoothDist[idx] = null;
+      state.dist[idx] = null;
+      state.pinching[idx] = false;
+      if (holder === idx) release();
+      return;
+    }
 
-    // гистерезис щипка
-    if (!pinching[idx] && p.dist < PINCH_ON) pinching[idx] = true;
-    else if (pinching[idx] && p.dist > PINCH_OFF) pinching[idx] = false;
+    // сглаживание расстояния и гистерезис щипка
+    smoothDist[idx] = smoothDist[idx] == null ? p.dist : smoothDist[idx] + (p.dist - smoothDist[idx]) * SMOOTH;
+    const d = smoothDist[idx];
+    state.dist[idx] = d;
+    if (!state.pinching[idx] && d < PINCH_ON) state.pinching[idx] = true;
+    else if (state.pinching[idx] && d > PINCH_OFF) state.pinching[idx] = false;
 
-    if (pinching[idx] && holder === -1 && p.mid.distanceTo(cube.position) < GRAB_RADIUS) {
+    // захват: центр щипка или кончик указательного пальца рядом с кубом
+    const nearMid = p.mid.distanceTo(cube.position) < GRAB_RADIUS;
+    const nearTip = p.tip.distanceTo(cube.position) < TIP_GRAB_RADIUS;
+    if (state.pinching[idx] && holder === -1 && (nearMid || nearTip)) {
       holder = idx;
       grabOffset.copy(cube.position).sub(p.mid);
       cube.material.color.setHex(CUBE_HELD);
       grabs++;
     }
+
     if (holder === idx) {
-      if (!pinching[idx]) release();
+      if (!state.pinching[idx]) release();
       else cube.position.copy(p.mid).add(grabOffset);
     }
 
@@ -216,7 +266,6 @@ function updateHands() {
     if (p.tip.distanceTo(resetBtn.position) < 0.06 && performance.now() - lastResetPress > 1500) {
       lastResetPress = performance.now();
       resetProgress();
-      cube.material.color.setHex(CUBE_COLOR);
     }
   });
 }
@@ -226,7 +275,7 @@ function release() {
   saveProgress();
 }
 
-// ---------- статус сети / кэша / рук ----------
+// ---------- сеть / кэш / входы ----------
 function refreshNet() {
   state.online = navigator.onLine;
   ui.net.textContent = state.online ? 'ONLINE' : 'OFFLINE';
@@ -273,7 +322,7 @@ async function initXR() {
   if (!navigator.xr) { ui.xr.textContent = 'WebXR недоступен в этом браузере.'; return; }
   const ok = await navigator.xr.isSessionSupported('immersive-vr').catch(() => false);
   if (!ok) { ui.xr.textContent = 'immersive-vr не поддерживается.'; return; }
-  ui.xr.textContent = 'VR доступен. Положи контроллер, включи отслеживание рук и нажми «Войти в VR».';
+  ui.xr.textContent = 'VR доступен. Включи отслеживание рук и нажми «Войти в VR».';
   ui.enter.disabled = false;
 }
 ui.enter.addEventListener('click', async () => {
@@ -287,7 +336,7 @@ ui.enter.addEventListener('click', async () => {
     ui.xr.textContent = 'Не удалось войти в VR: ' + e.message;
   }
 });
-ui.reset.addEventListener('click', () => { resetProgress(); cube.material.color.setHex(CUBE_COLOR); drawPanel(); });
+ui.reset.addEventListener('click', () => { resetProgress(); drawPanel(); });
 initXR();
 
 // ---------- цикл ----------
@@ -297,8 +346,8 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-renderer.setAnimationLoop((time) => {
-  cube.rotation.y += holder === -1 ? 0.005 : 0;
+renderer.setAnimationLoop(() => {
+  if (holder === -1) cube.rotation.y += 0.005;
   if (renderer.xr.isPresenting) updateHands();
   renderer.render(scene, camera);
 });
