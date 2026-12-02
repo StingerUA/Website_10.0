@@ -1,6 +1,6 @@
-// Service worker: caches the complete demo on first online visit; later launches can work offline.
-// Bump the cache key when shipping a new version.
-const CACHE = 'albamen-vr-demo-v1';
+// Service worker: кэширует всё при первом онлайн-визите, дальше работает офлайн.
+// Версия v2: при любом изменении файлов поднимай номер и здесь, и в main.js (CACHE_NAME).
+const CACHE = 'albamen-spike-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -25,7 +25,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Cache-first with a background refresh while online.
+// Сначала кэш (мгновенно и офлайн), в фоне обновляем, если есть сеть.
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
