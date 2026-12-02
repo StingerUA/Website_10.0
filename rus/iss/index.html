@@ -54,7 +54,10 @@
 Задавайте вопросы, экспериментируйте и не переставайте удивляться. 🌱<br><br>
 
 Vael-khrun — пусть свет знаний ведёт детей к звёздам.</p>
-<section id="iss-orbital-explorer" class="iss-orbital-explorer" aria-label="Alba Space ISS 3D Orbital Explorer">
+<!-- Reuse the site's existing ISS narration without loading model-viewer for the Three.js scene. -->
+    <div data-alba-audio-guide data-model-name="iss" hidden></div>
+
+    <section id="iss-orbital-explorer" class="iss-orbital-explorer" aria-label="Alba Space ISS 3D Orbital Explorer">
   <div class="iss-orbital-stage">
     <div id="iss-orbital-canvas" class="iss-orbital-canvas" aria-label="Interactive 3D model of the International Space Station"></div>
     <div id="iss-orbital-pins" class="iss-orbital-pins"></div>

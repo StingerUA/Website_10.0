@@ -608,7 +608,8 @@
   // ── Точка входа — ждём загрузки DOM ──────────────────────────
   function tryInit() {
     if (document.body?.dataset.disableModelExtras === 'true') return;
-    const mv = document.querySelector('model-viewer');
+    const audioGuide = document.querySelector('[data-alba-audio-guide]');
+    const mv = audioGuide || document.querySelector('model-viewer');
     if (!mv || mv.hasAttribute('data-no-model-extras')) return; // Clean homepage viewer: no audio.
     initPlayer(mv);
   }

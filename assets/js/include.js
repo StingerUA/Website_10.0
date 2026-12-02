@@ -1270,7 +1270,7 @@ function createAlbaModelPlayerLoader() {
     // Never add a narration player to the standalone homepage 3D showcase.
     if (document.body?.dataset.disableModelExtras === 'true') return;
     if (loaded) return;
-    if (!document.querySelector('model-viewer')) return;
+    if (!document.querySelector('model-viewer, [data-alba-audio-guide]')) return;
     if (document.querySelector('script[data-alba-model-player]')) { loaded = true; return; }
     const script = document.createElement('script');
     script.src = '/assets/js/alba-model-player.js';
