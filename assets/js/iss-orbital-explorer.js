@@ -8,7 +8,7 @@ const CONFIG={
  stationModelUrl:new URL('/iss/models/iss_interactive.glb',location.origin).href,
  moduleBaseUrl:new URL('/iss/models/modules/',location.origin).href,
  interiorBaseUrl:new URL('/iss/models/interiors/',location.origin).href,
- arFallbackModelUrl:new URL('models/iss_interactive.glb',document.baseURI).href,
+ arFallbackModelUrl:new URL('/iss/models/iss_interactive.glb',location.origin).href,
  legacyArFallbackModelUrl:new URL('/assets/models/iss.glb',location.origin).href,
  autoLoadRemoteStation:true
 };
