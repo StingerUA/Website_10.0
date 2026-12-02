@@ -114,6 +114,18 @@ function updateUI(){const m=module(state.selectedId),inside=state.mode==='interi
 function setLanguage(lang){if(!TEXT[lang]||lang===state.lang)return;state.lang=lang;updateUI();}
 window.addEventListener('alba:languagechange',e=>{const l=e.detail&&(e.detail.lang||e.detail.language);if(l)setLanguage(String(l).slice(0,2).toLowerCase());});
 const langObserver=new MutationObserver(()=>{const l=detectLang();if(l!==state.lang)setLanguage(l);});langObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
+class SmoothOrbitController{
+ constructor(cam,dom){this.camera=cam;this.dom=dom;this.target=new THREE.Vector3();this.spherical=new THREE.Spherical();this.targetSpherical=new THREE.Spherical();this.minDistance=.16;this.maxDistance=6;this.autoRotate=true;this.autoRotateSpeed=.55;this.damping=.085;this.pointers=new Map();this.prevPinchDist=null;this.lastPos=null;this.syncFromCamera();this.bind();}
+ syncFromCamera(){const offset=this.camera.position.clone().sub(this.target);this.spherical.setFromVector3(offset);this.targetSpherical.copy(this.spherical);}
+ bind(){
+  this.dom.addEventListener('pointerdown',e=>{this.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});try{this.dom.setPointerCapture(e.pointerId);}catch(_){}if(this.pointers.size===1)this.lastPos={x:e.clientX,y:e.clientY};else if(this.pointers.size===2){const p=Array.from(this.pointers.values());this.prevPinchDist=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);}});
+  this.dom.addEventListener('pointermove',e=>{if(!this.pointers.has(e.pointerId))return;this.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(this.pointers.size===1&&this.lastPos){const dx=e.clientX-this.lastPos.x,dy=e.clientY-this.lastPos.y;this.lastPos={x:e.clientX,y:e.clientY};this.targetSpherical.theta-=dx*.0062;this.targetSpherical.phi=Math.max(.14,Math.min(Math.PI-.14,this.targetSpherical.phi-dy*.0062));}else if(this.pointers.size===2){const p=Array.from(this.pointers.values()),d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);if(this.prevPinchDist){const scale=this.prevPinchDist/Math.max(d,1);this.targetSpherical.radius=Math.max(this.minDistance,Math.min(this.maxDistance,this.targetSpherical.radius*scale));}this.prevPinchDist=d;}});
+  const up=e=>{this.pointers.delete(e.pointerId);if(this.pointers.size<2)this.prevPinchDist=null;if(this.pointers.size===1){const p=Array.from(this.pointers.values())[0];this.lastPos={x:p.x,y:p.y};}else this.lastPos=null;};
+  this.dom.addEventListener('pointerup',up);this.dom.addEventListener('pointercancel',up);
+  this.dom.addEventListener('wheel',e=>{e.preventDefault();const factor=e.deltaY>0?1.09:.92;this.targetSpherical.radius=Math.max(this.minDistance,Math.min(this.maxDistance,this.targetSpherical.radius*factor));},{passive:false});
+ }
+ update(){if(this.autoRotate&&this.pointers.size===0)this.targetSpherical.theta+=.0028*this.autoRotateSpeed;this.spherical.theta+=(this.targetSpherical.theta-this.spherical.theta)*this.damping;this.spherical.phi+=(this.targetSpherical.phi-this.spherical.phi)*this.damping;this.spherical.radius+=(this.targetSpherical.radius-this.spherical.radius)*this.damping;const offset=new THREE.Vector3().setFromSpherical(this.spherical);this.camera.position.copy(this.target).add(offset);this.camera.lookAt(this.target);}
+}
 function initScene(){
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(44,1,.01,120);camera.position.set(1.65,.92,1.85);
  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8));renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;viewport.append(renderer.domElement);
