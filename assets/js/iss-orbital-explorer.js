@@ -102,7 +102,7 @@ function buildInteriorFallback(mod){
 function fitInterior(modelRoot){const box=new THREE.Box3().setFromObject(modelRoot),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());modelRoot.position.sub(center);const max=Math.max(size.x,size.y,size.z)||2;interiorGroup.add(modelRoot);exteriorGroup.visible=false;interiorGroup.visible=true;camera.position.set(0,Math.min(.12,max*.04),Math.max(.35,Math.min(1.15,max*.12)));controls.target.set(0,0,0);controls.minDistance=Math.max(.05,Math.min(.15,max*.035));controls.maxDistance=Math.max(2,max*1.2);controls.syncFromCamera();controls.update();}
 async function enterInterior(mod){
  if(!mod)return;state.mode='interior';state.selectedId=mod.id;updateUI();showLoading(t().interiorLoading+mod.name[state.lang],25);clearGroup(interiorGroup);
- const url=CONFIG.interiorBaseUrl+mod.id+'_interior.glb';
+ const url=CONFIG.interiorBaseUrl+mod.id+'.glb';
  if(await fileExists(url)&&THREE.GLTFLoader){new THREE.GLTFLoader().load(url,g=>{fitInterior(g.scene);hideLoading();},x=>{if(x.total)progress(Math.min(95,Math.round(x.loaded/x.total*100)));},()=>{fitInterior(buildInteriorFallback(mod));hideLoading();showToast(t().fallback);});}
  else{fitInterior(buildInteriorFallback(mod));hideLoading();showToast(t().fallback);}
 }
