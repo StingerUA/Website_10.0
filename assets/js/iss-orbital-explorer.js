@@ -7,7 +7,7 @@ root.dataset.initialized='true';
 const CONFIG={
  stationModelUrl:new URL('/assets/models/iss.glb',location.origin).href,
  moduleBaseUrl:new URL('/assets/models/',location.origin).href,
- interiorBaseUrl:new URL('/assets/models/',location.origin).href,
+ interiorBaseUrl:new URL('/assets/models/interior/',location.origin).href,
  arFallbackModelUrl:new URL('/assets/models/iss.glb',location.origin).href,
  legacyArFallbackModelUrl:new URL('/assets/models/iss.glb',location.origin).href,
  autoLoadRemoteStation:true
@@ -30,10 +30,10 @@ const MODULES=[
 {id:'rassvet',agency:'Роскосмос',year:'2010',color:'#fb923c',pos:[.0058,-.091,-.1874],size:[.11,.17,.12],cam:[.22,-.31,-.36],name:{ru:'Рассвет (МИМ-1)',tr:'Rassvet (MRM-1)',en:'Rassvet MRM-1',ar:'وحدة Rassvet'},desc:{ru:'Стыковочный и исследовательский модуль на нижней части «Зари» для кораблей и экспериментов.',tr:'Zarya’nın alt kısmında yer alan kenetlenme ve biyoteknoloji deney modülü.',en:'Docking and research module attached to Zarya for visiting spacecraft and experiments.',ar:'وحدة التحام وأبحاث متصلة بالجزء السفلي من Zarya لاستقبال المركبات وإجراء التجارب.'}}
 ];
 const TEXT={
-ru:{exterior:'Внешний вид станции',inside:'Внутри: ',back:'К станции',enter:'Войти внутрь модуля',badge:'3D интерьер',interiorHint:'Вращайте пальцем или мышью, чтобы осмотреть отсек',prev:'Пред.',next:'След.',ar:'AR в комнате',launch:'Открыть через камеру (AR)',arTitle:'МКС в дополненной реальности',arNote:'На Android откроется Google Scene Viewer, на iPhone — Apple Quick Look. 3D-просмотр приостанавливается.',loading:'Загрузка 3D-модели…',interiorLoading:'Открываем интерьер: ',tap:'Нажмите на модуль станции или выберите его внизу',loaded:'Загружена интерактивная 3D-модель станции',fallback:'Показан встроенный 3D-интерьер: файл модуля пока недоступен',hd:'Высокая детализация',lite:'Экономия памяти',pins:'Метки модулей',reset:'Сброс камеры',ready:'Интерактивная модель МКС готова',arLoading:'Загружаем AR-просмотрщик…',arReady:'3D-модель загружена. Нажмите кнопку ниже, чтобы открыть AR.',arUnavailable:'AR не поддерживается этим браузером или устройством.',arFailed:'Не удалось запустить AR. Проверьте поддержку и разрешения браузера.',arMissing:'AR-модель пока не загружена на сервер. Добавьте GLB в папку models/.',close:'Закрыть',storyShow:'Показать историю',storyHide:'Скрыть историю',fullscreen:'На весь экран',exitFullscreen:'Выйти из полного экрана',fullscreenUnavailable:'Полноэкранный режим недоступен'},
-tr:{exterior:'İstasyon dış görünümü',inside:'İçeride: ',back:'İstasyona dön',enter:'Modülün içine gir',badge:'3D iç mekân',interiorHint:'Modülü incelemek için parmağınızla veya fareyle sürükleyin',prev:'Önceki',next:'Sonraki',ar:'Odamda AR',launch:'Kamerada AR ile aç',arTitle:'Artırılmış gerçeklikte ISS',arNote:'Android’de Google Scene Viewer, iPhone’da Apple Quick Look açılır. 3D görünüm bu sırada duraklatılır.',loading:'3D model yükleniyor…',interiorLoading:'İç mekân açılıyor: ',tap:'İstasyondaki bir modüle dokunun veya aşağıdan seçin',loaded:'Etkileşimli ISS 3D modeli yüklendi',fallback:'Yerleşik 3D iç mekân gösteriliyor: modül dosyası henüz sunucuda yok',hd:'Yüksek detay',lite:'Bellek tasarrufu',pins:'Modül işaretleri',reset:'Kamerayı sıfırla',ready:'ISS etkileşimli modeli hazır',arLoading:'AR görüntüleyici yükleniyor…',arReady:'3D model yüklendi. AR’ı açmak için aşağıdaki düğmeye basın.',arUnavailable:'Bu tarayıcı veya cihaz AR’ı desteklemiyor.',arFailed:'AR başlatılamadı. Tarayıcı desteğini ve izinleri kontrol edin.',arMissing:'AR modeli henüz sunucuya yüklenmedi. Önce models/ klasörüne GLB ekleyin.',close:'Kapat',storyShow:'Hikâyeyi göster',storyHide:'Hikâyeyi gizle',fullscreen:'Tam ekran',exitFullscreen:'Tam ekrandan çık',fullscreenUnavailable:'Tam ekran kullanılamıyor'},
-en:{exterior:'Station exterior',inside:'Inside: ',back:'Back to station',enter:'Enter module interior',badge:'3D interior',interiorHint:'Drag with a finger or mouse to look around the module',prev:'Prev.',next:'Next',ar:'View in room (AR)',launch:'Open camera AR',arTitle:'ISS in augmented reality',arNote:'Android opens Google Scene Viewer; iPhone opens Apple Quick Look. The 3D view is paused while AR is open.',loading:'Loading 3D model…',interiorLoading:'Opening interior: ',tap:'Tap a station module or choose one below',loaded:'Interactive ISS 3D model loaded',fallback:'Built-in 3D interior shown: the module file is not on the server yet',hd:'High detail',lite:'Save memory',pins:'Module markers',reset:'Reset camera',ready:'Interactive ISS model is ready',arLoading:'Loading AR viewer…',arReady:'3D model loaded. Press the button below to launch AR.',arUnavailable:'AR is not supported by this browser or device.',arFailed:'AR could not start. Check browser support and permissions.',arMissing:'The AR model is not on the server yet. Add the GLB file to models/ first.',close:'Close',storyShow:'Show story',storyHide:'Hide story',fullscreen:'Full screen',exitFullscreen:'Exit full screen',fullscreenUnavailable:'Full screen is unavailable'},
-ar:{exterior:'المظهر الخارجي للمحطة',inside:'من الداخل: ',back:'العودة إلى المحطة',enter:'الدخول إلى الوحدة',badge:'تصميم داخلي ثلاثي الأبعاد',interiorHint:'اسحب بإصبعك أو بالفأرة لاستكشاف الوحدة',prev:'السابق',next:'التالي',ar:'عرض داخل الغرفة (AR)',launch:'فتح كاميرا الواقع المعزز',arTitle:'محطة الفضاء بالواقع المعزز',arNote:'يفتح Android تطبيق Google Scene Viewer ويفتح iPhone تطبيق Apple Quick Look. يتم إيقاف عرض Three.js مؤقتًا أثناء AR.',loading:'جارٍ تحميل النموذج ثلاثي الأبعاد…',interiorLoading:'جارٍ فتح التصميم الداخلي: ',tap:'اضغط على إحدى وحدات المحطة أو اخترها من الأسفل',loaded:'تم تحميل نموذج المحطة التفاعلي',fallback:'يتم عرض تصميم داخلي مدمج: ملف الوحدة غير موجود على الخادم بعد',hd:'تفاصيل عالية',lite:'توفير الذاكرة',pins:'علامات الوحدات',reset:'إعادة ضبط الكاميرا',ready:'نموذج المحطة التفاعلي جاهز',arLoading:'جارٍ تحميل عارض الواقع المعزز…',arReady:'تم تحميل النموذج. اضغط الزر أدناه لبدء AR.',arUnavailable:'هذا المتصفح أو الجهاز لا يدعم الواقع المعزز.',arFailed:'تعذر تشغيل الواقع المعزز. تحقق من دعم المتصفح والأذونات.',arMissing:'لم يُرفع نموذج AR إلى الخادم بعد. أضف ملف GLB إلى مجلد models/ أولاً.',close:'إغلاق',storyShow:'عرض القصة',storyHide:'إخفاء القصة',fullscreen:'ملء الشاشة',exitFullscreen:'الخروج من ملء الشاشة',fullscreenUnavailable:'ملء الشاشة غير متاح'}
+ru:{exterior:'Внешний вид станции',inside:'Внутри: ',back:'К станции',enter:'Войти внутрь модуля',badge:'3D интерьер',interiorHint:'Вращайте пальцем или мышью, чтобы осмотреть отсек',prev:'Пред.',next:'След.',ar:'AR в комнате',launch:'Открыть через камеру (AR)',arTitle:'МКС в дополненной реальности',arNote:'На Android откроется Google Scene Viewer, на iPhone — Apple Quick Look. 3D-просмотр приостанавливается.',loading:'Загрузка 3D-модели…',interiorLoading:'Открываем интерьер: ',tap:'Нажмите на модуль станции или выберите его внизу',loaded:'Загружена интерактивная 3D-модель станции',fallback:'Для этого модуля не найден файл 3D-интерьера.',hd:'Высокая детализация',lite:'Экономия памяти',pins:'Метки модулей',reset:'Сброс камеры',ready:'Интерактивная модель МКС готова',arLoading:'Загружаем AR-просмотрщик…',arReady:'3D-модель загружена. Нажмите кнопку ниже, чтобы открыть AR.',arUnavailable:'AR не поддерживается этим браузером или устройством.',arFailed:'Не удалось запустить AR. Проверьте поддержку и разрешения браузера.',arMissing:'AR-модель пока не загружена на сервер. Добавьте GLB в папку models/.',close:'Закрыть',storyShow:'Показать историю',storyHide:'Скрыть историю',fullscreen:'На весь экран',exitFullscreen:'Выйти из полного экрана',fullscreenUnavailable:'Полноэкранный режим недоступен'},
+tr:{exterior:'İstasyon dış görünümü',inside:'İçeride: ',back:'İstasyona dön',enter:'Modülün içine gir',badge:'3D iç mekân',interiorHint:'Modülü incelemek için parmağınızla veya fareyle sürükleyin',prev:'Önceki',next:'Sonraki',ar:'Odamda AR',launch:'Kamerada AR ile aç',arTitle:'Artırılmış gerçeklikte ISS',arNote:'Android’de Google Scene Viewer, iPhone’da Apple Quick Look açılır. 3D görünüm bu sırada duraklatılır.',loading:'3D model yükleniyor…',interiorLoading:'İç mekân açılıyor: ',tap:'İstasyondaki bir modüle dokunun veya aşağıdan seçin',loaded:'Etkileşimli ISS 3D modeli yüklendi',fallback:'Bu modül için kullanılabilir bir iç mekân GLB dosyası bulunamadı.',hd:'Yüksek detay',lite:'Bellek tasarrufu',pins:'Modül işaretleri',reset:'Kamerayı sıfırla',ready:'ISS etkileşimli modeli hazır',arLoading:'AR görüntüleyici yükleniyor…',arReady:'3D model yüklendi. AR’ı açmak için aşağıdaki düğmeye basın.',arUnavailable:'Bu tarayıcı veya cihaz AR’ı desteklemiyor.',arFailed:'AR başlatılamadı. Tarayıcı desteğini ve izinleri kontrol edin.',arMissing:'AR modeli henüz sunucuya yüklenmedi. Önce models/ klasörüne GLB ekleyin.',close:'Kapat',storyShow:'Hikâyeyi göster',storyHide:'Hikâyeyi gizle',fullscreen:'Tam ekran',exitFullscreen:'Tam ekrandan çık',fullscreenUnavailable:'Tam ekran kullanılamıyor'},
+en:{exterior:'Station exterior',inside:'Inside: ',back:'Back to station',enter:'Enter module interior',badge:'3D interior',interiorHint:'Drag with a finger or mouse to look around the module',prev:'Prev.',next:'Next',ar:'View in room (AR)',launch:'Open camera AR',arTitle:'ISS in augmented reality',arNote:'Android opens Google Scene Viewer; iPhone opens Apple Quick Look. The 3D view is paused while AR is open.',loading:'Loading 3D model…',interiorLoading:'Opening interior: ',tap:'Tap a station module or choose one below',loaded:'Interactive ISS 3D model loaded',fallback:'No usable 3D interior file was found for this module.',hd:'High detail',lite:'Save memory',pins:'Module markers',reset:'Reset camera',ready:'Interactive ISS model is ready',arLoading:'Loading AR viewer…',arReady:'3D model loaded. Press the button below to launch AR.',arUnavailable:'AR is not supported by this browser or device.',arFailed:'AR could not start. Check browser support and permissions.',arMissing:'The AR model is not on the server yet. Add the GLB file to models/ first.',close:'Close',storyShow:'Show story',storyHide:'Hide story',fullscreen:'Full screen',exitFullscreen:'Exit full screen',fullscreenUnavailable:'Full screen is unavailable'},
+ar:{exterior:'المظهر الخارجي للمحطة',inside:'من الداخل: ',back:'العودة إلى المحطة',enter:'الدخول إلى الوحدة',badge:'تصميم داخلي ثلاثي الأبعاد',interiorHint:'اسحب بإصبعك أو بالفأرة لاستكشاف الوحدة',prev:'السابق',next:'التالي',ar:'عرض داخل الغرفة (AR)',launch:'فتح كاميرا الواقع المعزز',arTitle:'محطة الفضاء بالواقع المعزز',arNote:'يفتح Android تطبيق Google Scene Viewer ويفتح iPhone تطبيق Apple Quick Look. يتم إيقاف عرض Three.js مؤقتًا أثناء AR.',loading:'جارٍ تحميل النموذج ثلاثي الأبعاد…',interiorLoading:'جارٍ فتح التصميم الداخلي: ',tap:'اضغط على إحدى وحدات المحطة أو اخترها من الأسفل',loaded:'تم تحميل نموذج المحطة التفاعلي',fallback:'لا يتوفر ملف تصميم داخلي ثلاثي الأبعاد لهذه الوحدة.',hd:'تفاصيل عالية',lite:'توفير الذاكرة',pins:'علامات الوحدات',reset:'إعادة ضبط الكاميرا',ready:'نموذج المحطة التفاعلي جاهز',arLoading:'جارٍ تحميل عارض الواقع المعزز…',arReady:'تم تحميل النموذج. اضغط الزر أدناه لبدء AR.',arUnavailable:'هذا المتصفح أو الجهاز لا يدعم الواقع المعزز.',arFailed:'تعذر تشغيل الواقع المعزز. تحقق من دعم المتصفح والأذونات.',arMissing:'لم يُرفع نموذج AR إلى الخادم بعد. أضف ملف GLB إلى مجلد models/ أولاً.',close:'إغلاق',storyShow:'عرض القصة',storyHide:'إخفاء القصة',fullscreen:'ملء الشاشة',exitFullscreen:'الخروج من ملء الشاشة',fullscreenUnavailable:'ملء الشاشة غير متاح'}
 };
 const detectLang=()=>{const l=(document.documentElement.lang||'').slice(0,2).toLowerCase();return TEXT[l]?l:(location.pathname.startsWith('/eng/')?'en':location.pathname.startsWith('/rus/')?'ru':location.pathname.startsWith('/ar/')?'ar':'tr');};
 const state={lang:detectLang(),mode:'exterior',quality:'hd',showPins:true,selectedId:null,hoveredId:null,arOpen:false,arScriptPromise:null,activeArSrc:''};
@@ -42,7 +42,7 @@ const viewport=$('iss-orbital-canvas'),pinsLayer=$('iss-orbital-pins'),moduleStr
 const loading=$('loading-overlay'),loadingText=$('loading-text'),loadingBar=$('loading-bar'),toast=$('toast');
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),projected=new THREE.Vector3();
 const moduleMeshes=new Map(),clickableMeshes=[],pinElements=new Map(),originalEmissive=new WeakMap();
-let scene,camera,renderer,controls,exteriorGroup,interiorGroup,flyAnim=null,toastTimer=null,requestSeq=0;
+let scene,camera,renderer,controls,exteriorGroup,interiorGroup,flyAnim=null,toastTimer=null,requestSeq=0,dracoLoader=null,interiorCatalogPromise=null,interiorCameraHome=null;
 
 function module(id){return MODULES.find(m=>m.id===id)||null;}
 function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3300);}
@@ -80,31 +80,111 @@ function buildProceduralStation(){
   const ring=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({color:new THREE.Color(m.color),emissive:new THREE.Color(m.color),emissiveIntensity:.22,metalness:.5,roughness:.3}));mesh.add(ring);exteriorGroup.add(mesh);registerMesh(mesh,m.id);registerMesh(ring,m.id);
  });
 }
+function createGLTFLoader(){
+ if(!THREE.GLTFLoader)return null;
+ const loader=new THREE.GLTFLoader();
+ if(THREE.DRACOLoader){
+  if(!dracoLoader){
+   dracoLoader=new THREE.DRACOLoader();
+   dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+   if(typeof dracoLoader.setWorkerLimit==='function')dracoLoader.setWorkerLimit(2);
+  }
+  loader.setDRACOLoader(dracoLoader);
+ }
+ return loader;
+}
+function loadGLTF(url,onProgress){
+ return new Promise((resolve,reject)=>{
+  const loader=createGLTFLoader();
+  if(!loader){reject(new Error('THREE.GLTFLoader is unavailable'));return;}
+  loader.load(url,resolve,xhr=>{if(onProgress&&xhr.total>0)onProgress(Math.min(95,Math.round(xhr.loaded/xhr.total*100)));},reject);
+ });
+}
+function disposeObject(object){
+ if(!object)return;
+ object.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});
+}
 function loadStation(url){
- const seq=++requestSeq;showLoading(t().loading,25);if(!THREE.GLTFLoader){buildProceduralStation();hideLoading();return;}
- new THREE.GLTFLoader().load(url,gltf=>{
-  if(seq!==requestSeq)return;clearGroup(exteriorGroup);moduleMeshes.clear();clickableMeshes.length=0;
+ const seq=++requestSeq;showLoading(t().loading,25);
+ loadGLTF(url,p=>{if(seq===requestSeq)progress(p);}).then(gltf=>{
+  if(seq!==requestSeq){disposeObject(gltf.scene);return;}
+  clearGroup(exteriorGroup);moduleMeshes.clear();clickableMeshes.length=0;
   const modelRoot=gltf.scene;modelRoot.traverse(o=>{if(!o.isMesh)return;if(o.material)o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();const id=moduleIdFrom(o);if(id)registerMesh(o,id);});
   MODULES.forEach(m=>{if(moduleMeshes.has(m.id))return;const [sx,sy,sz]=m.size;const hit=new THREE.Mesh(new THREE.BoxGeometry(Math.max(sx*1.8,.12),Math.max(sy*1.8,.12),Math.max(sz*1.8,.12)),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));hit.position.set(...m.pos);registerMesh(hit,m.id);modelRoot.add(hit);});
   exteriorGroup.add(modelRoot);hideLoading();resetCamera(false);showToast(t().loaded);
- },xhr=>{if(xhr.total>0)progress(Math.min(95,Math.round(xhr.loaded/xhr.total*100)));},()=>{if(seq!==requestSeq)return;buildProceduralStation();hideLoading();});
+ }).catch(error=>{
+  if(seq!==requestSeq)return;console.warn('[ISS] Station GLB failed; using procedural station.',error);buildProceduralStation();hideLoading();
+ });
 }
-function buildInteriorFallback(mod){
- const group=new THREE.Group(),isCupola=mod.id==='cupola',accent=new THREE.Color(mod.color);
- const shell=isCupola?new THREE.CylinderGeometry(1.4,1.9,2.2,7,1,true):new THREE.CylinderGeometry(1.75,1.75,4.6,16,1,true);if(!isCupola)shell.rotateX(Math.PI/2);
- group.add(new THREE.Mesh(shell,new THREE.MeshStandardMaterial({color:0x1e293b,metalness:.35,roughness:.6,side:THREE.BackSide})));
- [-.9,.9].forEach(x=>{const strip=new THREE.Mesh(new THREE.BoxGeometry(.06,.04,isCupola?1:3.8),new THREE.MeshBasicMaterial({color:0xe0f2fe}));strip.position.set(x,1.35,0);group.add(strip);});
- const rackMat=new THREE.MeshStandardMaterial({color:0x334155,metalness:.45,roughness:.5}),screenMat=new THREE.MeshStandardMaterial({color:accent,emissive:accent,emissiveIntensity:.55}),railMat=new THREE.MeshStandardMaterial({color:0x38bdf8,metalness:.7,roughness:.25});
- if(isCupola){for(let i=0;i<7;i++){const a=i/7*Math.PI*2,w=new THREE.Mesh(new THREE.PlaneGeometry(.95,.72),new THREE.MeshBasicMaterial({color:0x0284c7,transparent:true,opacity:.65,side:THREE.DoubleSide}));w.position.set(Math.sin(a)*1.55,-.1,Math.cos(a)*1.55);w.lookAt(0,-.1,0);group.add(w);}}
- else{for(let z=-1.5;z<=1.5;z+=1)[-1.35,1.35].forEach(x=>{const rack=new THREE.Mesh(new THREE.BoxGeometry(.32,1.15,.72),rackMat);rack.position.set(x,0,z);group.add(rack);const screen=new THREE.Mesh(new THREE.BoxGeometry(.03,.24,.36),screenMat);screen.position.set(x>0?x-.17:x+.17,.18,z);group.add(screen);const rail=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.55,8),railMat);rail.position.set(x>0?x-.22:x+.22,-.25,z);group.add(rail);});}
- group.add(new THREE.PointLight(0xe0f2fe,1.8,10));group.add(new THREE.PointLight(accent,.9,8));return group;
+const INTERIOR_ID_ALIASES={kibo_lab:'kibo',kibo_logistics:'kibo_elm'};
+async function getInteriorCatalog(){
+ if(!interiorCatalogPromise){
+  interiorCatalogPromise=fetch('/assets/models/interior/catalog-stage2.json?v=20261202-three-interior-fix',{cache:'no-store'})
+   .then(response=>{if(!response.ok)throw new Error('Interior catalogue HTTP '+response.status);return response.json();})
+   .then(data=>{if(!Array.isArray(data))throw new Error('Interior catalogue is invalid');return new Map(data.map(item=>[String(item.id).toLowerCase(),item]));})
+   .catch(error=>{interiorCatalogPromise=null;throw error;});
+ }
+ return interiorCatalogPromise;
 }
-function fitInterior(modelRoot){const box=new THREE.Box3().setFromObject(modelRoot),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());modelRoot.position.sub(center);const max=Math.max(size.x,size.y,size.z)||2;interiorGroup.add(modelRoot);exteriorGroup.visible=false;interiorGroup.visible=true;camera.position.set(0,Math.min(.12,max*.04),Math.max(.35,Math.min(1.15,max*.12)));controls.target.set(0,0,0);controls.minDistance=Math.max(.05,Math.min(.15,max*.035));controls.maxDistance=Math.max(2,max*1.2);controls.syncFromCamera();controls.update();}
+function vectorFromMetricString(value){
+ if(typeof value!=='string')return null;
+ const values=value.trim().split(/\s+/).map(part=>parseFloat(part));
+ return values.length===3&&values.every(Number.isFinite)?new THREE.Vector3(values[0],values[1],values[2]):null;
+}
+function fitInterior(modelRoot,entry){
+ const box=new THREE.Box3().setFromObject(modelRoot);
+ const center=box.getCenter(new THREE.Vector3());
+ const size=box.getSize(new THREE.Vector3());
+ modelRoot.position.sub(center);
+ interiorGroup.add(modelRoot);exteriorGroup.visible=false;interiorGroup.visible=true;
+ const savedTarget=vectorFromMetricString(entry&&entry.cameraTarget);
+ const target=savedTarget?savedTarget.sub(center):new THREE.Vector3(0,0,0);
+ const orbit=String(entry&&entry.cameraOrbit||'0deg 90deg 0.08m').trim().split(/\s+/);
+ const theta=(parseFloat(orbit[0])||0)*Math.PI/180;
+ const phi=Math.max(0,Math.min(180,parseFloat(orbit[1])||90))*Math.PI/180;
+ const modelRadius=parseFloat(orbit[2])||Math.max(.04,Math.min(.14,Math.max(size.x,size.y,size.z)*.025));
+ const radius=Math.max(.012,Math.min(.16,modelRadius));
+ const offset=new THREE.Vector3(Math.sin(phi)*Math.sin(theta),Math.cos(phi),Math.sin(phi)*Math.cos(theta)).multiplyScalar(radius);
+ camera.near=.001;camera.far=120;camera.updateProjectionMatrix();
+ camera.position.copy(target).add(offset);
+ controls.target.copy(target);
+ controls.minDistance=.005;controls.maxDistance=.5;
+ controls.syncFromCamera();controls.update();camera.lookAt(target);
+ interiorCameraHome={position:camera.position.clone(),target:target.clone()};
+}
 async function enterInterior(mod){
- if(!mod)return;state.mode='interior';state.selectedId=mod.id;updateUI();showLoading(t().interiorLoading+mod.name[state.lang],25);clearGroup(interiorGroup);
- const url=CONFIG.interiorBaseUrl+mod.id+'.glb';
- if(await fileExists(url)&&THREE.GLTFLoader){new THREE.GLTFLoader().load(url,g=>{fitInterior(g.scene);hideLoading();},x=>{if(x.total)progress(Math.min(95,Math.round(x.loaded/x.total*100)));},()=>{fitInterior(buildInteriorFallback(mod));hideLoading();showToast(t().fallback);});}
- else{fitInterior(buildInteriorFallback(mod));hideLoading();showToast(t().fallback);}
+ if(!mod)return;
+ const seq=++requestSeq;
+ state.mode='interior';state.selectedId=mod.id;flyAnim=null;interiorCameraHome=null;
+ updateUI();showLoading(t().interiorLoading+mod.name[state.lang],12);clearGroup(interiorGroup);
+ try{
+  const catalog=await getInteriorCatalog();
+  if(seq!==requestSeq)return;
+  const key=INTERIOR_ID_ALIASES[mod.id]||mod.id;
+  const entry=catalog.get(key);
+  if(!entry)throw new Error('No interior GLB is registered for module '+mod.id);
+  const candidates=[entry.detailed,entry.glb].filter((value,index,array)=>typeof value==='string'&&array.indexOf(value)===index);
+  let loaded=null,lastError=null;
+  for(const path of candidates){
+   const url=new URL(path,location.origin).href;
+   try{
+    loaded=await loadGLTF(url,p=>{if(seq===requestSeq)progress(p);});
+    if(loaded)break;
+   }catch(error){lastError=error;console.warn('[ISS] Could not load interior model:',url,error);}
+   if(seq!==requestSeq)return;
+  }
+  if(seq!==requestSeq){if(loaded)disposeObject(loaded.scene);return;}
+  if(!loaded)throw lastError||new Error('No usable GLB was found for '+mod.id);
+  fitInterior(loaded.scene,entry);hideLoading();
+ }catch(error){
+  if(seq!==requestSeq)return;
+  console.error('[ISS] Interior load failed:',mod.id,error);
+  clearGroup(interiorGroup);interiorGroup.visible=false;exteriorGroup.visible=true;
+  state.mode='exterior';controls.minDistance=.16;controls.maxDistance=6;interiorCameraHome=null;
+  updateUI();hideLoading();
+  const selected=module(state.selectedId);if(selected)flyTo(selected);
+  showToast(t().fallback);
+ }
 }
 function animateCamera(position,target,duration=750){flyAnim={from:camera.position.clone(),to:position.clone(),fromTarget:controls.target.clone(),toTarget:target.clone(),start:performance.now(),duration};}
 function resetCamera(animate=true){state.selectedId=null;highlight();updateSheet();updateStrip();updatePinSelection();const p=new THREE.Vector3(1.65,.92,1.85),target=new THREE.Vector3(0,0,-.05);if(animate)animateCamera(p,target);else{camera.position.copy(p);controls.target.copy(target);controls.syncFromCamera();}}
@@ -118,7 +198,7 @@ function buildStrip(){moduleStrip.replaceChildren();MODULES.forEach(m=>{const b=
 function refreshStrip(){moduleStrip.querySelectorAll('button').forEach(b=>{const m=module(b.dataset.id);if(m)b.querySelector('.strip-label').textContent=m.name[state.lang].split(' (')[0];});}
 function updateStrip(){moduleStrip.querySelectorAll('button').forEach(b=>{const active=b.dataset.id===state.selectedId;b.classList.toggle('is-selected',active);if(active){const left=(b.offsetLeft-moduleStrip.offsetLeft)-(moduleStrip.clientWidth-b.offsetWidth)/2;moduleStrip.scrollTo({left:Math.max(0,left),behavior:'smooth'});}});}
 function updateSheet(){const m=module(state.selectedId);if(!m||state.mode==='interior'){sheet.classList.add('sheet-hidden');return;}$('sheet-agency').textContent=m.agency;$('sheet-year').textContent=m.year;$('sheet-title').textContent=m.name[state.lang];$('sheet-desc').textContent=m.desc[state.lang];sheet.classList.remove('sheet-hidden');}
-function updateUI(){const m=module(state.selectedId),inside=state.mode==='interior';$('hud-mode-label').textContent=inside&&m?t().inside+m.name[state.lang]:t().exterior;$('btn-back-station').hidden=!inside;$('interior-bar').hidden=!inside;$('txt-back-station').textContent=t().back;$('txt-enter-interior').textContent=t().enter;$('sheet-interior-badge').textContent=t().badge;$('interior-hint').textContent=t().interiorHint;$('txt-prev').textContent=t().prev;$('txt-next').textContent=t().next;$('txt-ar-btn').textContent=t().ar;$('txt-launch-ar').textContent=t().launch;$('ar-modal-title').textContent=t().arTitle;$('ar-modal-note').textContent=t().arNote;$('btn-pins').title=t().pins;$('btn-reset').title=t().reset;$('btn-quality').title=state.quality==='hd'?t().hd:t().lite;root.dir=state.lang==='ar'?'rtl':'ltr';refreshPinLabels();refreshStrip();updateSheet();updateStrip();updatePinSelection();}
+function updateUI(){const m=module(state.selectedId),inside=state.mode==='interior';root.classList.toggle('is-interior',inside);$('hud-mode-label').textContent=inside&&m?t().inside+m.name[state.lang]:t().exterior;$('btn-back-station').hidden=!inside;$('interior-bar').hidden=!inside;$('txt-back-station').textContent=t().back;$('txt-enter-interior').textContent=t().enter;$('sheet-interior-badge').textContent=t().badge;$('interior-hint').textContent=t().interiorHint;$('txt-prev').textContent=t().prev;$('txt-next').textContent=t().next;$('txt-ar-btn').textContent=t().ar;$('txt-launch-ar').textContent=t().launch;$('ar-modal-title').textContent=t().arTitle;$('ar-modal-note').textContent=t().arNote;$('btn-pins').title=t().pins;$('btn-reset').title=t().reset;$('btn-quality').title=state.quality==='hd'?t().hd:t().lite;root.dir=state.lang==='ar'?'rtl':'ltr';refreshPinLabels();refreshStrip();updateSheet();updateStrip();updatePinSelection();}
 function setLanguage(lang){if(!TEXT[lang]||lang===state.lang)return;state.lang=lang;updateUI();}
 window.addEventListener('alba:languagechange',e=>{const l=e.detail&&(e.detail.lang||e.detail.language);if(l)setLanguage(String(l).slice(0,2).toLowerCase());});
 const langObserver=new MutationObserver(()=>{const l=detectLang();if(l!==state.lang)setLanguage(l);});langObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
@@ -151,14 +231,14 @@ function wireButtons(){
  $('btn-fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement===root)await document.exitFullscreen();else if(root.requestFullscreen)await root.requestFullscreen();else showToast(t().fullscreenUnavailable);}catch(_){showToast(t().fullscreenUnavailable);}});
  document.addEventListener('fullscreenchange',()=>{$('btn-fullscreen').textContent=document.fullscreenElement===root?'⤢':'⛶';$('btn-fullscreen').title=document.fullscreenElement===root?t().exitFullscreen:t().fullscreen;});
  document.getElementById('iss-story-toggle').addEventListener('click',()=>{const panel=document.getElementById('iss-story-content'),button=document.getElementById('iss-story-toggle'),label=document.getElementById('iss-story-toggle-label'),open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));panel.classList.toggle('is-open',open);panel.style.maxHeight=open?panel.scrollHeight+'px':'0px';label.textContent=open?t().storyHide:t().storyShow;});
- $('btn-back-station').addEventListener('click',()=>{state.mode='exterior';interiorGroup.visible=false;clearGroup(interiorGroup);exteriorGroup.visible=true;controls.minDistance=.16;controls.maxDistance=6;updateUI();const m=module(state.selectedId);if(m)flyTo(m);else resetCamera();});
+ $('btn-back-station').addEventListener('click',()=>{requestSeq++;state.mode='exterior';interiorCameraHome=null;interiorGroup.visible=false;clearGroup(interiorGroup);exteriorGroup.visible=true;controls.minDistance=.16;controls.maxDistance=6;updateUI();const m=module(state.selectedId);if(m)flyTo(m);else resetCamera();});
  $('btn-enter-interior').addEventListener('click',()=>enterInterior(module(state.selectedId)));
  $('btn-close-sheet').addEventListener('click',()=>{state.selectedId=null;highlight();updateSheet();updateStrip();updatePinSelection();});
  $('btn-prev-mod').addEventListener('click',()=>{const i=MODULES.findIndex(m=>m.id===state.selectedId);enterInterior(MODULES[(i-1+MODULES.length)%MODULES.length]);});
  $('btn-next-mod').addEventListener('click',()=>{const i=MODULES.findIndex(m=>m.id===state.selectedId);enterInterior(MODULES[(i+1)%MODULES.length]);});
  $('btn-pins').addEventListener('click',()=>{state.showPins=!state.showPins;$('btn-pins').classList.toggle('active',state.showPins);});
  
- $('btn-reset').addEventListener('click',()=>{if(state.mode==='interior'){camera.position.set(0,.05,.85);controls.target.set(0,0,0);controls.syncFromCamera();}else resetCamera();});
+ $('btn-reset').addEventListener('click',()=>{if(state.mode==='interior'&&interiorCameraHome){camera.position.copy(interiorCameraHome.position);controls.target.copy(interiorCameraHome.target);controls.syncFromCamera();controls.update();}else resetCamera();});
  $('btn-quality').addEventListener('click',()=>{state.quality=state.quality==='hd'?'lite':'hd';renderer.setPixelRatio(state.quality==='hd'?Math.min(devicePixelRatio||1,1.8):1);$('txt-quality').textContent=state.quality==='hd'?'HD':'Lite';$('btn-quality').title=state.quality==='hd'?t().hd:t().lite;});
  $('btn-ar').addEventListener('click',()=>openAr(CONFIG.arFallbackModelUrl,t().arTitle));
  $('btn-module-ar').addEventListener('click',async()=>{const m=module(state.selectedId);if(m)await openAr(CONFIG.moduleBaseUrl+m.id+'.glb',m.name[state.lang]);});

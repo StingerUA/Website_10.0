@@ -93,3 +93,22 @@
 @media(prefers-reduced-motion:reduce){.iss-story-content{transition:none}}
 
 .iss-orbital-strip{direction:ltr;}
+
+/* Interior scenes use the real module GLBs: keep the stage transparent and the
+   lower controls inside the viewer, without a synthetic fallback shell. */
+.iss-orbital-explorer.is-interior .iss-orbital-stage,
+.iss-orbital-explorer.is-interior .iss-orbital-canvas,
+.iss-orbital-explorer.is-interior .iss-orbital-canvas canvas{
+  background:transparent!important;
+}
+.iss-orbital-explorer.is-interior .iss-orbital-canvas canvas{
+  display:block;position:absolute;inset:0;width:100%!important;height:100%!important;
+}
+.iss-orbital-explorer.is-interior .iss-orbital-sheet{display:none!important}
+.iss-orbital-explorer.is-interior .iss-orbital-interior-bar{
+  width:min(100%,500px);min-width:0;max-width:100%;margin:0 auto;
+}
+@media(max-width:700px){
+  .iss-orbital-explorer.is-interior .iss-orbital-interior-bar{width:100%;padding:5px 6px}
+  .iss-orbital-explorer.is-interior .iss-orbital-interior-hint{min-width:0;flex:1 1 auto}
+}
