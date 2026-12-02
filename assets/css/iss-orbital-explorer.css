@@ -112,3 +112,49 @@
   .iss-orbital-explorer.is-interior .iss-orbital-interior-bar{width:100%;padding:5px 6px}
   .iss-orbital-explorer.is-interior .iss-orbital-interior-hint{min-width:0;flex:1 1 auto}
 }
+
+/* In interior mode only the compact navigation bar remains at the bottom.
+   Hide the exterior module carousel and remove the full-width footer backdrop. */
+.iss-orbital-explorer.is-interior .iss-orbital-bottom{
+  left:0!important;
+  right:0!important;
+  bottom:10px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:0!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  pointer-events:none!important;
+}
+.iss-orbital-explorer.is-interior .iss-orbital-strip,
+.iss-orbital-explorer.is-interior .iss-orbital-sheet{
+  display:none!important;
+}
+.iss-orbital-explorer.is-interior .iss-orbital-interior-bar{
+  display:flex!important;
+  flex:0 1 500px!important;
+  width:calc(100% - 24px)!important;
+  max-width:500px!important;
+  min-width:0!important;
+  margin:0 auto!important;
+  pointer-events:auto!important;
+  background:rgba(10,16,34,.78)!important;
+  border:1px solid rgba(148,197,255,.2)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.42)!important;
+}
+.iss-orbital-explorer.is-interior .iss-orbital-interior-hint{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
