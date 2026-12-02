@@ -49,7 +49,15 @@ function showToast(message){toast.textContent=message;toast.classList.add('show'
 function showLoading(message,pct=25){loadingText.textContent=message;loadingBar.style.width=pct+'%';loading.hidden=false;}
 function progress(pct){loadingBar.style.width=Math.max(4,Math.min(100,pct))+'%';}
 function hideLoading(){loading.hidden=true;}
-async function fileExists(url){try{const r=await fetch(url,{method:'HEAD',cache:'no-store'});return r.ok;}catch(_){return false;}}
+async function fileExists(url){
+ try{const head=await fetch(url,{method:'HEAD',cache:'no-store'});if(head.ok)return true;}catch(_){}
+ try{
+  const response=await fetch(url,{method:'GET',headers:{Range:'bytes=0-0'},cache:'no-store'});
+  const ok=response.ok;
+  if(response.body){try{await response.body.cancel();}catch(_){}}
+  return ok;
+ }catch(_){return false;}
+}
 function clearGroup(group){while(group.children.length){const child=group.children[0];group.remove(child);child.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});}}
 function moduleIdFrom(obj){let o=obj;while(o){const id=o.userData&&o.userData.moduleId;if(id)return String(id).toLowerCase();o=o.parent;}return null;}
 function registerMesh(mesh,id){if(!module(id))return;mesh.userData.moduleId=id;if(!moduleMeshes.has(id))moduleMeshes.set(id,[]);moduleMeshes.get(id).push(mesh);clickableMeshes.push(mesh);const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];mats.forEach(m=>{if(m&&m.emissive&&!originalEmissive.has(m))originalEmissive.set(m,m.emissive.clone());});}
@@ -91,7 +99,7 @@ function buildInteriorFallback(mod){
  else{for(let z=-1.5;z<=1.5;z+=1)[-1.35,1.35].forEach(x=>{const rack=new THREE.Mesh(new THREE.BoxGeometry(.32,1.15,.72),rackMat);rack.position.set(x,0,z);group.add(rack);const screen=new THREE.Mesh(new THREE.BoxGeometry(.03,.24,.36),screenMat);screen.position.set(x>0?x-.17:x+.17,.18,z);group.add(screen);const rail=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.55,8),railMat);rail.position.set(x>0?x-.22:x+.22,-.25,z);group.add(rail);});}
  group.add(new THREE.PointLight(0xe0f2fe,1.8,10));group.add(new THREE.PointLight(accent,.9,8));return group;
 }
-function fitInterior(modelRoot){const box=new THREE.Box3().setFromObject(modelRoot),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());modelRoot.position.sub(center);const max=Math.max(size.x,size.y,size.z)||2;interiorGroup.add(modelRoot);exteriorGroup.visible=false;interiorGroup.visible=true;camera.position.set(0,Math.min(.12,max*.04),Math.max(.65,max*.72));controls.target.set(0,0,0);controls.minDistance=Math.max(.05,max*.025);controls.maxDistance=Math.max(2,max*2.1);controls.autoRotate=false;controls.syncFromCamera();controls.update();}
+function fitInterior(modelRoot){const box=new THREE.Box3().setFromObject(modelRoot),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());modelRoot.position.sub(center);const max=Math.max(size.x,size.y,size.z)||2;interiorGroup.add(modelRoot);exteriorGroup.visible=false;interiorGroup.visible=true;camera.position.set(0,Math.min(.12,max*.04),Math.max(.35,Math.min(1.15,max*.12)));controls.target.set(0,0,0);controls.minDistance=Math.max(.05,Math.min(.15,max*.035));controls.maxDistance=Math.max(2,max*1.2);controls.autoRotate=false;controls.syncFromCamera();controls.update();}
 async function enterInterior(mod){
  if(!mod)return;state.mode='interior';state.selectedId=mod.id;updateUI();showLoading(t().interiorLoading+mod.name[state.lang],25);clearGroup(interiorGroup);
  const url=CONFIG.interiorBaseUrl+mod.id+'_interior.glb';
