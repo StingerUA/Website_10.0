@@ -23,37 +23,28 @@
 <link rel="stylesheet" href="/assets/css/fix-layout.css">
   <script defer="" src="/assets/js/include.js?v=20261202-iss-audio-guide"></script>
 <script defer="" src="/assets/js/menu-toggle.js"></script>
-  <link rel="stylesheet" href="/assets/css/iss-orbital-explorer.css?v=20261202-three-integrated" />
+  <link rel="stylesheet" href="/assets/css/iss-orbital-explorer.css?v=20261202-mobile-fix" />
 </head>
 <body>
 <div data-include="/header-ru.html"></div>
 <h1>МКС Международная космическая станция</h1>
 <div class="container">
-<p>Космодрузья, здравствуйте! 🌌<br><br>
+<button type="button" id="iss-story-toggle" class="iss-story-toggle" aria-controls="iss-story-content" aria-expanded="false"><span id="iss-story-toggle-label">Показать историю</span> <span aria-hidden="true">⌄</span></button>
+    <div id="iss-story-content" class="iss-story-content"><p>Космодрузья, здравствуйте! 🌌</p>
+<p>Я — Албамен. Вместе с дочкой Ларой я приглашаю вас на небольшую экскурсию по удивительной конструкции: Международной космической станции, МКС. 🛰️</p>
+<p>МКС — это огромная орбитальная лаборатория и дом, который летит примерно на высоте 400 километров и облетает Землю со скоростью около 28 000 километров в час.</p>
+<p>Это не просто спутник: там живут люди, спят, едят и проводят научные опыты прямо в космосе.</p>
+<p>Строительство началось в 1998 году. Соединённые Штаты, Россия, Япония, европейские страны и Канада работали вместе, отправляя в космос модули, которые затем собирали как большой космический конструктор.</p>
+<p>В условиях слабой гравитации астронавты не ходят — они парят. Если отпустить ручку, она не упадёт. Капли воды образуют маленькие шарики.</p>
+<p>Спят они в спальных мешках, прикреплённых к стенам, и крепят всё, чтобы предметы не уплывали во время экспериментов.</p>
+<p>Учёные на МКС изучают, как меняется тело человека в космосе, смогут ли растения расти без сильной гравитации и как ведёт себя огонь в невесомости.</p>
+<p>Турецкий космонавт Алпер Гезеравджи 19 января 2024 года отправился на МКС на ракете SpaceX Falcon 9 и провёл там 13 научных экспериментов по растениям, здоровью человека, генетике и космической биологии.</p>
+<p>Я могу пересекать галактики со скоростью света, но меня восхищает то, как люди вместе создали летающую лабораторию вокруг своей планеты.</p>
+<p>Иногда МКС ночью выглядит как яркая движущаяся звезда, но внутри — целая мастерская науки. Может быть, однажды кто-то из вас окажется там.</p>
+<p>Задавайте вопросы, экспериментируйте и не переставайте удивляться. 🌱</p>
+<p>Vael-khrun — пусть свет знаний ведёт детей к звёздам.</p></div>
 
-Я — Албамен. Вместе с дочкой Ларой я приглашаю вас на небольшую экскурсию по удивительной конструкции: Международной космической станции, МКС. 🛰️<br><br>
-
-МКС — это огромная орбитальная лаборатория и дом, который летит примерно на высоте 400 километров и облетает Землю со скоростью около 28 000 километров в час.<br><br>
-
-Это не просто спутник: там живут люди, спят, едят и проводят научные опыты прямо в космосе.<br><br>
-
-Строительство началось в 1998 году. Соединённые Штаты, Россия, Япония, европейские страны и Канада работали вместе, отправляя в космос модули, которые затем собирали как большой космический конструктор.<br><br>
-
-В условиях слабой гравитации астронавты не ходят — они парят. Если отпустить ручку, она не упадёт. Капли воды образуют маленькие шарики.<br><br>
-
-Спят они в спальных мешках, прикреплённых к стенам, и крепят всё, чтобы предметы не уплывали во время экспериментов.<br><br>
-
-Учёные на МКС изучают, как меняется тело человека в космосе, смогут ли растения расти без сильной гравитации и как ведёт себя огонь в невесомости.<br><br>
-
-Турецкий космонавт Алпер Гезеравджи 19 января 2024 года отправился на МКС на ракете SpaceX Falcon 9 и провёл там 13 научных экспериментов по растениям, здоровью человека, генетике и космической биологии.<br><br>
-
-Я могу пересекать галактики со скоростью света, но меня восхищает то, как люди вместе создали летающую лабораторию вокруг своей планеты.<br><br>
-
-Иногда МКС ночью выглядит как яркая движущаяся звезда, но внутри — целая мастерская науки. Может быть, однажды кто-то из вас окажется там.<br><br>
-
-Задавайте вопросы, экспериментируйте и не переставайте удивляться. 🌱<br><br>
-
-Vael-khrun — пусть свет знаний ведёт детей к звёздам.</p>
+    
 <!-- Reuse the site's existing ISS narration without loading model-viewer for the Three.js scene. -->
     <div data-alba-audio-guide data-model-name="iss" hidden></div>
 
@@ -74,8 +65,9 @@ Vael-khrun — пусть свет знаний ведёт детей к звё�
     </header>
     <aside class="iss-orbital-actions" aria-label="3D viewer controls">
       <button id="btn-pins" type="button" class="iss-orbital-btn iss-orbital-icon-btn active" title="Module markers" aria-label="Module markers">⌖</button>
-      <button id="btn-autorotate" type="button" class="iss-orbital-btn iss-orbital-icon-btn active" title="Auto-rotate" aria-label="Auto-rotate">⟳</button>
+
       <button id="btn-reset" type="button" class="iss-orbital-btn iss-orbital-icon-btn" title="Reset camera" aria-label="Reset camera">◎</button>
+      <button id="btn-fullscreen" type="button" class="iss-orbital-btn iss-orbital-icon-btn" title="Full screen" aria-label="Full screen">⛶</button>
     </aside>
     <div id="toast" class="iss-orbital-toast iss-orbital-glass" role="status" aria-live="polite"></div>
     <div id="loading-overlay" class="iss-orbital-loading" hidden>
@@ -107,7 +99,7 @@ Vael-khrun — пусть свет знаний ведёт детей к звё�
   
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script defer src="/assets/js/iss-orbital-explorer.js?v=20261202-three-integrated-r3"></script>
+  <script defer src="/assets/js/iss-orbital-explorer.js?v=20261202-mobile-fix"></script>
 
 </body>
 </html>

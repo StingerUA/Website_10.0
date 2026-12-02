@@ -23,21 +23,20 @@
 <link rel="stylesheet" href="/assets/css/fix-layout.css">
   <script defer="" src="/assets/js/include.js?v=20261202-iss-audio-guide"></script>
 <script defer="" src="/assets/js/menu-toggle.js"></script>
-  <link rel="stylesheet" href="/assets/css/iss-orbital-explorer.css?v=20261202-three-integrated" />
+  <link rel="stylesheet" href="/assets/css/iss-orbital-explorer.css?v=20261202-mobile-fix" />
 </head>
 <body>
 <div data-include="/header-ar.html"></div>
 <h1>محطة الفضاء الدولية</h1>
 <div class="container">
-<p style="text-align:left;white-space:pre-line;line-height:1.85;margin:24px auto;max-width:900px">مرحبًا يا أصدقاء الفضاء!
+<button type="button" id="iss-story-toggle" class="iss-story-toggle" aria-controls="iss-story-content" aria-expanded="false"><span id="iss-story-toggle-label">عرض القصة</span> <span aria-hidden="true">⌄</span></button>
+    <div id="iss-story-content" class="iss-story-content"><p>مرحبًا يا أصدقاء الفضاء!</p>
+<p>هيا نكتشف معًا محطة الفضاء الدولية، وهي مختبر وبيت حقيقي يدور حول الأرض على ارتفاع يقارب 400 كيلومتر.</p>
+<p>يعيش رواد الفضاء ويعملون ويجرون التجارب العلمية داخل هذه المحطة. وتربطها وحدات متعددة صُممت بالتعاون بين دول ووكالات فضاء مختلفة.</p>
+<p>تستطيعون الآن استكشاف شكل المحطة الخارجي، ثم اختيار إحدى وحداتها الثماني عشرة للتعرّف على مهمتها ومشاهدة تصميمها الداخلي ثلاثي الأبعاد.</p>
+<p>انطلقوا في رحلة الاستكشاف!</p></div>
 
-هيا نكتشف معًا محطة الفضاء الدولية، وهي مختبر وبيت حقيقي يدور حول الأرض على ارتفاع يقارب 400 كيلومتر.
-
-يعيش رواد الفضاء ويعملون ويجرون التجارب العلمية داخل هذه المحطة. وتربطها وحدات متعددة صُممت بالتعاون بين دول ووكالات فضاء مختلفة.
-
-تستطيعون الآن استكشاف شكل المحطة الخارجي، ثم اختيار إحدى وحداتها الثماني عشرة للتعرّف على مهمتها ومشاهدة تصميمها الداخلي ثلاثي الأبعاد.
-
-انطلقوا في رحلة الاستكشاف!</p>
+    
 
     <!-- Reuse the site's existing ISS narration without loading model-viewer for the Three.js scene. -->
     <div data-alba-audio-guide data-model-name="iss" hidden></div>
@@ -59,8 +58,9 @@
     </header>
     <aside class="iss-orbital-actions" aria-label="3D viewer controls">
       <button id="btn-pins" type="button" class="iss-orbital-btn iss-orbital-icon-btn active" title="Module markers" aria-label="Module markers">⌖</button>
-      <button id="btn-autorotate" type="button" class="iss-orbital-btn iss-orbital-icon-btn active" title="Auto-rotate" aria-label="Auto-rotate">⟳</button>
+
       <button id="btn-reset" type="button" class="iss-orbital-btn iss-orbital-icon-btn" title="Reset camera" aria-label="Reset camera">◎</button>
+      <button id="btn-fullscreen" type="button" class="iss-orbital-btn iss-orbital-icon-btn" title="Full screen" aria-label="Full screen">⛶</button>
     </aside>
     <div id="toast" class="iss-orbital-toast iss-orbital-glass" role="status" aria-live="polite"></div>
     <div id="loading-overlay" class="iss-orbital-loading" hidden>
@@ -94,7 +94,7 @@
 
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script defer src="/assets/js/iss-orbital-explorer.js?v=20261202-three-integrated-r3"></script>
+  <script defer src="/assets/js/iss-orbital-explorer.js?v=20261202-mobile-fix"></script>
 
 </body>
 </html>
