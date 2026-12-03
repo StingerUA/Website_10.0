@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="/assets/css/fix-layout.css">
   <script defer="" src="/assets/js/include.js?v=20261202-iss-audio-guide"></script>
 <script defer="" src="/assets/js/menu-toggle.js"></script>
-  <link rel="stylesheet" href="/assets/css/iss-orbital-explorer.css?v=20261203-layout-r2" />
+  <link rel="stylesheet" href="/assets/css/iss-orbital-explorer.css?v=20261203-center-fix" />
 </head>
 <body>
 <div data-include="/header-en.html"></div>
@@ -111,7 +111,7 @@
     <div id="loading-overlay" class="iss-orbital-loading" hidden>
       <div class="iss-orbital-loading-card iss-orbital-glass"><div class="iss-orbital-loading-brand">Alba Space</div><div id="loading-text" class="iss-orbital-loading-text">Loading 3D model…</div><div class="iss-orbital-loader-track"><div id="loading-bar" class="iss-orbital-loader-fill"></div></div></div>
     </div>
-    <footer class="iss-orbital-bottom">
+    <div class="iss-orbital-bottom">
       <section id="module-sheet" class="iss-orbital-sheet iss-orbital-glass sheet-hidden" aria-live="polite">
         <div class="iss-orbital-sheet-head"><div>
           <div class="iss-orbital-sheet-meta"><span id="sheet-agency" class="iss-orbital-tag">NASA</span><span id="sheet-year" class="iss-orbital-year">2010</span><span id="sheet-interior-badge" class="iss-orbital-tag">3D interior</span></div>
@@ -119,11 +119,13 @@
         </div><button id="btn-close-sheet" type="button" class="iss-orbital-btn" aria-label="Close module details">×</button></div>
         <div class="iss-orbital-sheet-controls"><button id="btn-enter-interior" type="button" class="iss-orbital-enter"><span id="txt-enter-interior">Enter module interior</span></button><button id="btn-module-ar" type="button" class="iss-orbital-btn iss-orbital-module-ar">AR</button></div>
       </section>
+<nav id="module-strip" class="iss-orbital-strip" aria-label="ISS modules"></nav></section>
 <div class="iss-module-picker-outside">
 <button id="btn-open-modules" type="button" class="iss-orbital-btn iss-orbital-module-launch"><span id="txt-open-modules">Modules</span> ☷</button>
-<section id="module-window" class="iss-orbital-module-window" hidden><div class="iss-orbital-module-window-head"><span id="txt-module-window-title">Station modules</span><button id="btn-close-modules" type="button" class="iss-orbital-btn" aria-label="Close modules">×</button></div><nav id="module-strip" class="iss-orbital-strip" aria-label="ISS modules"></nav></section>
+<section id="module-window" class="iss-orbital-module-window" hidden><div class="iss-orbital-module-window-head"><span id="txt-module-window-title">Station modules</span><button id="btn-close-modules" type="button" class="iss-orbital-btn" aria-label="Close modules">×</button></div>
+
 </div>
-    </footer>
+    </div>
     <div id="interior-bar" class="iss-orbital-interior-bar iss-orbital-glass" hidden><button id="btn-prev-mod" type="button" class="iss-orbital-btn">← <span id="txt-prev">Prev.</span></button><button id="btn-next-mod" type="button" class="iss-orbital-btn"><span id="txt-next">Next</span> →</button></div>
     <div id="ar-modal" class="iss-orbital-ar-modal" hidden>
       <div class="iss-orbital-ar-card iss-orbital-glass">
@@ -143,7 +145,7 @@
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
-  <script defer src="/assets/js/iss-orbital-explorer.js?v=20261203-layout-r2"></script>
+  <script defer src="/assets/js/iss-orbital-explorer.js?v=20261203-center-fix"></script>
 
 </body>
 </html>
