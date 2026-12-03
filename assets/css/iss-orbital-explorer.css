@@ -185,3 +185,38 @@
  .iss-orbital-top-actions #btn-fullscreen{min-width:34px;min-height:34px;font-size:18px}
 }
 @media(max-width:390px){.iss-orbital-zoom{left:4px}.iss-orbital-actions{right:4px}}
+
+
+
+/* 2026-12-03: separate page-level module picker and clean interior navigation. */
+.iss-orbital-explorer .iss-orbital-topbar{justify-content:flex-end}
+.iss-orbital-explorer .iss-orbital-brand{display:none!important}
+.iss-orbital-explorer.is-interior .iss-orbital-topbar{top:10px;left:auto;right:10px;width:auto}
+.iss-orbital-explorer.is-interior .iss-orbital-bottom{display:none!important}
+.iss-orbital-explorer.is-interior .iss-orbital-interior-bar{
+ position:absolute!important;inset:0!important;width:auto!important;max-width:none!important;
+ margin:0!important;padding:0!important;display:block!important;pointer-events:none!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.iss-orbital-explorer.is-interior #btn-prev-mod,
+.iss-orbital-explorer.is-interior #btn-next-mod{
+ position:absolute!important;bottom:12px!important;z-index:28!important;
+ min-width:92px;min-height:42px;pointer-events:auto!important;
+}
+.iss-orbital-explorer.is-interior #btn-prev-mod{left:12px!important;right:auto!important}
+.iss-orbital-explorer.is-interior #btn-next-mod{right:12px!important;left:auto!important}
+.iss-orbital-explorer.is-interior .iss-orbital-interior-hint{display:none!important}
+.iss-orbital-explorer.is-interior .iss-orbital-interior-bar:before,
+.iss-orbital-explorer.is-interior .iss-orbital-interior-bar:after{display:none!important}
+.iss-module-picker-outside{position:relative;width:100%;max-width:1200px;margin:14px auto 24px;padding:0 12px;z-index:2}
+.iss-module-picker-outside .iss-orbital-module-launch{position:relative;left:auto;bottom:auto;transform:none;display:flex;width:max-content;max-width:100%;margin:0 auto}
+.iss-module-picker-outside .iss-orbital-module-window{position:relative;left:auto;bottom:auto;transform:none;width:min(100%,900px);max-height:320px;margin:10px auto 0}
+.iss-module-picker-outside .iss-orbital-module-window .iss-orbital-strip{max-height:250px;display:flex;flex-wrap:wrap;overflow-y:auto;overflow-x:hidden}
+.iss-module-picker-outside .iss-orbital-module-window[hidden]{display:none!important}
+@media(max-width:700px){
+ .iss-orbital-explorer.is-interior #btn-prev-mod{left:8px!important;bottom:8px!important}
+ .iss-orbital-explorer.is-interior #btn-next-mod{right:8px!important;bottom:8px!important}
+ .iss-orbital-explorer.is-interior #btn-prev-mod,.iss-orbital-explorer.is-interior #btn-next-mod{min-width:78px;min-height:38px;padding:7px 9px}
+ .iss-module-picker-outside{padding:0 8px;margin:10px auto 18px}
+}
