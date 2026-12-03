@@ -230,3 +230,8 @@
 #iss-orbital-explorer .iss-orbital-topbar{background:transparent!important;border:0!important;box-shadow:none!important}
 .iss-module-picker-outside{display:block!important;position:relative!important;clear:both!important;float:none!important;transform:none!important}
 @media(max-width:700px){#iss-orbital-explorer.iss-orbital-explorer{height:72dvh!important;min-height:440px!important}}
+
+
+/* Respect the native hidden state for overlays and controls. The AR modal uses display:flex when open, so this rule must win when hidden. */
+#iss-orbital-explorer [hidden],
+.iss-module-picker-outside [hidden]{display:none!important}
