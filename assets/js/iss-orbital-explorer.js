@@ -42,7 +42,7 @@ const viewport=$('iss-orbital-canvas'),pinsLayer=$('iss-orbital-pins'),moduleStr
 const loading=$('loading-overlay'),loadingText=$('loading-text'),loadingBar=$('loading-bar'),toast=$('toast');
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),projected=new THREE.Vector3();
 const moduleMeshes=new Map(),clickableMeshes=[],pinElements=new Map(),originalEmissive=new WeakMap();
-let scene,camera,renderer,controls,exteriorGroup,interiorGroup,flyAnim=null,toastTimer=null,requestSeq=0,dracoLoader=null,interiorCatalogPromise=null,interiorCameraHome=null;
+let scene,camera,renderer,controls,exteriorGroup,interiorGroup,flyAnim=null,toastTimer=null,requestSeq=0,dracoLoader=null,interiorCatalogPromise=null,interiorCameraHome=null;\nlet stationCenter=new THREE.Vector3(0,0,0),stationRadius=1.45;
 
 function module(id){return MODULES.find(m=>m.id===id)||null;}
 function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3300);}
@@ -111,7 +111,7 @@ function loadStation(url){
   clearGroup(exteriorGroup);moduleMeshes.clear();clickableMeshes.length=0;
   const modelRoot=gltf.scene;modelRoot.traverse(o=>{if(!o.isMesh)return;if(o.material)o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();const id=moduleIdFrom(o);if(id)registerMesh(o,id);});
   MODULES.forEach(m=>{if(moduleMeshes.has(m.id))return;const [sx,sy,sz]=m.size;const hit=new THREE.Mesh(new THREE.BoxGeometry(Math.max(sx*1.8,.12),Math.max(sy*1.8,.12),Math.max(sz*1.8,.12)),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));hit.position.set(...m.pos);registerMesh(hit,m.id);modelRoot.add(hit);});
-  exteriorGroup.add(modelRoot);hideLoading();resetCamera(false);showToast(t().loaded);
+  exteriorGroup.add(modelRoot);hideLoading();frameStation(modelRoot);showToast(t().loaded);
  }).catch(error=>{
   if(seq!==requestSeq)return;console.warn('[ISS] Station GLB failed; using procedural station.',error);buildProceduralStation();hideLoading();
  });
@@ -187,7 +187,17 @@ async function enterInterior(mod){
  }
 }
 function animateCamera(position,target,duration=750){flyAnim={from:camera.position.clone(),to:position.clone(),fromTarget:controls.target.clone(),toTarget:target.clone(),start:performance.now(),duration};}
-function resetCamera(animate=true){state.selectedId=null;highlight();updateSheet();updateStrip();updatePinSelection();const p=new THREE.Vector3(1.65,.92,1.85),target=new THREE.Vector3(0,0,-.05);if(animate)animateCamera(p,target);else{camera.position.copy(p);controls.target.copy(target);controls.syncFromCamera();}}
+function frameStation(object){
+ const bounds=new THREE.Box3().setFromObject(object),sphere=bounds.getBoundingSphere(new THREE.Sphere());
+ if(!Number.isFinite(sphere.radius)||sphere.radius<=0)return;
+ stationCenter.copy(sphere.center);stationRadius=Math.max(sphere.radius,.01);
+ const direction=new THREE.Vector3(1,.58,1).normalize();
+ const distance=stationRadius/Math.sin(THREE.MathUtils.degToRad(camera.fov*.5))*1.18;
+ camera.near=Math.max(stationRadius/10000,.00001);camera.far=Math.max(120,distance+stationRadius*12);camera.updateProjectionMatrix();
+ controls.target.copy(stationCenter);camera.position.copy(stationCenter).addScaledVector(direction,distance);
+ controls.minDistance=Math.max(stationRadius*.035,.0005);controls.maxDistance=Math.max(stationRadius*30,6);controls.syncFromCamera();camera.lookAt(stationCenter);
+}
+function resetCamera(animate=true){state.selectedId=null;highlight();updateSheet();updateStrip();updatePinSelection();const direction=new THREE.Vector3(1,.58,1).normalize();const distance=stationRadius/Math.sin(THREE.MathUtils.degToRad(camera.fov*.5))*1.18;const p=stationCenter.clone().addScaledVector(direction,distance),target=stationCenter.clone();if(animate)animateCamera(p,target);else{camera.position.copy(p);controls.target.copy(target);controls.syncFromCamera();camera.lookAt(target);}}
 function flyTo(mod){animateCamera(new THREE.Vector3(...mod.cam),new THREE.Vector3(...mod.pos),800);}
 function selectModule(id){const mod=module(id);if(!mod)return;state.selectedId=id;state.modulesOpen=false;highlight();updateUI();if(state.mode==='exterior')flyTo(mod);}
 function buildPins(){pinsLayer.replaceChildren();pinElements.clear();MODULES.forEach(m=>{const el=document.createElement('button');el.type='button';el.className='iss-orbital-pin';el.dataset.id=m.id;const dot=document.createElement('span');dot.className='iss-orbital-pin-dot';const label=document.createElement('span');label.className='iss-orbital-pin-label';el.append(dot,label);el.addEventListener('click',e=>{e.stopPropagation();selectModule(m.id);});pinsLayer.append(el);pinElements.set(m.id,el);});refreshPinLabels();}
@@ -233,7 +243,17 @@ function initScene(){
  renderer.domElement.addEventListener('pointermove',e=>{if(state.mode!=='exterior'||e.pointerType==='touch')return;const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickableMeshes,true);const id=hits.length?moduleIdFrom(hits[0].object):null;if(id!==state.hoveredId){state.hoveredId=id;highlight();}});
  renderer.domElement.addEventListener('pointerup',e=>{if(state.mode!=='exterior'||Math.hypot(e.clientX-start.x,e.clientY-start.y)>7)return;const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickableMeshes,true);if(hits.length){const id=moduleIdFrom(hits[0].object);if(id)selectModule(id);}});
 }
-function resize(){if(!renderer||!camera)return;const r=viewport.getBoundingClientRect();const w=Math.max(1,Math.round(r.width||root.clientWidth||root.getBoundingClientRect().width));const h=Math.max(1,Math.round(r.height||root.clientHeight||root.getBoundingClientRect().height));camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);renderer.domElement.style.position='absolute';renderer.domElement.style.inset='0';renderer.domElement.style.display='block';renderer.domElement.style.width=w+'px';renderer.domElement.style.height=h+'px';renderer.domElement.style.maxWidth='none';renderer.domElement.style.maxHeight='none';}
+function resize(){
+ if(!renderer||!camera||!root||!viewport)return;
+ const r=root.getBoundingClientRect();
+ const w=Math.max(1,Math.round(root.clientWidth||r.width||window.innerWidth));
+ const h=Math.max(1,Math.round(root.clientHeight||r.height||Math.min(window.innerHeight*.72,720)));
+ viewport.style.position='absolute';viewport.style.left='0';viewport.style.top='0';viewport.style.right='0';viewport.style.bottom='0';viewport.style.width='100%';viewport.style.height='100%';viewport.style.minWidth='0';viewport.style.minHeight='0';
+ camera.aspect=w/h;camera.updateProjectionMatrix();
+ renderer.setSize(w,h,false);
+ const canvas=renderer.domElement;
+ canvas.style.position='absolute';canvas.style.left='0';canvas.style.top='0';canvas.style.right='0';canvas.style.bottom='0';canvas.style.display='block';canvas.style.width='100%';canvas.style.height='100%';canvas.style.maxWidth='none';canvas.style.maxHeight='none';canvas.style.margin='0';canvas.style.padding='0';
+}
 function wireButtons(){
  $('btn-fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement===root)await document.exitFullscreen();else if(root.requestFullscreen)await root.requestFullscreen();else showToast(t().fullscreenUnavailable);}catch(_){showToast(t().fullscreenUnavailable);}});
  document.addEventListener('fullscreenchange',()=>{$('btn-fullscreen').textContent=document.fullscreenElement===root?'⤢':'⛶';$('btn-fullscreen').title=document.fullscreenElement===root?t().exitFullscreen:t().fullscreen;});
@@ -259,6 +279,6 @@ async function loadModelViewer(){if(customElements.get('model-viewer'))return;if
 async function openAr(requested,title){state.arOpen=true;state.activeArSrc=await resolveArUrl(requested);$('ar-modal-title').textContent=title||t().arTitle;$('ar-modal').hidden=false;$('ar-mount').textContent=state.activeArSrc?t().arLoading:t().arMissing;$('ar-modal-status').textContent=state.activeArSrc?t().arLoading:t().arMissing;$('btn-launch-native-ar').disabled=true;if(renderer&&renderer.forceContextLoss){try{renderer.forceContextLoss();}catch(_){}}if(!state.activeArSrc)return;try{await loadModelViewer();const mv=document.createElement('model-viewer');mv.id='lazy-model-viewer';mv.setAttribute('src',state.activeArSrc);mv.setAttribute('ar','');const ua=navigator.userAgent||'';const ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/i.test(ua);mv.setAttribute('ar-modes',ios?'quick-look':android?'scene-viewer webxr':'webxr scene-viewer quick-look');mv.setAttribute('camera-controls','');mv.setAttribute('shadow-intensity','1');mv.setAttribute('ar-scale','auto');mv.addEventListener('load',()=>{$('btn-launch-native-ar').disabled=false;$('ar-modal-status').textContent=t().arReady;});mv.addEventListener('error',()=>{$('ar-modal-status').textContent=t().arMissing;$('btn-launch-native-ar').disabled=true;});$('ar-mount').replaceChildren(mv);}catch(_){$('ar-mount').textContent=t().arUnavailable;$('ar-modal-status').textContent=t().arUnavailable;}}
 function closeAr(){ $('ar-modal').hidden=true;$('ar-mount').replaceChildren();$('btn-launch-native-ar').disabled=true;state.arOpen=false;if(renderer&&renderer.forceContextRestore){setTimeout(()=>{try{renderer.forceContextRestore();}catch(_){}resize();},180);}}
 function animate(now){requestAnimationFrame(animate);if(state.arOpen||!renderer||!renderer.getContext()||renderer.getContext().isContextLost())return;if(zoomSlider&&document.activeElement!==zoomSlider){const q=Math.log(controls.targetSpherical.radius/controls.maxDistance)/Math.log(controls.minDistance/controls.maxDistance);zoomSlider.value=String(Math.round(Math.max(0,Math.min(1,q))*100));}if(flyAnim){const p=Math.min(1,(now-flyAnim.start)/flyAnim.duration),e=1-Math.pow(1-p,3);camera.position.lerpVectors(flyAnim.from,flyAnim.to,e);controls.target.lerpVectors(flyAnim.fromTarget,flyAnim.toTarget,e);controls.syncFromCamera();camera.lookAt(controls.target);if(p>=1)flyAnim=null;}else controls.update();renderer.render(scene,camera);updatePins();}
-function init(){initScene();buildPins();buildStrip();wireButtons();updateUI();const ro=window.ResizeObserver?new ResizeObserver(()=>resize()):null;if(ro){ro.observe(root);ro.observe(viewport);}window.addEventListener('resize',resize,{passive:true});document.addEventListener('fullscreenchange',()=>requestAnimationFrame(resize));requestAnimationFrame(()=>requestAnimationFrame(resize));if(CONFIG.autoLoadRemoteStation){fileExists(CONFIG.stationModelUrl).then(exists=>{if(exists)loadStation(CONFIG.stationModelUrl);else{buildProceduralStation();hideLoading();showToast(t().ready);}});}else{buildProceduralStation();hideLoading();}setTimeout(()=>showToast(t().tap),700);requestAnimationFrame(animate);}
+function init(){initScene();buildPins();buildStrip();wireButtons();updateUI();const ro=window.ResizeObserver?new ResizeObserver(()=>resize()):null;if(ro){ro.observe(root);ro.observe(viewport);}window.addEventListener('resize',resize,{passive:true});document.addEventListener('fullscreenchange',()=>requestAnimationFrame(resize));requestAnimationFrame(()=>requestAnimationFrame(resize));if(CONFIG.autoLoadRemoteStation){fileExists(CONFIG.stationModelUrl).then(exists=>{if(exists)loadStation(CONFIG.stationModelUrl);else{buildProceduralStation();frameStation(exteriorGroup);hideLoading();showToast(t().ready);}});}else{buildProceduralStation();hideLoading();}setTimeout(()=>showToast(t().tap),700);requestAnimationFrame(animate);}
 init();
 })();
