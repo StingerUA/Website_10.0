@@ -74,7 +74,7 @@
 @media(max-width:700px){.iss-orbital-explorer{min-height:500px;height:min(76dvh,700px);margin:22px auto 30px;border-radius:19px}.iss-orbital-topbar{top:8px;left:8px;right:8px;gap:6px}.iss-orbital-brand{gap:7px;padding:7px 9px;border-radius:13px}.iss-orbital-brand-mark{width:29px;height:29px;flex-basis:29px}.iss-orbital-brand-title{font-size:8px;letter-spacing:.08em}.iss-orbital-mode-label{max-width:135px;font-size:10px}.iss-orbital-top-actions{gap:4px}.iss-orbital-btn{min-height:35px;padding:7px 8px;font-size:10px}.iss-orbital-ar-btn{min-height:36px;padding:8px 9px;font-size:10px}.iss-orbital-actions{right:7px;gap:5px}.iss-orbital-icon-btn{width:34px;height:34px;border-radius:11px}.iss-orbital-bottom{left:7px;right:7px;bottom:7px;gap:6px}.iss-orbital-sheet{padding:10px 12px;border-radius:18px}.iss-orbital-sheet-title{font-size:13px}.iss-orbital-sheet-desc{font-size:10px;max-height:4.4em;overflow:auto}.iss-orbital-sheet-controls{margin-top:8px}.iss-orbital-strip button{min-height:31px;padding:6px 9px;font-size:9px}.iss-orbital-toast{top:58px;font-size:10px}}
 @media(max-height:590px) and (min-width:701px){.iss-orbital-explorer{min-height:460px}.iss-orbital-sheet{padding:8px 12px}.iss-orbital-sheet-desc{max-height:2.8em;overflow:auto}}
 @media(prefers-reduced-motion:reduce){.iss-orbital-explorer *, .iss-orbital-explorer *:before, .iss-orbital-explorer *:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-.iss-orbital-explorer{width:100%;max-width:100%;min-width:0;overflow:hidden;contain:layout paint size}
+.iss-orbital-explorer{width:100%;max-width:100%;min-width:0;overflow:hidden;contain:layout paint}
 .iss-orbital-stage,.iss-orbital-canvas{min-width:0;max-width:100%;overflow:hidden}
 .iss-orbital-canvas canvas{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:100%;background:transparent}
 .iss-orbital-strip{width:100%;max-width:100%;min-width:0;flex:0 0 auto;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;scroll-padding-inline:12px;contain:content}
@@ -235,3 +235,10 @@
 /* Respect the native hidden state for overlays and controls. The AR modal uses display:flex when open, so this rule must win when hidden. */
 #iss-orbital-explorer [hidden],
 .iss-module-picker-outside [hidden]{display:none!important}
+
+
+/* 2026-12-03: keep the WebGL surface tied to the full viewer box. */
+#iss-orbital-explorer.iss-orbital-explorer{contain:layout paint!important;min-width:0!important}
+#iss-orbital-explorer .iss-orbital-stage{width:100%!important;height:100%!important}
+#iss-orbital-explorer #iss-orbital-canvas{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important}
+#iss-orbital-explorer #iss-orbital-canvas>canvas{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
