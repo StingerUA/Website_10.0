@@ -23,13 +23,13 @@
 <link rel="stylesheet" href="/assets/css/fix-layout.css">
   <script defer="" src="/assets/js/include.js?v=20261202-iss-audio-guide"></script>
 <script defer="" src="/assets/js/menu-toggle.js"></script>
-  <link rel="stylesheet" href="/assets/css/iss-orbital-explorer.css?v=20261202-interior-bottom-r2" />
+  <link rel="stylesheet" href="/assets/css/iss-orbital-explorer.css?v=20261203-ui-refresh-r1" />
 </head>
 <body>
 <div data-include="/header-en.html"></div>
 <h1>International Space Station</h1>
 <div class="container">
-<button type="button" id="iss-story-toggle" class="iss-story-toggle" aria-controls="iss-story-content" aria-expanded="false"><span id="iss-story-toggle-label">Show story</span> <span aria-hidden="true">⌄</span></button>
+<button type="button" id="iss-story-toggle" class="iss-story-toggle" aria-controls="iss-story-content" aria-expanded="false"><span id="iss-story-toggle-label">Show text</span> <span aria-hidden="true">⌄</span></button>
     <div id="iss-story-content" class="iss-story-content"><p># 🛰️ INTERNATIONAL SPACE STATION — THE GIANT LABORATORY IN SPACE</p>
 <p>"Greetings across the stars, Spacemates! 🌌👨‍🚀</p>
 <p>Today, we're going to explore a giant space laboratory that never stops traveling around Earth: the International Space Station, also known as the ISS! 🚀</p>
@@ -102,15 +102,15 @@
       </div>
       <div class="iss-orbital-top-actions">
         <button id="btn-back-station" type="button" class="iss-orbital-btn" hidden>← <span id="txt-back-station">Back to station</span></button>
-        <button id="btn-quality" type="button" class="iss-orbital-btn" title="High detail"><span id="txt-quality">HD</span></button>
+        <button id="btn-fullscreen" type="button" class="iss-orbital-btn iss-orbital-icon-btn" title="Full screen" aria-label="Full screen">⛶</button>
         <button id="btn-ar" type="button" class="iss-orbital-ar-btn"><span id="txt-ar-btn">View in room (AR)</span></button>
       </div>
     </header>
+    <aside class="iss-orbital-zoom iss-orbital-glass" aria-label="Zoom control"><label for="zoom-slider">ZOOM</label><input id="zoom-slider" type="range" min="0" max="100" value="38" aria-label="Zoom"><output>＋</output></aside>
     <aside class="iss-orbital-actions" aria-label="3D viewer controls">
       <button id="btn-pins" type="button" class="iss-orbital-btn iss-orbital-icon-btn active" title="Module markers" aria-label="Module markers">⌖</button>
 
       <button id="btn-reset" type="button" class="iss-orbital-btn iss-orbital-icon-btn" title="Reset camera" aria-label="Reset camera">◎</button>
-      <button id="btn-fullscreen" type="button" class="iss-orbital-btn iss-orbital-icon-btn" title="Full screen" aria-label="Full screen">⛶</button>
     </aside>
     <div id="toast" class="iss-orbital-toast iss-orbital-glass" role="status" aria-live="polite"></div>
     <div id="loading-overlay" class="iss-orbital-loading" hidden>
@@ -125,8 +125,9 @@
         <div class="iss-orbital-sheet-controls"><button id="btn-enter-interior" type="button" class="iss-orbital-enter"><span id="txt-enter-interior">Enter module interior</span></button><button id="btn-module-ar" type="button" class="iss-orbital-btn iss-orbital-module-ar">AR</button></div>
       </section>
       <div id="interior-bar" class="iss-orbital-interior-bar iss-orbital-glass" hidden><button id="btn-prev-mod" type="button" class="iss-orbital-btn">← <span id="txt-prev">Prev.</span></button><div id="interior-hint" class="iss-orbital-interior-hint">Drag to explore</div><button id="btn-next-mod" type="button" class="iss-orbital-btn"><span id="txt-next">Next</span> →</button></div>
-      <nav id="module-strip" class="iss-orbital-strip" aria-label="ISS modules"></nav>
     </footer>
+    <button id="btn-open-modules" type="button" class="iss-orbital-btn iss-orbital-module-launch"><span id="txt-open-modules">Modules</span> ☷</button>
+    <section id="module-window" class="iss-orbital-module-window" hidden><div class="iss-orbital-module-window-head"><span id="txt-module-window-title">Station modules</span><button id="btn-close-modules" type="button" class="iss-orbital-btn" aria-label="Close modules">×</button></div><nav id="module-strip" class="iss-orbital-strip" aria-label="ISS modules"></nav></section>
     <div id="ar-modal" class="iss-orbital-ar-modal" hidden>
       <div class="iss-orbital-ar-card iss-orbital-glass">
         <div class="iss-orbital-ar-head"><div><small>AR · MOBILE CAMERA</small><h3 id="ar-modal-title">ISS in augmented reality</h3></div><button id="btn-close-ar" type="button" class="iss-orbital-btn" aria-label="Close AR">×</button></div>
@@ -145,7 +146,7 @@
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
-  <script defer src="/assets/js/iss-orbital-explorer.js?v=20261202-interior-bottom-r2"></script>
+  <script defer src="/assets/js/iss-orbital-explorer.js?v=20261203-ui-refresh-r1"></script>
 
 </body>
 </html>
