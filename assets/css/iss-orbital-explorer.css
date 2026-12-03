@@ -158,3 +158,30 @@
   text-overflow:ellipsis!important;
   white-space:nowrap!important;
 }
+
+.iss-orbital-top-actions #btn-fullscreen{min-width:40px;min-height:40px;font-size:20px}
+.iss-orbital-actions{top:50%;right:12px;bottom:auto;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+.iss-orbital-zoom{position:absolute;z-index:18;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;width:42px;padding:10px 7px;border-radius:16px;pointer-events:auto}
+.iss-orbital-zoom label{font-size:9px;font-weight:800;color:#dbeafe;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.08em}
+.iss-orbital-zoom input{appearance:slider-vertical;-webkit-appearance:slider-vertical;writing-mode:vertical-lr;direction:rtl;width:24px;height:150px;accent-color:#38bdf8;cursor:pointer;touch-action:pan-y}
+.iss-orbital-zoom output{font-size:10px;color:#7dd3fc;font-variant-numeric:tabular-nums}
+.iss-orbital-bottom{z-index:15;pointer-events:none}
+.iss-orbital-module-launch{position:absolute;z-index:22;bottom:14px;left:50%;transform:translateX(-50%);min-height:40px;padding:9px 17px;border-radius:999px;background:linear-gradient(135deg,#0284c7,#2563eb);border:1px solid rgba(125,211,252,.6);color:#fff;font-weight:800;box-shadow:0 8px 24px rgba(0,80,180,.4);pointer-events:auto}
+.iss-orbital-module-window{position:absolute;z-index:24;left:50%;bottom:62px;transform:translateX(-50%);width:min(94%,760px);max-height:min(42%,280px);padding:10px;border:1px solid rgba(125,211,252,.28);border-radius:18px;background:rgba(3,10,27,.94);box-shadow:0 18px 50px rgba(0,0,0,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);pointer-events:auto;overflow:hidden}
+.iss-orbital-module-window[hidden]{display:none!important}
+.iss-orbital-module-window-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px;color:#e0f2fe;font-size:12px;font-weight:800}
+.iss-orbital-module-window .iss-orbital-strip{max-height:210px;display:flex;flex-wrap:wrap;align-content:flex-start;overflow-y:auto;overflow-x:hidden;padding:2px;gap:6px}
+.iss-orbital-module-window .iss-orbital-strip button{max-width:100%;white-space:normal}
+.iss-story-toggle{width:auto;min-width:180px;max-width:90%;margin:14px auto 10px;padding:10px 18px;border:1px solid rgba(56,189,248,.55);border-radius:999px;background:linear-gradient(135deg,rgba(0,194,255,.94),rgba(14,116,214,.94));color:#fff;font:700 14px/1.25 Inter,Arial,sans-serif;box-shadow:0 8px 24px rgba(0,120,210,.24);transition:filter .2s,transform .2s}
+.iss-story-toggle:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.iss-story-toggle[aria-expanded=true]{background:rgba(4,24,48,.9);border-color:rgba(56,189,248,.35)}
+@media(max-width:700px){
+ .iss-orbital-actions{right:7px;top:48%;bottom:auto;transform:translateY(-50%)}
+ .iss-orbital-zoom{left:7px;top:48%;width:34px;padding:8px 4px;gap:6px}
+ .iss-orbital-zoom input{height:118px;width:20px}
+ .iss-orbital-module-window{bottom:58px;max-height:38%;padding:8px}
+ .iss-orbital-module-window .iss-orbital-strip{max-height:180px}
+ .iss-orbital-module-launch{bottom:10px;min-height:36px;padding:7px 15px;font-size:10px}
+ .iss-orbital-top-actions #btn-fullscreen{min-width:34px;min-height:34px;font-size:18px}
+}
+@media(max-width:390px){.iss-orbital-zoom{left:4px}.iss-orbital-actions{right:4px}}
