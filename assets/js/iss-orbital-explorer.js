@@ -42,7 +42,8 @@ const viewport=$('iss-orbital-canvas'),pinsLayer=$('iss-orbital-pins'),moduleStr
 const loading=$('loading-overlay'),loadingText=$('loading-text'),loadingBar=$('loading-bar'),toast=$('toast');
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),projected=new THREE.Vector3();
 const moduleMeshes=new Map(),clickableMeshes=[],pinElements=new Map(),originalEmissive=new WeakMap();
-let scene,camera,renderer,controls,exteriorGroup,interiorGroup,flyAnim=null,toastTimer=null,requestSeq=0,dracoLoader=null,interiorCatalogPromise=null,interiorCameraHome=null;\nlet stationCenter=new THREE.Vector3(0,0,0),stationRadius=1.45;
+let scene,camera,renderer,controls,exteriorGroup,interiorGroup,flyAnim=null,toastTimer=null,requestSeq=0,dracoLoader=null,interiorCatalogPromise=null,interiorCameraHome=null;
+let stationCenter=new THREE.Vector3(0,0,0),stationRadius=1.45;
 
 function module(id){return MODULES.find(m=>m.id===id)||null;}
 function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3300);}
