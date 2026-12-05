@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1026">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Albamen ve Lara — Олимп: подъём</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+  html,body{margin:0;height:100%;background:#0b1026;color:#e8ecff;font-family:system-ui,sans-serif;overflow:hidden}
+  canvas{display:block}
+  #ui{position:fixed;left:16px;top:16px;max-width:360px;background:rgba(11,16,38,.82);border:1px solid #2b3a7a;border-radius:14px;padding:14px 16px}
+  h1{font-size:18px;margin:0 0 8px}
+  p{margin:4px 0;font-size:14px;line-height:1.35}
+  button{font-size:16px;padding:10px 14px;margin:8px 8px 0 0;border-radius:10px;border:0;cursor:pointer}
+  #enter{background:#4f7bff;color:#fff}
+  #enter:disabled{background:#3a4166;color:#9aa3c7;cursor:default}
+  #reset{background:#ff5a5f;color:#fff}
+  .ok{color:#6ef0a0}.bad{color:#ff7b7b}
+</style>
+</head>
+<body>
+<div id="ui">
+  <h1>Олимп: подъём</h1>
+  <p>Сеть: <b id="net">…</b></p>
+  <p>Кэш: <b id="cache">…</b></p>
+  <p id="xrstate">Проверяю WebXR…</p>
+  <button id="enter" disabled>Войти в VR</button>
+  <button id="reset">Сбросить прогресс</button>
+  <p style="opacity:.7;font-size:12px;margin-top:10px">Управление только руками. Щипок (большой + указательный) у зацепа — захват. Тяни руку вниз — тело поднимается. Прогресс хранится 5 минут.</p>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
