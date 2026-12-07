@@ -1,0 +1,52 @@
+/* Minimal isolated presentation when the ISS page is hosted in the homepage iframe. */
+html.iss-embed-mode,
+html.iss-embed-mode body {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+html.iss-embed-mode body {
+  opacity: 1 !important;
+  animation: none !important;
+}
+html.iss-embed-mode body > *:not(.container) {
+  display: none !important;
+}
+html.iss-embed-mode body > .container {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  backdrop-filter: none !important;
+}
+html.iss-embed-mode .container > *:not(#iss-orbital-explorer):not(.iss-module-picker-outside):not([data-alba-audio-guide]) {
+  display: none !important;
+}
+html.iss-embed-mode #iss-orbital-explorer {
+  width: 100% !important;
+  height: 570px !important;
+  min-height: 570px !important;
+  margin: 0 !important;
+  border-radius: 18px !important;
+}
+html.iss-embed-mode .iss-module-picker-outside {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 8px auto 0 !important;
+  padding: 0 8px !important;
+}
+@media (max-width: 700px) {
+  html.iss-embed-mode #iss-orbital-explorer {
+    height: 530px !important;
+    min-height: 530px !important;
+    border-radius: 14px !important;
+  }
+  html.iss-embed-mode .iss-module-picker-outside {
+    margin-top: 6px !important;
+  }
+}
