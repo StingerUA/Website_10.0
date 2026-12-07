@@ -176,6 +176,13 @@
     function placeVideo(){
       const onDesktop = desktop.matches;
       backdrop.hidden = !onDesktop;
+      // Keep the desktop cinematic backdrop, but never overlay the live ISS
+      // WebGL viewer with the old square hero video on phones.
+      if (!onDesktop && holder.dataset.albaIssViewer === 'true') {
+        if (video.parentElement) video.pause();
+        updateVisibility();
+        return;
+      }
       const parent = onDesktop ? backdrop : holder;
       if (video.parentElement !== parent) parent.appendChild(video);
       updateVisibility();
