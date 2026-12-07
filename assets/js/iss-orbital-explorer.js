@@ -132,12 +132,46 @@ function vectorFromMetricString(value){
  const values=value.trim().split(/\s+/).map(part=>parseFloat(part));
  return values.length===3&&values.every(Number.isFinite)?new THREE.Vector3(values[0],values[1],values[2]):null;
 }
-function fitInterior(modelRoot,entry){
+function fitInterior(modelRoot,entry,mod){
  const box=new THREE.Box3().setFromObject(modelRoot);
  const center=box.getCenter(new THREE.Vector3());
  const size=box.getSize(new THREE.Vector3());
  modelRoot.position.sub(center);
- interiorGroup.add(modelRoot);exteriorGroup.visible=false;interiorGroup.visible=true;
+ interiorGroup.add(modelRoot);
+
+ // Make one-sided room panels visible from the inside as well as the outside.
+ modelRoot.traverse(obj=>{
+  if(!obj.isMesh||!obj.material)return;
+  const materials=Array.isArray(obj.material)?obj.material:[obj.material];
+  materials.forEach(material=>{
+   material.side=THREE.DoubleSide;
+   material.needsUpdate=true;
+  });
+ });
+
+ // Close gaps around doors and panels with a dark inner hull.
+ // The GLB has already been shifted by -center, so this hull is centered at
+ // the new local origin (not at the original bounding-box center).
+ if(!mod||mod.id!=='cupola'){
+  const hullSize=new THREE.Vector3(
+   Math.max(size.x*1.03,.02),
+   Math.max(size.y*1.03,.02),
+   Math.max(size.z*1.03,.02)
+  );
+  const hullGeometry=new THREE.BoxGeometry(hullSize.x,hullSize.y,hullSize.z);
+  const hullMaterial=new THREE.MeshStandardMaterial({
+   color:0x0f172a,
+   roughness:.9,
+   metalness:.2,
+   side:THREE.BackSide
+  });
+  const hull=new THREE.Mesh(hullGeometry,hullMaterial);
+  hull.name='AlbaSpaceInteriorLightSeal';
+  hull.position.set(0,0,0);
+  hull.renderOrder=-1;
+  interiorGroup.add(hull);
+ }
+ exteriorGroup.visible=false;interiorGroup.visible=true;
  const savedTarget=vectorFromMetricString(entry&&entry.cameraTarget);
  const target=savedTarget?savedTarget.sub(center):new THREE.Vector3(0,0,0);
  const orbit=String(entry&&entry.cameraOrbit||'0deg 90deg 0.08m').trim().split(/\s+/);
@@ -176,7 +210,7 @@ async function enterInterior(mod){
   }
   if(seq!==requestSeq){if(loaded)disposeObject(loaded.scene);return;}
   if(!loaded)throw lastError||new Error('No usable GLB was found for '+mod.id);
-  fitInterior(loaded.scene,entry);hideLoading();
+  fitInterior(loaded.scene,entry,mod);hideLoading();
  }catch(error){
   if(seq!==requestSeq)return;
   console.error('[ISS] Interior load failed:',mod.id,error);
