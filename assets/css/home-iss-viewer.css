@@ -1,4 +1,4 @@
-/* Homepage layout for the same ISS orbital viewer used on /iss/. */
+/* Homepage layout for the isolated, native ISS viewer iframe. */
 body.home-page .home-main section.hero {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   align-items: center;
@@ -22,35 +22,18 @@ body.home-page .home-iss-showcase {
   z-index: 2;
   width: 100%;
   min-width: 0;
-}
-body.home-page .home-iss-showcase .iss-orbital-explorer {
-  width: 100%;
-  height: clamp(500px, 66vh, 690px);
-  min-height: 500px;
-  margin: 0 auto 12px;
+  overflow: hidden;
   border-radius: 22px;
+  background: #020617;
 }
-body.home-page .home-iss-showcase .iss-module-picker-outside {
+body.home-page .home-iss-frame {
+  display: block;
   width: 100%;
-  max-width: 100%;
-  margin: 0 auto;
-}
-body.home-page .home-iss-showcase .home-iss-load-status,
-body.home-page .home-iss-showcase .home-iss-load-error {
-  min-height: 280px;
-  display: grid;
-  place-content: center;
-  gap: 12px;
-  padding: 24px;
-  border: 1px solid rgba(56,189,248,.25);
-  border-radius: 20px;
-  background: radial-gradient(circle at 50% 45%, #102a48, #020617 76%);
-  color: #dbeafe;
-  text-align: center;
-}
-body.home-page .home-iss-showcase .home-iss-load-error a {
-  color: #7dd3fc;
-  font-weight: 700;
+  height: clamp(590px, 68vh, 680px);
+  min-height: 590px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
 }
 @media (max-width: 900px) {
   body.home-page .home-main section.hero {
@@ -63,19 +46,14 @@ body.home-page .home-iss-showcase .home-iss-load-error a {
   }
   body.home-page .home-main section.hero > .hero-content { grid-row: 1; }
   body.home-page .home-main section.hero > .home-iss-showcase { grid-row: 2; }
-  body.home-page .home-iss-showcase .iss-orbital-explorer {
-    height: min(72svh, 620px);
-    min-height: 470px;
-    margin-bottom: 10px;
-    border-radius: 18px;
+  body.home-page .home-iss-frame {
+    height: 600px;
+    min-height: 600px;
   }
 }
 @media (max-width: 420px) {
-  body.home-page .home-iss-showcase .iss-orbital-explorer {
-    height: 560px;
-    min-height: 460px;
+  body.home-page .home-iss-frame {
+    height: 580px;
+    min-height: 580px;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  body.home-page .home-iss-showcase * { scroll-behavior: auto !important; }
 }
