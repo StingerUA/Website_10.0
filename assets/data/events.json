@@ -1175,6 +1175,93 @@
         }
       },
       "allDay": true
+    },
+    {
+      "slug": "karaman-girisimcilik-zirvesi-2026",
+      "category": "teknoloji",
+      "startAt": "2026-12-15T13:00:00+03:00",
+      "endAt": "2026-12-15T18:00:00+03:00",
+      "cover": "/assets/images/karaman-girisimcilik-zirvesi-2026.jpg",
+      "location": "Karamanoğlu Mehmet Bey Üniversitesi, Karaman / Türkiye",
+      "contact": "AlbaSpace",
+      "organizers": [
+        "AlbaSpace"
+      ],
+      "hashtags": [
+        "#AlbaSpace",
+        "#KaramanGirişimcilikZirvesi",
+        "#Girişimcilik",
+        "#Startup",
+        "#Karaman",
+        "#Teknoloji"
+      ],
+      "locales": {
+        "tr": {
+          "title": "Karaman Girişimcilik Zirvesi",
+          "excerpt": "Fikirlerden geleceğe: girişimcilik odağında ilham ve yeni bağlantılar için Karaman’da buluşuyoruz.",
+          "url": "/etkinlikler/event.html?slug=karaman-girisimcilik-zirvesi-2026",
+          "hero": "Karaman Girişimcilik Zirvesi, 15 Aralık 2026 Salı günü 13.00–18.00 saatleri arasında Karamanoğlu Mehmet Bey Üniversitesi’nde gerçekleşecek. Fikirlerden geleceğe, girişimcilikle daha yükseğe!",
+          "body": [
+            "AlbaSpace olarak Karaman Girişimcilik Zirvesi’nde girişimcilik odağında bir araya geliyoruz. Zirve, 15 Aralık 2026 Salı günü Karamanoğlu Mehmet Bey Üniversitesi’nde 13.00–18.00 saatleri arasında düzenlenecek.",
+            "Fikirlerden geleceğe uzanan bu buluşmanın mesajı: Girişimcilikle Daha Yükseğe."
+          ],
+          "highlights": [
+            "15 Aralık 2026, Salı",
+            "13.00–18.00",
+            "Karamanoğlu Mehmet Bey Üniversitesi",
+            "Fikirlerden Geleceğe"
+          ]
+        },
+        "en": {
+          "title": "Karaman Entrepreneurship Summit",
+          "excerpt": "From ideas to the future: join us in Karaman for a summit focused on entrepreneurship.",
+          "url": "/eng/etkinlikler/event.html?slug=karaman-girisimcilik-zirvesi-2026",
+          "hero": "The Karaman Entrepreneurship Summit will take place on Tuesday, 15 December 2026, from 13:00 to 18:00 at Karamanoğlu Mehmet Bey University. From ideas to the future — reaching higher through entrepreneurship!",
+          "body": [
+            "As AlbaSpace, we are coming together around entrepreneurship at the Karaman Entrepreneurship Summit. The summit will be held on Tuesday, 15 December 2026, from 13:00 to 18:00 at Karamanoğlu Mehmet Bey University.",
+            "The message of this gathering, from ideas to the future: Reach Higher Through Entrepreneurship."
+          ],
+          "highlights": [
+            "Tuesday, 15 December 2026",
+            "13:00–18:00",
+            "Karamanoğlu Mehmet Bey University",
+            "From Ideas to the Future"
+          ]
+        },
+        "ru": {
+          "title": "Саммит предпринимательства в Карамане",
+          "excerpt": "От идей к будущему: встречаемся в Карамане на саммите, посвящённом предпринимательству.",
+          "url": "/rus/etkinlikler/event.html?slug=karaman-girisimcilik-zirvesi-2026",
+          "hero": "Саммит предпринимательства в Карамане состоится во вторник, 15 декабря 2026 года, с 13:00 до 18:00 в Университете имени Караманоглу Мехмет-бея. От идей к будущему — выше благодаря предпринимательству!",
+          "body": [
+            "AlbaSpace примет участие во встрече, посвящённой предпринимательству, на саммите в Карамане. Мероприятие пройдёт во вторник, 15 декабря 2026 года, с 13:00 до 18:00 в Университете имени Караманоглу Мехмет-бея.",
+            "Главный посыл встречи: от идей к будущему — к новым высотам благодаря предпринимательству."
+          ],
+          "highlights": [
+            "Вторник, 15 декабря 2026 года",
+            "13:00–18:00",
+            "Университет имени Караманоглу Мехмет-бея",
+            "От идей к будущему"
+          ]
+        },
+        "ar": {
+          "title": "قمة ريادة الأعمال في كارامان",
+          "excerpt": "من الأفكار إلى المستقبل: نلتقي في كارامان في قمة تركز على ريادة الأعمال.",
+          "url": "/ar/etkinlikler/event.html?slug=karaman-girisimcilik-zirvesi-2026",
+          "hero": "تُقام قمة ريادة الأعمال في كارامان يوم الثلاثاء 15 ديسمبر 2026، من الساعة 13:00 حتى 18:00، في جامعة كرمان أوغلو محمد بك. من الأفكار إلى المستقبل — نحو آفاق أعلى من خلال ريادة الأعمال!",
+          "body": [
+            "تشارك AlbaSpace في قمة كارامان لريادة الأعمال، التي تجمع المهتمين بريادة الأعمال. يُقام الحدث يوم الثلاثاء 15 ديسمبر 2026، من الساعة 13:00 حتى 18:00، في جامعة كرمان أوغلو محمد بك.",
+            "رسالة هذا اللقاء: من الأفكار إلى المستقبل، نحو آفاق أعلى من خلال ريادة الأعمال."
+          ],
+          "highlights": [
+            "الثلاثاء، 15 ديسمبر 2026",
+            "13:00–18:00",
+            "جامعة كرمان أوغلو محمد بك",
+            "من الأفكار إلى المستقبل"
+          ]
+        }
+      },
+      "allDay": false
     }
   ]
 }
