@@ -32,7 +32,11 @@ jobs:
           fi
           # Generate the local Three.js runtime for the Meta Quest browser demo.
           if [ -d "vr-spike" ]; then
-            (cd vr-spike && sh ./get-vendor.sh)
+            # The vendor runtime is committed in the repository. Regenerate it only
+            # when the optional helper script is present; otherwise verify the files.
+            if [ -f "vr-spike/get-vendor.sh" ]; then
+              (cd vr-spike && sh ./get-vendor.sh)
+            fi
             test -s "vr-spike/vendor/three.module.min.js"
             test -s "vr-spike/vendor/three.core.min.js"
           fi
