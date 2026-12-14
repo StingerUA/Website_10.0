@@ -39,3 +39,4 @@ OFFLINE_STAFF_BOOTSTRAP_ENABLED = "false"
 [[r2_buckets]]
 binding = "BOOKS"
 bucket_name = "albaspace-private-books"
+jurisdiction = "eu"
