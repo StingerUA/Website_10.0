@@ -8,8 +8,16 @@ export default {
     const url = new URL(request.url);
     const cors = buildCors(request, env);
 
-    if (request.method === 'OPTIONS' && isAccountSettingsPath(url.pathname)) {
+    if (request.method === 'OPTIONS' && (isAccountSettingsPath(url.pathname) || isBookAccessPath(url.pathname))) {
       return new Response(null, { status: 204, headers: cors });
+    }
+
+    if (url.pathname === '/api/book-access' && request.method === 'GET') {
+      return handleBookAccessCheck(request, env, ctx, cors);
+    }
+
+    if (url.pathname === '/api/albamen-book' && (request.method === 'GET' || request.method === 'HEAD')) {
+      return handleAlbamenBookFile(request, env, ctx, cors);
     }
 
     // Emergency resource switch: keep online QR/payment workflows and legacy
@@ -47,6 +55,101 @@ function isAccountSettingsPath(pathname) {
     || pathname === '/auth/account/username'
     || pathname === '/auth/account/password'
     || pathname === '/auth/login';
+}
+
+function isBookAccessPath(pathname) {
+  return pathname === '/api/book-access' || pathname === '/api/albamen-book';
+}
+
+// Reuse the existing AlbaSpace session validator. Calling the wrapped worker
+// directly keeps cookie/Bearer handling identical to the rest of the API.
+async function getBookSessionUser(request, env, ctx) {
+  const meRequest = new Request(new URL('/me', request.url), {
+    method: 'GET',
+    headers: request.headers
+  });
+  const response = await baseWorker.fetch(meRequest, env, ctx);
+  if (!response.ok) return null;
+  try { return await response.json(); } catch { return null; }
+}
+
+async function handleBookAccessCheck(request, env, ctx, cors) {
+  const user = await getBookSessionUser(request, env, ctx);
+  if (!user) return json({ authenticated: false, allowed: false, fallback: '/iss/' }, 200, cors);
+  try {
+    const grant = await env.DB.prepare(
+      'SELECT 1 AS allowed FROM albamen_book_access WHERE user_id = ? LIMIT 1'
+    ).bind(user.id).first();
+    return json({ authenticated: true, allowed: !!grant, fallback: '/iss/' }, 200, cors);
+  } catch (error) {
+    console.error('Albamen book access lookup failed', error);
+    return json({ error: 'BOOK_ACCESS_UNAVAILABLE' }, 503, cors);
+  }
+}
+
+async function handleAlbamenBookFile(request, env, ctx, cors) {
+  const user = await getBookSessionUser(request, env, ctx);
+  if (!user) return json({ error: 'AUTH_REQUIRED' }, 401, cors);
+
+  let grant;
+  try {
+    grant = await env.DB.prepare(
+      'SELECT 1 AS allowed FROM albamen_book_access WHERE user_id = ? LIMIT 1'
+    ).bind(user.id).first();
+  } catch (error) {
+    console.error('Albamen book grant lookup failed', error);
+    return json({ error: 'BOOK_ACCESS_UNAVAILABLE' }, 503, cors);
+  }
+  if (!grant) return json({ error: 'BOOK_ACCESS_DENIED' }, 403, cors);
+  if (!env.BOOKS) return json({ error: 'BOOK_STORAGE_UNAVAILABLE' }, 503, cors);
+
+  const url = new URL(request.url);
+  const lang = String(url.searchParams.get('lang') || '').toLowerCase();
+  const filenames = {
+    tr: 'albamen_and_lara_tr.pdf',
+    en: 'albamen_and_lara_en.pdf',
+    ru: 'albamen_and_lara_ru.pdf'
+  };
+  const filename = filenames[lang];
+  if (!filename) return json({ error: 'INVALID_BOOK_LANGUAGE' }, 400, cors);
+
+  const key = 'albamen-books/' + filename;
+  const rangeHeader = request.headers.get('Range');
+  let object;
+  try {
+    object = request.method === 'HEAD'
+      ? await env.BOOKS.head(key)
+      : await env.BOOKS.get(key, rangeHeader ? { range: request.headers } : undefined);
+  } catch (error) {
+    console.error('Albamen private book read failed', error);
+    return json({ error: 'BOOK_READ_FAILED' }, 502, cors);
+  }
+  if (!object) return json({ error: 'BOOK_NOT_FOUND' }, 404, cors);
+
+  const headers = new Headers(cors);
+  if (typeof object.writeHttpMetadata === 'function') object.writeHttpMetadata(headers);
+  headers.set('Content-Type', 'application/pdf');
+  headers.set('Content-Disposition', 'inline; filename="' + filename + '"');
+  headers.set('Cache-Control', 'private, no-store, max-age=0');
+  headers.set('Pragma', 'no-cache');
+  headers.set('Accept-Ranges', 'bytes');
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('Cross-Origin-Resource-Policy', 'same-site');
+  headers.set('Vary', 'Cookie, Authorization, Range');
+  if (object.httpEtag) headers.set('ETag', object.httpEtag);
+
+  let status = 200;
+  if (object.range && Number.isFinite(object.range.offset) && Number.isFinite(object.range.length)) {
+    const start = object.range.offset;
+    const end = start + object.range.length - 1;
+    headers.set('Content-Range', 'bytes ' + start + '-' + end + '/' + object.size);
+    headers.set('Content-Length', String(object.range.length));
+    status = 206;
+  } else {
+    headers.set('Content-Length', String(object.size));
+  }
+
+  return new Response(request.method === 'HEAD' ? null : object.body, { status, headers });
 }
 
 function buildCors(request, env) {
