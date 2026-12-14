@@ -22,8 +22,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Install Worker dependencies
-        run: npm ci --ignore-scripts
       - name: Sync static website to R2 and deploy Worker
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -52,6 +50,7 @@ jobs:
             --delete \
             --exclude ".git/*" \
             --exclude ".github/*" \
+            --exclude "node_modules/*" \
             --exclude "cloudflare-site/*" \
             --exclude "wrangler.toml" \
             --exclude "README.md" \
@@ -59,6 +58,10 @@ jobs:
             --exclude "assets/books/*" \
             --exclude "vr-spike/get-vendor.sh" \
             --exclude "vr-spike/README.md"
+          # Remove any node_modules that may have been synced by an earlier deployment attempt.
+          aws s3 rm s3://albaspace-site/node_modules/ --recursive \
+            --endpoint-url "https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com"
+
           # Upload the large home hero video separately with conservative multipart settings.
           if [ -f "assets/video/home-hero-original.mp4" ]; then
             aws configure set default.s3.multipart_chunksize 64MB
@@ -109,6 +112,9 @@ jobs:
           aws s3 sync assets/books/ s3://albaspace-private-books/albamen-books/ \
             --endpoint-url "https://${CF_ACCOUNT_ID}.eu.r2.cloudflarestorage.com" \
             --exclude "*" --include "*.pdf"
+
+          # Install dependencies only after the public website sync, so node_modules is never copied to R2.
+          npm ci --ignore-scripts
 
           npx wrangler deploy --config wrangler.toml
           npx --yes wrangler@4.173.1 deploy --config cloudflare-worker/wrangler.toml
