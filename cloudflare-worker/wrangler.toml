@@ -36,3 +36,6 @@ QUESTIONS_URL_TR = "https://albaspace.com.tr/game/AlbaSpace/tr/data/questions.ru
 QUESTIONS_URL_EN = "https://albaspace.com.tr/game/AlbaSpace/en/data/questions.en.json"
 LL2_UPSTREAM_BUDGET_PER_HOUR = "6"
 OFFLINE_STAFF_BOOTSTRAP_ENABLED = "false"
+[[r2_buckets]]
+binding = "BOOKS"
+bucket_name = "albaspace-private-books"
