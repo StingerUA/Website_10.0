@@ -50,6 +50,7 @@ jobs:
             --exclude "wrangler.toml" \
             --exclude "README.md" \
             --exclude "assets/video/home-hero-original.mp4" \
+            --exclude "assets/books/*" \
             --exclude "vr-spike/get-vendor.sh" \
             --exclude "vr-spike/README.md"
           # Upload the large home hero video separately with conservative multipart settings.
@@ -94,4 +95,14 @@ jobs:
           aws s3 sync assets/models/restaurant/ s3://albaspace-models/restaurant/ \
             --endpoint-url "https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com"
 
+          # Remove any previously public book PDFs from the static website bucket.
+          aws s3 rm s3://albaspace-site/assets/books/ --recursive \
+            --endpoint-url "https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com"
+
+          # Store the book editions only in the private R2 bucket used by the authenticated API Worker.
+          aws s3 sync assets/books/ s3://albaspace-private-books/albamen-books/ \
+            --endpoint-url "https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+            --exclude "*" --include "*.pdf"
+
           npx wrangler deploy --config wrangler.toml
+          npx wrangler deploy --config cloudflare-worker/wrangler.toml
