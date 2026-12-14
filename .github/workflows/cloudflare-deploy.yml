@@ -107,7 +107,7 @@ jobs:
 
           # Store the book editions only in the private R2 bucket used by the authenticated API Worker.
           aws s3 sync assets/books/ s3://albaspace-private-books/albamen-books/ \
-            --endpoint-url "https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+            --endpoint-url "https://${CF_ACCOUNT_ID}.eu.r2.cloudflarestorage.com" \
             --exclude "*" --include "*.pdf"
 
           npx wrangler deploy --config wrangler.toml
