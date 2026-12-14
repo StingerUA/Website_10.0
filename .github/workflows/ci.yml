@@ -95,6 +95,17 @@ jobs:
           node --check orbital-launch-images.js
           node --check cloudflare-worker/worker-with-rocket-images.js
 
+      - name: Validate private Albamen book access
+        run: |
+          node --check cloudflare-worker/worker-auth.settings.index.js
+          node --check assets/js/book-reader.js
+          grep -q 'albaspace-private-books' cloudflare-worker/wrangler.toml
+          grep -q 'albamen_book_access' cloudflare-worker/migrations/20261214_albamen_book_access.sql
+          grep -q 'assets/books/\*' .github/workflows/cloudflare-deploy.yml
+          grep -q '/api/albamen-book' tr/book-albamen/index.html
+          grep -q '/api/albamen-book' en/book-albamen/index.html
+          grep -q '/api/albamen-book' ru/book-albamen/index.html
+
       - name: Validate centralized LL2 proxy
         run: |
           node --check cloudflare-worker/worker-with-ll2-cache.js
