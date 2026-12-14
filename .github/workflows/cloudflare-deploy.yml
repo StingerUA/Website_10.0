@@ -111,4 +111,4 @@ jobs:
             --exclude "*" --include "*.pdf"
 
           npx wrangler deploy --config wrangler.toml
-          npx wrangler deploy --config cloudflare-worker/wrangler.toml
+          npx --yes wrangler@4.173.1 deploy --config cloudflare-worker/wrangler.toml
