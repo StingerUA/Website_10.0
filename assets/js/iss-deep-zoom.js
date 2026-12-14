@@ -57,7 +57,7 @@
     });
   }
   function start() {
-    document.querySelectorAll('model-viewer[data-model-name="iss"], model-viewer[src$="/assets/models/iss.glb"]').forEach(mount);
+    document.querySelectorAll('model-viewer[data-model-name="iss"], model-viewer[src$="/assets/models/iss.glb?v=20261214-2026config"]').forEach(mount);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
   else start();
