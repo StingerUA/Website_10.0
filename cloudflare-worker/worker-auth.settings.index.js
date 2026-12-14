@@ -135,6 +135,7 @@ async function handleAlbamenBookFile(request, env, ctx, cors) {
   headers.set('Accept-Ranges', 'bytes');
   headers.set('X-Content-Type-Options', 'nosniff');
   headers.set('Cross-Origin-Resource-Policy', 'same-site');
+  headers.set('Access-Control-Expose-Headers', 'Accept-Ranges, Content-Range, Content-Length, ETag');
   headers.set('Vary', 'Cookie, Authorization, Range');
   if (object.httpEtag) headers.set('ETag', object.httpEtag);
 
