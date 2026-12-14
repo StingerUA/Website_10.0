@@ -18,6 +18,12 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
+      - name: Setup Node.js for Worker bundle
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Worker dependencies
+        run: npm ci --ignore-scripts
       - name: Sync static website to R2 and deploy Worker
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
