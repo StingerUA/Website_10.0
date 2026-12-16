@@ -1,0 +1,117 @@
+{
+ "title": {
+  "tr": "Opportunity — parçalar",
+  "en": "Opportunity — parts",
+  "ru": "Opportunity — детали"
+ },
+ "parts": [
+  {
+   "id": "Rover_Body",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "name": {
+    "tr": "Gövde",
+    "en": "Body",
+    "ru": "Корпус"
+   },
+   "desc": {
+    "tr": "Gezginin gövdesi, sıcak elektronik kutusudur. İçinde bilgisayar, lityum iyon bataryalar ve küçük ısıtıcılar bulunur. Opportunity iki bin dört yılının ocak ayında Mars'a indi ve yüz seksen beş kilogram ağırlığındaydı.",
+    "en": "The rover's body is its warm electronics box. Inside are the computer, lithium-ion batteries and small heaters. Opportunity landed on Mars in January two thousand four and weighed one hundred eighty-five kilograms.",
+    "ru": "Корпус марсохода — тёплый электронный отсек. Внутри компьютер, литий-ионные батареи и маленькие нагреватели. Opportunity сел на Марс в январе две тысячи четвёртого года и весил сто восемьдесят пять килограммов."
+   }
+  },
+  {
+   "id": "Solar_Arrays",
+   "explode": [
+    0,
+    0.55,
+    0
+   ],
+   "name": {
+    "tr": "Güneş panelleri",
+    "en": "Solar arrays",
+    "ru": "Солнечные панели"
+   },
+   "desc": {
+    "tr": "Kuş kanadına benzeyen güneş panelleri gezginin tüm enerjisini üretti. Görevin başında üç ay çalışması planlanmıştı. Mars rüzgarları panellerdeki tozu zaman zaman temizledi ve Opportunity on dört yıldan fazla çalıştı.",
+    "en": "The bird-wing shaped solar panels made all of the rover's power. At the start the mission was planned to last three months. Martian winds now and then blew the dust off the panels, and Opportunity kept going for more than fourteen years.",
+    "ru": "Солнечные панели, похожие на птичьи крылья, давали марсоходу всю энергию. Миссию планировали всего на три месяца. Марсианский ветер время от времени сдувал с панелей пыль, и Opportunity проработал больше четырнадцати лет."
+   }
+  },
+  {
+   "id": "Pancam_Mast",
+   "explode": [
+    0,
+    0.4,
+    0.45
+   ],
+   "name": {
+    "tr": "Kamera direği",
+    "en": "Camera mast",
+    "ru": "Мачта с камерами"
+   },
+   "desc": {
+    "tr": "Direk, gezginin başı gibidir ve kameralarını insan boyu yüksekliğe taşır. Üzerinde renkli fotoğraflar çeken iki Pancam kamerası ve yol bulmak için iki navigasyon kamerası vardır. Bir kızılötesi alet, ayna aracılığıyla kayaların ısısını ölçer.",
+    "en": "The mast is like the rover's head, lifting its cameras to human eye height. On top are two Pancam cameras for colour photos and two navigation cameras for finding the way. An infrared instrument looks out through a mirror to measure the heat of rocks.",
+    "ru": "Мачта — это как голова марсохода, она поднимает камеры на высоту человеческого роста. Наверху две камеры Pancam для цветных снимков и две навигационные камеры для поиска пути. Инфракрасный прибор через зеркало измеряет тепло камней."
+   }
+  },
+  {
+   "id": "Science_Instruments",
+   "explode": [
+    0,
+    0.3,
+    -0.4
+   ],
+   "name": {
+    "tr": "Antenler ve donanım",
+    "en": "Antennas and equipment",
+    "ru": "Антенны и оборудование"
+   },
+   "desc": {
+    "tr": "Gövdenin üstünde haberleşme antenleri ve küçük donanımlar bulunur. Yüksek kazançlı anten doğrudan Dünya'ya bağlanır, UHF anteni ise mesajları Mars yörüngesindeki uydular üzerinden gönderir. Kameraların renklerini ayarlamak için kullanılan küçük bir güneş saati de buradadır.",
+    "en": "On top of the body sit the communication antennas and small equipment. The high-gain antenna talks straight to Earth, while the UHF antenna relays messages through satellites orbiting Mars. A small sundial used to check the camera colours is here too.",
+    "ru": "На корпусе сверху стоят антенны связи и мелкое оборудование. Остронаправленная антенна связывается прямо с Землёй, а антенна УКВ передаёт сообщения через спутники на орбите Марса. Здесь же маленькие солнечные часы для настройки цвета камер."
+   }
+  },
+  {
+   "id": "Robotic_Arm",
+   "explode": [
+    0,
+    -0.1,
+    0.6
+   ],
+   "name": {
+    "tr": "Robot kol",
+    "en": "Robotic arm",
+    "ru": "Манипулятор"
+   },
+   "desc": {
+    "tr": "Robot kolun ucunda dört alet vardır: bir mikroskop kamerası, iki spektrometre ve kayaların yüzeyini aşındıran bir matkap. Kol, bu aletleri bir jeoloğun büyüteci gibi kayalara yaklaştırır. Opportunity bu kolla Mars'ta bir zamanlar su bulunduğuna dair kanıtlar buldu.",
+    "en": "The robotic arm carries four tools at its tip: a microscope camera, two spectrometers and a grinder that scrapes away the surface of rocks. The arm brings them right up to a rock, like a geologist's magnifying glass. With this arm Opportunity found evidence that Mars once had water.",
+    "ru": "На конце манипулятора четыре инструмента: микроскопическая камера, два спектрометра и шлифовальный инструмент, который снимает верхний слой камня. Рука подносит их к камню, как геолог лупу. С её помощью Opportunity нашёл доказательства того, что на Марсе когда-то была вода."
+   }
+  },
+  {
+   "id": "Rocker_Bogie_Wheels",
+   "explode": [
+    0,
+    -0.35,
+    0
+   ],
+   "name": {
+    "tr": "Tekerlekler ve süspansiyon",
+    "en": "Wheels and suspension",
+    "ru": "Колёса и подвеска"
+   },
+   "desc": {
+    "tr": "Altı tekerlek, rocker bogie süspansiyonuna bağlıdır ve her birinin kendi motoru vardır. Bu sistem gezginin kayaların üzerinden dengeli geçmesini sağlar. Opportunity Mars yüzeyinde toplam kırk beş kilometreden fazla yol katetti, bu bir maraton mesafesinden uzundur.",
+    "en": "The six wheels sit on a rocker-bogie suspension, and each has its own motor. This system lets the rover roll steadily over rocks. In total Opportunity drove more than forty-five kilometres across Mars, longer than a marathon.",
+    "ru": "Шесть колёс стоят на подвеске «рокер-боги», и у каждого свой мотор. Эта система позволяет марсоходу ровно переезжать камни. Всего Opportunity проехал по Марсу больше сорока пяти километров — длиннее марафона."
+   }
+  }
+ ]
+}

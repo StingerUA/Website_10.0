@@ -1,65 +1,225 @@
 {
-  "title": { "tr": "RASAT — parçalar", "en": "RASAT — parts", "ru": "RASAT — детали" },
-  "parts": [
-    { "id": "Structure_Frame", "explode": [0, 0, 0],
-      "name": { "tr": "Taşıyıcı yapı", "en": "Load-bearing frame", "ru": "Несущая рама" },
-      "desc": { "tr": "BİLSAT mirasından gelen tepsi yapısını taşıyan alüminyum köşe rayları. Gövde 700 × 700 × 554 mm.",
-                "en": "Aluminium corner rails carrying the tray stack inherited from BİLSAT. The body measures 700 × 700 × 554 mm.",
-                "ru": "Алюминиевые угловые рейки, на которых держится стопка модулей, унаследованная от BİLSAT. Корпус 700 × 700 × 554 мм." } },
-    { "id": "Solar_Panel_PX", "explode": [0.7, 0, 0],
-      "name": { "tr": "Güneş paneli +X", "en": "Solar panel +X", "ru": "Солнечная панель +X" },
-      "desc": { "tr": "Gövdeye monte güneş hücreleri. Dört yüzey birlikte en fazla 65 W üretir.",
-                "en": "Body-mounted solar cells. Together the panels deliver up to 65 W.",
-                "ru": "Солнечные элементы прямо на корпусе. Вместе панели дают до 65 Вт." } },
-    { "id": "Solar_Panel_MX", "explode": [-0.7, 0, 0],
-      "name": { "tr": "Güneş paneli −X", "en": "Solar panel −X", "ru": "Солнечная панель −X" },
-      "desc": { "tr": "Uydunun karşı yüzündeki ikinci hücre paneli.",
-                "en": "The second cell panel on the opposite face.",
-                "ru": "Вторая панель с элементами на противоположной грани." } },
-    { "id": "Solar_Panel_PY", "explode": [0, 0, -0.7],
-      "name": { "tr": "Güneş paneli +Y", "en": "Solar panel +Y", "ru": "Солнечная панель +Y" },
-      "desc": { "tr": "Üçüncü tam hücre paneli.",
-                "en": "The third full cell panel.",
-                "ru": "Третья полная панель с элементами." } },
-    { "id": "Solar_Panel_MY", "explode": [0, 0, 0.7],
-      "name": { "tr": "Güneş paneli −Y ve yıldız izleyici penceresi", "en": "Solar panel −Y with star-tracker window", "ru": "Панель −Y с окном звёздного датчика" },
-      "desc": { "tr": "Bu panelde yıldız izleyicinin gökyüzünü görmesi için oval bir pencere vardır.",
-                "en": "This panel has an elliptical cut-out so the star tracker can see the sky.",
-                "ru": "В этой панели эллиптический вырез, через который звёздный датчик видит небо." } },
-    { "id": "Space_Facing_Facet", "explode": [0, 0.6, 0],
-      "name": { "tr": "Uzaya bakan yüzey", "en": "Space-facing facet", "ru": "Грань, обращённая в космос" },
-      "desc": { "tr": "Radyatör karoları, roket ayırma braketi, GPS antenleri, güneş algılayıcıları ve UHF/VHF anten konileri.",
-                "en": "Radiator tiles, launcher separation bracket, GPS antennas, sun sensors and UHF/VHF antenna cones.",
-                "ru": "Плитки радиатора, кронштейн отделения от ракеты, GPS-антенны, солнечные датчики и конусы антенн УКВ." } },
-    { "id": "Earth_Facing_Facet", "explode": [0, -0.65, 0],
-      "name": { "tr": "Dünya'ya bakan yüzey", "en": "Earth-facing facet", "ru": "Грань, обращённая к Земле" },
-      "desc": { "tr": "X-bant ve S-bant antenleri, uzun VHF antenleri ve ayırma ayakları burada.",
-                "en": "Carries the X-band and S-band antennas, long VHF monopoles and separation feet.",
-                "ru": "Здесь антенны X- и S-диапазона, длинные штыревые антенны и опоры отделения." } },
-    { "id": "Tray_Power", "explode": [-0.35, -0.25, 0.35],
-      "name": { "tr": "Güç tepsisi", "en": "Power tray", "ru": "Модуль питания" },
-      "desc": { "tr": "NiCd batarya, TÜBİTAK UZAY'ın geliştirdiği ALP Li-iyon batarya ve güç dağıtım birimi (28 V ve 5 V).",
-                "en": "NiCd battery, the ALP Li-ion battery developed by TÜBİTAK UZAY and the power distribution unit (28 V and 5 V).",
-                "ru": "Никель-кадмиевая батарея, литий-ионная батарея ALP разработки TÜBİTAK UZAY и блок распределения питания (28 В и 5 В)." } },
-    { "id": "Tray_Comms", "explode": [0.35, -0.08, 0.35],
-      "name": { "tr": "Haberleşme tepsisi", "en": "Communications tray", "ru": "Модуль связи" },
-      "desc": { "tr": "S-bant ve UHF/VHF alıcı-vericiler ile görüntüleri 100 Mbit/s'e kadar indiren yerli T-REKS X-bant vericisi.",
-                "en": "S-band and UHF/VHF transceivers plus the domestic T-REKS X-band transmitter that downlinks images at up to 100 Mbit/s.",
-                "ru": "Приёмопередатчики S- и УКВ-диапазона и отечественный X-передатчик T-REKS, который сбрасывает снимки на скорости до 100 Мбит/с." } },
-    { "id": "Tray_Data", "explode": [0.35, 0.1, -0.35],
-      "name": { "tr": "Veri işleme tepsisi", "en": "Data handling tray", "ru": "Модуль обработки данных" },
-      "desc": { "tr": "Yerli BİLGE uçuş bilgisayarı, yedek bilgisayar, veri kaydedici ve görüntüleri sıkıştırıp şifreleyen GEZGİN-2.",
-                "en": "The domestic BİLGE flight computer, a backup computer, the data recorder and GEZGİN-2, which compresses and encrypts images.",
-                "ru": "Отечественный бортовой компьютер BİLGE, резервный компьютер, накопитель данных и GEZGİN-2, который сжимает и шифрует снимки." } },
-    { "id": "Tray_ADCS", "explode": [-0.35, 0.28, -0.35],
-      "name": { "tr": "Yönelim kontrol tepsisi", "en": "Attitude control tray", "ru": "Модуль ориентации" },
-      "desc": { "tr": "Dört tepki tekerleği, üç manyetik tork çubuğu, jiroskop, manyetometreler, yıldız izleyici ve GPS alıcısı. Uydu ±30° eğilebilir.",
-                "en": "Four reaction wheels, three magnetorquers, a gyroscope, magnetometers, the star tracker and the GPS receiver. The satellite can tilt ±30°.",
-                "ru": "Четыре маховика, три магнитных катушки, гироскоп, магнитометры, звёздный датчик и GPS-приёмник. Спутник наклоняется на ±30°." } },
-    { "id": "OIS_Camera", "explode": [0, -0.35, 0],
-      "name": { "tr": "OIS kamera", "en": "OIS camera", "ru": "Камера OIS" },
-      "desc": { "tr": "100 mm açıklıklı teleskop: 7,5 m siyah-beyaz ve 15 m renkli çözünürlük, 30 × 30 km görüntü karesi.",
-                "en": "Telescope with a 100 mm aperture: 7.5 m panchromatic and 15 m colour resolution, 30 × 30 km per frame.",
-                "ru": "Телескоп с апертурой 100 мм: разрешение 7,5 м в чёрно-белом и 15 м в цвете, кадр 30 × 30 км." } }
-  ]
+ "title": {
+  "tr": "RASAT — parçalar",
+  "en": "RASAT — parts",
+  "ru": "RASAT — детали"
+ },
+ "parts": [
+  {
+   "id": "Structure_Frame",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "name": {
+    "tr": "Taşıyıcı yapı",
+    "en": "Load-bearing frame",
+    "ru": "Несущая рама"
+   },
+   "desc": {
+    "tr": "RASAT'ın iskeleti, tüm modülleri bir arada tutan alüminyum köşe raylarından oluşur. Bu yapı, Türkiye'nin ilk deneme uydusu BİLSAT'tan miras kaldı. Gövde yaklaşık yetmişe yetmiş santimetre genişliğinde ve elli beş santimetre yüksekliğindedir.",
+    "en": "RASAT's skeleton is a set of aluminium corner rails that holds every module together. The design was inherited from BİLSAT, Türkiye's earlier experimental satellite. The body is about seventy centimetres wide and fifty-five centimetres tall.",
+    "ru": "Скелет RASAT — это алюминиевые угловые рейки, которые держат вместе все модули. Конструкция досталась от BİLSAT, более раннего турецкого спутника. Корпус примерно семьдесят сантиметров в ширину и пятьдесят пять в высоту."
+   }
+  },
+  {
+   "id": "Solar_Panel_PX",
+   "explode": [
+    0.7,
+    0,
+    0
+   ],
+   "name": {
+    "tr": "Güneş paneli +X",
+    "en": "Solar panel +X",
+    "ru": "Солнечная панель +X"
+   },
+   "desc": {
+    "tr": "Uydunun yan yüzeylerine doğrudan yapıştırılmış güneş hücreleri, Güneş ışığını elektriğe çevirir. RASAT'ın açılır kanatları yoktur, bu yüzden enerjiyi gövdesinden toplar. Dört panel birlikte altmış beş vata kadar güç üretir.",
+    "en": "Solar cells glued directly onto the side of the satellite turn sunlight into electricity. RASAT has no fold-out wings, so it collects energy with its body. Together the four panels produce up to sixty-five watts.",
+    "ru": "Солнечные элементы, наклеенные прямо на боковую грань, превращают солнечный свет в электричество. У RASAT нет раскрывающихся крыльев, поэтому энергию он собирает корпусом. Четыре панели вместе дают до шестидесяти пяти ватт."
+   }
+  },
+  {
+   "id": "Solar_Panel_MX",
+   "explode": [
+    -0.7,
+    0,
+    0
+   ],
+   "name": {
+    "tr": "Güneş paneli −X",
+    "en": "Solar panel −X",
+    "ru": "Солнечная панель −X"
+   },
+   "desc": {
+    "tr": "Karşı yüzdeki ikinci güneş paneli. Uydu Dünya etrafında dönerken her an en az bir panel Güneş'e bakar. Böylece piller gölgede kalınan sürelerde de şarj olmaya devam eder.",
+    "en": "The second solar panel, on the opposite face. As the satellite circles the Earth, at least one panel always faces the Sun. This keeps the batteries charging between the shadowed parts of each orbit.",
+    "ru": "Вторая солнечная панель, на противоположной грани. Пока спутник облетает Землю, хотя бы одна панель всегда смотрит на Солнце. Так батареи заряжаются между участками орбиты в тени."
+   }
+  },
+  {
+   "id": "Solar_Panel_PY",
+   "explode": [
+    0,
+    0,
+    -0.7
+   ],
+   "name": {
+    "tr": "Güneş paneli +Y",
+    "en": "Solar panel +Y",
+    "ru": "Солнечная панель +Y"
+   },
+   "desc": {
+    "tr": "Üçüncü güneş paneli, siyah hücrelerle tamamen kaplıdır. Hücrelerin arasındaki turuncu çerçeve, uydunun alüminyum gövdesidir. Panellerin ürettiği elektrik, uydunun içindeki güç tepsisine gider.",
+    "en": "The third solar panel is fully covered with dark cells. The orange frame around them is the satellite's anodised aluminium body. The electricity these panels make flows to the power tray inside.",
+    "ru": "Третья солнечная панель полностью покрыта тёмными элементами. Оранжевая рамка вокруг них — анодированный алюминиевый корпус. Электричество от панелей идёт в модуль питания внутри спутника."
+   }
+  },
+  {
+   "id": "Solar_Panel_MY",
+   "explode": [
+    0,
+    0,
+    0.7
+   ],
+   "name": {
+    "tr": "Güneş paneli −Y",
+    "en": "Solar panel −Y",
+    "ru": "Солнечная панель −Y"
+   },
+   "desc": {
+    "tr": "Bu panelde oval bir pencere vardır. Pencerenin arkasındaki yıldız izleyici, yıldızların fotoğrafını çekerek uydunun uzayda hangi yöne baktığını hesaplar. Böylece kamera tam istenen bölgeye çevrilebilir.",
+    "en": "This panel has an oval window. The star tracker behind it photographs the stars and works out which way the satellite is pointing. That lets the camera be aimed at exactly the right spot on Earth.",
+    "ru": "В этой панели есть овальное окно. Звёздный датчик за ним фотографирует звёзды и вычисляет, куда смотрит спутник. Благодаря этому камеру можно точно навести на нужное место на Земле."
+   }
+  },
+  {
+   "id": "Space_Facing_Facet",
+   "explode": [
+    0,
+    0.6,
+    0
+   ],
+   "name": {
+    "tr": "Uzaya bakan yüzey",
+    "en": "Space-facing facet",
+    "ru": "Грань, обращённая в космос"
+   },
+   "desc": {
+    "tr": "Uzaya bakan üst yüzeydeki beyaz karolar, içerideki elektroniğin ısısını boşluğa yayar. Ortadaki braket, uyduyu fırlatma roketine bağlayan parçadır. GPS antenleri ve güneş algılayıcıları da burada bulunur.",
+    "en": "The white tiles on the top face radiate the heat of the electronics out into space. The bracket in the middle is what held the satellite to its launch rocket. GPS antennas and sun sensors also sit here.",
+    "ru": "Белые плитки на верхней грани сбрасывают тепло электроники в космос. Кронштейн в центре держал спутник на ракете-носителе. Здесь же стоят GPS-антенны и солнечные датчики."
+   }
+  },
+  {
+   "id": "Earth_Facing_Facet",
+   "explode": [
+    0,
+    -0.65,
+    0
+   ],
+   "name": {
+    "tr": "Dünya'ya bakan yüzey",
+    "en": "Earth-facing facet",
+    "ru": "Грань, обращённая к Земле"
+   },
+   "desc": {
+    "tr": "Alt yüzey her zaman Dünya'ya bakar. Burada çekilen fotoğrafları yer istasyonuna gönderen X bant anteni, komutları alan S bant antenleri ve uzun telsiz antenleri vardır. Kameranın merceği de bu yüzeyden dışarı bakar.",
+    "en": "The bottom face always looks at the Earth. It carries the X-band antenna that sends photos to the ground station, the S-band antennas that receive commands, and the long radio antennas. The camera lens also looks out through this face.",
+    "ru": "Нижняя грань всегда смотрит на Землю. На ней антенна икс-диапазона, которая отправляет снимки на наземную станцию, антенны эс-диапазона для команд и длинные радиоантенны. Через эту же грань наружу смотрит объектив камеры."
+   }
+  },
+  {
+   "id": "Tray_Power",
+   "explode": [
+    -0.35,
+    -0.25,
+    0.35
+   ],
+   "name": {
+    "tr": "Güç tepsisi",
+    "en": "Power tray",
+    "ru": "Модуль питания"
+   },
+   "desc": {
+    "tr": "Güç tepsisi uydunun enerji deposudur. Nikel kadmiyum batarya ile TÜBİTAK UZAY'ın geliştirdiği yerli lityum iyon batarya, uydu Dünya'nın gölgesindeyken çalışmasını sağlar. Dağıtım birimi elektriği diğer tüm modüllere iletir.",
+    "en": "The power tray is the satellite's energy store. A nickel-cadmium battery and a domestic lithium-ion battery built by TÜBİTAK UZAY keep everything running while the satellite is in Earth's shadow. A distribution unit passes the power on to every other module.",
+    "ru": "Модуль питания — энергетическое хранилище спутника. Никель-кадмиевая батарея и отечественная литий-ионная батарея от TÜBİTAK UZAY питают его, пока он в тени Земли. Блок распределения передаёт энергию всем остальным модулям."
+   }
+  },
+  {
+   "id": "Tray_Comms",
+   "explode": [
+    0.35,
+    -0.08,
+    0.35
+   ],
+   "name": {
+    "tr": "Haberleşme tepsisi",
+    "en": "Communications tray",
+    "ru": "Модуль связи"
+   },
+   "desc": {
+    "tr": "Haberleşme tepsisi uydunun sesi ve kulağıdır. Alıcı vericiler yer istasyonundan komut alır ve uydunun durumunu bildirir. Yerli T-REKS vericisi ise çekilen görüntüleri saniyede yüz megabite kadar hızla Dünya'ya gönderir.",
+    "en": "The communications tray is the satellite's voice and ears. Its transceivers take commands from the ground station and report on the satellite's health. The domestic T-REKS transmitter sends the photos down to Earth at up to one hundred megabits per second.",
+    "ru": "Модуль связи — голос и уши спутника. Приёмопередатчики принимают команды с наземной станции и сообщают о состоянии спутника. Отечественный передатчик T-REKS отправляет снимки на Землю со скоростью до ста мегабит в секунду."
+   }
+  },
+  {
+   "id": "Tray_Data",
+   "explode": [
+    0.35,
+    0.1,
+    -0.35
+   ],
+   "name": {
+    "tr": "Veri işleme tepsisi",
+    "en": "Data handling tray",
+    "ru": "Модуль обработки данных"
+   },
+   "desc": {
+    "tr": "Veri işleme tepsisi uydunun beynidir. Türkiye'de geliştirilen BİLGE uçuş bilgisayarı tüm görevleri yönetir, yedek bilgisayar ise arıza anında devreye girer. GEZGİN iki birimi fotoğrafları sıkıştırır ve şifreler, kaydedici de onları gönderilene kadar saklar.",
+    "en": "The data handling tray is the satellite's brain. The BİLGE flight computer, developed in Türkiye, runs every task, and a backup computer takes over if anything fails. The GEZGİN-2 unit compresses and encrypts the photos, and the recorder keeps them until they are sent.",
+    "ru": "Модуль обработки данных — мозг спутника. Бортовой компьютер BİLGE, созданный в Турции, управляет всеми задачами, а резервный компьютер включается при сбое. Блок GEZGİN-2 сжимает и шифрует снимки, а накопитель хранит их до отправки."
+   }
+  },
+  {
+   "id": "Tray_ADCS",
+   "explode": [
+    -0.35,
+    0.28,
+    -0.35
+   ],
+   "name": {
+    "tr": "Yönelim kontrol tepsisi",
+    "en": "Attitude control tray",
+    "ru": "Модуль ориентации"
+   },
+   "desc": {
+    "tr": "Yönelim kontrol tepsisi uydunun dengesini sağlar. Dört tepki tekerleği hızlanıp yavaşlayarak uyduyu döndürür, manyetik çubuklar Dünya'nın manyetik alanından destek alır. Bu sayede RASAT, çekim yapmak için otuz dereceye kadar yana eğilebilir.",
+    "en": "The attitude control tray keeps the satellite balanced and pointing the right way. Four reaction wheels spin up and slow down to turn it, and magnetic rods push against Earth's magnetic field. This lets RASAT tilt up to thirty degrees to the side to take a picture.",
+    "ru": "Модуль ориентации отвечает за равновесие и наведение спутника. Четыре маховика разгоняются и тормозят, поворачивая его, а магнитные стержни отталкиваются от магнитного поля Земли. Так RASAT может наклониться в сторону до тридцати градусов, чтобы сделать снимок."
+   }
+  },
+  {
+   "id": "OIS_Camera",
+   "explode": [
+    0,
+    -0.35,
+    0
+   ],
+   "name": {
+    "tr": "OIS kamera",
+    "en": "OIS camera",
+    "ru": "Камера OIS"
+   },
+   "desc": {
+    "tr": "RASAT'ın gözü, yüz milimetre açıklıklı küçük bir teleskoptur. Siyah beyaz fotoğraflarda yedi buçuk metre, renkli fotoğraflarda on beş metre büyüklüğündeki ayrıntıları seçebilir. Her kare otuza otuz kilometrelik bir alanı gösterir.",
+    "en": "RASAT's eye is a small telescope with a one hundred millimetre opening. It can make out details seven and a half metres across in black-and-white photos and fifteen metres in colour. Every frame shows an area thirty by thirty kilometres.",
+    "ru": "Глаз RASAT — небольшой телескоп с отверстием сто миллиметров. На чёрно-белых снимках он различает детали размером семь с половиной метров, на цветных — пятнадцать метров. Каждый кадр охватывает площадь тридцать на тридцать километров."
+   }
+  }
+ ]
 }

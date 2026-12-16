@@ -391,6 +391,24 @@ for s in (-1, 1):
     box('Three-axis magnetometer', base + Vector((0, .36, -.09)), (.06, .06, .05), 'White paint', bevel=.006)
 
 # ---------------------------------------------------------------- payload module + HiRI
+# ---------------------------------------------------------------- inside the Proteus platform
+GROUP = group('Platform_Internals')
+lathe('Hydrazine propellant tank', (0, 0, .25), (0, 0, 1), [(0, 0), (.2, .02), (.27, .14), (.27, .26), (.2, .38), (0, .4)], 'Titanium', 48)
+for k in range(4):
+    a = k * math.pi / 2 + math.pi / 4
+    c = Vector((math.cos(a) * .34, math.sin(a) * .34, .2))
+    cyl('Reaction wheel', c, c + Vector((0, 0, .09)), .11, 'Anodised aluminium', 32)
+    cyl('Reaction wheel cap', c + Vector((0, 0, .09)), c + Vector((0, 0, .1)), .05, 'Black paint', 24)
+    cyl('Hydrazine thruster', (math.cos(a) * .44, math.sin(a) * .44, .03), (math.cos(a) * .44, math.sin(a) * .44, -.05), .02, 'Titanium', 16)
+for (x, y, w, d, h, name, m) in ((-.3, 0, .2, .3, .22, 'Li-ion battery', 'Black paint'),
+                                  (.3, 0, .2, .3, .2, 'Power conditioning & distribution unit', 'Anodised aluminium'),
+                                  (0, .32, .3, .16, .16, 'On-board computer', 'Anodised aluminium'),
+                                  (0, -.32, .3, .16, .16, 'S-band transponder', 'Anodised aluminium'),
+                                  (.28, .28, .12, .12, .1, 'Gyroscope unit', 'Black paint'),
+                                  (-.28, -.28, .12, .12, .1, 'GPS receiver', 'Anodised aluminium')):
+    box(name, (x, y, .78), (w, d, h), m, bevel=.008)
+tube('Propellant line', [(0, 0, .65), (.1, .1, .72), (.3, .3, .72), (.44, .44, .5), (.44, .44, .03)], .006, 'Titanium', 8)
+
 GROUP = group('Payload_Module_HiRI')
 PM_H = PM_Z1 - PM_Z0
 box('Payload structure', (0, 0, (PM_Z0 + PM_Z1) / 2), (PM_W - .02, PM_W - .02, PM_H), 'Honeycomb panel', bevel=.006)

@@ -93,6 +93,28 @@ for side in (-1, 1):
     for k in range(8):
         cyl('WEB fastener', (bx0 + .02 + k * .048, side * by, bz1 - .008), (bx0 + .02 + k * .048, side * (by + .003), bz1 - .008), .003, 'Titanium', 8)
 
+# ---------------------------------------------------------------- inside the WEB
+principled('Aerogel blue', (.55, .7, .9), 0, .6)
+principled('PCB green', (.05, .35, .12), 0, .5)
+principled('Battery cell grey', (.35, .36, .38), .4, .4)
+GROUP = group('WEB_Insulation')
+box('Silica aerogel insulation', (0, 0, .14), (.33, .22, .012), 'Aerogel blue', bevel=.003)
+for s in (-1, 1):
+    box('Aerogel side layer', (0, s * .108, .19), (.33, .008, .09), 'Aerogel blue')
+GROUP = group('WEB_Computer')
+box('Electronics card cage', (.07, 0, .19), (.13, .18, .08), 'Anodised aluminium', bevel=.003)
+for k in range(5):
+    box('Circuit board', (.025 + k * .022, 0, .19), (.003, .16, .07), 'PCB green')
+box('Intel 80C85 CPU board label', (.07, -.091, .2), (.08, .001, .02), 'White paint')
+box('UHF radio modem', (-.04, .05, .18), (.07, .07, .05), 'Anodised aluminium', bevel=.003)
+box('Motor control electronics', (-.04, -.05, .18), (.07, .07, .05), 'Anodised aluminium', bevel=.003)
+GROUP = group('WEB_Batteries_and_Heaters')
+for i in range(3):
+    for j in range(3):
+        cyl('LiSOCl2 battery cell', (-.15 + i * .028, -.04 + j * .04, .15), (-.15 + i * .028, -.04 + j * .04, .21), .013, 'Battery cell grey', 16)
+for k in range(3):
+    cyl('Radioisotope heater unit', (.15, -.06 + k * .06, .17), (.15, -.06 + k * .06, .202), .013, 'Titanium', 16)
+
 # ---------------------------------------------------------------- solar panel on standoffs
 GROUP = group('Solar_Panel')
 pz = .272

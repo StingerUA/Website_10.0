@@ -1,0 +1,189 @@
+{
+ "title": {
+  "tr": "Göktürk-1 — parçalar",
+  "en": "Göktürk-1 — parts",
+  "ru": "Göktürk-1 — детали"
+ },
+ "parts": [
+  {
+   "id": "Proteus_Platform",
+   "explode": [
+    0,
+    -1.3,
+    0
+   ],
+   "name": {
+    "tr": "Proteus platformu",
+    "en": "Proteus platform",
+    "ru": "Платформа Proteus"
+   },
+   "desc": {
+    "tr": "Göktürk-1'in alt kısmı, Proteus adı verilen hazır bir uydu platformudur. Güç, yönelim, haberleşme ve yakıt sistemlerini taşır. Yan yüzlerdeki gümüş renkli aynalı karolar, içerideki elektroniğin ısısını uzaya yayar.",
+    "en": "The lower half of Göktürk-1 is a ready-made satellite platform called Proteus. It carries the power, pointing, communication and propulsion systems. The silver mirror tiles on its sides radiate the heat of the electronics into space.",
+    "ru": "Нижняя часть Göktürk-1 — готовая спутниковая платформа Proteus. В ней системы питания, ориентации, связи и двигатели. Серебристые зеркальные плитки на боках сбрасывают тепло электроники в космос."
+   }
+  },
+  {
+   "id": "Platform_Internals",
+   "explode": [
+    0,
+    -0.15,
+    0
+   ],
+   "name": {
+    "tr": "Platform içi",
+    "en": "Inside the platform",
+    "ru": "Внутри платформы"
+   },
+   "desc": {
+    "tr": "Platformun içinde, yörünge düzeltmeleri için hidrazin yakıtı taşıyan küresel bir tank ve küçük iticiler vardır. Dört tepki tekerleği uyduyu hassasça döndürür. Lityum iyon batarya, uçuş bilgisayarı ve S bant vericisi de burada bulunur.",
+    "en": "Inside the platform sits a round tank of hydrazine fuel that feeds small thrusters for orbit corrections. Four reaction wheels turn the satellite with great precision. The lithium-ion battery, flight computer and S-band transmitter are also here.",
+    "ru": "Внутри платформы стоит круглый бак с гидразином, который питает маленькие двигатели для коррекции орбиты. Четыре маховика очень точно поворачивают спутник. Здесь же литий-ионная батарея, бортовой компьютер и передатчик эс-диапазона."
+   }
+  },
+  {
+   "id": "Payload_Module_HiRI",
+   "explode": [
+    0,
+    0.35,
+    0
+   ],
+   "name": {
+    "tr": "Faydalı yük modülü",
+    "en": "Payload module",
+    "ru": "Модуль полезной нагрузки"
+   },
+   "desc": {
+    "tr": "Platformun üzerindeki altın renkli modül, uydunun asıl görevi olan kamerayı taşır. Altın rengindeki örtü, çok katmanlı bir ısı yalıtımıdır ve teleskobu Güneş'in sıcağından ve uzayın soğuğundan korur. Görüntü işleme elektroniği de bu modülün içindedir.",
+    "en": "The gold module on top of the platform carries the satellite's main job, its camera. The gold covering is multi-layer insulation that shields the telescope from the Sun's heat and the cold of space. The image processing electronics are inside this module too.",
+    "ru": "Золотой модуль над платформой несёт главное — камеру спутника. Золотистое покрытие — это многослойная теплоизоляция, она защищает телескоп от жара Солнца и холода космоса. Внутри этого модуля и электроника обработки снимков."
+   }
+  },
+  {
+   "id": "HiRI_Telescope",
+   "explode": [
+    0,
+    1.1,
+    0
+   ],
+   "name": {
+    "tr": "HiRI teleskobu",
+    "en": "HiRI telescope",
+    "ru": "Телескоп HiRI"
+   },
+   "desc": {
+    "tr": "HiRI, uydunun yüksek çözünürlüklü teleskobudur. Altı yüz seksen kilometre yükseklikten, siyah beyaz fotoğraflarda yarım metre büyüklüğündeki nesneleri ayırt edebilir. Önündeki güneşlik, yan ışığın görüntüyü bozmasını engeller.",
+    "en": "HiRI is the satellite's high-resolution telescope. From about six hundred eighty kilometres up it can pick out objects half a metre across in black-and-white photos. The sunshade in front keeps stray light from spoiling the image.",
+    "ru": "HiRI — телескоп высокого разрешения. С высоты около шестисот восьмидесяти километров он различает на чёрно-белых снимках предметы размером полметра. Бленда спереди не даёт боковому свету портить изображение."
+   }
+  },
+  {
+   "id": "Star_Trackers",
+   "explode": [
+    0,
+    0.8,
+    0.9
+   ],
+   "name": {
+    "tr": "Yıldız izleyiciler",
+    "en": "Star trackers",
+    "ru": "Звёздные датчики"
+   },
+   "desc": {
+    "tr": "Yıldız izleyiciler, gökyüzündeki yıldızların konumunu fotoğraflayıp bir yıldız haritasıyla karşılaştırır. Böylece uydu, uzayda hangi yöne baktığını çok hassas biçimde bilir. Bu bilgi olmadan teleskop hedefini tam olarak bulamazdı.",
+    "en": "Star trackers photograph the stars and compare them with a star map. That tells the satellite exactly which way it is facing in space. Without them, the telescope could not find its target precisely.",
+    "ru": "Звёздные датчики фотографируют звёзды и сравнивают их с картой неба. Так спутник очень точно знает, куда он смотрит. Без них телескоп не смог бы точно найти цель."
+   }
+  },
+  {
+   "id": "Solar_Array_+X",
+   "explode": [
+    1.0,
+    0,
+    0
+   ],
+   "name": {
+    "tr": "Güneş kanadı +X",
+    "en": "Solar wing +X",
+    "ru": "Солнечное крыло +X"
+   },
+   "desc": {
+    "tr": "Uydunun iki güneş kanadından biri, üç panelden oluşur. Fırlatma sırasında gövdeye katlanmış olarak durur, yörüngede açılır. Kanatlar, teleskop ve elektronik için gereken elektriği üretir.",
+    "en": "One of the satellite's two solar wings, made of three panels. It stays folded against the body during launch and opens once in orbit. The wings make the electricity the telescope and electronics need.",
+    "ru": "Одно из двух солнечных крыльев спутника, из трёх панелей. Во время запуска оно сложено у корпуса и раскрывается на орбите. Крылья вырабатывают электричество для телескопа и электроники."
+   }
+  },
+  {
+   "id": "Solar_Array_-X",
+   "explode": [
+    -1.0,
+    0,
+    0
+   ],
+   "name": {
+    "tr": "Güneş kanadı −X",
+    "en": "Solar wing −X",
+    "ru": "Солнечное крыло −X"
+   },
+   "desc": {
+    "tr": "İkinci güneş kanadı. Uydu Dünya'nın gölgesine girdiğinde, kanatların gün boyunca doldurduğu batarya devreye girer. Böylece Göktürk-1 her an çalışmaya hazırdır.",
+    "en": "The second solar wing. When the satellite passes into Earth's shadow, the battery the wings charged in sunlight takes over. That keeps Göktürk-1 ready to work at every moment.",
+    "ru": "Второе солнечное крыло. Когда спутник уходит в тень Земли, работает батарея, которую крылья зарядили на свету. Так Göktürk-1 всегда готов к работе."
+   }
+  },
+  {
+   "id": "X_Band_Gimbal_Antenna",
+   "explode": [
+    0.5,
+    -1.8,
+    0.5
+   ],
+   "name": {
+    "tr": "X bant anteni",
+    "en": "X-band antenna",
+    "ru": "Антенна X-диапазона"
+   },
+   "desc": {
+    "tr": "Hareketli X bant anteni, çekilen fotoğrafları yer istasyonuna yüksek hızla gönderir. Anten kendi ekseninde dönebildiği için uydu çekime devam ederken bile Türkiye'deki istasyona yönelmiş kalabilir.",
+    "en": "The steerable X-band antenna sends the photos down to the ground station at high speed. Because it can swivel on its own mount, it stays pointed at the station in Türkiye even while the satellite keeps taking pictures.",
+    "ru": "Поворотная антенна икс-диапазона быстро передаёт снимки на наземную станцию. Она вращается на своём шарнире, поэтому смотрит на станцию в Турции, даже пока спутник продолжает снимать."
+   }
+  },
+  {
+   "id": "Magnetometers",
+   "explode": [
+    0,
+    -1.6,
+    -0.7
+   ],
+   "name": {
+    "tr": "Manyetometreler",
+    "en": "Magnetometers",
+    "ru": "Магнитометры"
+   },
+   "desc": {
+    "tr": "Manyetometreler, Dünya'nın manyetik alanını ölçen küçük algılayıcılardır. Uydu bu ölçümlerle konumunu kontrol eder. Manyetik çubuklar da bu alanı kullanarak tepki tekerleklerinin fazla hızını boşaltır.",
+    "en": "Magnetometers are small sensors that measure Earth's magnetic field. The satellite uses these readings to check how it is oriented. Magnetic rods also use this field to bleed off extra speed from the reaction wheels.",
+    "ru": "Магнитометры — небольшие датчики, которые измеряют магнитное поле Земли. По ним спутник проверяет своё положение. Магнитные стержни тоже используют это поле, чтобы сбрасывать лишнюю скорость маховиков."
+   }
+  },
+  {
+   "id": "Harness_and_Details",
+   "explode": [
+    0,
+    0,
+    -1.0
+   ],
+   "name": {
+    "tr": "Kablolar ve bağlantılar",
+    "en": "Harness and fittings",
+    "ru": "Кабели и крепления"
+   },
+   "desc": {
+    "tr": "Kablolar, bağlantı noktaları ve küçük donanımlar tüm sistemleri birbirine bağlar. Göktürk-1, Thales Alenia Space ile TUSAŞ'ın ortak çalışmasıyla üretildi ve Aralık iki bin on altıda bir Vega roketiyle fırlatıldı.",
+    "en": "Cables, connectors and small fittings tie all the systems together. Göktürk-1 was built jointly by Thales Alenia Space and Turkish Aerospace, and it was launched on a Vega rocket in December two thousand sixteen.",
+    "ru": "Кабели, разъёмы и мелкие крепления соединяют все системы между собой. Göktürk-1 построили совместно Thales Alenia Space и Turkish Aerospace, а запустили на ракете Vega в декабре две тысячи шестнадцатого года."
+   }
+  }
+ ]
+}

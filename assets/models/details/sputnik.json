@@ -1,0 +1,189 @@
+{
+ "title": {
+  "tr": "Sputnik-1 — parçalar",
+  "en": "Sputnik-1 — parts",
+  "ru": "Спутник-1 — детали"
+ },
+ "parts": [
+  {
+   "id": "Front_Shell",
+   "explode": [
+    0.7,
+    0,
+    0
+   ],
+   "name": {
+    "tr": "Ön kabuk (ısı kalkanı)",
+    "en": "Front shell (heat shield)",
+    "ru": "Передняя оболочка (теплозащита)"
+   },
+   "desc": {
+    "tr": "Ön yarım kürenin dış katmanı, parlatılmış ince alüminyumdan yapılmış bir ısı kalkanıdır. Fırlatma sırasında roketin burun konisi altında sıcaktan korunur. Parlak yüzey Güneş ışığını yansıtarak uydunun aşırı ısınmasını önledi.",
+    "en": "The outer layer of the front half is a heat shield of thin, polished aluminium. It protected the satellite under the rocket's nose cone during launch. The shiny surface reflected sunlight so the satellite would not overheat.",
+    "ru": "Внешний слой передней полусферы — теплозащитный экран из тонкого полированного алюминия. Он защищал спутник под головным обтекателем при запуске. Блестящая поверхность отражала солнечный свет, чтобы спутник не перегревался."
+   }
+  },
+  {
+   "id": "Inner_Pressure_Shell",
+   "explode": [
+    0.4,
+    0,
+    0
+   ],
+   "name": {
+    "tr": "İç basınç kabuğu",
+    "en": "Inner pressure shell",
+    "ru": "Внутренняя герметичная оболочка"
+   },
+   "desc": {
+    "tr": "Isı kalkanının altında, hava geçirmez ikinci bir kabuk vardır. Uydunun içi azot gazıyla doldurulmuştu. Gaz, içerideki cihazların ısısını eşit dağıtmaya yardım etti.",
+    "en": "Beneath the heat shield is a second, airtight shell. The inside of the satellite was filled with nitrogen gas. The gas helped spread the heat of the instruments evenly.",
+    "ru": "Под теплозащитой находится вторая, герметичная оболочка. Внутри спутник был заполнен азотом. Газ помогал равномерно распределять тепло от приборов."
+   }
+  },
+  {
+   "id": "Rear_Hemisphere",
+   "explode": [
+    -0.55,
+    0,
+    0
+   ],
+   "name": {
+    "tr": "Arka yarım küre",
+    "en": "Rear hemisphere",
+    "ru": "Задняя полусфера"
+   },
+   "desc": {
+    "tr": "Arka yarım küre, ön kısma otuz altı cıvatayla bağlanır. Arkadaki küçük vana, uydunun içine azot doldurmak için kullanıldı. Kürenin çapı elli sekiz santimetre, uydunun toplam kütlesi seksen üç buçuk kilogramdı.",
+    "en": "The rear half is joined to the front with thirty-six bolts. The small valve at the back was used to fill the satellite with nitrogen. The sphere is fifty-eight centimetres across, and the whole satellite weighed eighty-three and a half kilograms.",
+    "ru": "Задняя полусфера крепится к передней тридцатью шестью болтами. Маленький клапан сзади служил для заправки спутника азотом. Диаметр шара пятьдесят восемь сантиметров, а весь спутник весил восемьдесят три с половиной килограмма."
+   }
+  },
+  {
+   "id": "Batteries",
+   "explode": [
+    -0.2,
+    0,
+    -0.4
+   ],
+   "name": {
+    "tr": "Bataryalar",
+    "en": "Batteries",
+    "ru": "Батареи"
+   },
+   "desc": {
+    "tr": "Uydunun ağırlığının yarısından fazlası gümüş çinko bataryalardır. Güneş paneli olmadığı için Sputnik yalnızca bu bataryalarla çalıştı. Yaklaşık üç hafta sonra enerjileri tükendi ve sinyal sustu.",
+    "en": "More than half of the satellite's weight was silver-zinc batteries. Sputnik had no solar panels, so it ran on these batteries alone. After about three weeks they ran out, and the signal went quiet.",
+    "ru": "Больше половины веса спутника — серебряно-цинковые батареи. Солнечных панелей у Спутника не было, он работал только от них. Примерно через три недели они разрядились, и сигнал затих."
+   }
+  },
+  {
+   "id": "Radio_Transmitter",
+   "explode": [
+    0.05,
+    0.4,
+    0
+   ],
+   "name": {
+    "tr": "Radyo vericisi",
+    "en": "Radio transmitter",
+    "ru": "Радиопередатчик"
+   },
+   "desc": {
+    "tr": "İki kanallı radyo vericisi, yirmi ve kırk megahertz frekanslarında yayın yaptı. Bu frekanslar dünyanın her yerindeki radyo amatörlerinin sinyali duyabilmesi için seçildi. Bip seslerinin uzunluğu, uydunun içindeki sıcaklık ve basınç hakkında da bilgi taşıyordu.",
+    "en": "The two-channel radio transmitter broadcast on twenty and forty megahertz. Those frequencies were chosen so radio amateurs everywhere could hear the signal. The length of the beeps also carried information about temperature and pressure inside.",
+    "ru": "Двухканальный радиопередатчик работал на частотах двадцать и сорок мегагерц. Их выбрали, чтобы сигнал могли слышать радиолюбители по всему миру. Длительность сигналов «бип» сообщала ещё и о температуре и давлении внутри."
+   }
+  },
+  {
+   "id": "Thermal_Control",
+   "explode": [
+    0.1,
+    -0.4,
+    0.2
+   ],
+   "name": {
+    "tr": "Isı kontrolü",
+    "en": "Thermal control",
+    "ru": "Терморегулирование"
+   },
+   "desc": {
+    "tr": "Küçük bir fan, azot gazını uydunun içinde dolaştırarak cihazları serin tuttu. Sıcaklık anahtarı, içerisi ısındığında fanı otomatik olarak çalıştırdı. Basınç anahtarı ise kabukta delik oluşursa bunu sinyalle bildirecekti.",
+    "en": "A small fan circulated the nitrogen to keep the instruments cool. A thermal switch turned the fan on automatically when the inside got warm. A pressure switch would have reported through the signal if the shell had been punctured.",
+    "ru": "Маленький вентилятор гонял азот внутри и охлаждал приборы. Термовыключатель сам включал вентилятор, когда внутри становилось тепло. А датчик давления сообщил бы через сигнал, если бы оболочку пробило."
+   }
+  },
+  {
+   "id": "Antenna_1",
+   "explode": [
+    0.277,
+    0.251,
+    -0.251
+   ],
+   "name": {
+    "tr": "Anten 1 (2,4 m)",
+    "en": "Antenna 1 (2.4 m)",
+    "ru": "Антенна 1 (2,4 м)"
+   },
+   "desc": {
+    "tr": "Sputnik'in dört anteninden biri, iki virgül dört metre uzunluğunda. Yay yüklü menteşe sayesinde roketten ayrılınca kendiliğinden açıldı. Dört anten birlikte, dünyanın her yerinde radyoyla duyulan ünlü bip bip sinyalini yaydı.",
+    "en": "One of Sputnik's four antennas, two point four metres long. A spring-loaded hinge flipped it open by itself after separation from the rocket. Together the four antennas sent out the famous beep-beep signal heard by radio all around the world.",
+    "ru": "Одна из четырёх антенн Спутника, длиной два и четыре десятых метра. Подпружиненный шарнир сам раскрыл её после отделения от ракеты. Вместе четыре антенны передавали знаменитое «бип-бип», которое слышали по радио по всему миру."
+   }
+  },
+  {
+   "id": "Antenna_2",
+   "explode": [
+    0.277,
+    0.251,
+    0.251
+   ],
+   "name": {
+    "tr": "Anten 2 (2,9 m)",
+    "en": "Antenna 2 (2.9 m)",
+    "ru": "Антенна 2 (2,9 м)"
+   },
+   "desc": {
+    "tr": "Sputnik'in dört anteninden biri, iki virgül dokuz metre uzunluğunda. Yay yüklü menteşe sayesinde roketten ayrılınca kendiliğinden açıldı. Dört anten birlikte, dünyanın her yerinde radyoyla duyulan ünlü bip bip sinyalini yaydı.",
+    "en": "One of Sputnik's four antennas, two point nine metres long. A spring-loaded hinge flipped it open by itself after separation from the rocket. Together the four antennas sent out the famous beep-beep signal heard by radio all around the world.",
+    "ru": "Одна из четырёх антенн Спутника, длиной два и девять десятых метра. Подпружиненный шарнир сам раскрыл её после отделения от ракеты. Вместе четыре антенны передавали знаменитое «бип-бип», которое слышали по радио по всему миру."
+   }
+  },
+  {
+   "id": "Antenna_3",
+   "explode": [
+    0.277,
+    -0.251,
+    0.251
+   ],
+   "name": {
+    "tr": "Anten 3 (2,4 m)",
+    "en": "Antenna 3 (2.4 m)",
+    "ru": "Антенна 3 (2,4 м)"
+   },
+   "desc": {
+    "tr": "Sputnik'in dört anteninden biri, iki virgül dört metre uzunluğunda. Yay yüklü menteşe sayesinde roketten ayrılınca kendiliğinden açıldı. Dört anten birlikte, dünyanın her yerinde radyoyla duyulan ünlü bip bip sinyalini yaydı.",
+    "en": "One of Sputnik's four antennas, two point four metres long. A spring-loaded hinge flipped it open by itself after separation from the rocket. Together the four antennas sent out the famous beep-beep signal heard by radio all around the world.",
+    "ru": "Одна из четырёх антенн Спутника, длиной два и четыре десятых метра. Подпружиненный шарнир сам раскрыл её после отделения от ракеты. Вместе четыре антенны передавали знаменитое «бип-бип», которое слышали по радио по всему миру."
+   }
+  },
+  {
+   "id": "Antenna_4",
+   "explode": [
+    0.277,
+    -0.251,
+    -0.251
+   ],
+   "name": {
+    "tr": "Anten 4 (2,9 m)",
+    "en": "Antenna 4 (2.9 m)",
+    "ru": "Антенна 4 (2,9 м)"
+   },
+   "desc": {
+    "tr": "Sputnik'in dört anteninden biri, iki virgül dokuz metre uzunluğunda. Yay yüklü menteşe sayesinde roketten ayrılınca kendiliğinden açıldı. Dört anten birlikte, dünyanın her yerinde radyoyla duyulan ünlü bip bip sinyalini yaydı.",
+    "en": "One of Sputnik's four antennas, two point nine metres long. A spring-loaded hinge flipped it open by itself after separation from the rocket. Together the four antennas sent out the famous beep-beep signal heard by radio all around the world.",
+    "ru": "Одна из четырёх антенн Спутника, длиной два и девять десятых метра. Подпружиненный шарнир сам раскрыл её после отделения от ракеты. Вместе четыре антенны передавали знаменитое «бип-бип», которое слышали по радио по всему миру."
+   }
+  }
+ ]
+}

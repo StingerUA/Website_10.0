@@ -1,0 +1,297 @@
+{
+ "title": {
+  "tr": "Sojourner — parçalar",
+  "en": "Sojourner — parts",
+  "ru": "Sojourner — детали"
+ },
+ "parts": [
+  {
+   "id": "Warm_Electronics_Box",
+   "explode": [
+    0,
+    -0.1,
+    0
+   ],
+   "name": {
+    "tr": "Sıcak elektronik kutusu",
+    "en": "Warm electronics box",
+    "ru": "Тёплый электронный отсек"
+   },
+   "desc": {
+    "tr": "Altın rengi kutu, gezginin sıcak elektronik kutusudur. Mars'ta geceleri sıcaklık eksi yüz dereceye kadar düşer, bu kutu ise içindeki elektroniği korur. Gezginin toplam kütlesi yalnızca on buçuk kilogramdı.",
+    "en": "The gold box is the rover's warm electronics box. Nights on Mars drop to about minus one hundred degrees Celsius, and this box protects the electronics inside. The whole rover weighed only ten and a half kilograms.",
+    "ru": "Золотистый ящик — это тёплый электронный отсек марсохода. Ночью на Марсе бывает около минус ста градусов, а этот ящик защищает электронику внутри. Весь марсоход весил всего десять с половиной килограммов."
+   }
+  },
+  {
+   "id": "WEB_Insulation",
+   "explode": [
+    0,
+    0.06,
+    0
+   ],
+   "name": {
+    "tr": "Aerojel yalıtım",
+    "en": "Aerogel insulation",
+    "ru": "Изоляция из аэрогеля"
+   },
+   "desc": {
+    "tr": "Kutunun iç duvarları, dünyanın en hafif katı maddelerinden biri olan silika aerojelle kaplıdır. Aerojel neredeyse tamamen havadan oluşur ve ısıyı çok az iletir. Böylece gündüz biriken ısı gece boyunca içeride kalır.",
+    "en": "The inside walls of the box are lined with silica aerogel, one of the lightest solids in the world. Aerogel is almost entirely air, so it barely lets heat through. That keeps the warmth gathered during the day inside all night.",
+    "ru": "Стенки ящика изнутри покрыты кварцевым аэрогелем, одним из самых лёгких твёрдых веществ в мире. Аэрогель почти целиком состоит из воздуха и плохо пропускает тепло. Так дневное тепло остаётся внутри всю ночь."
+   }
+  },
+  {
+   "id": "WEB_Computer",
+   "explode": [
+    0.05,
+    0.18,
+    0
+   ],
+   "name": {
+    "tr": "Bilgisayar ve modem",
+    "en": "Computer and modem",
+    "ru": "Компьютер и модем"
+   },
+   "desc": {
+    "tr": "Gezginin bilgisayarı, saniyede iki milyon işlem yapan sekiz bitlik bir Intel işlemciyle çalışırdı. Yanındaki radyo modem, iniş aracıyla konuşarak komut alıp fotoğraf gönderirdi. Motor kontrol kartı altı tekerleği ayrı ayrı yönetirdi.",
+    "en": "The rover's computer ran on an eight-bit Intel processor working at two megahertz. The radio modem beside it talked to the lander to receive commands and send back photos. A motor controller drove each of the six wheels separately.",
+    "ru": "Компьютер марсохода работал на восьмибитном процессоре Intel с частотой два мегагерца. Радиомодем рядом связывался с посадочным модулем, получал команды и отправлял снимки. Плата управления двигателями вела каждое из шести колёс отдельно."
+   }
+  },
+  {
+   "id": "WEB_Batteries_and_Heaters",
+   "explode": [
+    -0.05,
+    0.3,
+    0
+   ],
+   "name": {
+    "tr": "Piller ve ısıtıcılar",
+    "en": "Batteries and heaters",
+    "ru": "Батареи и нагреватели"
+   },
+   "desc": {
+    "tr": "Yedek enerji için şarj edilemeyen lityum piller kullanıldı. Yanlarındaki üç küçük ısıtıcı, içindeki radyoaktif madde sayesinde hiç elektrik harcamadan sürekli ısı yaydı. Bu ısıtıcılar elektroniği dondurucu Mars gecelerinde korudu.",
+    "en": "Non-rechargeable lithium cells provided backup power. Next to them, three small heaters gave off steady warmth from a tiny amount of radioactive material, using no electricity at all. They kept the electronics alive through the freezing Martian nights.",
+    "ru": "Для запасной энергии использовались неперезаряжаемые литиевые элементы. Рядом три маленьких нагревателя постоянно давали тепло от крошечного количества радиоактивного вещества, совсем без электричества. Они спасали электронику в морозные марсианские ночи."
+   }
+  },
+  {
+   "id": "Solar_Panel",
+   "explode": [
+    0,
+    0.5,
+    0
+   ],
+   "name": {
+    "tr": "Güneş paneli",
+    "en": "Solar panel",
+    "ru": "Солнечная панель"
+   },
+   "desc": {
+    "tr": "Üstteki güneş paneli gezginin ana enerji kaynağıydı. Galyum arsenit hücreler, Mars'ın zayıf Güneş ışığında yaklaşık on altı vat elektrik üretti. Bu enerji, gezginin saniyede bir santimetre hızla ilerlemesine yetiyordu.",
+    "en": "The solar panel on top was the rover's main power source. Its gallium arsenide cells made about sixteen watts in the weak Martian sunlight. That was enough to move the rover along at one centimetre per second.",
+    "ru": "Солнечная панель сверху была главным источником энергии. Её арсенид-галлиевые элементы давали около шестнадцати ватт при слабом марсианском солнце. Этого хватало, чтобы марсоход ехал со скоростью один сантиметр в секунду."
+   }
+  },
+  {
+   "id": "UHF_Antenna",
+   "explode": [
+    -0.05,
+    0.68,
+    0
+   ],
+   "name": {
+    "tr": "UHF anteni",
+    "en": "UHF antenna",
+    "ru": "Антенна УКВ"
+   },
+   "desc": {
+    "tr": "İnce UHF anteni, gezginin iniş aracıyla haberleşmesini sağladı. Sojourner Dünya ile doğrudan konuşamıyordu. Mesajlar önce iniş aracına, oradan da Dünya'ya iletiliyordu.",
+    "en": "The thin UHF antenna let the rover talk to its lander. Sojourner could not speak to Earth directly. Its messages went to the lander first, and from there on to Earth.",
+    "ru": "Тонкая антенна УКВ связывала марсоход с посадочным модулем. Напрямую с Землёй Sojourner говорить не мог. Сообщения шли сначала на посадочный модуль, а оттуда на Землю."
+   }
+  },
+  {
+   "id": "Front_Cameras_and_Lasers",
+   "explode": [
+    0.3,
+    0,
+    0
+   ],
+   "name": {
+    "tr": "Ön kameralar ve lazerler",
+    "en": "Front cameras and lasers",
+    "ru": "Передние камеры и лазеры"
+   },
+   "desc": {
+    "tr": "Öndeki iki siyah beyaz kamera, yolu üç boyutlu görmek için birlikte çalıştı. Altlarındaki beş lazer, zemine çizgiler yansıtarak kaya ve çukurları fark etmeyi sağladı. Gezgin bu bilgiyle engellerin etrafından kendi başına dolaşabiliyordu.",
+    "en": "The two black-and-white cameras on the front worked together to see the path in 3D. Below them, five lasers projected stripes on the ground to reveal rocks and holes. With this the rover could steer around obstacles on its own.",
+    "ru": "Две чёрно-белые камеры спереди вместе видели дорогу в объёме. Под ними пять лазеров рисовали на грунте полосы, чтобы находить камни и ямы. Благодаря этому марсоход сам объезжал препятствия."
+   }
+  },
+  {
+   "id": "APXS_and_Rear_Camera",
+   "explode": [
+    -0.3,
+    -0.05,
+    0
+   ],
+   "name": {
+    "tr": "APXS ve arka kamera",
+    "en": "APXS and rear camera",
+    "ru": "APXS и задняя камера"
+   },
+   "desc": {
+    "tr": "Arkadaki kol, APXS adlı bir spektrometreyi kayalara dayardı. Bu alet, kayanın hangi elementlerden oluştuğunu ölçtü. Yanındaki renkli kamera, gezginin arka tarafını ve ölçüm yapılan yeri fotoğrafladı.",
+    "en": "The arm at the back pressed a spectrometer called APXS against rocks. This instrument measured which chemical elements a rock was made of. The colour camera beside it photographed the area behind the rover and the spot being measured.",
+    "ru": "Рычаг сзади прижимал к камням спектрометр APXS. Этот прибор измерял, из каких химических элементов состоит камень. Цветная камера рядом снимала пространство позади марсохода и место измерения."
+   }
+  },
+  {
+   "id": "Rocker_Bogie_L",
+   "explode": [
+    0,
+    -0.05,
+    -0.25
+   ],
+   "name": {
+    "tr": "Sol süspansiyon",
+    "en": "Left suspension",
+    "ru": "Левая подвеска"
+   },
+   "desc": {
+    "tr": "Rocker bogie süspansiyonu, yaylar kullanmadan altı tekerleğin de zemine değmesini sağlar. Kollar birbirine göre dönerek gezginin kendi tekerleği kadar yüksek kayaların üzerinden geçmesine izin verir. Bu tasarım daha sonra tüm Mars gezginlerinde kullanıldı.",
+    "en": "The rocker-bogie suspension keeps all six wheels on the ground without any springs. Its arms pivot against each other, letting the rover climb over rocks as tall as its own wheels. Every Mars rover since has used this design.",
+    "ru": "Подвеска «рокер-боги» держит все шесть колёс на грунте без всяких пружин. Её рычаги поворачиваются друг относительно друга, и марсоход переезжает камни высотой с собственное колесо. С тех пор её используют все марсоходы."
+   }
+  },
+  {
+   "id": "Rocker_Bogie_R",
+   "explode": [
+    0,
+    -0.05,
+    0.25
+   ],
+   "name": {
+    "tr": "Sağ süspansiyon",
+    "en": "Right suspension",
+    "ru": "Правая подвеска"
+   },
+   "desc": {
+    "tr": "Sağ taraftaki süspansiyon kolu, soldakine bir fark mekanizmasıyla bağlıdır. Bir taraf yükselince diğeri alçalır, böylece gövde hep dengede kalır. Sojourner Mars'ta seksen üç gün çalıştı, planlanandan on kat fazla.",
+    "en": "The right-hand suspension arm is linked to the left one through a differential. When one side rises the other drops, so the body stays level. Sojourner worked on Mars for eighty-three days, more than ten times longer than planned.",
+    "ru": "Правая подвеска связана с левой через дифференциал. Когда одна сторона поднимается, другая опускается, и корпус остаётся ровным. Sojourner проработал на Марсе восемьдесят три дня, в десять с лишним раз дольше плана."
+   }
+  },
+  {
+   "id": "Wheel_front_L",
+   "explode": [
+    0.06,
+    -0.05,
+    -0.42
+   ],
+   "name": {
+    "tr": "Ön tekerlek (sol)",
+    "en": "Front wheel (left)",
+    "ru": "Переднее колесо (лев.)"
+   },
+   "desc": {
+    "tr": "Ön tekerlekler kendi motorlarıyla döner ve ayrıca sağa sola dönebilir. Her tekerlek on üç santimetre çapında alüminyumdan yapılmıştır. Paslanmaz çelik dişler, gevşek Mars toprağında kaymayı önler.",
+    "en": "The front wheels turn with their own motors and can also steer left and right. Each wheel is made of aluminium and is thirteen centimetres across. Stainless steel cleats stop it slipping in the loose Martian soil.",
+    "ru": "Передние колёса крутятся своими моторами и ещё поворачивают влево и вправо. Каждое колесо из алюминия, тринадцать сантиметров в диаметре. Зубцы из нержавеющей стали не дают ему буксовать в рыхлом марсианском грунте."
+   }
+  },
+  {
+   "id": "Wheel_front_R",
+   "explode": [
+    0.06,
+    -0.05,
+    0.42
+   ],
+   "name": {
+    "tr": "Ön tekerlek (sağ)",
+    "en": "Front wheel (right)",
+    "ru": "Переднее колесо (прав.)"
+   },
+   "desc": {
+    "tr": "Ön tekerlekler kendi motorlarıyla döner ve ayrıca sağa sola dönebilir. Her tekerlek on üç santimetre çapında alüminyumdan yapılmıştır. Paslanmaz çelik dişler, gevşek Mars toprağında kaymayı önler.",
+    "en": "The front wheels turn with their own motors and can also steer left and right. Each wheel is made of aluminium and is thirteen centimetres across. Stainless steel cleats stop it slipping in the loose Martian soil.",
+    "ru": "Передние колёса крутятся своими моторами и ещё поворачивают влево и вправо. Каждое колесо из алюминия, тринадцать сантиметров в диаметре. Зубцы из нержавеющей стали не дают ему буксовать в рыхлом марсианском грунте."
+   }
+  },
+  {
+   "id": "Wheel_middle_L",
+   "explode": [
+    0,
+    -0.05,
+    -0.42
+   ],
+   "name": {
+    "tr": "Orta tekerlek (sol)",
+    "en": "Middle wheel (left)",
+    "ru": "Среднее колесо (лев.)"
+   },
+   "desc": {
+    "tr": "Orta tekerleklerin de kendi motoru vardır, ama yön değiştirmezler. Altı tekerleğin hepsi ayrı motorla çalıştığı için biri takılsa bile gezgin ilerleyebilir. Tekerleğin yan yüzündeki delikler ağırlığı azaltır.",
+    "en": "The middle wheels also have their own motors, but they do not steer. Since all six wheels have separate motors, the rover can keep moving even if one gets stuck. The holes in the side of each wheel cut its weight.",
+    "ru": "У средних колёс тоже свои моторы, но они не поворачивают. Раз все шесть колёс работают от отдельных моторов, марсоход едет дальше, даже если одно застрянет. Отверстия в боковине колеса уменьшают его вес."
+   }
+  },
+  {
+   "id": "Wheel_middle_R",
+   "explode": [
+    0,
+    -0.05,
+    0.42
+   ],
+   "name": {
+    "tr": "Orta tekerlek (sağ)",
+    "en": "Middle wheel (right)",
+    "ru": "Среднее колесо (прав.)"
+   },
+   "desc": {
+    "tr": "Orta tekerleklerin de kendi motoru vardır, ama yön değiştirmezler. Altı tekerleğin hepsi ayrı motorla çalıştığı için biri takılsa bile gezgin ilerleyebilir. Tekerleğin yan yüzündeki delikler ağırlığı azaltır.",
+    "en": "The middle wheels also have their own motors, but they do not steer. Since all six wheels have separate motors, the rover can keep moving even if one gets stuck. The holes in the side of each wheel cut its weight.",
+    "ru": "У средних колёс тоже свои моторы, но они не поворачивают. Раз все шесть колёс работают от отдельных моторов, марсоход едет дальше, даже если одно застрянет. Отверстия в боковине колеса уменьшают его вес."
+   }
+  },
+  {
+   "id": "Wheel_rear_L",
+   "explode": [
+    -0.06,
+    -0.05,
+    -0.42
+   ],
+   "name": {
+    "tr": "Arka tekerlek (sol)",
+    "en": "Rear wheel (left)",
+    "ru": "Заднее колесо (лев.)"
+   },
+   "desc": {
+    "tr": "Arka tekerlekler de ön tekerlekler gibi yön değiştirebilir. Böylece gezgin olduğu yerde dönebilir. Tekerlek izleri, bilim insanlarına Mars toprağının ne kadar sert olduğunu gösterdi.",
+    "en": "The rear wheels can steer, just like the front ones. That lets the rover turn on the spot. The tracks these wheels left showed scientists how firm the Martian soil was.",
+    "ru": "Задние колёса тоже поворачивают, как передние. Поэтому марсоход может развернуться на месте. По следам колёс учёные узнавали, насколько твёрдый марсианский грунт."
+   }
+  },
+  {
+   "id": "Wheel_rear_R",
+   "explode": [
+    -0.06,
+    -0.05,
+    0.42
+   ],
+   "name": {
+    "tr": "Arka tekerlek (sağ)",
+    "en": "Rear wheel (right)",
+    "ru": "Заднее колесо (прав.)"
+   },
+   "desc": {
+    "tr": "Arka tekerlekler de ön tekerlekler gibi yön değiştirebilir. Böylece gezgin olduğu yerde dönebilir. Tekerlek izleri, bilim insanlarına Mars toprağının ne kadar sert olduğunu gösterdi.",
+    "en": "The rear wheels can steer, just like the front ones. That lets the rover turn on the spot. The tracks these wheels left showed scientists how firm the Martian soil was.",
+    "ru": "Задние колёса тоже поворачивают, как передние. Поэтому марсоход может развернуться на месте. По следам колёс учёные узнавали, насколько твёрдый марсианский грунт."
+   }
+  }
+ ]
+}

@@ -51,7 +51,7 @@
     '.md-chip{flex:0 0 auto;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}' +
     '.md-chip.on{background:#e8791e;border-color:#e8791e}' +
     '.md-card{text-align:left;position:absolute;z-index:2;right:16px;top:64px;max-width:min(360px,calc(100% - 32px));background:rgba(6,14,28,.82);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px;backdrop-filter:blur(8px);transform:translateY(-8px);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}' +
-    '.md-card.on{opacity:1;transform:none}.md-card h3{margin:0 0 6px;font-size:16px;color:#ffb36b}.md-card p{margin:0;font-size:14px;line-height:1.45;color:#dfe7f5}' +
+    '.md-card p,.md-card h3{text-align:left}.md-card.on{opacity:1;transform:none}.md-card h3{margin:0 0 6px;font-size:16px;color:#ffb36b}.md-card p{margin:0;font-size:14px;line-height:1.45;color:#dfe7f5}' +
     '.md-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font-size:15px;color:#cfd8e8}' +
     '@media (max-width:640px){.md-card{left:12px;right:12px;top:auto;bottom:118px;max-width:none}}';
 
@@ -63,7 +63,7 @@
   function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
 
   function openViewer(mv, cfg) {
-    var src = mv.getAttribute('src') || mv.currentSrc || mv.src;
+    var src = mv.getAttribute('src') || mv.getAttribute('data-src') || mv.src;
     var ov = document.createElement('div'); ov.className = 'md-ov';
     ov.innerHTML = '<div class="md-msg">' + UI.loading + '</div>' +
       '<div class="md-top"><div class="md-title"></div><button class="md-x" type="button">✕ ' + UI.exit + '</button></div>' +
@@ -220,7 +220,7 @@
     var mv = document.querySelector('model-viewer[data-model-name]');
     if (!mv) return;
     var name = mv.getAttribute('data-model-name');
-    var src = mv.getAttribute('src') || '';
+    var src = mv.getAttribute('src') || mv.getAttribute('data-src') || '';
     if (!src || /zaglushka/.test(src)) return;
     fetch('/assets/models/details/' + encodeURIComponent(name) + '.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
