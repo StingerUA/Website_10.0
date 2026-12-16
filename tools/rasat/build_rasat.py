@@ -102,9 +102,9 @@ def cell_panel(face, cutout=False):
         lathe('Star tracker window (open)', wc - n * .03, n, [(.06, 0), (.06, .036)], 'Black paint', 48, cap=False)
     # thermal / connector labels
     box('Panel label', c + n * .007 + u * (-.29) + v * .2, (.001 + abs(u.x) * .04, .001 + abs(u.y) * .04, .02), 'White paint')
-GROUP = group('Solar_Panels')
-for f in ('+X', '-X', '+Y'): cell_panel(f)
-cell_panel('-Y', cutout=True)
+for f, gid in (('+X', 'Solar_Panel_PX'), ('-X', 'Solar_Panel_MX'), ('+Y', 'Solar_Panel_PY')):
+    GROUP = group(gid); cell_panel(f)
+GROUP = group('Solar_Panel_MY'); cell_panel('-Y', cutout=True)
 
 # ---------------------------------------------------------------- space-facing facet (+Z)
 GROUP = group('Space_Facing_Facet')
@@ -145,13 +145,8 @@ def cone_helix(corner, up):
 cone_helix((-hw + .07, hw - .07, zt), 1)
 cone_helix((hw - .07, -hw + .07, zt), 1)
 # ---------------------------------------------------------------- Earth-facing facet (-Z) + camera
-GROUP = group('Earth_Facing_Facet_Camera')
+GROUP = group('Earth_Facing_Facet')
 plate('Bottom facet plate', (0, 0, .004), (1, 0, 0), (0, 1, 0), W - 2 * FR, W - 2 * FR, 'Anodised aluminium', .008)
-# OIS camera baffle (100 mm aperture) protruding through the bottom plate
-lathe('OIS camera baffle', (0, .05, .004), (0, 0, -1), [(.085, 0), (.085, .05), (.075, .05)], 'Black paint', 48, cap=False)
-lathe('Camera baffle flange', (0, .05, 0), (0, 0, -1), [(.11, 0), (.11, .008), (.085, .008)], 'Anodised aluminium', 48)
-cyl('Camera front lens', (0, .05, -.02), (0, .05, -.022), .05, 'Lens glass', 40)
-for k in range(3): torus('Baffle vane', (0, .05, -.01 - k * .012), (0, 0, 1), .078, .003, 'Black paint', 40, 6)
 for (x, y) in ((-.22, -.22), (.22, .22)):
     cyl('VHF monopole base', (x, y, 0), (x, y, -.02), .012, 'Black paint', 12)
     cyl('VHF monopole', (x, y, -.02), (x, y, -.42), .0035, 'Anodised aluminium', 8)
@@ -164,16 +159,74 @@ cyl('X-band antenna (T-REKS)', (-.18, .2, 0), (-.18, .2, -.035), .035, 'Anodised
 lathe('X-band antenna radome', (-.18, .2, -.035), (0, 0, -1), [(.035, 0), (.025, .015), (0, .02)], 'Radome white', 24)
 cyl('S-band patch antenna', (.2, -.12, 0), (.2, -.12, -.012), .04, 'GPS patch brown', 24)
 
-# ---------------------------------------------------------------- internal stack glimpses (tray gaps)
-GROUP = group('Internal_Stack')
-for k in range(5):  # tray edges visible at the panel seams
-    z = .06 + k * .1
-    box('Module tray edge', (0, 0, z), (W - .06, W - .06, .006), 'Anodised aluminium')
-for (x, y, m) in ((-.2, -.1, 'Magnetometer blue'), (.15, .2, 'Magnetometer red')):
-    box('Fluxgate magnetometer', (x, y, .12), (.07, .05, .04), m, bevel=.004)
+# ---------------------------------------------------------------- internal tray stack (BILSAT heritage), camera
+def tray(gid, z, label):
+    global GROUP
+    GROUP = group(gid)
+    plate(label + ' tray plate', (0, 0, z), (1, 0, 0), (0, 1, 0), .6, .6, 'Anodised aluminium', .008)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            cyl('Tray stack bolt', (sx * .27, sy * .27, z), (sx * .27, sy * .27, z + .09), .006, 'Titanium', 8)
+    return z + .004
+
+def module(name, c, s, color='Anodised aluminium', connectors=2, label_mat='White paint'):
+    box(name, c, s, color, bevel=.004)
+    for k in range(connectors):
+        box('D-sub connector', (c[0] + s[0] / 2 + .004, c[1] - s[1] / 4 + k * s[1] / 2, c[2] + s[2] * .2), (.008, .04, .014), 'Black paint')
+    box('Module label', (c[0], c[1] - s[1] / 2 - .001, c[2] + s[2] * .25), (s[0] * .5, .001, .015), label_mat)
+    for k in range(4):
+        sx, sy = (-1, 1)[k % 2], (-1, 1)[k // 2]
+        cyl('Module screw', (c[0] + sx * (s[0] / 2 - .01), c[1] + sy * (s[1] / 2 - .01), c[2] + s[2] / 2), (c[0] + sx * (s[0] / 2 - .01), c[1] + sy * (s[1] / 2 - .01), c[2] + s[2] / 2 + .003), .004, 'Titanium', 8)
+
+# power: NiCd battery pack, ALP Li-ion battery, power conditioning
+z = tray('Tray_Power', .05, 'Power')
+for i in range(2):
+    for j in range(5):
+        cyl('NiCd cell', (-.2 + i * .06, -.16 + j * .05, z), (-.2 + i * .06, -.16 + j * .05, z + .075), .022, 'Magnetometer blue' if False else 'Black paint', 20)
+box('NiCd battery strap', (-.17, -.06, z + .045), (.13, .26, .012), 'Kapton tape amber')
+module('ALP Li-ion battery (TÜBİTAK UZAY)', (.02, .1, z + .04), (.17, .14, .08), 'Anodised aluminium')
+module('Power conditioning & distribution unit', (.18, -.12, z + .035), (.16, .2, .07), 'Anodised aluminium', 3)
+
+# communications: S-band transceiver, UHF/VHF, T-REKS X-band transmitter
+z = tray('Tray_Comms', .15, 'Comms')
+module('T-REKS X-band transmitter (100 Mbit/s)', (-.05, -.12, z + .04), (.31, .09, .08), 'Anodised aluminium', 2)
+module('S-band transceiver', (-.12, .12, z + .03), (.16, .14, .06), 'Anodised aluminium', 2)
+module('UHF/VHF transceiver', (.15, .12, z + .03), (.14, .14, .06), 'Anodised aluminium', 2)
+tube('Coax to X-band antenna', [(-.2, -.12, z + .06), (-.24, -.05, z + .02), (-.18, .2, z - .08)], .004, 'Copper harness', 6)
+
+# data handling: BİLGE on-board computer, legacy OBC, SSDR, GEZGİN-2 image processor
+z = tray('Tray_Data', .25, 'Data')
+module('BİLGE on-board computer', (-.12, -.12, z + .035), (.18, .18, .07), 'Anodised aluminium', 3)
+module('Legacy 386 OBC (BILSAT heritage)', (.12, -.12, z + .03), (.16, .16, .06), 'Anodised aluminium', 2)
+module('Solid-state data recorder', (.12, .13, z + .03), (.16, .14, .06), 'Anodised aluminium', 2)
+module('GEZGİN-2 image compression & encryption', (-.12, .13, z + .025), (.18, .14, .05), 'Anodised aluminium', 2)
+
+# attitude: 4 reaction wheels, 3 magnetorquers, MEMS gyro, magnetometers, star tracker, GPS receiver
+z = tray('Tray_ADCS', .36, 'ADCS')
 for k in range(4):
-    a = k * math.pi / 2
-    cyl('Reaction wheel', (math.cos(a) * .18, math.sin(a) * .18, .44), (math.cos(a) * .18 + .03, math.sin(a) * .18, .44 + .03), .055, 'Anodised aluminium', 32)
-cyl('Star tracker baffle (green)', (.2, -.3, .4), (.2, -.36, .4), .045, 'Star tracker green', 32)
+    a = k * math.pi / 2 + math.pi / 4
+    c = Vector((math.cos(a) * .19, math.sin(a) * .19, z + .05))
+    d = Vector((math.cos(a), math.sin(a), 1.2)).normalized()
+    cyl('Reaction wheel housing', c - d * .03, c + d * .03, .055, 'Anodised aluminium', 32)
+    cyl('Reaction wheel motor cap', c + d * .03, c + d * .045, .03, 'Black paint', 24)
+for k, (a, b) in enumerate((((-.25, -.02, z + .02), (-.25, .2, z + .02)), ((.02, -.25, z + .02), (.22, -.25, z + .02)), ((0, 0, z + .01), (0, 0, z + .14)))):
+    cyl('Magnetorquer rod', a, b, .012, 'Copper harness', 16)
+box('MEMS gyro unit', (.0, .1, z + .025), (.08, .08, .05), 'Black paint', bevel=.004)
+for (x, y, m) in ((-.12, -.08, 'Magnetometer blue'), (.1, .2, 'Magnetometer red')):
+    box('Fluxgate magnetometer', (x, y, z + .02), (.07, .05, .04), m, bevel=.004)
+cyl('Star tracker baffle', (.2, -.24, .43), (.2, -.33, .43), .045, 'Star tracker green', 32)
+box('Star tracker electronics', (.2, -.18, .43), (.09, .09, .07), 'Anodised aluminium', bevel=.004)
+module('GPS receiver', (-.05, .22, z + .02), (.12, .08, .04), 'Anodised aluminium', 1)
+
+# OIS camera (Satrec Initiative): telescope tube with 100 mm aperture + focal plane + processing unit
+GROUP = group('OIS_Camera')
+lathe('OIS telescope tube', (0, .05, .0), (0, 0, 1), [(.07, 0), (.07, .2), (.08, .22), (.08, .25)], 'Black paint', 40)
+lathe('OIS camera baffle', (0, .05, .004), (0, 0, -1), [(.085, 0), (.085, .05), (.075, .05)], 'Black paint', 48, cap=False)
+lathe('Camera baffle flange', (0, .05, 0), (0, 0, -1), [(.11, 0), (.11, .008), (.085, .008)], 'Anodised aluminium', 48)
+cyl('Camera front lens', (0, .05, -.02), (0, .05, -.022), .05, 'Lens glass', 40)
+for k in range(3): torus('Baffle vane', (0, .05, -.01 - k * .012), (0, 0, 1), .078, .003, 'Black paint', 40, 6)
+box('Focal plane assembly', (0, .05, .27), (.12, .12, .05), 'Anodised aluminium', bevel=.004)
+box('Camera processing & control unit', (.0, -.1, .3), (.16, .1, .06), 'Anodised aluminium', bevel=.004)
+tube('Camera data harness', [(0, .05, .29), (.05, -.02, .31), (0, -.1, .33)], .006, 'Black Kapton MLI', 8)
 
 export()
