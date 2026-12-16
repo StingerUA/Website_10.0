@@ -51,13 +51,20 @@
     '.md-chip{flex:0 0 auto;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}' +
     '.md-chip.on{background:#e8791e;border-color:#e8791e}' +
     '.md-card{text-align:left;position:absolute;z-index:2;right:16px;top:64px;max-width:min(360px,calc(100% - 32px));background:rgba(6,14,28,.82);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px;backdrop-filter:blur(8px);transform:translateY(-8px);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}' +
-    '.md-card p,.md-card h3{text-align:left}.md-card.on{opacity:1;transform:none}.md-card h3{margin:0 0 6px;font-size:16px;color:#ffb36b}.md-card p{margin:0;font-size:14px;line-height:1.45;color:#dfe7f5}' +
+    '.md-card p,.md-card h3{text-align:left}.md-card .amini{pointer-events:auto;margin-top:10px}.md-card.on{opacity:1;transform:none}.md-card h3{margin:0 0 6px;font-size:16px;color:#ffb36b}.md-card p{margin:0;font-size:14px;line-height:1.45;color:#dfe7f5}' +
     '.md-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font-size:15px;color:#cfd8e8}' +
     '@media (max-width:640px){.md-card{left:12px;right:12px;top:auto;bottom:118px;max-width:none}}';
 
   function addCss() {
     if (document.getElementById('md-css')) return;
     var st = document.createElement('style'); st.id = 'md-css'; st.textContent = CSS; document.head.appendChild(st);
+  }
+
+  function audioName(id) {
+    return id.toLowerCase().replace(/\+/g, 'plus').replace(/_-/g, '_minus').replace(/_/g, '-');
+  }
+  function loadMiniPlayer() {
+    return window.AlbaMiniPlayer ? Promise.resolve() : loadScript('/assets/js/alba-mini-player.js?v=20261217');
   }
 
   function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
@@ -77,9 +84,11 @@
     var play = ov.querySelector('.md-play'), range = ov.querySelector('.md-range'), chips = ov.querySelector('.md-chips');
 
     var renderer, scene, camera, controls, raf, parts = [], meshes = [], explode = 0, anim = null, camAnim = null, selected = null, alive = true;
+    var voice = null, slug = mv.getAttribute('data-model-name');
+    loadMiniPlayer().then(function () { if (alive && window.AlbaMiniPlayer) voice = window.AlbaMiniPlayer.create(card); }).catch(function () {});
 
     function close() {
-      alive = false; cancelAnimationFrame(raf);
+      alive = false; cancelAnimationFrame(raf); if (voice) voice.hide();
       if (renderer) { renderer.dispose(); if (renderer.forceContextLoss) renderer.forceContextLoss(); }
       document.body.style.overflow = prevOverflow; ov.classList.remove('on');
       document.removeEventListener('keydown', onKey);
@@ -174,11 +183,12 @@
         });
         if (p) {
           card.querySelector('h3').textContent = t(p.cfg.name); card.querySelector('p').textContent = t(p.cfg.desc); card.classList.add('on');
+          if (voice) voice.load('/assets/audio/pro/details/' + slug + '/' + LANG + '/' + (p.cfg.audio || audioName(p.cfg.id)) + '.mp3', false);
           if (explode < .6) animateTo(1, 900);
           setTimeout(function () { focus(p); }, explode < .6 ? 500 : 0);
           controls.autoRotate = false;
         } else {
-          card.classList.remove('on');
+          card.classList.remove('on'); if (voice) voice.hide();
           var b = new THREE.Box3(); parts.forEach(function (q) { b.expandByObject(q.node); });
           flyTo(b, 2.2); controls.autoRotate = true;
         }
