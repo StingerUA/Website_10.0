@@ -25,13 +25,13 @@ Keep static hosting paths, the existing Worker endpoint, API request shapes, D1 
 
 ## Restaurant AR menu
 
-The restaurant experience is isolated at `/ar-restaurant/` because the shared site loader automatically injects model preloaders, audio player controls and fullscreen wrappers around every `model-viewer`. The page deliberately owns its own HTML/CSS/ES module lifecycle.
+The restaurant experience is isolated at `/ar-restaurant/` (TR, login required) and `/rus/ar-restaurant/` (RU, guest) because the shared site loader injects preloaders, audio controls and fullscreen wrappers around every `model-viewer`. The page owns its own lifecycle and uses the same Three.js r128 engine family as the ISS Orbital Explorer.
 
 | Layer | File | Responsibility |
 |---|---|---|
-| Entry UI | `ar-restaurant/index.html` | Camera surface, model-viewer element, dish details, category buttons and help dialog |
-| Visual system | `assets/css/restaurant-ar.css` | Dark glassmorphism layout, responsive mobile/landscape composition and AR status states |
-| Interaction controller | `assets/js/restaurant-ar.js` | Category switching, camera lifecycle, MediaPipe hand landmarks, right-hand pinch grab/release and pointer drag fallback |
-| 3D content | `assets/models/restaurant/*.glb` | Six small local procedural GLB models, two per category |
-| Menu data | `assets/js/restaurant-ar.js` (`MENU`) | Category objects with `items[]`; arrows cycle the current item and reset to item 1 on category change |
-| Asset generator | `scripts/generate-restaurant-glb.py` | Reproducibly rebuilds the local restaurant GLBs without an external 3D app or paid service |
+| Entry UI | `ar-restaurant/index.html`, `rus/ar-restaurant/index.html` | Canvas, HUD, dish sheet, ingredients panel, menu, AR dialog, auth gate |
+| Visual system | `assets/css/restaurant-explorer.css` | Dark glass HUD shared with the ISS explorer, responsive phone/desktop layouts |
+| Viewer engine | `assets/js/restaurant-explorer.js` | Three.js scene, smooth orbit, zoom, HD (4K) swap, ingredients mode (hologram shell, exploded layers, pins), lazy model-viewer for AR, auth gate |
+| Menu + ingredient data | `assets/js/restaurant-explorer-data.js` | Dishes, prices, models, ingredients (amount, kcal, allergens, 3D shape or real mesh match) in TR/RU/EN |
+| 3D content | `assets/models/restaurant/ar/*.glb` (2K, AR) and `assets/models/restaurant/*.glb` (4K originals for HD) | Dish models; the döner kebab GLTF has separate meshes per ingredient |
+| Legacy | `assets/js/restaurant-model-viewer-core.js` | Old model-viewer menu; no page loads it, kept only as the reference catalogue for `scripts/restaurant-next.test.mjs` |

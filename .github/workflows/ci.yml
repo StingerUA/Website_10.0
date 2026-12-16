@@ -158,7 +158,8 @@ jobs:
 
       - name: Validate restaurant AR engine and mobile models
         run: |
-          node --check assets/js/restaurant-model-viewer.js
+          node --check assets/js/restaurant-explorer.js
+          node --check assets/js/restaurant-explorer-data.js
           node --check scripts/create-restaurant-turkish-dishes.mjs
           node --check scripts/bake-restaurant-ar-scale.mjs
           node --check scripts/compose-restaurant-serving-plates.mjs

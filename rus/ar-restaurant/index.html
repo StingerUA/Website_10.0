@@ -2,165 +2,141 @@
 <html lang="ru" data-auth-mode="guest">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050b1a">
-  <meta name="description" content="AR-меню ресторана Alba Space на Google WebXR, Scene Viewer и Apple Quick Look.">
+  <meta name="description" content="AR-меню Alba Space: рассмотрите блюда в 3D, загляните внутрь — ингредиенты по слоям — и поставьте блюдо на свой стол в AR.">
   <title>AR-меню — Alba Space</title>
-  <link rel="stylesheet" href="/assets/css/restaurant-ar.css?v=turkish-meat-scale-light-3">
-  <script type="module" src="/assets/js/model-viewer.min.js"></script>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/css/restaurant-explorer.css?v=20261216-explorer-1">
+  <!-- Same Three.js r128 stack as the ISS Orbital Explorer (shared browser cache). -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+  <script defer src="/assets/js/restaurant-explorer-data.js?v=20261216-explorer-1"></script>
+  <script defer src="/assets/js/restaurant-explorer.js?v=20261216-explorer-1"></script>
 </head>
 <body>
-  <main id="ar-app" class="ar-app" aria-label="AR-меню ресторана Alba Space" data-ar-status="not-presenting">
-    <model-viewer id="mobile-model-viewer"
-      class="mobile-model-viewer"
-      alt="Трёхмерная модель блюда из меню ресторана Alba Space"
-      ar
-      ar-modes="webxr scene-viewer quick-look"
-      ar-placement="floor"
-      ar-scale="fixed"
-      camera-controls
-      touch-action="none"
-      interaction-prompt="auto"
-      interaction-prompt-threshold="1800"
-      camera-orbit="25deg 68deg auto"
-      min-camera-orbit="auto 20deg auto"
-      max-camera-orbit="auto 88deg auto"
-      shadow-intensity="1.15"
-      shadow-softness="0.85"
-      exposure="1.15"
-      environment-image="neutral"
-      xr-environment
-      poster="/assets/images/restaurant/menu/tavuk-doner-durum.webp"
-      loading="eager"
-      reveal="auto">
-    </model-viewer>
+  <main id="dish-explorer" class="dx" aria-label="AR-меню ресторана Alba Space">
+    <div id="dx-canvas" class="dx-canvas" role="img" aria-label="Интерактивная 3D-модель выбранного блюда"></div>
+    <div id="dx-pins" class="dx-pins" aria-label="Метки ингредиентов"></div>
 
-    <a-scene id="ar-scene"
-      embedded
-      vr-mode-ui="enabled: false"
-      device-orientation-permission-ui="enabled: false"
-      renderer="alpha: true; colorManagement: true; physicallyCorrectLights: true; antialias: true">
-      <a-entity id="ambient-light" light="type: ambient; color: #ffffff; intensity: 1.7"></a-entity>
-      <a-entity id="key-light" light="type: directional; color: #fff4df; intensity: 1.2" position="0 1 1"></a-entity>
-      <a-entity id="desktop-environment" visible="false">
-        <a-sky
-          src="/assets/images/restaurant/warm-restaurant-day-2k.jpg?v=daylight-restaurant-table-1"
-          rotation="0 -92 0"
-          radius="38"
-          material="shader: flat; side: back">
-        </a-sky>
-        <a-circle position="0 0.012 0" rotation="-90 0 0" radius="2.25"
-          material="color: #7a6048; opacity: 0.24; transparent: true; roughness: 1">
-        </a-circle>
-        <a-cylinder id="desktop-table-top" position="0 0.79 0" radius="1.04" height="0.12"
-          material="color: #8a4f28; roughness: 0.62; metalness: 0.02">
-        </a-cylinder>
-        <a-cylinder position="0 0.715 0" radius="0.96" height="0.035"
-          material="color: #d9a35f; roughness: 0.48; metalness: 0.08">
-        </a-cylinder>
-        <a-cylinder position="0 0.39 0" radius="0.13" height="0.67"
-          material="color: #332016; roughness: 0.72; metalness: 0.04">
-        </a-cylinder>
-        <a-cylinder position="0 0.055 0" radius="0.56" height="0.09"
-          material="color: #332016; roughness: 0.74; metalness: 0.03">
-        </a-cylinder>
-        <a-torus position="0 0.075 0" rotation="90 0 0" radius="0.47" radius-tubular="0.025"
-          material="color: #c79555; roughness: 0.45; metalness: 0.22">
-        </a-torus>
-        <a-entity light="type: directional; color: #fff7e8; intensity: 2.2" position="-3 5 3"></a-entity>
-        <a-entity light="type: directional; color: #d7efff; intensity: 0.85" position="3 2 -2"></a-entity>
-        <a-entity light="type: point; color: #ffd89d; intensity: 0.7; distance: 5; decay: 2" position="0 2.8 1.2"></a-entity>
-      </a-entity>
-      <a-entity id="dish-stable-stage" visible="false">
-        <a-entity id="dish-rotation" rotation="0 0 0">
-          <a-entity id="dish-plate"
-            gltf-model="/assets/models/restaurant/wooden-cutting-board.glb?v=local-board-1"
-            position="0 0 0.003"
-            rotation="90 0 0"
-            scale="1.35 1.35 1.35"
-            visible="true">
-          </a-entity>
-          <a-entity id="dish-model" position="0 0 0.028" rotation="90 0 0" scale="0.28 0.28 0.28"></a-entity>
-        </a-entity>
-      </a-entity>
-      <a-camera id="scene-camera" position="0 1.6 3.15" rotation="-12 0 0" fov="50" look-controls="enabled: false"></a-camera>
-    </a-scene>
-
-    <div id="dish-loading-poster" class="dish-loading-poster" aria-hidden="true">
-      <img id="dish-loading-poster-image"
-        src="/assets/images/restaurant/menu/tavuk-doner-durum.webp"
-        alt=""
-        width="720"
-        height="720"
-        decoding="async">
-      <span class="dish-loading-poster-shimmer" aria-hidden="true"></span>
+    <div id="dx-poster" class="dx-poster" hidden>
+      <img id="dx-poster-img" alt="" width="720" height="720" decoding="async">
+      <span class="dx-shimmer" aria-hidden="true"></span>
     </div>
 
-    <button id="ar-launch-button" class="ar-launch-button" slot="ar-button" type="button">
-      <span class="ar-launch-icon" aria-hidden="true">⌗</span>
-      <span>Разместить на столе</span>
-    </button>
-    <button id="ar-exit-button" class="ar-exit-button" slot="exit-webxr-ar-button" type="button" aria-label="Выйти из AR">×</button>
+    <header class="dx-top">
+      <a class="dx-brand" href="/rus/games/" aria-label="Вернуться к играм">
+        <span class="dx-brand-kicker">ALBA SPACE</span>
+        <span class="dx-brand-title">AR <b>МЕНЮ</b></span>
+      </a>
+      <div class="dx-top-actions">
+        <button id="dx-fullscreen" class="dx-icon-btn" type="button" data-t-aria="fullscreen" aria-label="Во весь экран">⛶</button>
+        <button id="dx-menu-btn" class="dx-pill" type="button" aria-expanded="false" aria-controls="dx-menu" data-t="menu">Меню</button>
+      </div>
+    </header>
 
-    <div id="experience-ui" class="experience-ui">
-      <header class="top-bar" aria-label="Навигация">
-        <div class="top-brand" aria-label="AR-меню Alba Space">AR <span>МЕНЮ</span></div>
-        <button id="menu-button" class="menu-button" type="button" aria-expanded="false" aria-controls="menu-panel">Меню</button>
-      </header>
+    <section id="dx-status" class="dx-status" role="status" aria-live="polite" hidden>
+      <span class="dx-spinner" aria-hidden="true"></span>
+      <div><strong id="dx-status-title"></strong><small id="dx-status-detail"></small></div>
+      <button id="dx-retry" class="dx-pill small" type="button" data-t="retry" hidden>Повторить</button>
+      <div class="dx-bar" aria-hidden="true"><span id="dx-progress"></span></div>
+    </section>
+    <div id="dx-toast" class="dx-toast" role="status" aria-live="polite"></div>
 
-      <section id="status-card" class="status-card" aria-live="polite" hidden>
-        <div class="loading-mark" aria-hidden="true"><span></span></div>
-        <div class="status-copy">
-          <strong id="status-label">Каталог блюд загружается</strong>
-          <span id="status-detail">Пожалуйста, подождите</span>
+    <aside class="dx-zoom dx-glass" aria-label="Масштаб">
+      <label for="dx-zoom" data-t="zoom">ZOOM</label>
+      <span class="dx-zoom-track"><input id="dx-zoom" type="range" min="0" max="100" value="40"></span>
+    </aside>
+
+    <aside class="dx-actions" aria-label="Управление 3D-просмотром">
+      <button id="dx-hd" class="dx-icon-btn dx-hd" type="button" data-t-aria="hd" aria-pressed="false">HD</button>
+      <button id="dx-rotate" class="dx-icon-btn" type="button" data-t-aria="autoRotate" aria-pressed="true">⟳</button>
+      <button id="dx-pins-btn" class="dx-icon-btn active only-ingredients" type="button" data-t-aria="pins" aria-pressed="true">⌖</button>
+      <button id="dx-reset" class="dx-icon-btn" type="button" data-t-aria="reset">◎</button>
+    </aside>
+
+    <section id="dx-sheet" class="dx-sheet dx-glass" aria-live="polite">
+      <div class="dx-sheet-row">
+        <span class="dx-kicker"><span id="dx-kicker"></span> · <span id="dx-count"></span></span>
+        <strong id="dx-price" class="dx-price"></strong>
+      </div>
+      <h1 id="dx-name" class="dx-title">AR-меню</h1>
+      <p id="dx-desc" class="dx-desc"></p>
+      <div id="dx-facts" class="dx-facts"></div>
+      <div class="dx-sheet-actions">
+        <button id="dx-prev" class="dx-icon-btn" type="button" data-t-aria="prevDish">‹</button>
+        <button id="dx-ingredients-btn" class="dx-secondary" type="button">
+          <span class="dx-ico" aria-hidden="true">◈</span><span data-t="ingredients">Состав</span><span id="dx-ingredients-count" class="dx-badge"></span>
+        </button>
+        <button id="dx-ar-btn" class="dx-primary" type="button">
+          <span class="dx-ico" aria-hidden="true">⌗</span><span data-t="placeOnTable">На стол (AR)</span>
+        </button>
+        <button id="dx-next" class="dx-icon-btn" type="button" data-t-aria="nextDish">›</button>
+      </div>
+    </section>
+
+    <section id="dx-ing-panel" class="dx-sheet dx-ing dx-glass" aria-live="polite" hidden>
+      <div class="dx-ing-top">
+        <button id="dx-ing-back" class="dx-pill small" type="button">‹ <span data-t="backToDish">К блюду</span></button>
+        <div class="dx-ing-heading"><span class="dx-kicker" data-t="ingredients">Состав</span><strong id="dx-ing-title"></strong></div>
+      </div>
+      <label class="dx-explode">
+        <span data-t="compact">Вместе</span>
+        <input id="dx-explode" type="range" min="0" max="100" value="100" aria-label="Слои">
+        <span data-t="exploded">Раздельно</span>
+      </label>
+      <nav id="dx-ing-strip" class="dx-strip" aria-label="Ингредиенты"></nav>
+      <div id="dx-ing-detail" class="dx-ing-detail"></div>
+    </section>
+
+    <section id="dx-menu" class="dx-menu" role="dialog" aria-modal="false" aria-labelledby="dx-menu-title" hidden>
+      <div class="dx-menu-head">
+        <div><span class="dx-kicker">ALBA SPACE</span><h2 id="dx-menu-title" data-t="menu">Меню</h2></div>
+        <button id="dx-menu-close" class="dx-icon-btn" type="button" data-t-aria="close" aria-label="Закрыть">×</button>
+      </div>
+      <p class="dx-menu-hint" data-t="menuHint"></p>
+      <div id="dx-menu-cats" class="dx-cats" role="tablist" aria-label="Категории блюд"></div>
+      <div id="dx-menu-items" class="dx-menu-items"></div>
+    </section>
+
+    <div id="dx-ar" class="dx-ar" role="dialog" aria-modal="true" aria-labelledby="dx-ar-title" hidden>
+      <div class="dx-ar-card dx-glass">
+        <div class="dx-ar-head">
+          <div><small data-t="arKicker">AR · КАМЕРА</small><h2 id="dx-ar-title"></h2></div>
+          <button id="dx-ar-close" class="dx-icon-btn" type="button" data-t-aria="close" aria-label="Закрыть">×</button>
         </div>
-        <div class="loading-bar" aria-hidden="true"><span id="loading-progress"></span></div>
-      </section>
-
-      <section id="surface-prompt" class="surface-prompt" aria-live="polite" hidden>
-        <span class="surface-scan-icon" aria-hidden="true"></span>
-        <strong>Медленно поводите камерой над столом</strong>
-        <small>Когда телефон распознает поверхность, блюдо разместится автоматически.</small>
-      </section>
-
-      <section id="viewer-intro" class="viewer-intro" aria-live="polite">
-        <span class="menu-kicker">ALBA SPACE · WEBXR</span>
-        <strong id="viewer-dish-name">Куриный донер-дюрюм</strong>
-        <small>Рассмотрите блюдо или разместите его на настоящем столе в AR.</small>
-      </section>
-
-      <section id="menu-panel" class="menu-panel" hidden aria-labelledby="menu-title">
-        <div class="menu-panel-head">
-          <div>
-            <span class="menu-kicker">ALBA SPACE</span>
-            <h1 id="menu-title">Меню</h1>
-          </div>
-          <button id="menu-close" class="menu-close" type="button" aria-label="Закрыть меню">×</button>
+        <div id="dx-ar-mount" class="dx-ar-mount"></div>
+        <div class="dx-ar-actions">
+          <button id="dx-ar-launch" class="dx-primary wide" type="button" disabled>
+            <span class="dx-ico" aria-hidden="true">⌗</span><span data-t="arLaunch">Открыть камеру</span>
+          </button>
+          <p id="dx-ar-status" class="dx-ar-status" role="status" aria-live="polite"></p>
+          <p id="dx-ar-note" class="dx-ar-note" data-t="arNote"></p>
         </div>
-        <p class="menu-anchor-note"><span class="mobile-only">Нажмите «Разместить на столе» и медленно поводите камерой, пока телефон не найдёт поверхность. Двумя пальцами можно менять размер и поворачивать блюдо вокруг вертикальной оси. Если WebXR недоступен, откроется стандартный AR‑просмотрщик телефона.</span><span class="desktop-only">На компьютере камера и AR отключены. Перетаскивайте виртуальную ресторанную сцену мышью, колесом приближайте.</span></p>
-        <button id="recalibrate-button" class="recalibrate-button" type="button">Открыть AR-просмотр</button>
-        <div id="menu-category-buttons" class="menu-categories" role="tablist" aria-label="Категории блюд"></div>
-        <div id="menu-item-buttons" class="menu-items" aria-live="polite"></div>
-      </section>
-
-      <div class="zoom-hint" aria-hidden="true"><span class="mobile-only">AR: перемещение · двумя пальцами масштаб и поворот</span><span class="desktop-only">Перетаскивание: сцена · Колесо: масштаб · Shift + колесо: блюдо</span></div>
+      </div>
     </div>
   </main>
 
-  <section id="auth-gate" class="session-gate" aria-live="polite" hidden>
-    <div class="gate-card">
-      <div id="auth-checking" class="gate-state">
-        <div class="gate-spinner" aria-hidden="true"></div>
-        <h1>Подготовка гостевой сессии</h1>
-        <p>Пожалуйста, подождите.</p>
+  <section id="auth-gate" class="dx-gate" aria-live="polite" hidden>
+    <div class="dx-gate-card">
+      <div id="auth-checking">
+        <div class="dx-spinner" aria-hidden="true"></div>
+        <h1 data-t="authChecking">Проверяем вход</h1>
+        <p data-t="authWait">Пожалуйста, подождите.</p>
       </div>
-      <div id="auth-required" class="gate-state" hidden>
-        <h1>Для русской версии вход не требуется</h1>
-        <a id="login-link" class="gate-action" href="/rus/account-menu.html" hidden>Войти</a>
+      <div id="auth-required" hidden>
+        <div class="dx-gate-icon" aria-hidden="true">🔒</div>
+        <h1 data-t="authRequired">Нужно войти в аккаунт</h1>
+        <p data-t="authText">AR-меню доступно только пользователям, вошедшим в аккаунт Alba Space.</p>
+        <a id="login-link" class="dx-gate-action" href="/rus/account-menu.html" data-t="login">Войти или создать аккаунт</a>
       </div>
     </div>
   </section>
-
-  <script type="module" src="/assets/js/restaurant-model-viewer.js?v=restaurant-posters-soup-5"></script>
+  <noscript><p style="padding:24px;color:#fff">Для AR-меню нужен JavaScript.</p></noscript>
 </body>
 </html>

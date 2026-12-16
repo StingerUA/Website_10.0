@@ -142,8 +142,8 @@ try {
 
   for(const route of ['/ar-restaurant/','/rus/ar-restaurant/']){
     await page.goto(`http://127.0.0.1:4173${route}`);
-    await page.waitForFunction(()=>document.querySelector('#mobile-model-viewer').loaded,{},{timeout:60000});
-    record(`Production regression: ${route} loads its dish with the original engine`);
+    await page.waitForFunction(()=>document.querySelector('#dx-status')?.dataset.mode==='ready',{},{timeout:90000});
+    record(`Production regression: ${route} loads its dish with the dish explorer engine`);
   }
   assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);
   await fs.writeFile(`${output}/report.json`,JSON.stringify({passed:true,checks:results,errors,missing,hardwareARTested:false},null,2));
