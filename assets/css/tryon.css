@@ -1,0 +1,48 @@
+/* AlbaSpace AR Try-On — shared layout for the face and ring try-on pages.
+   Functional styling only; the visual redesign comes in a later step. */
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #000; color: #fff; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+.tryon { position: fixed; inset: 0; overflow: hidden; background: #000; }
+/* Video and WebGL canvas share the frame's aspect ratio and the same cover
+   crop, so the 3D overlay lines up with the picture on any screen shape. */
+.tryon video, .tryon canvas.tryon-gl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tryon video { z-index: 1; }
+.tryon canvas.tryon-gl { z-index: 2; pointer-events: none; }
+.tryon.is-mirrored video, .tryon.is-mirrored canvas.tryon-gl { transform: scaleX(-1); }
+.tryon.is-synthetic { background: linear-gradient(#2b3a55, #10151f); }
+.tryon.is-synthetic video { display: none; }
+.tryon::after { content: ''; position: absolute; inset: 0; z-index: 30; background: #fff; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+.tryon.is-flash::after { opacity: .85; transition: none; }
+
+.tryon-top { position: absolute; z-index: 20; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; pointer-events: none; }
+.tryon-top > * { pointer-events: auto; }
+.status-badge { max-width: calc(100vw - 110px); padding: 7px 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 20px; background: rgba(0,0,0,.62); font-size: 13px; line-height: 1.35; text-align: center; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.status-badge[data-kind="error"] { border-color: rgba(255,120,110,.6); background: rgba(70,10,10,.78); }
+.status-badge[data-kind="ok"] { border-color: rgba(120,230,170,.45); }
+.icon-btn { position: absolute; right: 0; display: grid; width: 42px; height: 42px; place-items: center; padding: 0; border: 2px solid rgba(255,255,255,.55); border-radius: 50%; background: rgba(0,0,0,.45); }
+.icon-btn svg { width: 22px; height: 22px; }
+
+.ui-container { position: absolute; z-index: 20; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 0 max(28px, calc(env(safe-area-inset-bottom) + 18px)); }
+.pill { padding: 5px 14px; border-radius: 30px; background: rgba(0,0,0,.55); font-size: 12px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+button.pill { border: 1px solid rgba(255,255,255,.35); font-size: 13px; }
+.bottom-row { display: flex; align-items: center; justify-content: center; gap: 18px; width: 100%; padding: 0 16px; }
+.scale-btn, .arrow-btn { display: flex; flex-shrink: 0; align-items: center; justify-content: center; padding: 0; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,.5); transition: transform .12s ease, background .15s ease; }
+.scale-btn { width: 40px; height: 40px; border: 2px solid #fff; background: transparent; font-size: 20px; font-weight: 700; }
+.arrow-btn { width: 50px; height: 50px; border: none; background: rgba(255,255,255,.18); font-size: 22px; }
+.record-button { display: flex; width: 70px; height: 70px; flex-shrink: 0; align-items: center; justify-content: center; padding: 0; border: 4px solid #fff; border-radius: 50%; background: transparent; box-shadow: 0 0 20px rgba(0,0,0,.5); transition: transform .12s ease; }
+.record-button svg { width: 30px; height: 30px; }
+.scale-btn:active, .arrow-btn:active, .record-button:active { transform: scale(.92); background: rgba(255,255,255,.25); }
+
+.retry-btn { display: none; position: absolute; z-index: 21; top: calc(max(12px, env(safe-area-inset-top)) + 64px); left: 50%; padding: 10px 20px; border: 0; border-radius: 22px; background: #fff; color: #111; font-weight: 700; transform: translateX(-50%); }
+.tryon[data-state="error"] .retry-btn { display: block; }
+
+.photo-preview { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px; background: rgba(0,0,0,.92); }
+.photo-preview h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.photo-preview img { max-width: 100%; max-height: 72%; border-radius: 12px; }
+.preview-controls { display: flex; gap: 16px; }
+.preview-controls button { padding: 12px 24px; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; }
+.preview-controls .cancel { background: rgba(231,76,60,.75); }
+.preview-controls .save { background: #2ecc71; }
