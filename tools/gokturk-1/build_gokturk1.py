@@ -158,6 +158,46 @@ def principled(name, color=(1, 1, 1), metal=0., rough=.5, tex=None, normal=None,
         p.inputs['Emission Color'].default_value = (*emit, 1); p.inputs['Emission Strength'].default_value = 1.0
     MAT[name] = m; return m
 
+def tex_brushed(base, seed=3, streak=.06):
+    """Brushed / machined aluminium: fine directional streaks + soft tone variation."""
+    n = TEX // 2
+    r = np.random.default_rng(seed)
+    lines = r.random((n, 1)).astype(np.float32)
+    lines = np.repeat(lines, n, axis=1)
+    lines = (lines + np.roll(lines, 1, 0) + np.roll(lines, -1, 0)) / 3
+    tone = smooth_noise(n, 3, 3, seed + 7)
+    v = 1 - streak + streak * lines * 2 * (.6 + .4 * tone)
+    c = np.array(base, np.float32)[None, None, :] * v[..., None]
+    return img('Brushed_%d_color' % seed, c)
+
+def tex_avionics(base, seed=11, label=(.9, .9, .86)):
+    """Avionics box face (tile ~15 cm): finish tone, recessed panel seams, screw heads,
+    a printed label and a connector cut-out."""
+    n = TEX // 2
+    tone = smooth_noise(n, 4, 4, seed)
+    c = np.array(base, np.float32)[None, None, :] * (.9 + .16 * tone)[..., None]
+    h = np.zeros((n, n), np.float32)
+    m = n // 16
+    for a in (m, n - m):                                   # panel seam frame
+        c[a - 2:a + 2, m:n - m] *= .55; c[m:n - m, a - 2:a + 2] *= .55
+        h[a - 2:a + 2, m:n - m] = -1; h[m:n - m, a - 2:a + 2] = -1
+    yy, xx = np.mgrid[:n, :n]
+    for (y, x) in ((m * 2, m * 2), (m * 2, n - m * 2), (n - m * 2, m * 2), (n - m * 2, n - m * 2),
+                   (n // 2, m * 2), (n // 2, n - m * 2)):
+        d = np.hypot(yy - y, xx - x)
+        c[d < m * .55] = (.55, .55, .56); h[d < m * .55] = .8         # screw head
+        c[(np.abs(yy - y) < 1.5) & (d < m * .45)] = (.25, .25, .26)    # slot
+    c[n // 5:n // 5 + n // 9, n // 4:n // 4 + n // 3] = label          # label plate
+    for k in range(4):
+        y0 = n // 5 + 6 + k * (n // 9 - 8) // 4
+        c[y0:y0 + 2, n // 4 + 6:n // 4 + n // 3 - 6 - k * 9] = (.25, .25, .27)
+    y0, x0 = int(n * .62), int(n * .3)                                 # D-sub cut-out
+    c[y0:y0 + n // 10, x0:x0 + n // 3] = (.08, .08, .09)
+    for k in range(9):
+        c[y0 + n // 30:y0 + n // 30 + 3, x0 + 8 + k * (n // 3 - 16) // 9:x0 + 11 + k * (n // 3 - 16) // 9] = (.7, .6, .3)
+    h[y0:y0 + n // 10, x0:x0 + n // 3] = -.6
+    return img('Avionics_%d_color' % seed, c), img('Avionics_%d_normal' % seed, height_to_normal(h, 3.0), True)
+
 g_col, g_nrm, _ = tex_gold_mli()
 s_col, s_nrm = tex_silver_mli()
 k_col, k_nrm = tex_black_kapton()
@@ -170,7 +210,13 @@ principled('Solar cells', metal=.25, rough=.45, tex=tex_cells())
 principled('CFRP substrate', metal=.2, rough=.5, tex=tex_cfrp())
 principled('White paint', (.86, .86, .84), 0, .55)
 principled('Black paint', (.02, .02, .022), 0, .6)
-principled('Anodised aluminium', (.62, .63, .65), 1, .35)
+principled('Anodised aluminium', (.62, .63, .65), .7, .45, tex=tex_brushed((.48, .49, .52)))
+_ac, _an = tex_avionics((.58, .46, .17), 11)
+principled('Avionics box (alodine)', metal=.35, rough=.48, tex=_ac)
+_bc, _bn = tex_avionics((.07, .07, .08), 12, label=(.8, .78, .7))
+principled('Avionics box (black)', metal=.25, rough=.5, tex=_bc)
+_gc, _gn = tex_avionics((.30, .32, .35), 13)
+principled('Avionics box (grey)', metal=.3, rough=.5, tex=_gc)
 principled('Titanium', (.48, .47, .45), 1, .38)
 principled('Mirror (SiC, silvered)', (.92, .93, .95), 1, .03)
 principled('Lens glass', (.02, .04, .06), .6, .04)
@@ -218,6 +264,12 @@ def box(name, c, s, material, rot=None, bevel=0.0, uv_scale=1.0, crinkle_mm=0.0,
                   + .5 * math.sin(q.x * 4.1 + q.y * 3.7 + q.z * 2.3))
             v.co += v.normal * n_ * crinkle_mm / 1000
     if bevel: bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=2, affect='EDGES')
+    if material.startswith('Avionics box'):          # one decal tile per face
+        bm.normal_update(); uvl = bm.loops.layers.uv.new('UVMap')
+        for f in bm.faces:
+            ax = max(range(3), key=lambda i: abs(f.normal[i])); o = [i for i in range(3) if i != ax]
+            for l in f.loops:
+                l[uvl].uv = (l.vert.co[o[0]] / s[o[0]] + .5, l.vert.co[o[1]] / s[o[1]] + .5)
     M = Matrix.Translation(Vector(c)) @ (rot.to_4x4() if rot is not None else Matrix())
     bm.transform(M)
     return finish(name, bm, material, smooth=bool(crinkle_mm), uv_scale=uv_scale)
@@ -327,17 +379,17 @@ for sx in (-1, 1):  # ±X faces: MLI blankets with tape seams
     for z in (.18, .52, .86):
         box('MLI tape seam', (sx * (BW / 2 + .025), 0, z), (.004, BW - .08, .03), 'Kapton tape amber')
 # launcher interface: Proteus bottom with clamp-band ring (Vega adapter)
-box('Platform base MLI', (0, 0, -.01), (BW - .02, BW - .02, .02), 'Red MLI', subdiv=8, crinkle_mm=3)
-lathe('Launcher interface ring', (0, 0, -.02), (0, 0, -1), [(.47, 0), (.47, .05), (.50, .06), (.50, .085), (.44, .09), (.44, 0)], 'Anodised aluminium', 96)
+box('Platform base MLI', (0, 0, -.012), (BW - .03, BW - .03, .016), 'Red MLI', subdiv=8, crinkle_mm=1.5)
+lathe('Launcher interface ring', (0, 0, -.026), (0, 0, -1), [(.47, 0), (.47, .05), (.50, .06), (.50, .085), (.44, .09), (.44, 0)], 'Anodised aluminium', 96)
 for k in range(24):
     a = k * 2 * math.pi / 24
     box('Separation clamp shoe', (.485 * math.cos(a), .485 * math.sin(a), -.08), (.035, .02, .03), 'Titanium',
         rot=Matrix.Rotation(a, 3, 'Z'))
 for k in range(4):
     a = k * math.pi / 2 + math.pi / 4
-    cyl('Separation spring', (.38 * math.cos(a), .38 * math.sin(a), -.02), (.38 * math.cos(a), .38 * math.sin(a), -.09), .02, 'Titanium', 12)
+    cyl('Separation spring', (.38 * math.cos(a), .38 * math.sin(a), -.024), (.38 * math.cos(a), .38 * math.sin(a), -.09), .02, 'Titanium', 12)
 # hydrazine tank dome visible through the bottom cut-out
-lathe('Hydrazine tank dome (MLI)', (0, 0, -.02), (0, 0, -1), [(.30 * math.sin(t), .06 * (1 - math.cos(t)) * 1.0 - .0) for t in np.linspace(math.pi / 2, .01, 10)], 'Black Kapton MLI', 48)
+lathe('Hydrazine tank dome (MLI)', (0, 0, -.028), (0, 0, -1), [(.30 * math.sin(t), .06 * math.cos(t)) for t in np.linspace(.02, math.pi / 2, 24)], 'Black Kapton MLI', 64, cap=False)
 
 # thruster bank: 4 x 1 N hydrazine thrusters on +X
 for k, (y, z) in enumerate([(-.3, .12), (.3, .12), (-.3, .3), (.3, .3)]):
@@ -399,13 +451,13 @@ for k in range(4):
     c = Vector((math.cos(a) * .34, math.sin(a) * .34, .2))
     cyl('Reaction wheel', c, c + Vector((0, 0, .09)), .11, 'Anodised aluminium', 32)
     cyl('Reaction wheel cap', c + Vector((0, 0, .09)), c + Vector((0, 0, .1)), .05, 'Black paint', 24)
-    cyl('Hydrazine thruster', (math.cos(a) * .44, math.sin(a) * .44, .03), (math.cos(a) * .44, math.sin(a) * .44, -.05), .02, 'Titanium', 16)
-for (x, y, w, d, h, name, m) in ((-.3, 0, .2, .3, .22, 'Li-ion battery', 'Black paint'),
-                                  (.3, 0, .2, .3, .2, 'Power conditioning & distribution unit', 'Anodised aluminium'),
-                                  (0, .32, .3, .16, .16, 'On-board computer', 'Anodised aluminium'),
-                                  (0, -.32, .3, .16, .16, 'S-band transponder', 'Anodised aluminium'),
-                                  (.28, .28, .12, .12, .1, 'Gyroscope unit', 'Black paint'),
-                                  (-.28, -.28, .12, .12, .1, 'GPS receiver', 'Anodised aluminium')):
+    cyl('Propellant latch valve', (math.cos(a) * .2, math.sin(a) * .2, .1), (math.cos(a) * .2, math.sin(a) * .2, .16), .018, 'Titanium', 16)
+for (x, y, w, d, h, name, m) in ((-.3, 0, .2, .3, .22, 'Li-ion battery', 'Avionics box (black)'),
+                                  (.3, 0, .2, .3, .2, 'Power conditioning & distribution unit', 'Avionics box (alodine)'),
+                                  (0, .32, .3, .16, .16, 'On-board computer', 'Avionics box (alodine)'),
+                                  (0, -.32, .3, .16, .16, 'S-band transponder', 'Avionics box (grey)'),
+                                  (.28, .28, .12, .12, .1, 'Gyroscope unit', 'Avionics box (black)'),
+                                  (-.28, -.28, .12, .12, .1, 'GPS receiver', 'Avionics box (grey)')):
     box(name, (x, y, .78), (w, d, h), m, bevel=.008)
 tube('Propellant line', [(0, 0, .65), (.1, .1, .72), (.3, .3, .72), (.44, .44, .5), (.44, .44, .03)], .006, 'Titanium', 8)
 

@@ -184,22 +184,22 @@ for i in range(2):
     for j in range(5):
         cyl('NiCd cell', (-.2 + i * .06, -.16 + j * .05, z), (-.2 + i * .06, -.16 + j * .05, z + .075), .022, 'Magnetometer blue' if False else 'Black paint', 20)
 box('NiCd battery strap', (-.17, -.06, z + .045), (.13, .26, .012), 'Kapton tape amber')
-module('ALP Li-ion battery (TÜBİTAK UZAY)', (.02, .1, z + .04), (.17, .14, .08), 'Anodised aluminium')
-module('Power conditioning & distribution unit', (.18, -.12, z + .035), (.16, .2, .07), 'Anodised aluminium', 3)
+module('ALP Li-ion battery (TÜBİTAK UZAY)', (.02, .1, z + .04), (.17, .14, .08), 'Avionics box (black)')
+module('Power conditioning & distribution unit', (.18, -.12, z + .035), (.16, .2, .07), 'Avionics box (alodine)', 3)
 
 # communications: S-band transceiver, UHF/VHF, T-REKS X-band transmitter
 z = tray('Tray_Comms', .15, 'Comms')
-module('T-REKS X-band transmitter (100 Mbit/s)', (-.05, -.12, z + .04), (.31, .09, .08), 'Anodised aluminium', 2)
-module('S-band transceiver', (-.12, .12, z + .03), (.16, .14, .06), 'Anodised aluminium', 2)
-module('UHF/VHF transceiver', (.15, .12, z + .03), (.14, .14, .06), 'Anodised aluminium', 2)
+module('T-REKS X-band transmitter (100 Mbit/s)', (-.05, -.12, z + .04), (.31, .09, .08), 'Avionics box (alodine)', 2)
+module('S-band transceiver', (-.12, .12, z + .03), (.16, .14, .06), 'Avionics box (grey)', 2)
+module('UHF/VHF transceiver', (.15, .12, z + .03), (.14, .14, .06), 'Avionics box (grey)', 2)
 tube('Coax to X-band antenna', [(-.2, -.12, z + .06), (-.24, -.05, z + .02), (-.18, .2, z - .08)], .004, 'Copper harness', 6)
 
 # data handling: BİLGE on-board computer, legacy OBC, SSDR, GEZGİN-2 image processor
 z = tray('Tray_Data', .25, 'Data')
-module('BİLGE on-board computer', (-.12, -.12, z + .035), (.18, .18, .07), 'Anodised aluminium', 3)
-module('Legacy 386 OBC (BILSAT heritage)', (.12, -.12, z + .03), (.16, .16, .06), 'Anodised aluminium', 2)
-module('Solid-state data recorder', (.12, .13, z + .03), (.16, .14, .06), 'Anodised aluminium', 2)
-module('GEZGİN-2 image compression & encryption', (-.12, .13, z + .025), (.18, .14, .05), 'Anodised aluminium', 2)
+module('BİLGE on-board computer', (-.12, -.12, z + .035), (.18, .18, .07), 'Avionics box (alodine)', 3)
+module('Legacy 386 OBC (BILSAT heritage)', (.12, -.12, z + .03), (.16, .16, .06), 'Avionics box (grey)', 2)
+module('Solid-state data recorder', (.12, .13, z + .03), (.16, .14, .06), 'Avionics box (black)', 2)
+module('GEZGİN-2 image compression & encryption', (-.12, .13, z + .025), (.18, .14, .05), 'Avionics box (alodine)', 2)
 
 # attitude: 4 reaction wheels, 3 magnetorquers, MEMS gyro, magnetometers, star tracker, GPS receiver
 z = tray('Tray_ADCS', .36, 'ADCS')
@@ -215,8 +215,8 @@ box('MEMS gyro unit', (.0, .1, z + .025), (.08, .08, .05), 'Black paint', bevel=
 for (x, y, m) in ((-.12, -.08, 'Magnetometer blue'), (.1, .2, 'Magnetometer red')):
     box('Fluxgate magnetometer', (x, y, z + .02), (.07, .05, .04), m, bevel=.004)
 cyl('Star tracker baffle', (.2, -.24, .43), (.2, -.33, .43), .045, 'Star tracker green', 32)
-box('Star tracker electronics', (.2, -.18, .43), (.09, .09, .07), 'Anodised aluminium', bevel=.004)
-module('GPS receiver', (-.05, .22, z + .02), (.12, .08, .04), 'Anodised aluminium', 1)
+box('Star tracker electronics', (.2, -.18, .43), (.09, .09, .07), 'Avionics box (black)', bevel=.004)
+module('GPS receiver', (-.05, .22, z + .02), (.12, .08, .04), 'Avionics box (grey)', 1)
 
 # OIS camera (Satrec Initiative): telescope tube with 100 mm aperture + focal plane + processing unit
 GROUP = group('OIS_Camera')
@@ -225,8 +225,8 @@ lathe('OIS camera baffle', (0, .05, .004), (0, 0, -1), [(.085, 0), (.085, .05), 
 lathe('Camera baffle flange', (0, .05, 0), (0, 0, -1), [(.11, 0), (.11, .008), (.085, .008)], 'Anodised aluminium', 48)
 cyl('Camera front lens', (0, .05, -.02), (0, .05, -.022), .05, 'Lens glass', 40)
 for k in range(3): torus('Baffle vane', (0, .05, -.01 - k * .012), (0, 0, 1), .078, .003, 'Black paint', 40, 6)
-box('Focal plane assembly', (0, .05, .27), (.12, .12, .05), 'Anodised aluminium', bevel=.004)
-box('Camera processing & control unit', (.0, -.1, .3), (.16, .1, .06), 'Anodised aluminium', bevel=.004)
+box('Focal plane assembly', (0, .05, .27), (.12, .12, .05), 'Avionics box (alodine)', bevel=.004)
+box('Camera processing & control unit', (.0, -.1, .3), (.16, .1, .06), 'Avionics box (black)', bevel=.004)
 tube('Camera data harness', [(0, .05, .29), (.05, -.02, .31), (0, -.1, .33)], .006, 'Black Kapton MLI', 8)
 
 export()

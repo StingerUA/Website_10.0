@@ -122,6 +122,46 @@ def tex_cfrp():
     c = np.full((n, n, 3), .09) + weave[..., None]
     return img('CFRP_color', c)
 
+def tex_brushed(base, seed=3, streak=.06):
+    """Brushed / machined aluminium: fine directional streaks + soft tone variation."""
+    n = TEX // 2
+    r = np.random.default_rng(seed)
+    lines = r.random((n, 1)).astype(np.float32)
+    lines = np.repeat(lines, n, axis=1)
+    lines = (lines + np.roll(lines, 1, 0) + np.roll(lines, -1, 0)) / 3
+    tone = smooth_noise(n, 3, 3, seed + 7)
+    v = 1 - streak + streak * lines * 2 * (.6 + .4 * tone)
+    c = np.array(base, np.float32)[None, None, :] * v[..., None]
+    return img('Brushed_%d_color' % seed, c)
+
+def tex_avionics(base, seed=11, label=(.9, .9, .86)):
+    """Avionics box face (tile ~15 cm): finish tone, recessed panel seams, screw heads,
+    a printed label and a connector cut-out."""
+    n = TEX // 2
+    tone = smooth_noise(n, 4, 4, seed)
+    c = np.array(base, np.float32)[None, None, :] * (.9 + .16 * tone)[..., None]
+    h = np.zeros((n, n), np.float32)
+    m = n // 16
+    for a in (m, n - m):                                   # panel seam frame
+        c[a - 2:a + 2, m:n - m] *= .55; c[m:n - m, a - 2:a + 2] *= .55
+        h[a - 2:a + 2, m:n - m] = -1; h[m:n - m, a - 2:a + 2] = -1
+    yy, xx = np.mgrid[:n, :n]
+    for (y, x) in ((m * 2, m * 2), (m * 2, n - m * 2), (n - m * 2, m * 2), (n - m * 2, n - m * 2),
+                   (n // 2, m * 2), (n // 2, n - m * 2)):
+        d = np.hypot(yy - y, xx - x)
+        c[d < m * .55] = (.55, .55, .56); h[d < m * .55] = .8         # screw head
+        c[(np.abs(yy - y) < 1.5) & (d < m * .45)] = (.25, .25, .26)    # slot
+    c[n // 5:n // 5 + n // 9, n // 4:n // 4 + n // 3] = label          # label plate
+    for k in range(4):
+        y0 = n // 5 + 6 + k * (n // 9 - 8) // 4
+        c[y0:y0 + 2, n // 4 + 6:n // 4 + n // 3 - 6 - k * 9] = (.25, .25, .27)
+    y0, x0 = int(n * .62), int(n * .3)                                 # D-sub cut-out
+    c[y0:y0 + n // 10, x0:x0 + n // 3] = (.08, .08, .09)
+    for k in range(9):
+        c[y0 + n // 30:y0 + n // 30 + 3, x0 + 8 + k * (n // 3 - 16) // 9:x0 + 11 + k * (n // 3 - 16) // 9] = (.7, .6, .3)
+    h[y0:y0 + n // 10, x0:x0 + n // 3] = -.6
+    return img('Avionics_%d_color' % seed, c), img('Avionics_%d_normal' % seed, height_to_normal(h, 3.0), True)
+
 # ============================================================== materials
 MAT = {}
 def principled(name, color=(1, 1, 1), metal=0., rough=.5, tex=None, normal=None, rough_map=None, emit=None, uv_scale=1.0):
@@ -153,7 +193,13 @@ principled('Solar cells', metal=.25, rough=.45, tex=tex_cells())
 principled('CFRP substrate', metal=.2, rough=.5, tex=tex_cfrp())
 principled('White paint', (.86, .86, .84), 0, .55)
 principled('Black paint', (.02, .02, .022), 0, .6)
-principled('Anodised aluminium', (.62, .63, .65), 1, .35)
+principled('Anodised aluminium', (.62, .63, .65), .7, .45, tex=tex_brushed((.48, .49, .52)))
+_ac, _an = tex_avionics((.58, .46, .17), 11)
+principled('Avionics box (alodine)', metal=.35, rough=.48, tex=_ac)
+_bc, _bn = tex_avionics((.07, .07, .08), 12, label=(.8, .78, .7))
+principled('Avionics box (black)', metal=.25, rough=.5, tex=_bc)
+_gc, _gn = tex_avionics((.30, .32, .35), 13)
+principled('Avionics box (grey)', metal=.3, rough=.5, tex=_gc)
 principled('Titanium', (.48, .47, .45), 1, .38)
 principled('Mirror (SiC, silvered)', (.92, .93, .95), 1, .03)
 principled('Lens glass', (.02, .04, .06), .6, .04)
@@ -201,6 +247,12 @@ def box(name, c, s, material, rot=None, bevel=0.0, uv_scale=1.0, crinkle_mm=0.0,
                   + .5 * math.sin(q.x * 4.1 + q.y * 3.7 + q.z * 2.3))
             v.co += v.normal * n_ * crinkle_mm / 1000
     if bevel: bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=2, affect='EDGES')
+    if material.startswith('Avionics box'):          # one decal tile per face
+        bm.normal_update(); uvl = bm.loops.layers.uv.new('UVMap')
+        for f in bm.faces:
+            ax = max(range(3), key=lambda i: abs(f.normal[i])); o = [i for i in range(3) if i != ax]
+            for l in f.loops:
+                l[uvl].uv = (l.vert.co[o[0]] / s[o[0]] + .5, l.vert.co[o[1]] / s[o[1]] + .5)
     M = Matrix.Translation(Vector(c)) @ (rot.to_4x4() if rot is not None else Matrix())
     bm.transform(M)
     return finish(name, bm, material, smooth=bool(crinkle_mm), uv_scale=uv_scale)

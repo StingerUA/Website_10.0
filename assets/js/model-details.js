@@ -103,12 +103,13 @@
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.outputEncoding = THREE.sRGBEncoding;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .82;
       ov.insertBefore(renderer.domElement, ov.firstChild);
       scene = new THREE.Scene();
       var pm = new THREE.PMREMGenerator(renderer);
       scene.environment = pm.fromScene(new THREE.RoomEnvironment(), .04).texture;
-      var sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(3, 5, 4); scene.add(sun);
+      var sun = new THREE.DirectionalLight(0xfff4e6, .8); sun.position.set(3, 5, 4); scene.add(sun);
+      scene.add(new THREE.HemisphereLight(0x8fb4ff, 0x1a1208, .25));
       camera = new THREE.PerspectiveCamera(35, 1, .01, 200);
       controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true; controls.dampingFactor = .08; controls.autoRotate = true; controls.autoRotateSpeed = .6;
@@ -134,7 +135,9 @@
           var part = { cfg: p, node: node, p0: node.position.clone(), d: d, meshes: [] };
           node.traverse(function (m) {
             if (m.isMesh) {
-              m.material = m.material.clone(); m.material.userData.base = { e: m.material.emissive ? m.material.emissive.clone() : null };
+              m.material = m.material.clone();
+              if (m.material.normalMap) { m.material.normalMap = null; m.material.needsUpdate = true; } // r128 washes these out
+              m.material.userData.base = { e: m.material.emissive ? m.material.emissive.clone() : null, t: m.material.transparent, o: m.material.opacity };
               m.userData.part = part; part.meshes.push(m); meshes.push(m);
             }
           });
@@ -178,7 +181,7 @@
         chips.querySelectorAll('.md-chip').forEach(function (c, i) { c.classList.toggle('on', p ? c === p.chip : i === 0); });
         meshes.forEach(function (m) {
           var mine = !p || m.userData.part === p, mat = m.material;
-          mat.transparent = !mine; mat.opacity = mine ? 1 : .12; mat.depthWrite = mine;
+          var b0 = mat.userData.base; mat.transparent = mine ? b0.t : true; mat.opacity = mine ? b0.o : Math.min(.12, b0.o); mat.depthWrite = mine && !b0.t;
           if (mat.emissive) mat.emissive.copy(p && mine ? new THREE.Color(0x1e0e00) : (mat.userData.base.e || new THREE.Color(0)));
         });
         if (p) {

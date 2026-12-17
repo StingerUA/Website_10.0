@@ -71,12 +71,12 @@ for k in range(3):
 
 # D-200 radio transmitter: two channels, 20.005 and 40.002 MHz, 1 W each
 GROUP = group('Radio_Transmitter')
-box('D-200 transmitter chassis', (.04, 0, .05), (.12, .16, .09), 'Anodised aluminium', bevel=.005)
+box('D-200 transmitter chassis', (.04, 0, .05), (.12, .16, .09), 'Avionics box (grey)', bevel=.005)
 for j in range(4):
     x, y = .02 + (j % 2) * .04, -.04 + (j // 2) * .08
     cyl('Vacuum tube', (x, y, .095), (x, y, .14), .011, 'Lens glass', 16)
     cyl('Tube socket', (x, y, .094), (x, y, .1), .014, 'Bakelite brown', 16)
-box('Telemetry switching unit', (.04, 0, -.05), (.1, .12, .06), 'Anodised aluminium', bevel=.004)
+box('Telemetry switching unit', (.04, 0, -.05), (.1, .12, .06), 'Avionics box (black)', bevel=.004)
 for k in range(4):
     a = math.pi / 4 + k * math.pi / 2
     tube('Antenna feed cable', [(.1, 0, .05), (.15, math.cos(a) * .08, .05 + math.sin(a) * .05), (.2, math.cos(a) * .15, math.sin(a) * .15)], .003, 'Copper harness', 6)
