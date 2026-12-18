@@ -1,0 +1,221 @@
+/* AlbaSpace "fix to the floor" AR: the model stays at one point in the room and you can walk around it.
+ *  - Android Chrome: WebXR immersive-ar + hit-test (+ anchors when available), our own UI on top
+ *  - iPhone / iPad:  Apple AR Quick Look with a USDZ built in the browser (native placement, photo, video)
+ * startAnchoredAR({object, title, placement}) -> Promise<boolean> (false = not supported here)
+ * anchoredARSupport() -> Promise<'webxr' | 'quicklook' | null>
+ */
+import * as THREE from '../vendor/three/three.module.min.js';
+
+const LANG = (() => { const l = (document.documentElement.lang || 'tr').slice(0, 2); return ['tr', 'en', 'ru'].includes(l) ? l : 'en'; })();
+const T = {
+  tr: {scan: 'Telefonu yavaşça hareket ettirip zemini tarayın', tap: 'Yerleştirmek için ekrana dokunun', placed: 'Model sabitlendi — etrafında dolaşabilirsiniz',
+    move: 'Yeniden yerleştir', close: 'Kapat', bigger: 'Büyüt', smaller: 'Küçült', rotL: 'Sola döndür', rotR: 'Sağa döndür', real: 'Gerçek boyut',
+    shot: 'Fotoğraf veya video için telefonun ekran görüntüsü / ekran kaydı özelliğini kullanın', fail: 'AR başlatılamadı', prep: 'AR hazırlanıyor…'},
+  en: {scan: 'Move the phone slowly to scan the floor', tap: 'Tap the screen to place', placed: 'Model fixed in place — walk around it',
+    move: 'Place again', close: 'Close', bigger: 'Bigger', smaller: 'Smaller', rotL: 'Rotate left', rotR: 'Rotate right', real: 'Real size',
+    shot: 'Use your phone screenshot / screen recording for photos and videos', fail: 'AR could not start', prep: 'Preparing AR…'},
+  ru: {scan: 'Медленно поводите телефоном, чтобы найти пол', tap: 'Нажмите на экран, чтобы поставить модель', placed: 'Модель закреплена — можно обойти вокруг',
+    move: 'Переставить', close: 'Закрыть', bigger: 'Больше', smaller: 'Меньше', rotL: 'Повернуть влево', rotR: 'Повернуть вправо', real: 'Реальный размер',
+    shot: 'Для фото и видео используйте скриншот или запись экрана телефона', fail: 'Не удалось запустить AR', prep: 'Готовим AR…'}
+}[LANG];
+
+const isIOS = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const canQuickLook = () => { try { return document.createElement('a').relList.supports('ar'); } catch { return false; } };
+
+export async function anchoredARSupport() {
+  try { if (navigator.xr && await navigator.xr.isSessionSupported('immersive-ar')) return 'webxr'; } catch {}
+  if (isIOS() && canQuickLook()) return 'quicklook';
+  return null;
+}
+
+/* size in metres: keep real-size models (0.15–5 m), otherwise make them a comfortable 0.8 m; pivot on the floor */
+function prepare(object) {
+  const obj = object.clone(true);
+  const wrap = new THREE.Group(); wrap.add(obj);
+  obj.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  const big = Math.max(size.x, size.y, size.z) || 1;
+  const real = big >= .15 && big <= 5;
+  const k = real ? 1 : .8 / big;
+  obj.position.sub(new THREE.Vector3(c.x, box.min.y, c.z));
+  wrap.scale.setScalar(k);
+  wrap.userData.baseScale = k;
+  return wrap;
+}
+
+export async function startAnchoredAR(opts) {
+  const mode = await anchoredARSupport();
+  if (mode === 'webxr') return startWebXR(opts);
+  if (mode === 'quicklook') return startQuickLook(opts);
+  return false;
+}
+
+/* ---------------- iPhone: AR Quick Look ---------------- */
+async function startQuickLook({object, title}) {
+  const note = document.createElement('div');
+  note.textContent = T.prep;
+  note.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483600;padding:14px 22px;border-radius:999px;background:rgba(6,14,28,.85);color:#fff;font:600 15px system-ui;border:1px solid rgba(255,255,255,.2)';
+  document.body.appendChild(note);
+  try { return await buildQuickLook(object, title); } finally { note.remove(); }
+}
+async function buildQuickLook(object, title) {
+  const {USDZExporter} = await import('../vendor/three/addons/exporters/USDZExporter.js');
+  const model = prepare(object);
+  const scene = new THREE.Scene(); scene.add(model);
+  scene.updateMatrixWorld(true);
+  const data = await new USDZExporter().parse(scene, {quickLookCompatible: true, ar: {anchoring: {type: 'plane'}, planeAnchoring: {alignment: 'horizontal'}}});
+  const url = URL.createObjectURL(new Blob([data], {type: 'model/vnd.usdz+zip'}));
+  const a = document.createElement('a');
+  a.rel = 'ar';
+  a.href = url + '#allowsContentScaling=1' + (title ? '&checkoutTitle=' + encodeURIComponent(title) : '');
+  a.appendChild(document.createElement('img'));   // Quick Look needs an <img> child
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 120000);
+  return true;
+}
+
+/* ---------------- Android: WebXR ---------------- */
+const CSS = `
+.xa{position:fixed;inset:0;z-index:2147483600;font-family:system-ui,-apple-system,Roboto,sans-serif;color:#fff;pointer-events:none;-webkit-user-select:none;user-select:none}
+.xa button{pointer-events:auto;cursor:pointer}
+.xa-top{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:center}
+.xa-b{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding:0;color:#fff;background:rgba(6,14,28,.5);border:1px solid rgba(255,255,255,.22);font-size:20px;line-height:1}
+.xa-b svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.xa-msg{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 72px);transform:translateX(-50%);max-width:88vw;padding:9px 16px;border-radius:999px;background:rgba(6,14,28,.62);border:1px solid rgba(255,255,255,.16);font-size:14px;text-align:center}
+.xa-rail{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.xa-bottom{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);display:flex;justify-content:center;gap:10px}
+.xa-pill{height:46px;padding:0 20px;border-radius:999px;border:0;font:700 14px/1 system-ui;color:#061528;background:linear-gradient(135deg,#8ff3ff,#4aa8ff)}
+.xa-pill.ghost{color:#fff;background:rgba(6,14,28,.55);border:1px solid rgba(255,255,255,.22)}
+.xa [hidden]{display:none!important}`;
+const SVG = {
+  close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  minus: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
+  rotL: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 3.5v4.5h4.5"/></svg>',
+  rotR: '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 3.5v4.5h-4.5"/></svg>'
+};
+
+async function startWebXR({object, placement}) {
+  if (!document.getElementById('xa-css')) { const st = document.createElement('style'); st.id = 'xa-css'; st.textContent = CSS; document.head.appendChild(st); }
+  const ui = document.createElement('div'); ui.className = 'xa';
+  ui.innerHTML = `
+    <div class="xa-top"><button class="xa-b" data-x aria-label="${T.close}">${SVG.close}</button><span></span></div>
+    <div class="xa-msg" data-msg>${T.scan}</div>
+    <div class="xa-rail" data-rail hidden>
+      <button class="xa-b" data-plus aria-label="${T.bigger}">${SVG.plus}</button>
+      <button class="xa-b" data-minus aria-label="${T.smaller}">${SVG.minus}</button>
+      <button class="xa-b" data-rl aria-label="${T.rotL}">${SVG.rotL}</button>
+      <button class="xa-b" data-rr aria-label="${T.rotR}">${SVG.rotR}</button>
+    </div>
+    <div class="xa-bottom" data-bottom hidden>
+      <button class="xa-pill ghost" data-real>${T.real}</button>
+      <button class="xa-pill" data-move>${T.move}</button>
+    </div>`;
+  document.body.appendChild(ui);
+  const $ = s => ui.querySelector(s), msg = $('[data-msg]');
+  // taps on our buttons must not place the model
+  ui.addEventListener('beforexrselect', e => { if (e.target.closest('button')) e.preventDefault(); });
+
+  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  renderer.setPixelRatio(window.devicePixelRatio || 1);
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.xr.enabled = true;
+  renderer.domElement.style.cssText = 'position:fixed;inset:0;z-index:2147483500';
+  document.body.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, .01, 100);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x666655, 2.2));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(1, 3, 2); scene.add(sun);
+
+  // contact shadow + placement reticle
+  const disc = (inner, outer, color, op) => new THREE.Mesh(new THREE.RingGeometry(inner, outer, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({color, transparent: true, opacity: op, depthWrite: false}));
+  const reticle = new THREE.Group(); reticle.add(disc(.09, .11, 0xffffff, .95), disc(0, .02, 0x8ff3ff, .9));
+  reticle.matrixAutoUpdate = false; reticle.visible = false; scene.add(reticle);
+
+  const model = prepare(object);
+  const shadowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+  const box = new THREE.Box3().setFromObject(model), sz = box.getSize(new THREE.Vector3());
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({map: shadowTex, transparent: true, depthWrite: false}));
+  shadow.scale.set(Math.max(sz.x, sz.z) * 1.4, 1, Math.max(sz.x, sz.z) * 1.4);
+  const holder = new THREE.Group(); holder.add(shadow, model); holder.visible = false; scene.add(holder);
+  let userScale = 1, yaw = 0, placed = false, anchor = null;
+  const apply = () => { model.scale.setScalar(model.userData.baseScale * userScale); shadow.scale.set(Math.max(sz.x, sz.z) * 1.4 * userScale, 1, Math.max(sz.x, sz.z) * 1.4 * userScale); holder.rotation.y = yaw; };
+
+  let session;
+  try {
+    session = await navigator.xr.requestSession('immersive-ar', {requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay', 'anchors', 'local-floor'], domOverlay: {root: ui}});
+  } catch (e) {
+    console.warn('[AR anchor]', e); cleanup(); return false;
+  }
+  renderer.xr.setReferenceSpaceType('local');
+  await renderer.xr.setSession(session);
+  const refSpace = renderer.xr.getReferenceSpace();
+  const viewer = await session.requestReferenceSpace('viewer');
+  const hitSource = await session.requestHitTestSource({space: viewer});
+  let lastHit = null;
+
+  const place = async () => {
+    if (!lastHit) return;
+    const pose = lastHit.getPose(refSpace); if (!pose) return;
+    holder.position.setFromMatrixPosition(new THREE.Matrix4().fromArray(pose.transform.matrix));
+    // face the user
+    const camPos = new THREE.Vector3().setFromMatrixPosition(renderer.xr.getCamera().matrixWorld);
+    if (!placed) yaw = Math.atan2(camPos.x - holder.position.x, camPos.z - holder.position.z);
+    apply();
+    holder.visible = true; placed = true; reticle.visible = false;
+    if (anchor) { try { anchor.delete(); } catch {} anchor = null; }
+    if (lastHit.createAnchor) lastHit.createAnchor().then(a => { anchor = a; }).catch(() => {});
+    msg.textContent = T.placed;
+    $('[data-rail]').hidden = false; $('[data-bottom]').hidden = false;
+    setTimeout(() => { if (placed) msg.textContent = T.shot; }, 3500);
+    setTimeout(() => { if (placed) msg.hidden = true; }, 9000);
+  };
+  session.addEventListener('select', () => { if (!placed) place(); });
+
+  const step = (fn) => { let iv = 0; return [() => { fn(); iv = setInterval(fn, 70); }, () => clearInterval(iv)]; };
+  [['[data-plus]', () => { userScale = Math.min(userScale * 1.05, 12); apply(); }], ['[data-minus]', () => { userScale = Math.max(userScale / 1.05, .05); apply(); }],
+   ['[data-rl]', () => { yaw += .07; apply(); }], ['[data-rr]', () => { yaw -= .07; apply(); }]].forEach(([sel, fn]) => {
+    const [start, stop] = step(fn), b = $(sel);
+    b.addEventListener('pointerdown', e => { e.preventDefault(); start(); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stop));
+  });
+  $('[data-real]').addEventListener('click', () => { userScale = 1 / model.userData.baseScale; apply(); });
+  $('[data-move]').addEventListener('click', () => { placed = false; holder.visible = false; msg.hidden = false; msg.textContent = T.tap; $('[data-rail]').hidden = true; $('[data-bottom]').hidden = true; });
+  // two fingers on empty space: pinch = size, twist = rotate (after placing)
+  const pts = new Map(); let g0 = null;
+  const info = () => { const [a, b] = [...pts.values()]; return {d: Math.hypot(b.x - a.x, b.y - a.y), ang: Math.atan2(b.y - a.y, b.x - a.x)}; };
+  ui.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); if (pts.size === 2) g0 = {...info(), s: userScale, yaw}; });
+  ui.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); if (pts.size === 2 && g0 && placed) { const n = info(); userScale = Math.min(12, Math.max(.05, g0.s * n.d / g0.d)); yaw = g0.yaw - (n.ang - g0.ang); apply(); } });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) g0 = null; };
+  ui.addEventListener('pointerup', up); ui.addEventListener('pointercancel', up);
+  ui.style.pointerEvents = 'auto';
+
+  $('[data-x]').addEventListener('click', () => session.end());
+  session.addEventListener('end', cleanup);
+
+  renderer.setAnimationLoop((t, frame) => {
+    if (!frame) return;
+    const hits = frame.getHitTestResults(hitSource);
+    lastHit = hits.length ? hits[0] : null;
+    if (!placed) {
+      const pose = lastHit && lastHit.getPose(refSpace);
+      reticle.visible = !!pose;
+      if (pose) { reticle.matrix.fromArray(pose.transform.matrix); if (msg.textContent === T.scan) msg.textContent = T.tap; }
+    } else if (anchor && frame.trackedAnchors && frame.trackedAnchors.has(anchor)) {
+      const p = frame.getPose(anchor.anchorSpace, refSpace);
+      if (p) holder.position.setFromMatrixPosition(new THREE.Matrix4().fromArray(p.transform.matrix));
+    }
+    renderer.render(scene, camera);
+  });
+
+  function cleanup() {
+    renderer.setAnimationLoop(null);
+    try { hitSource && hitSource.cancel(); } catch {}
+    renderer.dispose(); renderer.domElement.remove(); ui.remove();
+  }
+  return true;
+}
