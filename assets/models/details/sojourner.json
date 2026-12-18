@@ -201,7 +201,8 @@
     "tr": "Ön tekerlekler kendi motorlarıyla döner ve ayrıca sağa sola dönebilir. Her tekerlek on üç santimetre çapında alüminyumdan yapılmıştır. Paslanmaz çelik dişler, gevşek Mars toprağında kaymayı önler.",
     "en": "The front wheels turn with their own motors and can also steer left and right. Each wheel is made of aluminium and is thirteen centimetres across. Stainless steel cleats stop it slipping in the loose Martian soil.",
     "ru": "Передние колёса крутятся своими моторами и ещё поворачивают влево и вправо. Каждое колесо из алюминия, тринадцать сантиметров в диаметре. Зубцы из нержавеющей стали не дают ему буксовать в рыхлом марсианском грунте."
-   }
+   },
+   "audio": "wheel-front"
   },
   {
    "id": "Wheel_front_R",
@@ -219,7 +220,8 @@
     "tr": "Ön tekerlekler kendi motorlarıyla döner ve ayrıca sağa sola dönebilir. Her tekerlek on üç santimetre çapında alüminyumdan yapılmıştır. Paslanmaz çelik dişler, gevşek Mars toprağında kaymayı önler.",
     "en": "The front wheels turn with their own motors and can also steer left and right. Each wheel is made of aluminium and is thirteen centimetres across. Stainless steel cleats stop it slipping in the loose Martian soil.",
     "ru": "Передние колёса крутятся своими моторами и ещё поворачивают влево и вправо. Каждое колесо из алюминия, тринадцать сантиметров в диаметре. Зубцы из нержавеющей стали не дают ему буксовать в рыхлом марсианском грунте."
-   }
+   },
+   "audio": "wheel-front"
   },
   {
    "id": "Wheel_middle_L",
@@ -237,7 +239,8 @@
     "tr": "Orta tekerleklerin de kendi motoru vardır, ama yön değiştirmezler. Altı tekerleğin hepsi ayrı motorla çalıştığı için biri takılsa bile gezgin ilerleyebilir. Tekerleğin yan yüzündeki delikler ağırlığı azaltır.",
     "en": "The middle wheels also have their own motors, but they do not steer. Since all six wheels have separate motors, the rover can keep moving even if one gets stuck. The holes in the side of each wheel cut its weight.",
     "ru": "У средних колёс тоже свои моторы, но они не поворачивают. Раз все шесть колёс работают от отдельных моторов, марсоход едет дальше, даже если одно застрянет. Отверстия в боковине колеса уменьшают его вес."
-   }
+   },
+   "audio": "wheel-middle"
   },
   {
    "id": "Wheel_middle_R",
@@ -255,7 +258,8 @@
     "tr": "Orta tekerleklerin de kendi motoru vardır, ama yön değiştirmezler. Altı tekerleğin hepsi ayrı motorla çalıştığı için biri takılsa bile gezgin ilerleyebilir. Tekerleğin yan yüzündeki delikler ağırlığı azaltır.",
     "en": "The middle wheels also have their own motors, but they do not steer. Since all six wheels have separate motors, the rover can keep moving even if one gets stuck. The holes in the side of each wheel cut its weight.",
     "ru": "У средних колёс тоже свои моторы, но они не поворачивают. Раз все шесть колёс работают от отдельных моторов, марсоход едет дальше, даже если одно застрянет. Отверстия в боковине колеса уменьшают его вес."
-   }
+   },
+   "audio": "wheel-middle"
   },
   {
    "id": "Wheel_rear_L",
@@ -273,7 +277,8 @@
     "tr": "Arka tekerlekler de ön tekerlekler gibi yön değiştirebilir. Böylece gezgin olduğu yerde dönebilir. Tekerlek izleri, bilim insanlarına Mars toprağının ne kadar sert olduğunu gösterdi.",
     "en": "The rear wheels can steer, just like the front ones. That lets the rover turn on the spot. The tracks these wheels left showed scientists how firm the Martian soil was.",
     "ru": "Задние колёса тоже поворачивают, как передние. Поэтому марсоход может развернуться на месте. По следам колёс учёные узнавали, насколько твёрдый марсианский грунт."
-   }
+   },
+   "audio": "wheel-rear"
   },
   {
    "id": "Wheel_rear_R",
@@ -291,7 +296,8 @@
     "tr": "Arka tekerlekler de ön tekerlekler gibi yön değiştirebilir. Böylece gezgin olduğu yerde dönebilir. Tekerlek izleri, bilim insanlarına Mars toprağının ne kadar sert olduğunu gösterdi.",
     "en": "The rear wheels can steer, just like the front ones. That lets the rover turn on the spot. The tracks these wheels left showed scientists how firm the Martian soil was.",
     "ru": "Задние колёса тоже поворачивают, как передние. Поэтому марсоход может развернуться на месте. По следам колёс учёные узнавали, насколько твёрдый марсианский грунт."
-   }
+   },
+   "audio": "wheel-rear"
   }
  ]
 }
