@@ -86,6 +86,7 @@
   // control is hidden by an unsupported browser or a failed native hand-off.
   // The separate image-target scanner link below remains unchanged.
   function ensureDirectAR(viewer) {
+    return; // 2026-12-18: the extra 'View 3D model in AR' button and its status text are removed.
     if (!viewer || viewer.dataset.albaDirectArReady || !viewer.hasAttribute('ar')) return;
     if (viewer.closest('[data-no-alba-ar-fix]')) return;
     viewer.dataset.albaDirectArReady = 'true';

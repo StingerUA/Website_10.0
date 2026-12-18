@@ -40,7 +40,9 @@
     let notice, timeout, pending = false, left = false, clickedAt = 0, hiddenAt = 0;
     const cancel = () => { clearTimeout(timeout); timeout = null; };
     const dismiss = () => { cancel(); if (notice) notice.hidden = true; };
+    // 2026-12-18: on-page AR hint/retry panels removed (they did not work); native AR modes stay.
     const show = (message) => {
+      return;
       if (!viewer.isConnected) return;
       if (!notice) {
         notice = document.createElement('div');
@@ -147,7 +149,7 @@
         show(t[1]);
       }
     });
-    viewer.insertAdjacentElement('afterend', browserButton);
+    // browserButton is no longer added to the page (2026-12-18).
 
     const markLeft = () => { left = true; hiddenAt = Date.now(); cancel(); };
     document.addEventListener('visibilitychange', () => {
@@ -162,7 +164,7 @@
 
     // The rest of Atlas already has a separate Scene Viewer / depth button.
     // ISS deliberately has no depth button: offer a native alternative there.
-    if (/(?:^|\/)(?:atlas-)?iss(?:\/|$)/i.test(location.pathname)) {
+    if (false) {
       const alternative = document.createElement('button');
       alternative.type = 'button';
       alternative.className = 'alba-ar-native-alternative';
