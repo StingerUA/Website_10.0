@@ -1,0 +1,315 @@
+{
+ "title": {
+  "tr": "Göktürk-2 — parçalar",
+  "en": "Göktürk-2 — parts",
+  "ru": "Göktürk-2 — детали"
+ },
+ "parts": [
+  {
+   "id": "Body_Structure",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "name": {
+    "tr": "Altıgen gövde yapısı",
+    "en": "Hexagonal body structure",
+    "ru": "Шестигранный корпус"
+   },
+   "desc": {
+    "tr": "Göktürk-2'nin iskeleti, altı köşeli bir prizmadır: alüminyum köşe kirişleri, bal peteği alt güverte ve ortada bir ekipman rafı. Yaklaşık 400 kilogramlık uydunun tüm yükünü taşır ve fırlatmadaki şiddetli titreşimlere dayanacak şekilde tasarlanmıştır. Kablo demetleri köşelerden geçerek bütün cihazları birbirine bağlar.",
+    "en": "Göktürk-2's skeleton is a six-sided prism: aluminium corner beams, a honeycomb bottom deck and an equipment shelf in the middle. It carries the whole satellite of about 400 kilograms and is built to survive the violent shaking of launch. Cable bundles run along the corners and connect every device on board.",
+    "ru": "Скелет Göktürk-2 — шестигранная призма: алюминиевые угловые балки, сотовая нижняя палуба и полка для оборудования посередине. Она несёт весь спутник массой около 400 килограммов и выдерживает сильную тряску при запуске. По углам проходят жгуты проводов, которые соединяют все приборы на борту."
+   }
+  },
+  {
+   "id": "Side_Panels_Radiators",
+   "explode": [
+    -0.87,
+    0,
+    0.5
+   ],
+   "name": {
+    "tr": "Radyatörlü yan paneller",
+    "en": "Side panels with radiators",
+    "ru": "Боковые панели с радиаторами"
+   },
+   "desc": {
+    "tr": "Bu yan paneller, bilgisayarın ve X-bant vericisinin bulunduğu bölmeyi örter. Üzerlerindeki gümüş renkli karolar, ayna gibi parlayan optik radyatörlerdir: Güneş ışığını geri yansıtır, içerideki elektroniğin ısısını ise uzaya yayar. Böylece cihazlar ne aşırı ısınır ne de donar.",
+    "en": "These side panels cover the bay with the flight computer and the X-band transmitter. The silver tiles on them are mirror-like optical radiators: they reflect sunlight away and send the heat of the electronics inside out into space. That way the devices neither overheat nor freeze.",
+    "ru": "Эти боковые панели закрывают отсек с бортовым компьютером и передатчиком X-диапазона. Серебристые плитки на них — зеркальные оптические радиаторы: они отражают солнечный свет и отводят в космос тепло электроники. Поэтому приборы не перегреваются и не замерзают."
+   }
+  },
+  {
+   "id": "Side_Panels_Access",
+   "explode": [
+    0,
+    0,
+    -1.0
+   ],
+   "name": {
+    "tr": "Servis bağlantılı yan paneller",
+    "en": "Side panels with access ports",
+    "ru": "Боковые панели с разъёмами"
+   },
+   "desc": {
+    "tr": "Arka taraftaki bu paneller yönelim kontrol bölmesini örter ve göbek bağlantısı denilen fişi taşır. Uydu roketin üzerinde beklerken, yerdeki ekipler bataryayı bu fiş üzerinden şarj eder ve sistemleri test eder. Fırlatmadan sonra bu bağlantı ayrılır ve uydu tamamen kendi enerjisiyle çalışır.",
+    "en": "These rear panels cover the attitude control bay and carry the umbilical connector. While the satellite waits on top of the rocket, ground teams charge the battery and test the systems through this plug. After launch the connection is pulled away and the satellite runs entirely on its own power.",
+    "ru": "Эти задние панели закрывают отсек системы ориентации и несут так называемый пуповинный разъём. Пока спутник стоит на ракете, наземная команда через него заряжает батарею и проверяет системы. После старта разъём отсоединяется, и спутник живёт только на собственной энергии."
+   }
+  },
+  {
+   "id": "Side_Panels_Flag",
+   "explode": [
+    0.87,
+    0,
+    0.5
+   ],
+   "name": {
+    "tr": "Bayraklı yan paneller",
+    "en": "Side panels with the flag",
+    "ru": "Боковые панели с флагом"
+   },
+   "desc": {
+    "tr": "Türk bayrağı, uydunun yerli olarak geliştirildiğini gösterir: Göktürk-2, TÜBİTAK UZAY ve TUSAŞ mühendislerinin eseridir. Paneller altın renkli çok katmanlı yalıtım battaniyesiyle kaplıdır; bu ince folyolar uyduyu güneşte yanmaktan, gölgede donmaktan korur. Küçük kutular ise Güneş'in yönünü bulan kaba güneş sensörleridir.",
+    "en": "The Turkish flag shows that the satellite was developed at home: Göktürk-2 is the work of engineers from TÜBİTAK UZAY and TUSAŞ. The panels are wrapped in a golden multi-layer insulation blanket; these thin foils protect the satellite from burning in sunlight and freezing in shadow. The small boxes are coarse sun sensors that find the direction of the Sun.",
+    "ru": "Турецкий флаг говорит о том, что спутник создан в стране: Göktürk-2 построили инженеры TÜBİTAK UZAY и TUSAŞ. Панели покрыты золотистым многослойным теплоизоляционным одеялом; тонкие плёнки защищают спутник от перегрева на солнце и от холода в тени. Маленькие коробочки — грубые солнечные датчики, они находят направление на Солнце."
+   }
+  },
+  {
+   "id": "Solar_Array_1",
+   "explode": [
+    -1.5,
+    0.25,
+    0
+   ],
+   "name": {
+    "tr": "Güneş paneli 1",
+    "en": "Solar panel 1",
+    "ru": "Солнечная панель 1"
+   },
+   "desc": {
+    "tr": "Göktürk-2'nin altıgen gövdesinin üç yüzüne birer güneş paneli takılıdır. Her panelde, ışığın yaklaşık yüzde yirmi sekizini elektriğe çeviren üç eklemli galyum arsenit hücreler bulunur. Bu, sıradan çatı panellerinden çok daha yüksek bir verimdir.",
+    "en": "Göktürk-2 carries one solar panel on each of three faces of its hexagonal body. Each panel uses triple-junction gallium arsenide cells that turn about twenty-eight percent of the light into electricity. That is far more efficient than ordinary rooftop panels.",
+    "ru": "У Göktürk-2 солнечные панели закреплены на трёх гранях шестигранного корпуса. В каждой стоят трёхпереходные арсенид-галлиевые элементы, которые превращают в электричество около двадцати восьми процентов света. Это намного больше, чем у обычных панелей на крышах."
+   }
+  },
+  {
+   "id": "Solar_Array_2",
+   "explode": [
+    0.75,
+    0.25,
+    1.3
+   ],
+   "name": {
+    "tr": "Güneş paneli 2",
+    "en": "Solar panel 2",
+    "ru": "Солнечная панель 2"
+   },
+   "desc": {
+    "tr": "Fırlatma sırasında paneller gövdeye katlanmış olarak durur. Uydu roketten ayrıldıktan sonra yaylı menteşeler panelleri açar ve bir kez açılınca sabit kalırlar, dönmezler. Panelleri Almanya'daki SpaceTech şirketi sağlamıştır.",
+    "en": "During launch the panels are folded against the body. After the satellite separates from the rocket, spring-loaded hinges swing them open, and once open they stay fixed and do not rotate. The panels were supplied by the German company SpaceTech.",
+    "ru": "Во время запуска панели прижаты к корпусу. После отделения от ракеты пружинные шарниры раскрывают их, и дальше они остаются неподвижными, не поворачиваются. Панели поставила немецкая компания SpaceTech."
+   }
+  },
+  {
+   "id": "Solar_Array_3",
+   "explode": [
+    0.75,
+    0.25,
+    -1.3
+   ],
+   "name": {
+    "tr": "Güneş paneli 3",
+    "en": "Solar panel 3",
+    "ru": "Солнечная панель 3"
+   },
+   "desc": {
+    "tr": "Her panel dört bölümden oluşur; her bölümde yirmişer hücrelik üç dizi vardır, yani panel başına iki yüz kırk hücre. Ürettikleri elektrik, uydu Dünya'nın gölgesindeyken kullanılmak üzere bataryada depolanır. Uydunun ortalama tüketimi yaklaşık yüz altmış dört vattır.",
+    "en": "Each panel has four sections, and each section has three strings of twenty cells, so two hundred forty cells per panel. The electricity they produce is stored in the battery for the time the satellite spends in Earth's shadow. On average the satellite uses about one hundred sixty-four watts.",
+    "ru": "Каждая панель состоит из четырёх секций, в каждой три цепочки по двадцать элементов, то есть двести сорок элементов на панель. Электричество от них накапливается в батарее на то время, когда спутник проходит в тени Земли. В среднем спутник потребляет около ста шестидесяти четырёх ватт."
+   }
+  },
+  {
+   "id": "Top_Deck_and_Adapter",
+   "explode": [
+    0,
+    0.75,
+    0
+   ],
+   "name": {
+    "tr": "Üst güverte ve fırlatma halkası",
+    "en": "Top deck and launch ring",
+    "ru": "Верхняя палуба и кольцо адаптера"
+   },
+   "desc": {
+    "tr": "Göktürk-2, 18 Aralık 2012'de Çin'deki Jiuquan üssünden Uzun Yürüyüş 2D roketiyle fırlatıldı. Üstteki metal halka, uyduyu rokete bağlayan arayüzdür. Doğru yüksekliğe ulaşınca kelepçe açıldı, yaylar uyduyu nazikçe itti ve Göktürk-2 kendi yörüngesine ayrıldı.",
+    "en": "Göktürk-2 was launched on 18 December 2012 from the Jiuquan base in China on a Long March 2D rocket. The metal ring on top is the interface that held the satellite to the rocket. At the right altitude the clamp opened, springs gently pushed the satellite away and Göktürk-2 separated into its own orbit.",
+    "ru": "Göktürk-2 запустили 18 декабря 2012 года с китайского космодрома Цзюцюань на ракете «Чанчжэн-2D». Металлическое кольцо сверху — узел, которым спутник крепился к ракете. На нужной высоте замок раскрылся, пружины мягко оттолкнули спутник, и Göktürk-2 ушёл на свою орбиту."
+   }
+  },
+  {
+   "id": "EOS_C_Telescope",
+   "explode": [
+    0,
+    -1.25,
+    0
+   ],
+   "name": {
+    "tr": "EOS-C teleskobu",
+    "en": "EOS-C telescope",
+    "ru": "Телескоп EOS-C"
+   },
+   "desc": {
+    "tr": "Uydunun gözü EOS-C teleskobudur: yaklaşık yarım metre çaplı ayna ve bir metreye yakın boy. Işık önce büyük ana aynaya çarpar, küçük ikincil aynadan geri yansır ve dedektörlere odaklanır. Siyah bölmeler yan ışığın görüntüyü bulandırmasını önler.",
+    "en": "The satellite's eye is the EOS-C telescope: a mirror about half a metre across and a tube nearly a metre long. Light first hits the large primary mirror, bounces off a small secondary mirror and is focused onto the detectors. Black baffle rings stop stray light from blurring the picture.",
+    "ru": "Глаз спутника — телескоп EOS-C: зеркало диаметром около полуметра и труба длиной почти метр. Свет сначала попадает на большое главное зеркало, отражается от маленького вторичного и фокусируется на детекторах. Чёрные кольца-диафрагмы не дают боковому свету размывать снимок."
+   }
+  },
+  {
+   "id": "Focal_Plane_PAN_MS",
+   "explode": [
+    0,
+    0.4,
+    0
+   ],
+   "name": {
+    "tr": "Odak düzlemi ve dedektörler",
+    "en": "Focal plane and detectors",
+    "ru": "Фокальная плоскость и детекторы"
+   },
+   "desc": {
+    "tr": "Teleskobun arkasında görüntüyü yakalayan dedektörler bulunur. Siyah beyaz kamera 2,5 metre, renkli çok bantlı kamera ise 10 metre çözünürlükle çeker. Uydu ilerledikçe dedektörler yeryüzünü satır satır tarar, tıpkı bir tarayıcının kâğıdı okuması gibi.",
+    "en": "Behind the telescope sit the detectors that capture the image. The black-and-white camera sees details of 2.5 metres, and the colour multispectral camera works at 10 metres. As the satellite moves forward, the detectors scan the ground line by line, just like a scanner reading a sheet of paper.",
+    "ru": "За телескопом стоят детекторы, которые ловят изображение. Чёрно-белая камера различает детали размером 2,5 метра, а цветная многоспектральная — 10 метров. Пока спутник летит вперёд, детекторы сканируют Землю строка за строкой, как сканер читает лист бумаги."
+   }
+  },
+  {
+   "id": "Kuzgun_SWIR_Camera",
+   "explode": [
+    0.56,
+    -0.5,
+    -0.2
+   ],
+   "name": {
+    "tr": "Kuzgun kızılötesi kamera",
+    "en": "Kuzgun infrared camera",
+    "ru": "Инфракрасная камера Kuzgun"
+   },
+   "desc": {
+    "tr": "Kuzgun, Türkiye'de geliştirilmiş deneysel bir kısa dalga kızılötesi kameradır. İnsan gözünün göremediği ışıkta çeker; bu sayede nem, bitki sağlığı ve duman altındaki yangınlar daha iyi ayırt edilebilir. Çözünürlüğü yaklaşık 20 metredir.",
+    "en": "Kuzgun is an experimental short-wave infrared camera developed in Türkiye. It takes pictures in light the human eye cannot see, which makes moisture, plant health and fires under smoke easier to tell apart. Its resolution is about 20 metres.",
+    "ru": "Kuzgun — экспериментальная коротковолновая инфракрасная камера, разработанная в Турции. Она снимает в свете, невидимом для глаза, поэтому на снимках лучше видны влажность, здоровье растений и пожары под дымом. Её разрешение около 20 метров."
+   }
+  },
+  {
+   "id": "Star_Trackers",
+   "explode": [
+    0,
+    -0.7,
+    0
+   ],
+   "name": {
+    "tr": "Yıldız izleyiciler",
+    "en": "Star trackers",
+    "ru": "Звёздные датчики"
+   },
+   "desc": {
+    "tr": "Bu iki küçük kamera, yıldızların fotoğrafını çekip onları bir yıldız haritasıyla karşılaştırır. Böylece uydu uzayda tam olarak hangi yöne baktığını bilir. Bu hassasiyet, teleskobun hedef bölgeyi şaşmadan çekmesi için gereklidir.",
+    "en": "These two small cameras photograph the stars and compare them with a star map. That way the satellite knows exactly which way it is pointing in space. This precision is needed so the telescope photographs the target area without missing it.",
+    "ru": "Эти две маленькие камеры фотографируют звёзды и сравнивают их со звёздной картой. Так спутник точно знает, куда он смотрит в космосе. Такая точность нужна, чтобы телескоп снимал нужный район и не промахивался."
+   }
+  },
+  {
+   "id": "S_Band_Antennas",
+   "explode": [
+    0,
+    -0.45,
+    0
+   ],
+   "name": {
+    "tr": "S-bant antenleri",
+    "en": "S-band antennas",
+    "ru": "Антенны S-диапазона"
+   },
+   "desc": {
+    "tr": "Köşelerdeki gümüş renkli antenler, uydunun yer istasyonuyla konuştuğu kanaldır. Komutlar bu antenlerle alınır, uydunun sağlık bilgileri bu antenlerle gönderilir. Göktürk-2'de bu iş için üç S-bant alıcı-verici bulunur.",
+    "en": "The silver antennas on the corners are the channel the satellite uses to talk to the ground station. Commands come in through them, and the satellite's health data goes out through them. Göktürk-2 has three S-band transceivers for this job.",
+    "ru": "Серебристые антенны по углам — канал, по которому спутник говорит с наземной станцией. Через них приходят команды и уходят данные о состоянии спутника. Для этого у Göktürk-2 есть три приёмопередатчика S-диапазона."
+   }
+  },
+  {
+   "id": "X_Band_Antenna",
+   "explode": [
+    0.3,
+    -0.9,
+    0.18
+   ],
+   "name": {
+    "tr": "X-bant anteni",
+    "en": "X-band antenna",
+    "ru": "Антенна X-диапазона"
+   },
+   "desc": {
+    "tr": "Çekilen fotoğraflar bu antenle Dünya'ya gönderilir. X-bant verici saniyede yüz megabitten fazla veri aktarabilir, bu sayede kısa bir geçişte çok sayıda görüntü indirilir. Verici de TÜBİTAK UZAY'da geliştirilen kritik teknolojilerden biridir.",
+    "en": "The photos are sent down to Earth through this antenna. The X-band transmitter can send more than one hundred megabits per second, so many images can be downloaded during a short pass. The transmitter is one of the key technologies developed at TÜBİTAK UZAY.",
+    "ru": "Через эту антенну снимки отправляются на Землю. Передатчик X-диапазона передаёт больше ста мегабит в секунду, поэтому за короткий пролёт успевает сбросить много изображений. Этот передатчик — одна из ключевых технологий, созданных в TÜBİTAK UZAY."
+   }
+  },
+  {
+   "id": "Flight_Computer_and_Data",
+   "explode": [
+    -0.39,
+    0,
+    0.23
+   ],
+   "name": {
+    "tr": "Uçuş bilgisayarı ve veri",
+    "en": "Flight computer and data",
+    "ru": "Бортовой компьютер и данные"
+   },
+   "desc": {
+    "tr": "Uçuş bilgisayarı uydunun beynidir: komutları yürütür, çekimleri planlar ve tüm sistemleri izler. Görüntüler önce sıkıştırılır, sonra 8 ve 32 gigabaytlık hafızalarda yer istasyonuna gönderilene kadar saklanır. Bu bilgisayar ve görüntü sıkıştırma donanımı da yerli olarak geliştirildi.",
+    "en": "The flight computer is the satellite's brain: it carries out commands, plans the photo sessions and watches over every system. Images are first compressed and then kept in 8 and 32 gigabyte memories until they can be sent to the ground station. This computer and the image compression hardware were also developed in Türkiye.",
+    "ru": "Бортовой компьютер — мозг спутника: он выполняет команды, планирует съёмку и следит за всеми системами. Снимки сначала сжимаются, а потом хранятся в памяти на 8 и 32 гигабайта, пока их не передадут на наземную станцию. Этот компьютер и аппаратура сжатия изображений тоже разработаны в Турции."
+   }
+  },
+  {
+   "id": "Power_System",
+   "explode": [
+    0.39,
+    -0.05,
+    0.23
+   ],
+   "name": {
+    "tr": "Güç sistemi ve batarya",
+    "en": "Power system and battery",
+    "ru": "Энергосистема и батарея"
+   },
+   "desc": {
+    "tr": "Göktürk-2 her doksan sekiz dakikada bir Dünya'nın etrafını dolaşır ve her turun bir kısmını gölgede geçirir. O sırada enerjiyi 34,8 amper saatlik lityum iyon batarya sağlar. Şarj düzenleyiciler bataryayı korur, dağıtım ünitesi de elektriği her cihaza güvenle iletir.",
+    "en": "Göktürk-2 circles the Earth every ninety-eight minutes and spends part of each orbit in shadow. During that time a 34.8 amp-hour lithium-ion battery supplies the power. Charge regulators protect the battery, and the distribution unit delivers electricity safely to every device.",
+    "ru": "Göktürk-2 облетает Землю каждые девяносто восемь минут и часть каждого витка проводит в тени. В это время энергию даёт литий-ионная батарея ёмкостью 34,8 ампер-часа. Регуляторы заряда берегут батарею, а блок распределения безопасно подаёт питание каждому прибору."
+   }
+  },
+  {
+   "id": "Attitude_Control",
+   "explode": [
+    0,
+    0.25,
+    -0.5
+   ],
+   "name": {
+    "tr": "Yönelim kontrolü",
+    "en": "Attitude control",
+    "ru": "Система ориентации"
+   },
+   "desc": {
+    "tr": "Dört tepki tekerleği hızlanıp yavaşlayarak uyduyu yakıt harcamadan döndürür. Manyetik torklayıcılar Dünya'nın manyetik alanına yaslanarak tekerleklerdeki fazla dönüşü boşaltır, cayro ise en küçük hareketleri ölçer. Bu sistem sayesinde Göktürk-2 farklı bölgelere hızla çevrilebilir.",
+    "en": "Four reaction wheels speed up and slow down to turn the satellite without using any fuel. Magnetorquers push against Earth's magnetic field to unload the extra spin from the wheels, and the gyro measures even the smallest motion. Thanks to this system Göktürk-2 can swing quickly toward different areas.",
+    "ru": "Четыре маховика, разгоняясь и тормозя, поворачивают спутник без расхода топлива. Магнитные катушки упираются в магнитное поле Земли и снимают с маховиков лишнее вращение, а гироскоп измеряет даже самые малые движения. Благодаря этому Göktürk-2 быстро разворачивается к разным районам."
+   }
+  }
+ ]
+}

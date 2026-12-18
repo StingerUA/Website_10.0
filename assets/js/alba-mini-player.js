@@ -31,15 +31,22 @@
   var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   var PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
 
-  function addCss() {
-    if (document.getElementById('amini-css')) return;
-    var s = document.createElement('style'); s.id = 'amini-css'; s.textContent = CSS; document.head.appendChild(s);
+  // styles go where the player lives: the page <head>, or the shadow root of a web component
+  // (the AlbaSpace <model-viewer> renders its part card inside a shadow DOM)
+  function addCss(parent) {
+    var root = parent && parent.getRootNode ? parent.getRootNode() : document;
+    var inShadow = typeof ShadowRoot !== 'undefined' && root instanceof ShadowRoot;
+    var host = inShadow ? root : document.head;
+    if ((inShadow ? root : document).querySelector('style[data-amini-css]')) return;
+    var s = document.createElement('style'); s.setAttribute('data-amini-css', ''); s.textContent = CSS;
+    if (!inShadow) s.id = 'amini-css';
+    host.appendChild(s);
   }
   function fmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
 
   var all = [];
   function create(parent, before) {
-    addCss();
+    addCss(parent);
     var el = document.createElement('div'); el.className = 'amini';
     el.innerHTML = '<button type="button" class="amini-btn" aria-label="Play">' + PLAY + '</button>' +
       '<span class="amini-dot"></span><div class="amini-bar"><div class="amini-fill"></div><div class="amini-thumb"></div></div>' +

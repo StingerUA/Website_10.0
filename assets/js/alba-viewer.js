@@ -625,7 +625,7 @@ class AlbaViewer extends HTMLElement {
       this._voice.load(url, false);
     };
     if (window.AlbaMiniPlayer) go();
-    else loadClassic('/assets/js/alba-mini-player.js?v=20261217').then(go).catch(() => {});
+    else loadClassic('/assets/js/alba-mini-player.js?v=20261218').then(go).catch(() => {});
   }
 }
 

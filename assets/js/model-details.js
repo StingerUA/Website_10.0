@@ -66,7 +66,7 @@
     return id.toLowerCase().replace(/\+/g, 'plus').replace(/_-/g, '_minus').replace(/_/g, '-');
   }
   function loadMiniPlayer() {
-    return window.AlbaMiniPlayer ? Promise.resolve() : loadScript('/assets/js/alba-mini-player.js?v=20261217');
+    return window.AlbaMiniPlayer ? Promise.resolve() : loadScript('/assets/js/alba-mini-player.js?v=20261218');
   }
 
   function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
