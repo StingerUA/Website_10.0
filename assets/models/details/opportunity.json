@@ -112,6 +112,114 @@
     "en": "The six wheels sit on a rocker-bogie suspension, and each has its own motor. This system lets the rover roll steadily over rocks. In total Opportunity drove more than forty-five kilometres across Mars, longer than a marathon.",
     "ru": "Шесть колёс стоят на подвеске «рокер-боги», и у каждого свой мотор. Эта система позволяет марсоходу ровно переезжать камни. Всего Opportunity проехал по Марсу больше сорока пяти километров — длиннее марафона."
    }
+  },
+  {
+   "id": "WEB_Insulation",
+   "explode": [
+    0,
+    -0.02,
+    0
+   ],
+   "name": {
+    "tr": "Aerojel yalıtım",
+    "en": "Aerogel insulation",
+    "ru": "Изоляция из аэрогеля"
+   },
+   "desc": {
+    "tr": "Gövdenin iç duvarları, neredeyse tamamen havadan oluşan çok hafif silika aerojelle kaplıdır. Mars'ta geceleri sıcaklık eksi yüz dereceye kadar düşer. Bu yalıtım, elektroniğin ısısını bir termos gibi içeride tutar.",
+    "en": "The inside walls of the body are lined with silica aerogel, an ultra-light solid that is almost entirely air. Martian nights drop to about minus one hundred degrees. This lining keeps the electronics warm like a thermos.",
+    "ru": "Стенки корпуса изнутри покрыты кварцевым аэрогелем — сверхлёгким веществом, которое почти целиком состоит из воздуха. Ночью на Марсе бывает около минус ста градусов. Эта изоляция держит тепло электроники, как термос."
+   }
+  },
+  {
+   "id": "Rover_Electronics_Module",
+   "explode": [
+    0,
+    0.4,
+    0
+   ],
+   "name": {
+    "tr": "Ana elektronik modül",
+    "en": "Rover electronics module",
+    "ru": "Главный электронный модуль"
+   },
+   "desc": {
+    "tr": "Gezginin beyni burada. Radyasyona dayanıklı RAD altı bin işlemcili bilgisayar, kameralardan ve aletlerden gelen bilgiyi işler, yolu planlar ve tekerlek motorlarını yönetir. Yanındaki kartlar altı tekerleğin ve kolun motorlarını sürer.",
+    "en": "This is the rover's brain. A radiation-hardened RAD6000 computer processes data from the cameras and instruments, plans the route and runs the wheel motors. The boards beside it drive the motors of the six wheels and the arm.",
+    "ru": "Здесь находится мозг марсохода. Устойчивый к радиации компьютер RAD6000 обрабатывает данные камер и приборов, прокладывает путь и управляет моторами колёс. Платы рядом с ним приводят в движение шесть колёс и манипулятор."
+   }
+  },
+  {
+   "id": "Li_Ion_Batteries",
+   "explode": [
+    0,
+    0.25,
+    0
+   ],
+   "name": {
+    "tr": "Lityum iyon bataryalar",
+    "en": "Lithium-ion batteries",
+    "ru": "Литий-ионные батареи"
+   },
+   "desc": {
+    "tr": "İki lityum iyon batarya paketi, güneş panellerinin gündüz ürettiği enerjiyi depolar. Geceleri ve iletişim sırasında gezgin bu bataryalarla çalışır. Altlarındaki ısıtıcı şeritler, soğukta bataryaların donmasını önler.",
+    "en": "Two lithium-ion battery packs store the energy the solar panels make during the day. At night and during radio sessions the rover runs on these batteries. Heater strips underneath keep them from freezing.",
+    "ru": "Две литий-ионные батареи запасают энергию, которую солнечные панели вырабатывают днём. Ночью и во время сеансов связи марсоход работает от них. Нагревательные полосы снизу не дают им замёрзнуть."
+   }
+  },
+  {
+   "id": "Telecom_Radios",
+   "explode": [
+    0,
+    0.3,
+    -0.5
+   ],
+   "name": {
+    "tr": "Telsiz sistemleri",
+    "en": "Radios",
+    "ru": "Радиосистема"
+   },
+   "desc": {
+    "tr": "X bant vericisi ve güç yükselticisi, fotoğrafları doğrudan Dünya'daki dev antenlere gönderir. UHF telsizi ise mesajları Mars yörüngesindeki uydular üzerinden çok daha hızlı iletir. Opportunity'nin verilerinin çoğu bu yoldan geldi.",
+    "en": "The X-band transponder and its power amplifier send pictures straight to giant antennas on Earth. The UHF radio relays messages much faster through satellites orbiting Mars. Most of Opportunity's data came home that way.",
+    "ru": "Передатчик икс-диапазона и его усилитель отправляют снимки прямо на огромные антенны на Земле. Радиостанция УКВ передаёт сообщения гораздо быстрее через спутники на орбите Марса. Большая часть данных Opportunity пришла именно так."
+   }
+  },
+  {
+   "id": "IMU_and_Heaters",
+   "explode": [
+    0.45,
+    0.2,
+    0
+   ],
+   "name": {
+    "tr": "Jiroskop ve ısıtıcılar",
+    "en": "IMU and heaters",
+    "ru": "Гироскоп и нагреватели"
+   },
+   "desc": {
+    "tr": "Ataletsel ölçüm birimi, gezginin ne kadar eğildiğini ve döndüğünü ölçer, böylece dik yamaçlarda güvenle ilerler. Etrafındaki sekiz küçük ısıtıcı, içlerindeki az miktarda radyoaktif madde sayesinde elektrik harcamadan sürekli ısı verir.",
+    "en": "The inertial measurement unit senses how much the rover tilts and turns, so it can drive safely on steep slopes. The eight small heaters around it give off steady warmth from a tiny amount of radioactive material, using no electricity.",
+    "ru": "Инерциальный блок измеряет, насколько марсоход наклоняется и поворачивает, чтобы он безопасно ехал по крутым склонам. Восемь маленьких нагревателей вокруг постоянно дают тепло от крошечного количества радиоактивного вещества, не тратя электричество."
+   }
+  },
+  {
+   "id": "Mini_TES",
+   "explode": [
+    0,
+    0.2,
+    0.6
+   ],
+   "name": {
+    "tr": "Mini-TES spektrometresi",
+    "en": "Mini-TES spectrometer",
+    "ru": "Спектрометр Mini-TES"
+   },
+   "desc": {
+    "tr": "Bu kızılötesi spektrometre gövdenin içindedir ve direğin tepesindeki ayna sayesinde dışarıyı görür. Kayaların yaydığı ısıya bakarak hangi minerallerden oluştuklarını uzaktan anlayabilir. Bilim insanları en ilginç kayaları bu aletle seçti.",
+    "en": "This infrared spectrometer sits inside the body and looks out through a mirror at the top of the mast. By reading the heat that rocks give off it can tell from a distance which minerals they are made of. Scientists used it to pick the most interesting rocks.",
+    "ru": "Этот инфракрасный спектрометр стоит внутри корпуса и смотрит наружу через зеркало на верху мачты. По теплу, которое излучают камни, он издалека определяет, из каких минералов они состоят. С его помощью учёные выбирали самые интересные камни."
+   }
   }
  ]
 }
