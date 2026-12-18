@@ -7,6 +7,8 @@
 (function () {
   'use strict';
   if (window.__albaModelDetails) return; window.__albaModelDetails = true;
+  // Parts mode now lives inside the AlbaSpace viewer (alba-viewer.js) and is open by default.
+  if (window.__albaViewer || document.querySelector('script[src*="/assets/js/alba-viewer.js"]')) return;
 
   var THREE_URL = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   var EX = 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/';

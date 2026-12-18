@@ -100,6 +100,7 @@
 
   const tryModelViewerRecovery = () => {
     if (window.customElements && window.customElements.get('model-viewer')) return;
+    if (document.querySelector('script[src*="/assets/js/alba-viewer.js"]')) return; // AlbaSpace viewer page
     loadFallbackModelViewer('/assets/js/model-viewer.min.js');
     setTimeout(() => {
       if (!window.customElements || !window.customElements.get('model-viewer')) {

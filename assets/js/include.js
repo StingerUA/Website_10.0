@@ -1140,6 +1140,19 @@ function ensureModelViewerLoaded() {
   const hasModelViewer = !!document.querySelector("model-viewer");
   if (!hasModelViewer) return;
   if (window.customElements && window.customElements.get("model-viewer")) return;
+  // Google model-viewer is retired: every model page uses the AlbaSpace viewer.
+  // Pages that still ship Google's script on purpose (AR restaurant, games) keep it.
+  const shipsGoogle = Array.from(document.querySelectorAll('script[src]'))
+    .some(s => /model-viewer(?:\.min)?\.js/i.test(s.getAttribute('src') || ''));
+  if (!shipsGoogle) {
+    if (!document.querySelector('script[src*="/assets/js/alba-viewer.js"]')) {
+      const s = document.createElement('script');
+      s.type = 'module';
+      s.src = '/assets/js/alba-viewer.js?v=20261218';
+      document.head.appendChild(s);
+    }
+    return;
+  }
   const googleSrc = "https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js";
   const fallbackSrc = "https://unpkg.com/@google/model-viewer@3.4.0/dist/model-viewer.min.js";
   const localSrc = "/assets/js/model-viewer.min.js";

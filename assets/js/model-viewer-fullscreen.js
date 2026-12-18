@@ -112,6 +112,8 @@
     if (!viewers.length) return;
 
     viewers.forEach(function (mv) {
+      // the AlbaSpace viewer (alba-viewer.js) has its own full-screen button
+      if (window.__albaViewer || mv.shadowRoot && mv.shadowRoot.querySelector('.st')) return;
       if (mv.__mvFsWired) return; // avoid wiring the same viewer twice
       mv.__mvFsWired = true;
       wireViewer(mv);
