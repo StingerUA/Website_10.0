@@ -18,6 +18,10 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
+        with:
+          # full history without file contents: used to find model files changed in the repository
+          fetch-depth: 0
+          filter: blob:none
       - name: Setup Node.js for Worker bundle
         uses: actions/setup-node@v4
         with:
@@ -95,6 +99,26 @@ jobs:
               exit 1
             fi
           done
+
+          # The Worker serves /assets/models/* from albaspace-models FIRST, so a stale copy
+          # there hides every model updated in this repository. Copy each model file the
+          # repository changed since 2026-12-01 when its content differs from the bucket copy
+          # (single-part uploads keep the ETag equal to the MD5, so unchanged files are skipped).
+          aws configure set default.s3.multipart_threshold 4GB
+          git log --since="2026-12-01" --name-only --pretty=format: -- assets/models | sort -u | while read -r f; do
+            [ -n "$f" ] && [ -f "$f" ] || continue
+            key="${f#assets/models/}"
+            local_md5=$(md5sum "$f" | cut -d' ' -f1)
+            remote_md5=$(aws s3api head-object --bucket albaspace-models --key "$key" \
+              --endpoint-url "https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+              --query ETag --output text 2>/dev/null | tr -d '"' || true)
+            if [ "$local_md5" != "$remote_md5" ]; then
+              echo "Model update -> albaspace-models/$key"
+              aws s3 cp "$f" "s3://albaspace-models/$key" \
+                --endpoint-url "https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com"
+            fi
+          done
+          aws configure set default.s3.multipart_threshold 8MB
 
           # Preserve directory structure and include model dependencies (GLB/GLTF,
           # BIN, textures, JSON catalogs and archives). No --delete: existing R2
