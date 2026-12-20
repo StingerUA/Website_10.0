@@ -61,7 +61,7 @@
 
     speaking = true;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 300000);
+    const timer = setTimeout(() => controller.abort(), 510000);
 
     try {
       const response = await fetch(WORKER_URL + "/tts", {
