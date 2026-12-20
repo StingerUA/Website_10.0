@@ -1,125 +1,113 @@
 /**
- * albamen-tts.js
- * Google Cloud TTS для Альбамена — мужской голос мудрого учителя
- * Подключи этот файл в любой HTML-странице где нужен AI-голос Альбамена
- *
- * Как подключить: добавь в <body> перед закрывающим тегом </body>:
- *   <script src="/assets/js/albamen-tts.js"></script>
+ * Albamen server-side male TTS.
+ * Uses the Cloudflare Worker's Google Cloud TTS endpoint.
+ * The server explicitly selects Google Chirp 3 HD Charon (MALE) for RU/TR/EN.
+ * No Web Speech API or default-browser voice fallback is permitted.
  */
-
 (function () {
-  // ══════════════════════════════════════════════════════
-  // НАСТРОЙКИ — отредактируй URL воркера если нужно
-  // ══════════════════════════════════════════════════════
-  const ALBAMEN_WORKER_URL = "https://divine-flower-a0ae.nncdecdgc.workers.dev";
+  if (window.__albamenMaleTtsLoaded) return;
+  window.__albamenMaleTtsLoaded = true;
 
-  // Текущее аудио (чтобы останавливать предыдущее)
+  const WORKER_URL = "https://divine-flower-a0ae.nncdecdgc.workers.dev";
   let currentAudio = null;
-  let isSpeaking = false;
+  let currentObjectUrl = null;
+  let speaking = false;
+  let sequence = 0;
 
-  /**
-   * Определяем язык текста автоматически
-   */
   function detectLanguage(text) {
     if (/[а-яёА-ЯЁ]/.test(text)) return "ru";
     if (/[ğüşıöçĞÜŞİÖÇ]/.test(text)) return "tr";
-    return "tr"; // дефолт — турецкий
+    return "en";
   }
 
-  /**
-   * Главная функция озвучки — вызывай её отовсюду:
-   *   window.albamenSpeak("текст", "tr")
-   *   window.albamenSpeak("текст")  ← язык определится автоматически
-   */
+  function releaseAudio() {
+    if (currentAudio) {
+      currentAudio.onended = null;
+      currentAudio.onerror = null;
+      currentAudio.pause();
+      currentAudio.removeAttribute("src");
+      try { currentAudio.load(); } catch (_) {}
+      currentAudio = null;
+    }
+    if (currentObjectUrl) {
+      URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl = null;
+    }
+    speaking = false;
+  }
+
+  function albamenStopSpeaking() {
+    sequence += 1;
+    releaseAudio();
+  }
+
   async function albamenSpeak(text, language) {
-    if (!text || !text.trim()) return;
+    const clean = String(text || "")
+      .replace(/[\u{1F000}-\u{1FFFF}]/gu, "")
+      .replace(/[🚀🌌👨‍🚀⭐🛸💫🌟]/g, "")
+      .replace(/<[^>]+>/g, "")
+      .replace(/https?:\/\/\S+/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 2500);
 
-    // Стопаем предыдущее воспроизведение
+    if (!clean) return false;
+
     albamenStopSpeaking();
+    const thisSequence = sequence;
+    const lang = ["ru", "tr", "en"].includes(String(language || "").toLowerCase())
+      ? String(language).toLowerCase()
+      : detectLanguage(clean);
 
-    const lang = language || detectLanguage(text);
-    isSpeaking = true;
+    speaking = true;
 
     try {
-      const response = await fetch(`${ALBAMEN_WORKER_URL}/tts`, {
+      const response = await fetch(WORKER_URL + "/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: text.trim(), language: lang })
+        body: JSON.stringify({ text: clean, language: lang })
       });
 
       if (!response.ok) {
-        throw new Error(`TTS response: ${response.status}`);
+        const detail = await response.json().catch(() => ({}));
+        throw new Error(detail.error || ("TTS HTTP " + response.status));
       }
 
       const data = await response.json();
-
-      if (!data.audioBase64) {
-        throw new Error("No audio data in response");
+      if (thisSequence !== sequence) return false;
+      if (data.gender !== "MALE" || !String(data.voice || "").endsWith("-Charon")) {
+        throw new Error("TTS voice validation failed: male Charon voice was not confirmed");
       }
+      if (!data.audioBase64) throw new Error("TTS response contains no audio");
 
-      // Конвертим base64 → Blob → Audio
-      const binaryStr = atob(data.audioBase64);
-      const bytes = new Uint8Array(binaryStr.length);
-      for (let i = 0; i < binaryStr.length; i++) {
-        bytes[i] = binaryStr.charCodeAt(i);
-      }
-      const blob = new Blob([bytes], { type: "audio/mpeg" });
-      const audioUrl = URL.createObjectURL(blob);
+      const binary = atob(data.audioBase64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
 
-      currentAudio = new Audio(audioUrl);
+      currentObjectUrl = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
+      currentAudio = new Audio(currentObjectUrl);
+      currentAudio.preload = "auto";
+      currentAudio.volume = 1;
+
       currentAudio.onended = () => {
-        URL.revokeObjectURL(audioUrl);
-        isSpeaking = false;
-        currentAudio = null;
+        if (thisSequence === sequence) releaseAudio();
       };
       currentAudio.onerror = () => {
-        URL.revokeObjectURL(audioUrl);
-        isSpeaking = false;
-        currentAudio = null;
+        if (thisSequence === sequence) releaseAudio();
       };
 
       await currentAudio.play();
-
+      return true;
     } catch (error) {
-      console.warn("[Albamen TTS] Google TTS failed, using browser fallback:", error.message);
-      isSpeaking = false;
-
-      // Фолбэк на браузерный голос
-      if (window.speechSynthesis) {
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = lang === "ru" ? "ru-RU" : lang === "en" ? "en-US" : "tr-TR";
-        utter.rate = 0.9;
-        utter.pitch = 0.85;
-        window.speechSynthesis.speak(utter);
-      }
+      if (thisSequence === sequence) releaseAudio();
+      console.warn("[Albamen TTS] Male server voice failed; browser fallback is intentionally disabled:", error.message || error);
+      throw error;
     }
   }
 
-  /**
-   * Стоп — останавливает текущее воспроизведение
-   */
-  function albamenStopSpeaking() {
-    if (currentAudio) {
-      currentAudio.pause();
-      currentAudio = null;
-    }
-    if (window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-    }
-    isSpeaking = false;
-  }
-
-  /**
-   * Проверка: сейчас говорит или нет
-   */
-  function albamenIsSpeaking() {
-    return isSpeaking;
-  }
-
-  // Экспортируем в window — доступно глобально из любого скрипта
   window.albamenSpeak = albamenSpeak;
   window.albamenStopSpeaking = albamenStopSpeaking;
-  window.albamenIsSpeaking = albamenIsSpeaking;
+  window.albamenIsSpeaking = () => speaking;
 
-  console.log("[Albamen TTS] Google TTS module loaded ✅");
+  console.info("[Albamen TTS] Male-only Google Cloud voice module loaded.");
 })();
