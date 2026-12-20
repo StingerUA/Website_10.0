@@ -242,6 +242,7 @@ body.albaman-ai-page > .albaman-ai-main {
   display: flex !important;
   flex: 1 1 0 !important;
   flex-direction: column !important;
+  justify-content: space-between !important;
   gap: 10px !important;
   width: auto !important;
   height: 100% !important;
@@ -250,10 +251,22 @@ body.albaman-ai-page > .albaman-ai-main {
   overflow: hidden !important;
 }
 
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-chat-avatar-large {
+  flex: 0 0 auto !important;
+  width: clamp(104px, 13vw, 148px) !important;
+  height: clamp(104px, 13vw, 148px) !important;
+  margin: 10px auto 0 !important;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-status-text {
+  flex: 0 0 auto;
+  margin: 8px 0 16px !important;
+  text-align: center !important;
+}
+
 #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-chat-column .ai-messages-list {
   position: relative !important;
   inset: auto !important;
-  display: flex !important;
   flex: 1 1 auto !important;
   width: 100% !important;
   min-width: 0 !important;
@@ -263,12 +276,22 @@ body.albaman-ai-page > .albaman-ai-main {
   padding: 12px !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
   border: 1px solid rgba(148, 163, 184, .1);
   border-radius: 16px !important;
   background: rgba(1, 8, 22, .34) !important;
   overscroll-behavior: contain;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded:not(.chat-active) .ai-chat-column .ai-messages-list {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded.chat-active .ai-chat-column .ai-messages-list {
+  display: flex !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
 }
 
 #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-chat-column .ai-status-text {
