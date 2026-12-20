@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 
 Write-Host ""
 Write-Host "============================================" -ForegroundColor Cyan
-Write-Host " ALBAMEN — CHATTERBOX TTS DEPLOYMENT" -ForegroundColor Cyan
+Write-Host " ALBAMEN - CHATTERBOX TTS DEPLOYMENT" -ForegroundColor Cyan
 Write-Host "============================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -15,70 +15,28 @@ if (-not (Get-Command modal -ErrorAction SilentlyContinue)) {
     throw "Modal CLI could not be installed or found."
 }
 
-$pythonFile = Join-Path $PSScriptRoot "albamen_chatterbox_tts.py"
-if (-not (Test-Path $pythonFile)) {
-    throw "Deployment file not found: $pythonFile"
+# Support both layouts: script and Python file in one folder, or both in modal\.
+$pythonCandidates = @(
+    (Join-Path $PSScriptRoot "albamen_chatterbox_tts.py"),
+    (Join-Path (Join-Path $PSScriptRoot "modal") "albamen_chatterbox_tts.py")
+)
+$pythonFile = $pythonCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+if (-not $pythonFile) {
+    throw "albamen_chatterbox_tts.py was not found beside this script or in the modal subfolder."
 }
 
-# Keep the private route token outside Downloads/package folders. Reusing it
-# prevents every subsequent deployment from invalidating the Cloudflare URL.
+# Keep the private route token in the user's profile, not inside Downloads.
 $tokenDirectory = Join-Path $env:LOCALAPPDATA "Albamen"
 $tokenFile = Join-Path $tokenDirectory "albamen_tts_route_token"
 
-if (Test-Path $tokenFile) {
+if (Test-Path -LiteralPath $tokenFile) {
     $token = (Get-Content -LiteralPath $tokenFile -Raw).Trim()
-    if ($token -notmatch '^[a-f0-9]{64}
-try {
-    Write-Host "Deploying a separate Modal app on Tesla T4..." -ForegroundColor Cyan
-    Write-Host "The existing Albamen GGUF model app will not be changed." -ForegroundColor DarkGray
-    Write-Host ""
-
-    $deployOutput = & modal deploy $pythonFile 2>&1
-    $exitCode = $LASTEXITCODE
-    $deployOutput | ForEach-Object { Write-Host $_ }
-
-    if ($exitCode -ne 0) {
-        throw "Modal deployment failed with exit code $exitCode."
+    if ($token -notmatch '^[a-f0-9]{64}$') {
+        throw "The saved TTS route token is invalid: $tokenFile"
     }
-
-    $joinedOutput = ($deployOutput | ForEach-Object { "$_" }) -join [Environment]::NewLine
-    $urlMatches = [regex]::Matches($joinedOutput, 'https://[A-Za-z0-9.-]+\.modal\.run')
-    if ($urlMatches.Count -eq 0) {
-        $urlMatches = [regex]::Matches($joinedOutput, 'https://[A-Za-z0-9.-]+\.modal\.direct')
-    }
-
-    if ($urlMatches.Count -eq 0) {
-        Write-Host ""
-        Write-Host "Deployment finished, but the endpoint URL was not detected." -ForegroundColor Yellow
-        Write-Host "Open Modal Dashboard > Apps > albamen-chatterbox-tts and copy its web endpoint." -ForegroundColor Yellow
-        Write-Host "Append this path to that URL: /api/tts/$token"
-        Write-Host "The stable token is saved locally at: $tokenFile" -ForegroundColor DarkGray
-    } else {
-        $baseUrl = $urlMatches[$urlMatches.Count - 1].Value.TrimEnd("/")
-        $privateUrl = "$baseUrl/api/tts/$token"
-
-        Write-Host ""
-        Write-Host "============================================" -ForegroundColor Green
-        Write-Host " DEPLOYMENT COMPLETED" -ForegroundColor Green
-        Write-Host "============================================" -ForegroundColor Green
-        Write-Host ""
-        Write-Host "Private TTS endpoint (keep it secret):" -ForegroundColor Yellow
-        Write-Host $privateUrl -ForegroundColor White
-        Write-Host "Stable token file: $tokenFile" -ForegroundColor DarkGray
-        Write-Host ""
-        Write-Host "Copy the full URL and send it in this chat." -ForegroundColor Cyan
-    }
+    Write-Host "Reusing the saved private TTS route token." -ForegroundColor DarkGray
 }
-finally {
-    Remove-Item Env:\ALBAMEN_TTS_ROUTE_TOKEN -ErrorAction SilentlyContinue
-    $token = $null
-    $randomBytes = $null
-}
-) {
-        throw "The saved TTS route token is invalid: $tokenFile. Do not delete it until the Cloudflare URL has been updated."
-    }
-    Write-Host "Reusing the existing private TTS route token from LocalAppData." -ForegroundColor DarkGray
-} else {
+else {
     $randomBytes = New-Object byte[] 32
     $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
     try {
@@ -95,14 +53,15 @@ finally {
         $token,
         (New-Object System.Text.UTF8Encoding($false))
     )
-    Write-Host "Created a new private TTS route token in LocalAppData." -ForegroundColor DarkGray
+    Write-Host "Created a new private TTS route token in your Windows profile." -ForegroundColor DarkGray
 }
 
 $env:ALBAMEN_TTS_ROUTE_TOKEN = $token
 
 try {
-    Write-Host "Deploying a separate Modal app on Tesla T4..." -ForegroundColor Cyan
-    Write-Host "The existing Albamen GGUF model app will not be changed." -ForegroundColor DarkGray
+    Write-Host "Deploying the separate Albamen Chatterbox app on Tesla T4..." -ForegroundColor Cyan
+    Write-Host "The existing Albamen GGUF model service will not be changed." -ForegroundColor DarkGray
+    Write-Host "Python file: $pythonFile" -ForegroundColor DarkGray
     Write-Host ""
 
     $deployOutput = & modal deploy $pythonFile 2>&1
@@ -121,10 +80,12 @@ try {
 
     if ($urlMatches.Count -eq 0) {
         Write-Host ""
-        Write-Host "Deployment finished, but the endpoint URL was not detected." -ForegroundColor Yellow
-        Write-Host "Open Modal Dashboard > Apps > albamen-chatterbox-tts and copy its web endpoint." -ForegroundColor Yellow
-        Write-Host "Append this path to that URL: /api/tts/$token"
-    } else {
+        Write-Host "Deployment completed, but the endpoint URL was not detected automatically." -ForegroundColor Yellow
+        Write-Host "Open Modal Dashboard > Apps > albamen-chatterbox-tts and copy the web endpoint." -ForegroundColor Yellow
+        Write-Host "Append this route to the endpoint: /api/tts/$token" -ForegroundColor Yellow
+        Write-Host "Token saved at: $tokenFile" -ForegroundColor DarkGray
+    }
+    else {
         $baseUrl = $urlMatches[$urlMatches.Count - 1].Value.TrimEnd("/")
         $privateUrl = "$baseUrl/api/tts/$token"
 
@@ -133,10 +94,11 @@ try {
         Write-Host " DEPLOYMENT COMPLETED" -ForegroundColor Green
         Write-Host "============================================" -ForegroundColor Green
         Write-Host ""
-        Write-Host "Private TTS endpoint (keep it secret):" -ForegroundColor Yellow
+        Write-Host "Private TTS endpoint. Copy it into Cloudflare secret ALBAMEN_MODAL_TTS_URL:" -ForegroundColor Yellow
         Write-Host $privateUrl -ForegroundColor White
         Write-Host ""
-        Write-Host "Copy the full URL and send it in this chat." -ForegroundColor Cyan
+        Write-Host "The token is saved locally at: $tokenFile" -ForegroundColor DarkGray
+        Write-Host "Do not send the URL or token in chat or publish it." -ForegroundColor Yellow
     }
 }
 finally {
