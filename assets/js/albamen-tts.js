@@ -1,8 +1,7 @@
 /**
  * Albamen server-side male TTS.
- * Uses the Cloudflare Worker's Google Cloud TTS endpoint.
- * The server explicitly selects Google Chirp 3 HD Charon (MALE) for RU/TR/EN.
- * No Web Speech API or default-browser voice fallback is permitted.
+ * Uses the self-hosted Chatterbox Multilingual V3 service via Cloudflare Worker.
+ * The server validates the MALE voice header. Browser speech synthesis is disabled.
  */
 (function () {
   if (window.__albamenMaleTtsLoaded) return;
@@ -60,31 +59,38 @@
       : detectLanguage(clean);
 
     speaking = true;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 300000);
 
     try {
       const response = await fetch(WORKER_URL + "/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: clean, language: lang })
+        body: JSON.stringify({ text: clean, language: lang }),
+        signal: controller.signal
       });
 
       if (!response.ok) {
         const detail = await response.json().catch(() => ({}));
-        throw new Error(detail.error || ("TTS HTTP " + response.status));
+        throw new Error(detail.error || detail.detail || ("TTS HTTP " + response.status));
       }
 
-      const data = await response.json();
+      const gender = String(response.headers.get("X-Albamen-TTS-Gender") || "").toUpperCase();
+      const voice = response.headers.get("X-Albamen-TTS-Voice") || "";
+      const contentType = response.headers.get("Content-Type") || "";
+
+      if (gender !== "MALE") {
+        throw new Error("TTS voice validation failed: male voice was not confirmed");
+      }
+      if (!/^audio\//i.test(contentType)) {
+        throw new Error("TTS response is not an audio stream");
+      }
+
+      const audioBlob = await response.blob();
       if (thisSequence !== sequence) return false;
-      if (data.gender !== "MALE" || !String(data.voice || "").endsWith("-Charon")) {
-        throw new Error("TTS voice validation failed: male Charon voice was not confirmed");
-      }
-      if (!data.audioBase64) throw new Error("TTS response contains no audio");
+      if (!audioBlob.size) throw new Error("TTS returned an empty audio file");
 
-      const binary = atob(data.audioBase64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-
-      currentObjectUrl = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
+      currentObjectUrl = URL.createObjectURL(audioBlob);
       currentAudio = new Audio(currentObjectUrl);
       currentAudio.preload = "auto";
       currentAudio.volume = 1;
@@ -97,11 +103,14 @@
       };
 
       await currentAudio.play();
+      console.info("[Albamen TTS] Chatterbox male voice:", voice || "validated");
       return true;
     } catch (error) {
       if (thisSequence === sequence) releaseAudio();
-      console.warn("[Albamen TTS] Male server voice failed; browser fallback is intentionally disabled:", error.message || error);
+      console.warn("[Albamen TTS] Self-hosted male voice failed; browser fallback is disabled:", error.message || error);
       throw error;
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -109,5 +118,5 @@
   window.albamenStopSpeaking = albamenStopSpeaking;
   window.albamenIsSpeaking = () => speaking;
 
-  console.info("[Albamen TTS] Male-only Google Cloud voice module loaded.");
+  console.info("[Albamen TTS] Chatterbox Multilingual V3 male-only module loaded.");
 })();
