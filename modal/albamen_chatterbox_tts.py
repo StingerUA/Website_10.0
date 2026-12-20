@@ -3,7 +3,13 @@ Albamen free multilingual TTS service — Chatterbox Multilingual V3 on Modal.
 A separate app: does not modify the existing Albamen GGUF model service.
 """
 
+import os
+import re
 import modal
+
+ROUTE_TOKEN = os.environ.get("ALBAMEN_TTS_ROUTE_TOKEN", "").strip()
+if not re.fullmatch(r"[a-f0-9]{64}", ROUTE_TOKEN):
+    raise RuntimeError("Run deploy-albamen-tts.ps1 to generate the private TTS route token.")
 
 APP_NAME = "albamen-chatterbox-tts"
 VOLUME_NAME = "albamen-tts-cache"
@@ -40,6 +46,7 @@ image = (
     startup_timeout=900,
     scaledown_window=120,
     max_containers=1,
+    env={"ALBAMEN_TTS_ROUTE_TOKEN": ROUTE_TOKEN},
     volumes={CACHE_DIR: model_volume},
 )
 @modal.asgi_app()
@@ -58,9 +65,6 @@ def web_app():
     from fastapi.responses import Response
 
     route_token = os.environ.get("ALBAMEN_TTS_ROUTE_TOKEN", "").strip()
-    if not re.fullmatch(r"[a-f0-9]{64}", route_token):
-        raise RuntimeError("Run deploy-albamen-tts.ps1 to generate the private TTS route token.")
-
     # Temporary male reference from the upstream Chatterbox demo. It is
     # automatically replaced when /cache/voices/albamen_reference.wav is uploaded.
     default_reference_url = (
@@ -108,6 +112,7 @@ def web_app():
             device="cuda",
             t3_model="v3",
         )
+        model_volume.commit()
         print("[Albamen TTS] Preparing the male voice reference...")
         tts_model.prepare_conditionals(voice_path, exaggeration=0.5)
 
