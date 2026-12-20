@@ -759,15 +759,24 @@ async function handleProfileSave(request, env, corsHeaders) {
   if (!sessionId) return jsonResponse({ error: "Missing sessionId" }, 400, corsHeaders);
 
   const mem = await loadMem(env, sessionId);
-  const name = cleanChildName(body.child_name || body.savedName);
+  const hasName = Object.prototype.hasOwnProperty.call(body, "child_name") ||
+    Object.prototype.hasOwnProperty.call(body, "savedName");
+  const hasAge = Object.prototype.hasOwnProperty.call(body, "child_age") ||
+    Object.prototype.hasOwnProperty.call(body, "savedAge");
+  const rawName = body.child_name ?? body.savedName;
+  const nameText = String(rawName || "").trim();
+  const name = nameText ? cleanChildName(nameText) : null;
   const rawAge = body.child_age ?? body.savedAge;
   const age = rawAge == null || String(rawAge).trim() === "" ? null : cleanChildAge(rawAge);
+  if (nameText && !name) {
+    return jsonResponse({ error: "Invalid child name" }, 400, corsHeaders);
+  }
   if (rawAge != null && String(rawAge).trim() !== "" && !age) {
     return jsonResponse({ error: "Age must be an integer from 1 to 99" }, 400, corsHeaders);
   }
 
-  if (name) mem.child_name = name;
-  if (age) mem.child_age = age;
+  if (hasName) mem.child_name = name;
+  if (hasAge) mem.child_age = age;
   await saveMem(env, null, sessionId, mem);
   return jsonResponse(
     {
