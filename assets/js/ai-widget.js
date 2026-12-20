@@ -42,7 +42,7 @@
     // Show trigger button
     var btn = document.createElement('button');
     btn.style.cssText = 'position:fixed!important;bottom:80px!important;right:20px!important;z-index:2147480001!important;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#00c2ff,#0ea5e9);border:none;cursor:pointer;overflow:hidden;padding:6px;';
-    btn.innerHTML = '<img src="/assets/images/albamenai.png" style="width:100%;height:100%;object-fit:contain">';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><ellipse cx="12" cy="12" rx="9.2" ry="4.1" transform="rotate(-28 12 12)"></ellipse><path d="M18.8 5.2h.01M5.1 18.7h.01"></path></svg>';
     btn.addEventListener('click', function () { panel.classList.toggle('open'); });
     document.body.appendChild(btn);
   }, FALLBACK_DELAY);
