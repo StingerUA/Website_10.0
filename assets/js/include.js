@@ -854,9 +854,10 @@ runAfterDomReady(() => {
         .trim();
       if (!clean) return;
 
+      const isAr = /[\u0600-\u06FF]/.test(clean);
       const isRu = /[а-яёА-ЯЁ]/.test(clean);
       const isTr = /[ğışüöçĞÜŞİÖÇ]/.test(clean) && !isRu;
-      const lang = isRu ? 'ru' : isTr ? 'tr' : 'en';
+      const lang = isAr ? 'ar' : isRu ? 'ru' : isTr ? 'tr' : 'en';
       const play = () => {
         if (typeof window.albamenSpeak !== 'function') {
           console.warn('[Albamen TTS] Server voice module is unavailable; no browser voice fallback will be used.');
