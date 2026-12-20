@@ -387,6 +387,13 @@ runAfterDomReady(() => {
       .ai-settings-label { display:block;margin:0 0 7px;color:#a8c3df;font-size:12px;font-weight:700; }
       .ai-personality-select { width:100%;min-height:42px;padding:9px 11px;border-radius:11px;border:1px solid rgba(148,163,184,.35);background:#0b1628;color:#f1f5f9;font:inherit; }
       .ai-settings-input { width:100%;min-height:42px;padding:9px 11px;border-radius:11px;border:1px solid rgba(148,163,184,.35);background:#0b1628;color:#f1f5f9;font:inherit;box-sizing:border-box; }
+      .ai-settings-image-toggle { display:flex;align-items:flex-start;gap:10px;margin-top:14px;color:#e2e8f0;font-size:12px;line-height:1.45;cursor:pointer; }
+      .ai-settings-image-toggle input { width:18px;height:18px;flex:0 0 18px;margin:1px 0 0;accent-color:#38bdf8; }
+      .ai-settings-image-copy { display:flex;flex-direction:column;gap:3px; }
+      .ai-settings-image-copy small { color:#91a4bd;font-size:11px;line-height:1.4; }
+      .ai-image-message { display:block!important;width:min(100%,520px);padding:10px!important;background:rgba(7,20,42,.88)!important;border:1px solid rgba(56,189,248,.22); }
+      .ai-image-message img { display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:10px; }
+      .ai-image-caption { margin:0 0 8px;color:#9bdcff;font-size:12px;font-weight:700; }
       .ai-settings-field { display:block;margin-top:12px; }
       .ai-settings-hint { margin:10px 0 0;color:#91a4bd;font-size:11px;line-height:1.45; }
       .ai-panel-global.ai-fullscreen { position:fixed!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;border-radius:0!important;transform:none!important;z-index:2147482000!important; }
@@ -438,6 +445,8 @@ runAfterDomReady(() => {
               title:'Настройки виджета',
               label:'Режим Альбамена',
               modelLabel:'Текстовая модель',
+              imageLabel:'Создавать иллюстрацию',
+              imageHint:'После полного ответа Albamen создаст одну картинку через Nano Banana.',
               nameLabel:'Имя ребёнка',
               ageLabel:'Возраст ребёнка',
               namePlaceholder:'Введите имя',
@@ -452,6 +461,8 @@ runAfterDomReady(() => {
                 title:'Widget settings',
                 label:'Albamen mode',
                 modelLabel:'Text model',
+                imageLabel:'Generate an illustration',
+                imageHint:'After Albamen finishes the reply, Nano Banana creates one image.',
                 nameLabel:"Child's name",
                 ageLabel:"Child's age",
                 namePlaceholder:'Enter name',
@@ -465,6 +476,8 @@ runAfterDomReady(() => {
                 title:'Widget ayarları',
                 label:'Albamen modu',
                 modelLabel:'Metin modeli',
+                imageLabel:'Gorsel olustur',
+                imageHint:'Albamen yanitini tamamladiktan sonra Nano Banana tek bir gorsel olusturur.',
                 nameLabel:'Çocuğun adı',
                 ageLabel:'Çocuğun yaşı',
                 namePlaceholder:'İsim girin',
@@ -520,6 +533,21 @@ runAfterDomReady(() => {
         const storedModel = localStorage.getItem('albamen_model') || 'albamen-16gb';
         modelSelect.value = settingsCopy.models.some(option => option[0] === storedModel) ? storedModel : 'albamen-16gb';
 
+        const imageToggleLabel = document.createElement('label');
+        imageToggleLabel.className = 'ai-settings-image-toggle';
+        const imageToggle = document.createElement('input');
+        imageToggle.type = 'checkbox';
+        imageToggle.id = 'ai-image-generation-toggle';
+        imageToggle.checked = localStorage.getItem('albamen_generate_image') === 'true';
+        const imageToggleCopy = document.createElement('span');
+        imageToggleCopy.className = 'ai-settings-image-copy';
+        const imageToggleTitle = document.createElement('span');
+        imageToggleTitle.textContent = settingsCopy.imageLabel;
+        const imageToggleHint = document.createElement('small');
+        imageToggleHint.textContent = settingsCopy.imageHint;
+        imageToggleCopy.append(imageToggleTitle, imageToggleHint);
+        imageToggleLabel.append(imageToggle, imageToggleCopy);
+
         const nameLabel = document.createElement('label');
         nameLabel.className = 'ai-settings-label ai-settings-field';
         nameLabel.htmlFor = 'ai-child-name';
@@ -557,6 +585,7 @@ runAfterDomReady(() => {
           personalitySelect,
           modelLabel,
           modelSelect,
+          imageToggleLabel,
           nameLabel,
           nameInput,
           ageLabel,
@@ -576,6 +605,9 @@ runAfterDomReady(() => {
         });
         modelSelect.addEventListener('change', () => {
           localStorage.setItem('albamen_model', modelSelect.value);
+        });
+        imageToggle.addEventListener('change', () => {
+          localStorage.setItem('albamen_generate_image', imageToggle.checked ? 'true' : 'false');
         });
 
         let profileSaveTimer = null;
@@ -1033,15 +1065,64 @@ runAfterDomReady(() => {
       }
     }
 
+    async function generateAlbamenIllustration(answer, language) {
+      const workerUrl = 'https://divine-flower-a0ae.nncdecdgc.workers.dev';
+      const loadingId = 'image-loading-' + Date.now();
+      const loadingText = isRu ? 'Создаю иллюстрацию через Gemini…' : isEn ? 'Creating your Gemini illustration…' : 'Gemini ile gorsel olusturuluyor…';
+      const failureText = isRu ? 'Не удалось создать иллюстрацию. Текстовый ответ сохранён.' : isEn ? 'The illustration could not be generated. Your text reply is safe.' : 'Gorsel olusturulamadi. Metin yaniti korunuyor.';
+      const captionText = isRu ? 'Иллюстрация Albamen' : isEn ? 'Albamen illustration' : 'Albamen gorseli';
+      addMessage(loadingText, 'bot', loadingId);
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 210000);
+      try {
+        const response = await fetch(workerUrl + '/api/image', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ answer, sessionId, language }),
+          signal: controller.signal
+        });
+        const data = await response.json().catch(() => ({}));
+        const loader = document.getElementById(loadingId);
+        if (loader) loader.remove();
+        if (!response.ok || !data || data.ok !== true || !data.image) {
+          throw new Error('Gemini image HTTP ' + response.status + ': ' + String(data.error || 'No image returned'));
+        }
+
+        const bubble = document.createElement('div');
+        bubble.className = 'ai-msg bot ai-image-message';
+        const caption = document.createElement('p');
+        caption.className = 'ai-image-caption';
+        caption.textContent = captionText;
+        const image = document.createElement('img');
+        const mime = /^image\/(png|jpeg|webp)$/i.test(data.mime_type || '') ? data.mime_type : 'image/png';
+        image.src = 'data:' + mime + ';base64,' + data.image;
+        image.alt = captionText;
+        image.loading = 'lazy';
+        bubble.append(caption, image);
+        msgList.appendChild(bubble);
+        msgList.scrollTop = msgList.scrollHeight;
+      } catch (error) {
+        const loader = document.getElementById(loadingId);
+        if (loader) loader.remove();
+        console.warn('[Albamen Image] Generation failed:', error && error.message ? error.message : error);
+        addMessage(failureText, 'bot');
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
     function sendMessage() {
       const txt = (inputField.value || '').trim();
       if (!txt) return;
 
+      const generateImageForThisReply = localStorage.getItem('albamen_generate_image') === 'true';
       panel.classList.add('chat-active');
       addMessage(txt, 'user');
       inputField.value = '';
 
       const loadingId = 'loading-' + Date.now();
+      const streamMessageId = 'stream-' + Date.now();
       addMessage('...', 'bot', loadingId);
       statusText.textContent = strings.connect;
       statusText.style.display = 'block';
@@ -1052,9 +1133,8 @@ runAfterDomReady(() => {
 
       const currentName = localStorage.getItem('albamen_user_name') || null;
       const currentAge  = localStorage.getItem('albamen_user_age')  || null;
-
-      // Send last 10 messages as history for context
       const historySlice = chatHistory.slice(-10);
+      const requestLanguage = isEn ? 'en' : isRu ? 'ru' : 'tr';
 
       fetch(workerUrl, {
         method: 'POST',
@@ -1062,18 +1142,64 @@ runAfterDomReady(() => {
         body: JSON.stringify({
           message: txt,
           sessionId,
-          language: isEn ? 'en' : isRu ? 'ru' : 'tr',
+          language: requestLanguage,
           savedName: currentName,
           savedAge: currentAge,
           personality: localStorage.getItem('albamen_personality') || 'auto',
           model: localStorage.getItem('albamen_model') || 'albamen-16gb',
+          stream: true,
           history: historySlice
         }),
         signal: requestController.signal
       })
-        .then(res => {
+        .then(async res => {
           if (!res.ok) throw new Error('Worker HTTP ' + res.status);
-          return res.json();
+          const contentType = String(res.headers.get('Content-Type') || '').toLowerCase();
+          if (!contentType.includes('text/event-stream') || !res.body) return res.json();
+
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = '';
+          let finalData = null;
+          let liveBubble = null;
+
+          const processLine = line => {
+            if (!line.startsWith('data:')) return;
+            const raw = line.slice(5).trim();
+            if (!raw || raw === '[DONE]') return;
+            let event;
+            try { event = JSON.parse(raw); } catch (_) { return; }
+            if (typeof event.token === 'string' && event.token) {
+              if (!liveBubble) {
+                const loader = document.getElementById(loadingId);
+                if (loader) loader.remove();
+                liveBubble = addMessage('', 'bot', streamMessageId);
+              }
+              liveBubble.textContent += event.token;
+              msgList.scrollTop = msgList.scrollHeight;
+            }
+            if (event.done === true && typeof event.reply === 'string') {
+              finalData = event;
+            }
+          };
+
+          while (true) {
+            const result = await reader.read();
+            if (result.done) break;
+            buffer += decoder.decode(result.value, { stream: true });
+            let newline;
+            while ((newline = buffer.indexOf('\n')) >= 0) {
+              const line = buffer.slice(0, newline).replace(/\r$/, '');
+              buffer = buffer.slice(newline + 1);
+              processLine(line);
+            }
+          }
+          buffer += decoder.decode();
+          if (buffer.trim()) processLine(buffer.trim());
+
+          if (!finalData) throw new Error('The streaming response ended without a final message.');
+          if (liveBubble) finalData.__streamedNodeId = streamMessageId;
+          return finalData;
         })
         .then(data => {
           const loader = document.getElementById(loadingId);
@@ -1085,7 +1211,6 @@ runAfterDomReady(() => {
             return;
           }
 
-          // Save name/age from structured JSON fields (fixed worker)
           if (data.saveName && typeof data.saveName === 'string') {
             const n = data.saveName.trim();
             if (n) localStorage.setItem('albamen_user_name', n);
@@ -1095,7 +1220,6 @@ runAfterDomReady(() => {
             if (a) localStorage.setItem('albamen_user_age', a);
           }
 
-          // Fallback: extract tags if worker didn't strip them
           let finalReply = data.reply.trim();
           const nmatch = finalReply.match(/<SAVE_NAME:([^>]+)>/);
           if (nmatch) {
@@ -1120,31 +1244,33 @@ runAfterDomReady(() => {
           const blocked = data.blocked_by_guard === true || data.blocked === true || data.safetyBlocked === true ||
             data.safety_guard === true || data.safetyGuard === true || data.status === 'blocked' ||
             data.code === 'SAFETY_BLOCKED' || data.guard_category != null;
-          const isGreeting = /^(?:hi|hey|hello(?: there)?|привет|здравствуй(?:те)?|здравствуйте|хай|merhaba|selam|günaydın|iyi günler)(?:[!,.\\s]|$)/i.test(txt.trim());
+
+          const isGreeting = /^(?:hi|hey|hello(?: there)?|привет|здравствуй(?:те)?|здравствуйте|хай|merhaba|selam|günaydın|iyi günler)(?:[!,.\s]|$)/i.test(txt.trim());
           if (isGreeting && !blocked) {
             const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
             const key = 'albamen_greeting_' + day;
             if (!localStorage.getItem(key)) {
               const isRussian = /[а-яё]/i.test(reply);
-              const isTurkish = /[ğışüöçĞİŞÜÖÇ]/.test(reply) || /\\b(merhaba|uzay|yıldız|gezegen)\\b/i.test(reply);
+              const isTurkish = /[ğışüöçĞİŞÜÖÇ]/.test(reply) || /\b(merhaba|uzay|yıldız|gezegen)\b/i.test(reply);
               const dailyGreeting = isRussian ? 'Космический Привет, космо-друг!' :
                 isTurkish ? 'Uzaylarca Selam, Uzaydash!' : 'Stellar Salut Spacemate!';
-              reply = dailyGreeting + '\\n\\n' + reply;
+              reply = dailyGreeting + '\n\n' + reply;
               localStorage.setItem(key, '1');
             }
           }
 
-          // Add to history for next request
-          chatHistory.push({ role: 'user',  text: txt   });
+          chatHistory.push({ role: 'user', text: txt });
           chatHistory.push({ role: 'model', text: reply });
 
-          addMessage(reply, 'bot');
+          const streamedBubble = data.__streamedNodeId ? document.getElementById(data.__streamedNodeId) : null;
+          if (streamedBubble) streamedBubble.textContent = reply;
+          else addMessage(reply, 'bot');
           statusText.style.display = 'none';
 
-          // 🔊 Speak the reply — setTimeout breaks out of fetch().then() chain,
-          // restoring the browser's autoplay/audio permission context (Chrome blocks
-          // SpeechSynthesis when called directly inside async fetch callbacks)
           setTimeout(() => speakAlbamen(reply), 0);
+          if (generateImageForThisReply && !blocked && data.offline !== true) {
+            generateAlbamenIllustration(reply, requestLanguage);
+          }
         })
         .catch(err => {
           console.error('AI Error:', err);
