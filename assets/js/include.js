@@ -269,6 +269,11 @@ runAfterDomReady(() => {
       loadFragment()
         .then(() => {
           if (url.includes("header-")) {
+            // Keep Albamen portrait on the header launcher only; the chat panel stays portrait-free.
+            const albamenHeaderToggle = el.querySelector(".ai-widget-toggle");
+            if (albamenHeaderToggle) {
+              albamenHeaderToggle.innerHTML = '<img src="/assets/images/albamenai.png" alt="Albamen AI" width="32" height="32">';
+            }
             markActiveNav();
             setupLangSwitch();
             ensurePreloaderScript();

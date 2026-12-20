@@ -64,15 +64,56 @@ try {
     Write-Host "Python file: $pythonFile" -ForegroundColor DarkGray
     Write-Host ""
 
-    $deployOutput = & modal deploy $pythonFile 2>&1
-    $exitCode = $LASTEXITCODE
-    $deployOutput | ForEach-Object { Write-Host $_ }
+    # Execute Modal outside the PowerShell pipeline. Python warnings on stderr
+    # are diagnostics, not proof that deployment failed.
+    $modalCommand = Get-Command modal -ErrorAction Stop
+    $modalPath = $modalCommand.Source
+    if ([string]::IsNullOrWhiteSpace($modalPath)) {
+        $modalPath = $modalCommand.Definition
+    }
+
+    $startInfo = New-Object System.Diagnostics.ProcessStartInfo
+    $startInfo.FileName = $modalPath
+    $quotedPythonFile = '"' + $pythonFile.Replace('"', '\"') + '"'
+    $startInfo.Arguments = "deploy $quotedPythonFile"
+    $startInfo.UseShellExecute = $false
+    $startInfo.CreateNoWindow = $true
+    $startInfo.RedirectStandardOutput = $true
+    $startInfo.RedirectStandardError = $true
+
+    $modalProcess = New-Object System.Diagnostics.Process
+    $modalProcess.StartInfo = $startInfo
+    try {
+        if (-not $modalProcess.Start()) {
+            throw "Could not start the Modal CLI process."
+        }
+
+        # Read both streams asynchronously so neither output pipe can block Modal.
+        $stdoutTask = $modalProcess.StandardOutput.ReadToEndAsync()
+        $stderrTask = $modalProcess.StandardError.ReadToEndAsync()
+        $modalProcess.WaitForExit()
+
+        $stdoutText = $stdoutTask.GetAwaiter().GetResult()
+        $stderrText = $stderrTask.GetAwaiter().GetResult()
+        $exitCode = $modalProcess.ExitCode
+    }
+    finally {
+        $modalProcess.Dispose()
+    }
+
+    if (-not [string]::IsNullOrWhiteSpace($stdoutText)) {
+        Write-Host $stdoutText.TrimEnd()
+    }
+    if (-not [string]::IsNullOrWhiteSpace($stderrText)) {
+        Write-Host $stderrText.TrimEnd() -ForegroundColor Yellow
+    }
 
     if ($exitCode -ne 0) {
         throw "Modal deployment failed with exit code $exitCode."
     }
 
-    $joinedOutput = ($deployOutput | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    # Modal may print the endpoint URL to either output stream.
+    $joinedOutput = $stdoutText + [Environment]::NewLine + $stderrText
     $urlMatches = [regex]::Matches($joinedOutput, 'https://[A-Za-z0-9.-]+\.modal\.run')
     if ($urlMatches.Count -eq 0) {
         $urlMatches = [regex]::Matches($joinedOutput, 'https://[A-Za-z0-9.-]+\.modal\.direct')
