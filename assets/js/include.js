@@ -375,6 +375,40 @@ runAfterDomReady(() => {
       .ai-input { min-height:78px;max-height:160px;resize:vertical;font:inherit; }
       .ai-speak-btn { border:0;border-radius:12px;padding:10px 13px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap; }
       .ai-panel-global.chat-active .ai-chat-avatar-large { display:none!important; }
+      .ai-panel-header { position:relative!important; z-index:6!important; }
+      .ai-header-actions { display:flex!important;align-items:center!important;gap:8px!important; }
+      .ai-settings-wrap { position:relative;display:inline-flex;align-items:center; }
+      .ai-settings-btn { width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid rgba(148,163,184,.34);background:rgba(15,23,42,.78);color:#eaf4ff;cursor:pointer; }
+      .ai-settings-btn:hover,.ai-settings-btn[aria-expanded="true"] { border-color:rgba(56,189,248,.8);background:rgba(14,116,144,.28); }
+      .ai-settings-btn svg { width:19px;height:19px; }
+      .ai-settings-menu { display:none;position:absolute;right:0;top:calc(100% + 10px);width:min(290px,82vw);padding:16px;border-radius:16px;border:1px solid rgba(125,211,252,.28);background:rgba(5,12,28,.98);box-shadow:0 18px 50px rgba(0,0,0,.55);z-index:30;backdrop-filter:blur(16px); }
+      .ai-settings-wrap.is-open .ai-settings-menu { display:block; }
+      .ai-settings-title { margin:0 0 12px;color:#fff;font-size:14px;font-weight:800;letter-spacing:.02em; }
+      .ai-settings-label { display:block;margin:0 0 7px;color:#a8c3df;font-size:12px;font-weight:700; }
+      .ai-personality-select { width:100%;min-height:42px;padding:9px 11px;border-radius:11px;border:1px solid rgba(148,163,184,.35);background:#0b1628;color:#f1f5f9;font:inherit; }
+      .ai-settings-hint { margin:10px 0 0;color:#91a4bd;font-size:11px;line-height:1.45; }
+      .ai-panel-global.ai-fullscreen { position:fixed!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;border-radius:0!important;transform:none!important;z-index:2147482000!important; }
+      .ai-panel-global.ai-fullscreen .ai-panel-body { height:calc(100vh - 64px)!important;height:calc(100dvh - 64px)!important;min-height:0!important; }
+      .ai-chat-column { height:100%;min-height:0!important; }
+      .ai-chat-column .ai-messages-list { overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(56,189,248,.72) rgba(15,23,42,.45);scrollbar-gutter:stable;max-height:calc(88vh - 180px); }
+      .ai-chat-column .ai-messages-list::-webkit-scrollbar { width:9px; }
+      .ai-chat-column .ai-messages-list::-webkit-scrollbar-track { background:rgba(15,23,42,.45);border-radius:99px; }
+      .ai-chat-column .ai-messages-list::-webkit-scrollbar-thumb { background:linear-gradient(180deg,#38bdf8,#6366f1);border:2px solid rgba(2,6,23,.72);border-radius:99px; }
+      .ai-msg-loading { display:flex!important;align-items:center;gap:13px;min-height:76px;padding:14px 16px!important;background:rgba(7,20,42,.88)!important;border:1px solid rgba(56,189,248,.22); }
+      .ai-loading-orbit { position:relative;flex:0 0 54px;width:54px;height:54px;display:flex;align-items:center;justify-content:center; }
+      .ai-loading-orbit:before { content:"";position:absolute;inset:1px;border:2px solid rgba(56,189,248,.18);border-top-color:#38bdf8;border-right-color:#818cf8;border-radius:50%;animation:albamenLoadingSpin 1.15s linear infinite;box-shadow:0 0 16px rgba(56,189,248,.24); }
+      .ai-loading-orbit:after { content:"";position:absolute;inset:7px;border:1px dashed rgba(196,181,253,.55);border-radius:50%;animation:albamenLoadingSpin 2.6s linear infinite reverse; }
+      .ai-loading-orbit img { position:relative;z-index:1;width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 0 9px rgba(56,189,248,.5)); }
+      .ai-loading-copy { display:flex;flex-direction:column;gap:4px;min-width:0;color:#f1f5f9;font-size:13px;line-height:1.45; }
+      .ai-loading-copy strong { color:#7dd3fc;font-size:13px;font-weight:800; }
+      .ai-loading-copy span { color:#a8b8d0;font-size:11px; }
+      @keyframes albamenLoadingSpin { to { transform:rotate(360deg); } }
+      @media(max-width:640px) {
+        .ai-panel-global.ai-fullscreen { width:100vw!important;height:100vh!important;height:100dvh!important; }
+        .ai-panel-global.ai-fullscreen .ai-panel-body { height:calc(100vh - 58px)!important;height:calc(100dvh - 58px)!important; }
+        .ai-chat-column .ai-messages-list { min-height:180px;max-height:none; }
+        .ai-settings-menu { right:-44px;width:min(280px,86vw); }
+      }
       @media(max-width:640px) {
         .ai-panel-global { width:96vw!important;height:min(88vh,760px)!important;right:2vw!important; }
         .ai-panel-body { flex-direction:column!important;overflow:auto!important; }
@@ -392,6 +426,66 @@ runAfterDomReady(() => {
         brand.className = 'ai-panel-brand';
         brand.innerHTML = '<img src="/assets/icons/AlbaLogo.png" alt="ALBA Space"><span>ALBAMEN AI</span>';
         oldVoice.replaceWith(brand);
+      }
+      const headerActions = header && header.querySelector('.ai-header-actions');
+      if (headerActions && !headerActions.querySelector('.ai-settings-wrap')) {
+        const localePath = (location.pathname || '').toLowerCase();
+        const settingsLang = localePath.startsWith('/eng/') ? 'en' : localePath.startsWith('/rus/') ? 'ru' : 'tr';
+        const settingsCopy = settingsLang === 'ru'
+          ? { title:'Настройки виджета', label:'Режим Альбамена', hint:'Выбор сохранится для следующих сообщений.', options:[['auto','Автоматически'],['explorer','Исследователь'],['mentor','Научный наставник'],['bedtime','Сказка на ночь']] }
+          : settingsLang === 'en'
+            ? { title:'Widget settings', label:'Albamen mode', hint:'Your choice is saved for the next messages.', options:[['auto','Automatic'],['explorer','Explorer'],['mentor','Science mentor'],['bedtime','Bedtime story']] }
+            : { title:'Widget ayarları', label:'Albamen modu', hint:'Seçimin sonraki mesajlar için kaydedilir.', options:[['auto','Otomatik'],['explorer','Kaşif'],['mentor','Bilim mentoru'],['bedtime','Uyku hikâyesi']] };
+        const settingsWrap = document.createElement('div');
+        settingsWrap.className = 'ai-settings-wrap';
+        const settingsButton = document.createElement('button');
+        settingsButton.type = 'button';
+        settingsButton.className = 'ai-settings-btn';
+        settingsButton.setAttribute('aria-label', settingsCopy.title);
+        settingsButton.setAttribute('aria-expanded', 'false');
+        settingsButton.title = settingsCopy.title;
+        settingsButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>';
+        const settingsMenu = document.createElement('div');
+        settingsMenu.className = 'ai-settings-menu';
+        const settingsTitle = document.createElement('p');
+        settingsTitle.className = 'ai-settings-title';
+        settingsTitle.textContent = settingsCopy.title;
+        const settingsLabel = document.createElement('label');
+        settingsLabel.className = 'ai-settings-label';
+        settingsLabel.htmlFor = 'ai-personality-select';
+        settingsLabel.textContent = settingsCopy.label;
+        const personalitySelect = document.createElement('select');
+        personalitySelect.id = 'ai-personality-select';
+        personalitySelect.className = 'ai-personality-select';
+        settingsCopy.options.forEach(([value,label]) => {
+          const option = document.createElement('option');
+          option.value = value;
+          option.textContent = label;
+          personalitySelect.appendChild(option);
+        });
+        const storedPersonality = localStorage.getItem('albamen_personality') || 'auto';
+        personalitySelect.value = settingsCopy.options.some(option => option[0] === storedPersonality) ? storedPersonality : 'auto';
+        const settingsHint = document.createElement('p');
+        settingsHint.className = 'ai-settings-hint';
+        settingsHint.textContent = settingsCopy.hint;
+        settingsMenu.append(settingsTitle, settingsLabel, personalitySelect, settingsHint);
+        settingsWrap.append(settingsButton, settingsMenu);
+        headerActions.insertBefore(settingsWrap, headerActions.firstChild);
+        settingsButton.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
+          const open = settingsWrap.classList.toggle('is-open');
+          settingsButton.setAttribute('aria-expanded', String(open));
+        });
+        personalitySelect.addEventListener('change', () => {
+          localStorage.setItem('albamen_personality', personalitySelect.value);
+        });
+        document.addEventListener('click', event => {
+          if (!settingsWrap.contains(event.target)) {
+            settingsWrap.classList.remove('is-open');
+            settingsButton.setAttribute('aria-expanded', 'false');
+          }
+        });
       }
       const body = panel.querySelector('.ai-panel-body');
       if (!body) return;
@@ -482,7 +576,7 @@ runAfterDomReady(() => {
     const strings = isEn ? {
       placeholder: 'Send a message...',
       listening: 'Listening...',
-      connect: 'Connecting...',
+      connect: 'Starting Albamen… the first reply can take a few minutes.',
       initialStatus: 'How can I help you today?',
       talkPrompt: 'Tap and Talk 🔊',
       welcomeBack: 'Welcome back, ',
@@ -491,7 +585,7 @@ runAfterDomReady(() => {
     } : isRu ? {
       placeholder: 'Напишите сообщение...',
       listening: 'Слушаю...',
-      connect: 'Подключение...',
+      connect: 'Запускаю Альбамена… первый ответ может занять до нескольких минут.',
       initialStatus: 'Чем я могу вам помочь?',
       talkPrompt: 'Нажми и говори 🔊',
       welcomeBack: 'С возвращением, ',
@@ -500,7 +594,7 @@ runAfterDomReady(() => {
     } : {
       placeholder: 'Bir mesaj yazın...',
       listening: 'Dinliyorum...',
-      connect: 'Bağlanıyor...',
+      connect: 'Albamen başlatılıyor… ilk yanıt birkaç dakika sürebilir.',
       initialStatus: 'Bugün sana nasıl yardım edebilirim?',
       talkPrompt: 'Tıkla ve Konuş 🔊',
       welcomeBack: 'Tekrar hoş geldin, ',
@@ -617,16 +711,30 @@ runAfterDomReady(() => {
     // Force position via inline style — must be LAST child to escape stacking context
     function _fixPanelPos() {
       panel.style.setProperty('position', 'fixed', 'important');
-      panel.style.setProperty('bottom',   '80px',  'important');
-      panel.style.setProperty('right',    '20px',  'important');
-      panel.style.setProperty('z-index',  '2147481000', 'important');
-      panel.style.setProperty('width',    'min(860px, 96vw)', 'important');
-      panel.style.setProperty('max-width','92vw',  'important');
-      panel.style.setProperty('height',   'min(680px, 88vh)', 'important');
-      panel.style.setProperty('max-height','85vh', 'important');
+      panel.style.setProperty('z-index',  panel.classList.contains('ai-fullscreen') ? '2147482000' : '2147481000', 'important');
+      if (panel.classList.contains('ai-fullscreen')) {
+        panel.style.setProperty('top', '0', 'important');
+        panel.style.setProperty('right', '0', 'important');
+        panel.style.setProperty('bottom', '0', 'important');
+        panel.style.setProperty('left', '0', 'important');
+        panel.style.setProperty('width', '100vw', 'important');
+        panel.style.setProperty('max-width', 'none', 'important');
+        panel.style.setProperty('height', '100dvh', 'important');
+        panel.style.setProperty('max-height', 'none', 'important');
+      } else {
+        panel.style.setProperty('top', 'auto', 'important');
+        panel.style.setProperty('bottom', '80px', 'important');
+        panel.style.setProperty('right', '20px', 'important');
+        panel.style.setProperty('left', 'auto', 'important');
+        panel.style.setProperty('width', 'min(860px, 96vw)', 'important');
+        panel.style.setProperty('max-width', '92vw', 'important');
+        panel.style.setProperty('height', 'min(680px, 88vh)', 'important');
+        panel.style.setProperty('max-height', '85vh', 'important');
+      }
       // Re-append as last body child to escape any stacking context
       if (document.body.lastChild !== panel) document.body.appendChild(panel);
     }
+    panel.__fixAlbamenPosition = _fixPanelPos;
     _fixPanelPos();
     window.addEventListener('load', _fixPanelPos, { once: true });
     // Also fix on scroll (footer scroll-reveal might create new stacking contexts)
@@ -651,7 +759,11 @@ runAfterDomReady(() => {
           const fullscreen = ev.target.closest && ev.target.closest('.ai-fullscreen-btn');
           if (fullscreen) {
             const p = fullscreen.closest('.ai-panel-global');
-            if (p) p.classList.toggle('ai-fullscreen');
+            if (p) {
+              p.classList.toggle('ai-fullscreen');
+              if (typeof p.__fixAlbamenPosition === 'function') p.__fixAlbamenPosition();
+              fullscreen.setAttribute('aria-label', p.classList.contains('ai-fullscreen') ? 'Exit fullscreen' : 'Toggle fullscreen');
+            }
             return;
           }
           const openChat = ev.target.closest && ev.target.closest('#ai-avatar-trigger, #ai-call-trigger, .ai-call-btn, .ai-hero-avatar, .ai-widget-toggle');
@@ -699,16 +811,29 @@ runAfterDomReady(() => {
     avatarTrigger.addEventListener('click', openPanel);
     closeBtn.addEventListener('click', closePanel);
 
-    const fullscreenBtn = document.getElementById('ai-fullscreen-btn');
-    fullscreenBtn.addEventListener('click', () => {
-      panel.classList.toggle('ai-fullscreen');
-    });
-
     function addMessage(text, type, id = null) {
       const div = document.createElement('div');
       div.className = `ai-msg ${type}`;
-      div.textContent = text;
       if (id) div.id = id;
+      if (id && String(id).startsWith('loading-')) {
+        div.classList.add('ai-msg-loading');
+        const orbit = document.createElement('span');
+        orbit.className = 'ai-loading-orbit';
+        const logo = document.createElement('img');
+        logo.src = '/assets/icons/AlbaLogo.png';
+        logo.alt = 'ALBA Space';
+        orbit.appendChild(logo);
+        const copy = document.createElement('span');
+        copy.className = 'ai-loading-copy';
+        const title = document.createElement('strong');
+        title.textContent = isRu ? 'Запускаю Альбамена…' : isEn ? 'Waking up Albamen…' : 'Albamen uyandırılıyor…';
+        const detail = document.createElement('span');
+        detail.textContent = isRu ? 'Первый ответ может занять несколько минут. Не закрывай чат.' : isEn ? 'The first reply can take a few minutes. Keep this chat open.' : 'İlk yanıt birkaç dakika sürebilir. Sohbeti açık tut.';
+        copy.append(title, detail);
+        div.append(orbit, copy);
+      } else {
+        div.textContent = text;
+      }
       msgList.appendChild(div);
       msgList.scrollTop = msgList.scrollHeight;
       return div;
@@ -718,55 +843,46 @@ runAfterDomReady(() => {
     if (!window.__albamenHistory) window.__albamenHistory = [];
     const chatHistory = window.__albamenHistory;
 
-    // ── Voice synthesis (superhero voice via Web Speech API) ──
+    // ── Male-only browser TTS fallback. Never pick an unknown/default voice. ──
     function speakAlbamen(text) {
-      if (!window.speechSynthesis) return;
-      window.speechSynthesis.cancel();
-      const clean = text
-        .replace(/[\u{1F000}-\u{1FFFF}]/gu, '')  // remove emoji
+      const clean = String(text || '')
+        .replace(/[\u{1F000}-\u{1FFFF}]/gu, '')
         .replace(/[🚀🌌👨‍🚀⭐🛸💫🌟]/g, '')
         .replace(/<[^>]+>/g, '')
-        .replace(/https?:\/\/\S+/g, '')           // remove URLs
+        .replace(/https?:\/\/\S+/g, '')
         .replace(/\n+/g, ' ')
         .trim();
-      if (!clean) return;
+      if (!clean || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') return;
+      window.speechSynthesis.cancel();
+
+      const isRu = /[а-яёА-ЯЁ]/.test(clean);
+      const isTr = /[ğışüöçĞÜŞİÖÇ]/.test(clean) && !isRu;
+      const lang = isRu ? 'ru-RU' : isTr ? 'tr-TR' : 'en-US';
+      const maleVoiceName = /(^|[\s_-])(male|david|mark|jorge|dmitri|dmitry|yuri|ivan|ali|ahmet|alex|daniel|fred|guy|james|ryan|pavel|stefan|conrad|george|charon|fenrir|puck|orus)([\s_-]|$)/i;
+      const femaleVoiceName = /female|zira|monica|samantha|karen|victoria|susan|aria|jenny|hazel|sara|katya/i;
 
       const trySpeak = () => {
         const voices = window.speechSynthesis.getVoices();
-        const utt = new SpeechSynthesisUtterance(clean);
-
-        // Detect language from text
-        const isRu = /[а-яёА-ЯЁ]/.test(clean);
-        const isTr = /[ğışüöçĞİŞÜÖÇ]/.test(clean) && !isRu;
-
-        if (isRu) utt.lang = 'ru-RU';
-        else if (isTr) utt.lang = 'tr-TR';
-        else utt.lang = 'en-US';
-
-        // Pick deepest male voice for the current language
-        const preferred = voices.find(v =>
-          v.lang.startsWith(utt.lang.slice(0, 2)) &&
-          /male|david|mark|jorge|dmitri|yuri|ivan|ali|ahmet/i.test(v.name) &&
-          !/female|zira|monica/i.test(v.name)
-        ) || voices.find(v =>
-          v.lang.startsWith(utt.lang.slice(0, 2)) &&
-          !/female|zira|monica/i.test(v.name)
-        ) || voices.find(v => !/female|zira|monica/i.test(v.name))
-          || voices[0];
-
-        if (preferred) utt.voice = preferred;
-        utt.pitch  = 0.70;   // deep = superhero
-        utt.rate   = 0.90;   // slightly slower = dramatic
-        utt.volume = 1;
-        window.speechSynthesis.speak(utt);
+        const voice = voices.find(v =>
+          String(v.lang || '').toLowerCase().startsWith(lang.slice(0, 2)) &&
+          maleVoiceName.test(String(v.name || '') + ' ' + String(v.voiceURI || '')) &&
+          !femaleVoiceName.test(String(v.name || '') + ' ' + String(v.voiceURI || ''))
+        );
+        if (!voice) {
+          console.warn('[Albamen TTS] No explicitly identified male voice for', lang, '- speech playback skipped.');
+          return;
+        }
+        const utterance = new SpeechSynthesisUtterance(clean);
+        utterance.lang = lang;
+        utterance.voice = voice;
+        utterance.pitch = 0.78;
+        utterance.rate = 0.9;
+        utterance.volume = 1;
+        window.speechSynthesis.speak(utterance);
       };
 
-      // Chrome loads voices async — wait if needed
-      if (window.speechSynthesis.getVoices().length > 0) {
-        trySpeak();
-      } else {
-        window.speechSynthesis.addEventListener('voiceschanged', trySpeak, { once: true });
-      }
+      if (window.speechSynthesis.getVoices().length) trySpeak();
+      else window.speechSynthesis.addEventListener('voiceschanged', trySpeak, { once: true });
     }
 
     function sendMessage() {
@@ -783,6 +899,8 @@ runAfterDomReady(() => {
       statusText.style.display = 'block';
 
       const workerUrl = 'https://divine-flower-a0ae.nncdecdgc.workers.dev';
+      const requestController = new AbortController();
+      const requestTimeout = setTimeout(() => requestController.abort(), 510000);
 
       const currentName = localStorage.getItem('albamen_user_name') || null;
       const currentAge  = localStorage.getItem('albamen_user_age')  || null;
@@ -799,8 +917,10 @@ runAfterDomReady(() => {
           language: isEn ? 'en' : isRu ? 'ru' : 'tr',
           savedName: currentName,
           savedAge: currentAge,
+          personality: localStorage.getItem('albamen_personality') || 'auto',
           history: historySlice
-        })
+        }),
+        signal: requestController.signal
       })
         .then(res => {
           if (!res.ok) throw new Error('Worker HTTP ' + res.status);
@@ -881,9 +1001,13 @@ runAfterDomReady(() => {
           console.error('AI Error:', err);
           const loader = document.getElementById(loadingId);
           if (loader) loader.remove();
-          addMessage(strings.connectionError, 'bot');
+          const message = err && err.name === 'AbortError'
+            ? (isRu ? 'Запрос превысил лимит ожидания. Попробуй отправить сообщение ещё раз.' : isEn ? 'The request timed out. Please send your message again.' : 'İstek zaman aşımına uğradı. Lütfen mesajını yeniden gönder.')
+            : strings.connectionError;
+          addMessage(message, 'bot');
           statusText.style.display = 'none';
-        });
+        })
+        .finally(() => clearTimeout(requestTimeout));
     }
 
     sendBtn.addEventListener('click', sendMessage);
