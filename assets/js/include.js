@@ -846,11 +846,11 @@ runAfterDomReady(() => {
     // ── Server-side Chatterbox TTS. Browser speech synthesis is never used. ──
     function speakAlbamen(text) {
       const clean = String(text || '')
-        .replace(/[\\u{1F000}-\\u{1FFFF}]/gu, '')
+        .replace(/[\u{1F000}-\u{1FFFF}]/gu, '')
         .replace(/[🚀🌌👨‍🚀⭐🛸💫🌟]/g, '')
         .replace(/<[^>]+>/g, '')
-        .replace(/https?:\\/\\/\\S+/g, '')
-        .replace(/\\n+/g, ' ')
+        .replace(/https?:\/\/\S+/g, '')
+        .replace(/\n+/g, ' ')
         .trim();
       if (!clean) return;
 
