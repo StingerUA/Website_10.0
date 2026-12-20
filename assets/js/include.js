@@ -386,6 +386,8 @@ runAfterDomReady(() => {
       .ai-settings-title { margin:0 0 12px;color:#fff;font-size:14px;font-weight:800;letter-spacing:.02em; }
       .ai-settings-label { display:block;margin:0 0 7px;color:#a8c3df;font-size:12px;font-weight:700; }
       .ai-personality-select { width:100%;min-height:42px;padding:9px 11px;border-radius:11px;border:1px solid rgba(148,163,184,.35);background:#0b1628;color:#f1f5f9;font:inherit; }
+      .ai-settings-input { width:100%;min-height:42px;padding:9px 11px;border-radius:11px;border:1px solid rgba(148,163,184,.35);background:#0b1628;color:#f1f5f9;font:inherit;box-sizing:border-box; }
+      .ai-settings-field { display:block;margin-top:12px; }
       .ai-settings-hint { margin:10px 0 0;color:#91a4bd;font-size:11px;line-height:1.45; }
       .ai-panel-global.ai-fullscreen { position:fixed!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;border-radius:0!important;transform:none!important;z-index:2147482000!important; }
       .ai-panel-global.ai-fullscreen .ai-panel-body { height:calc(100vh - 64px)!important;height:calc(100dvh - 64px)!important;min-height:0!important; }
@@ -432,10 +434,46 @@ runAfterDomReady(() => {
         const localePath = (location.pathname || '').toLowerCase();
         const settingsLang = localePath.startsWith('/eng/') ? 'en' : localePath.startsWith('/rus/') ? 'ru' : 'tr';
         const settingsCopy = settingsLang === 'ru'
-          ? { title:'Настройки виджета', label:'Режим Альбамена', hint:'Выбор сохранится для следующих сообщений.', options:[['auto','Автоматически'],['explorer','Исследователь'],['mentor','Научный наставник'],['bedtime','Сказка на ночь']] }
+          ? {
+              title:'Настройки виджета',
+              label:'Режим Альбамена',
+              modelLabel:'Текстовая модель',
+              nameLabel:'Имя ребёнка',
+              ageLabel:'Возраст ребёнка',
+              namePlaceholder:'Введите имя',
+              agePlaceholder:'Возраст в годах',
+              hint:'Выбор модели, режима и данные ребёнка сохраняются для следующих сообщений.',
+              saved:'Данные профиля сохранены.',
+              options:[['auto','Автоматически'],['explorer','Исследователь'],['mentor','Научный наставник'],['bedtime','Сказка на ночь']],
+              models:[['albamen-true-2gb','Albamen True — 2 GB'],['albamen-2gb','Albamen — 2 GB'],['albamen-8gb','Albamen — 8 GB'],['albamen-16gb','Albamen — 16 GB']]
+            }
           : settingsLang === 'en'
-            ? { title:'Widget settings', label:'Albamen mode', hint:'Your choice is saved for the next messages.', options:[['auto','Automatic'],['explorer','Explorer'],['mentor','Science mentor'],['bedtime','Bedtime story']] }
-            : { title:'Widget ayarları', label:'Albamen modu', hint:'Seçimin sonraki mesajlar için kaydedilir.', options:[['auto','Otomatik'],['explorer','Kaşif'],['mentor','Bilim mentoru'],['bedtime','Uyku hikâyesi']] };
+            ? {
+                title:'Widget settings',
+                label:'Albamen mode',
+                modelLabel:'Text model',
+                nameLabel:"Child's name",
+                ageLabel:"Child's age",
+                namePlaceholder:'Enter name',
+                agePlaceholder:'Age in years',
+                hint:'Your model, mode and child profile are saved for future messages.',
+                saved:'Profile saved.',
+                options:[['auto','Automatic'],['explorer','Explorer'],['mentor','Science mentor'],['bedtime','Bedtime story']],
+                models:[['albamen-true-2gb','Albamen True — 2 GB'],['albamen-2gb','Albamen — 2 GB'],['albamen-8gb','Albamen — 8 GB'],['albamen-16gb','Albamen — 16 GB']]
+              }
+            : {
+                title:'Widget ayarları',
+                label:'Albamen modu',
+                modelLabel:'Metin modeli',
+                nameLabel:'Çocuğun adı',
+                ageLabel:'Çocuğun yaşı',
+                namePlaceholder:'İsim girin',
+                agePlaceholder:'Yıl olarak yaş',
+                hint:'Model, mod ve çocuk profili sonraki mesajlar için kaydedilir.',
+                saved:'Profil kaydedildi.',
+                options:[['auto','Otomatik'],['explorer','Kaşif'],['mentor','Bilim mentoru'],['bedtime','Uyku hikâyesi']],
+                models:[['albamen-true-2gb','Albamen True — 2 GB'],['albamen-2gb','Albamen — 2 GB'],['albamen-8gb','Albamen — 8 GB'],['albamen-16gb','Albamen — 16 GB']]
+              };
         const settingsWrap = document.createElement('div');
         settingsWrap.className = 'ai-settings-wrap';
         const settingsButton = document.createElement('button');
@@ -465,10 +503,66 @@ runAfterDomReady(() => {
         });
         const storedPersonality = localStorage.getItem('albamen_personality') || 'auto';
         personalitySelect.value = settingsCopy.options.some(option => option[0] === storedPersonality) ? storedPersonality : 'auto';
+
+        const modelLabel = document.createElement('label');
+        modelLabel.className = 'ai-settings-label ai-settings-field';
+        modelLabel.htmlFor = 'ai-model-select';
+        modelLabel.textContent = settingsCopy.modelLabel;
+        const modelSelect = document.createElement('select');
+        modelSelect.id = 'ai-model-select';
+        modelSelect.className = 'ai-personality-select';
+        settingsCopy.models.forEach(([value,label]) => {
+          const option = document.createElement('option');
+          option.value = value;
+          option.textContent = label;
+          modelSelect.appendChild(option);
+        });
+        const storedModel = localStorage.getItem('albamen_model') || 'albamen-16gb';
+        modelSelect.value = settingsCopy.models.some(option => option[0] === storedModel) ? storedModel : 'albamen-16gb';
+
+        const nameLabel = document.createElement('label');
+        nameLabel.className = 'ai-settings-label ai-settings-field';
+        nameLabel.htmlFor = 'ai-child-name';
+        nameLabel.textContent = settingsCopy.nameLabel;
+        const nameInput = document.createElement('input');
+        nameInput.id = 'ai-child-name';
+        nameInput.type = 'text';
+        nameInput.maxLength = 40;
+        nameInput.autocomplete = 'given-name';
+        nameInput.className = 'ai-settings-input';
+        nameInput.placeholder = settingsCopy.namePlaceholder;
+        nameInput.value = localStorage.getItem('albamen_user_name') || '';
+
+        const ageLabel = document.createElement('label');
+        ageLabel.className = 'ai-settings-label ai-settings-field';
+        ageLabel.htmlFor = 'ai-child-age';
+        ageLabel.textContent = settingsCopy.ageLabel;
+        const ageInput = document.createElement('input');
+        ageInput.id = 'ai-child-age';
+        ageInput.type = 'number';
+        ageInput.min = '1';
+        ageInput.max = '99';
+        ageInput.step = '1';
+        ageInput.inputMode = 'numeric';
+        ageInput.className = 'ai-settings-input';
+        ageInput.placeholder = settingsCopy.agePlaceholder;
+        ageInput.value = localStorage.getItem('albamen_user_age') || '';
+
         const settingsHint = document.createElement('p');
         settingsHint.className = 'ai-settings-hint';
         settingsHint.textContent = settingsCopy.hint;
-        settingsMenu.append(settingsTitle, settingsLabel, personalitySelect, settingsHint);
+        settingsMenu.append(
+          settingsTitle,
+          settingsLabel,
+          personalitySelect,
+          modelLabel,
+          modelSelect,
+          nameLabel,
+          nameInput,
+          ageLabel,
+          ageInput,
+          settingsHint
+        );
         settingsWrap.append(settingsButton, settingsMenu);
         headerActions.insertBefore(settingsWrap, headerActions.firstChild);
         settingsButton.addEventListener('click', event => {
@@ -480,6 +574,57 @@ runAfterDomReady(() => {
         personalitySelect.addEventListener('change', () => {
           localStorage.setItem('albamen_personality', personalitySelect.value);
         });
+        modelSelect.addEventListener('change', () => {
+          localStorage.setItem('albamen_model', modelSelect.value);
+        });
+
+        let profileSaveTimer = null;
+        const saveChildProfile = () => {
+          const childName = nameInput.value.trim().slice(0, 40);
+          const ageRaw = ageInput.value.trim();
+          const childAge = ageRaw && /^\\d{1,2}$/.test(ageRaw) && Number(ageRaw) >= 1 && Number(ageRaw) <= 99
+            ? String(Number(ageRaw))
+            : '';
+          if (ageRaw && !childAge) {
+            ageInput.setCustomValidity(settingsLang === 'ru' ? 'Укажи возраст от 1 до 99.' : settingsLang === 'en' ? 'Enter an age from 1 to 99.' : '1 ile 99 arasında bir yaş girin.');
+            ageInput.reportValidity();
+            return;
+          }
+          ageInput.setCustomValidity('');
+          if (childName) localStorage.setItem('albamen_user_name', childName);
+          else localStorage.removeItem('albamen_user_name');
+          if (childAge) localStorage.setItem('albamen_user_age', childAge);
+          else localStorage.removeItem('albamen_user_age');
+
+          clearTimeout(profileSaveTimer);
+          profileSaveTimer = setTimeout(() => {
+            const workerUrl = 'https://divine-flower-a0ae.nncdecdgc.workers.dev';
+            fetch(workerUrl + '/api/profile', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                sessionId: getAlbamenSessionId(),
+                child_name: childName || null,
+                child_age: childAge || null
+              })
+            }).then(response => {
+              if (!response.ok) throw new Error('Profile save HTTP ' + response.status);
+              return response.json();
+            }).then(data => {
+              if (!data || data.ok !== true) throw new Error('Profile save was not confirmed');
+              settingsHint.textContent = settingsCopy.saved;
+              settingsHint.dataset.saved = '1';
+            }).catch(error => {
+              console.warn('[Albamen] Could not save child profile to session memory:', error);
+              settingsHint.textContent = settingsCopy.hint;
+              delete settingsHint.dataset.saved;
+            });
+          }, 250);
+        };
+        nameInput.addEventListener('change', saveChildProfile);
+        nameInput.addEventListener('blur', saveChildProfile);
+        ageInput.addEventListener('change', saveChildProfile);
+        ageInput.addEventListener('blur', saveChildProfile);
         document.addEventListener('click', event => {
           if (!settingsWrap.contains(event.target)) {
             settingsWrap.classList.remove('is-open');
@@ -921,6 +1066,7 @@ runAfterDomReady(() => {
           savedName: currentName,
           savedAge: currentAge,
           personality: localStorage.getItem('albamen_personality') || 'auto',
+          model: localStorage.getItem('albamen_model') || 'albamen-16gb',
           history: historySlice
         }),
         signal: requestController.signal
