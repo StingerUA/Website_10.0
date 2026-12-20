@@ -11,7 +11,13 @@
   let currentAudio = null;
   let currentObjectUrl = null;
   let speaking = false;
+  let voicePlaybackActive = false;
   let sequence = 0;
+
+  function notifyVoiceState(isPlaying) {
+    window.__albamenVoicePlaying = isPlaying;
+    window.dispatchEvent(new CustomEvent(isPlaying ? "albamen-voice-start" : "albamen-voice-stop"));
+  }
 
   function detectLanguage(text) {
     if (/[\u0600-\u06FF]/.test(text)) return "ar";
@@ -21,6 +27,10 @@
   }
 
   function releaseAudio() {
+    if (voicePlaybackActive) {
+      voicePlaybackActive = false;
+      notifyVoiceState(false);
+    }
     if (currentAudio) {
       currentAudio.onended = null;
       currentAudio.onerror = null;
@@ -103,7 +113,14 @@
         if (thisSequence === sequence) releaseAudio();
       };
 
-      await currentAudio.play();
+      const playback = currentAudio.play();
+      voicePlaybackActive = true;
+      notifyVoiceState(true);
+      await playback;
+      if (thisSequence !== sequence || !currentAudio || currentAudio.ended) {
+        if (thisSequence === sequence) releaseAudio();
+        return false;
+      }
       console.info("[Albamen TTS] Chatterbox male voice:", voice || "validated");
       return true;
     } catch (error) {
@@ -118,6 +135,7 @@
   window.albamenSpeak = albamenSpeak;
   window.albamenStopSpeaking = albamenStopSpeaking;
   window.albamenIsSpeaking = () => speaking;
+  window.albamenIsVoicePlaying = () => voicePlaybackActive;
 
   console.info("[Albamen TTS] Chatterbox Multilingual V3 male-only module loaded.");
 })();

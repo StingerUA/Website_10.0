@@ -370,7 +370,7 @@ runAfterDomReady(() => {
       .ai-panel-body { display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:16px;padding:12px!important;text-align:left!important; }
       .ai-animation-stage { flex:0 0 34%;min-width:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at center,rgba(14,165,233,.18),rgba(2,6,23,.2)); }
       .ai-animation-stage img,.ai-animation-stage video { width:100%;height:100%;max-height:560px;object-fit:contain; }
-      .ai-animation-loop { display:none; }
+      .ai-animation-loop { display:block; }
       .ai-chat-column { position:relative;display:flex;flex:1;min-width:0;flex-direction:column;gap:8px; }
       .ai-chat-column .ai-messages-list { position:relative;top:auto;bottom:auto;left:auto;right:auto;flex:1;min-height:150px;opacity:1;pointer-events:auto;background:rgba(2,6,23,.2);border-radius:14px; }
       .ai-chat-column .ai-status-text { margin:0 0 4px;color:#e2e8f0; }
@@ -673,7 +673,7 @@ runAfterDomReady(() => {
       if (!body) return;
       const stage = document.createElement('aside');
       stage.className = 'ai-animation-stage';
-      stage.innerHTML = '<img class="ai-animation-intro" src="/assets/images/albamen-intro.gif" alt="Albamen"><video class="ai-animation-loop" muted loop playsinline preload="auto"><source src="/assets/video/albamen-loop.mp4" type="video/mp4"></video>';
+      stage.innerHTML = '<video class="ai-animation-loop" muted loop playsinline preload="auto" aria-label="Albamen"><source src="/assets/video/albamen-loop.mp4" type="video/mp4"></video>';
       const column = document.createElement('div');
       column.className = 'ai-chat-column';
       Array.from(body.children).forEach(node => column.appendChild(node));
@@ -721,24 +721,42 @@ runAfterDomReady(() => {
         });
         inputArea.parentNode.insertBefore(select, inputArea);
       }
-      const intro = stage.querySelector('.ai-animation-intro'), video = stage.querySelector('.ai-animation-loop');
-      let timer = null, generation = 0;
-      const start = () => {
-        generation++; const current = generation; clearTimeout(timer);
-        video.pause(); video.style.display='none'; intro.style.display='block';
-        video.load(); timer=setTimeout(()=>{if(current!==generation)return;intro.style.display='none';video.style.display='block';video.play().catch(()=>{});},3000);
+      const video = stage.querySelector('.ai-animation-loop');
+      let voiceActive = !!window.__albamenVoicePlaying;
+      const resetToFirstFrame = () => {
+        if (!video) return;
+        video.pause();
+        if (video.readyState >= 1) {
+          try { video.currentTime = 0; } catch (_) {}
+        }
       };
-      const stop = () => {generation++;clearTimeout(timer);video.pause();video.style.display='none';intro.style.display='block';};
-      panel.addEventListener('click',e=>{if(e.target.closest('#ai-close-btn,.ai-close-icon'))stop();});
-      let wasOpen = panel.classList.contains('ai-open');
-      if (wasOpen) start();
-      const classObserver = new MutationObserver(() => {
-        const isOpen = panel.classList.contains('ai-open');
-        if (isOpen && !wasOpen) start();
-        else if (!isOpen && wasOpen) stop();
-        wasOpen = isOpen;
+      const playWhileVoiceActive = () => {
+        if (!video || !voiceActive || !video.paused) return;
+        if (video.readyState < 2) {
+          if (video.networkState === 0) video.load();
+          return;
+        }
+        try { video.currentTime = 0; } catch (_) {}
+        const playback = video.play();
+        if (playback && typeof playback.catch === 'function') {
+          playback.catch(error => console.warn('[Albamen animation] Video playback could not start:', error));
+        }
+      };
+      video.addEventListener('loadeddata', () => {
+        if (voiceActive) playWhileVoiceActive();
+        else resetToFirstFrame();
       });
-      classObserver.observe(panel,{attributes:true,attributeFilter:['class']});
+      window.addEventListener('albamen-voice-start', () => {
+        voiceActive = true;
+        playWhileVoiceActive();
+      });
+      window.addEventListener('albamen-voice-stop', () => {
+        voiceActive = false;
+        resetToFirstFrame();
+      });
+      resetToFirstFrame();
+      if (video.readyState < 2 && video.networkState === 0) video.load();
+      if (voiceActive) playWhileVoiceActive();
       panel.dataset.albamenEnhanced='1';
     };
     const scan = () => document.querySelectorAll('.ai-panel-global').forEach(enhance);
