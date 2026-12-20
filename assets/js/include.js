@@ -803,10 +803,9 @@ runAfterDomReady(() => {
     }
     _fixFloatingPos();
     window.addEventListener('load', _fixFloatingPos, { once: true });
-    const avatarSrc = '/assets/images/albamenai.png';
     floating.innerHTML = `
-      <div class="ai-hero-avatar" id="ai-avatar-trigger">
-        <img src="${avatarSrc}" alt="Albamen AI">
+      <div class="ai-hero-avatar" id="ai-avatar-trigger" aria-label="Albamen AI">
+        <span class="ai-avatar-symbol" aria-hidden="true">✦</span>
       </div>
     `;
     floating.setAttribute('style', 'display: none !important'); // Скрываем виджеты по умолчанию — открываем только по клику
@@ -817,7 +816,7 @@ runAfterDomReady(() => {
     toggleBtn.className = 'ai-widget-toggle-btn';
     toggleBtn.id = 'ai-widget-toggle-btn';
     toggleBtn.setAttribute('aria-label', isEn ? 'Open AI assistant' : 'AI asistanı aç');
-    toggleBtn.innerHTML = `<img src="/assets/images/albamenai.png" alt="AI" style="width: 100%; height: 100%; object-fit: contain;" />`;
+    toggleBtn.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><ellipse cx="12" cy="12" rx="9.2" ry="4.1" transform="rotate(-28 12 12)"></ellipse><path d="M18.8 5.2h.01M5.1 18.7h.01"></path></svg>';
     document.body.appendChild(toggleBtn);
     toggleBtn.style.cssText = 'position:fixed!important;right:20px!important;bottom:80px!important;z-index:2147480001!important;width:54px!important;height:54px!important;border-radius:50%!important;background:linear-gradient(135deg,#00c2ff,#0ea5e9)!important;border:none!important;cursor:pointer!important;overflow:hidden!important;padding:6px!important;display:none!important;';
 
@@ -856,7 +855,6 @@ runAfterDomReady(() => {
       </div>
       <div class="ai-panel-body">
         <div class="ai-messages-list" id="ai-messages-list-legacy"></div>
-        <div class="ai-chat-avatar-large"><img src="${avatarSrc}" alt="Albamen"></div>
         <div class="ai-status-text" id="ai-status-text">${strings.initialStatus}</div>
         <div class="ai-status-text ai-voice-status" id="voice-status-text" style="display:none;">${strings.talkPrompt}</div>
         <div class="voice-controls hidden" id="voice-inline-controls">
