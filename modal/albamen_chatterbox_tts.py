@@ -21,9 +21,9 @@ model_volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
-    .apt_install("ffmpeg", "libsndfile1")
+    .apt_install("ffmpeg", "libsndfile1", "git")
     .pip_install(
-        "chatterbox-tts==0.1.7",
+        "chatterbox-tts @ https://github.com/resemble-ai/chatterbox/archive/65b18437192794391a0308a8f705b1e33e633948.zip",
         "fastapi[standard]==0.124.4",
         "soundfile==0.13.1",
         "numpy<2",
