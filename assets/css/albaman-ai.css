@@ -453,3 +453,29 @@ html[dir="rtl"] #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-m
   direction: rtl;
   text-align: right;
 }
+
+
+/* Centered offline artwork replaces the intro copy on the Russian Albamen page. */
+.albaman-ai-intro-offline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  padding: clamp(8px, 1.5vw, 18px) 0;
+}
+.albaman-ai-offline-image {
+  display: block;
+  width: min(100%, 560px);
+  max-height: clamp(150px, 24vw, 260px);
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  margin-inline: auto;
+}
+@media (max-width: 680px) {
+  .albaman-ai-offline-image {
+    width: min(100%, 440px);
+    max-height: 190px;
+  }
+}
