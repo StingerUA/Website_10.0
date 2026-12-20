@@ -843,46 +843,48 @@ runAfterDomReady(() => {
     if (!window.__albamenHistory) window.__albamenHistory = [];
     const chatHistory = window.__albamenHistory;
 
-    // ── Male-only browser TTS fallback. Never pick an unknown/default voice. ──
+    // ── Server-side Google Cloud TTS. Browser speech synthesis is never used. ──
     function speakAlbamen(text) {
       const clean = String(text || '')
-        .replace(/[\u{1F000}-\u{1FFFF}]/gu, '')
+        .replace(/[\\u{1F000}-\\u{1FFFF}]/gu, '')
         .replace(/[🚀🌌👨‍🚀⭐🛸💫🌟]/g, '')
         .replace(/<[^>]+>/g, '')
-        .replace(/https?:\/\/\S+/g, '')
-        .replace(/\n+/g, ' ')
+        .replace(/https?:\\/\\/\\S+/g, '')
+        .replace(/\\n+/g, ' ')
         .trim();
-      if (!clean || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') return;
-      window.speechSynthesis.cancel();
+      if (!clean) return;
 
       const isRu = /[а-яёА-ЯЁ]/.test(clean);
       const isTr = /[ğışüöçĞÜŞİÖÇ]/.test(clean) && !isRu;
-      const lang = isRu ? 'ru-RU' : isTr ? 'tr-TR' : 'en-US';
-      const maleVoiceName = /(^|[\s_-])(male|david|mark|jorge|dmitri|dmitry|yuri|ivan|ali|ahmet|alex|daniel|fred|guy|james|ryan|pavel|stefan|conrad|george|charon|fenrir|puck|orus)([\s_-]|$)/i;
-      const femaleVoiceName = /female|zira|monica|samantha|karen|victoria|susan|aria|jenny|hazel|sara|katya/i;
-
-      const trySpeak = () => {
-        const voices = window.speechSynthesis.getVoices();
-        const voice = voices.find(v =>
-          String(v.lang || '').toLowerCase().startsWith(lang.slice(0, 2)) &&
-          maleVoiceName.test(String(v.name || '') + ' ' + String(v.voiceURI || '')) &&
-          !femaleVoiceName.test(String(v.name || '') + ' ' + String(v.voiceURI || ''))
-        );
-        if (!voice) {
-          console.warn('[Albamen TTS] No explicitly identified male voice for', lang, '- speech playback skipped.');
+      const lang = isRu ? 'ru' : isTr ? 'tr' : 'en';
+      const play = () => {
+        if (typeof window.albamenSpeak !== 'function') {
+          console.warn('[Albamen TTS] Server voice module is unavailable; no browser voice fallback will be used.');
           return;
         }
-        const utterance = new SpeechSynthesisUtterance(clean);
-        utterance.lang = lang;
-        utterance.voice = voice;
-        utterance.pitch = 0.78;
-        utterance.rate = 0.9;
-        utterance.volume = 1;
-        window.speechSynthesis.speak(utterance);
+        window.albamenSpeak(clean, lang).catch(error => {
+          console.warn('[Albamen TTS] Male server voice unavailable:', error && error.message ? error.message : error);
+        });
       };
 
-      if (window.speechSynthesis.getVoices().length) trySpeak();
-      else window.speechSynthesis.addEventListener('voiceschanged', trySpeak, { once: true });
+      if (typeof window.albamenSpeak === 'function') {
+        play();
+        return;
+      }
+      let script = document.querySelector('script[data-albamen-tts-loader]');
+      if (!script) {
+        script = document.createElement('script');
+        script.src = '/assets/js/albamen-tts.js?v=20261220-male-cloud';
+        script.dataset.albamenTtsLoader = '1';
+        script.async = true;
+        script.addEventListener('load', play, { once: true });
+        script.addEventListener('error', () => console.warn('[Albamen TTS] Could not load the server TTS module.'), { once: true });
+        document.head.appendChild(script);
+      } else if (script.dataset.loaded === '1') {
+        play();
+      } else {
+        script.addEventListener('load', play, { once: true });
+      }
     }
 
     function sendMessage() {
