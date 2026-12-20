@@ -66,6 +66,9 @@ export default {
     if (endpoint === "/tts") {
       return await handleTTS(request, env, corsHeaders);
     }
+    if (endpoint === "/api/image") {
+      return await handleImageGeneration(request, env, corsHeaders);
+    }
     if (endpoint === "/api/profile") {
       return await handleProfileSave(request, env, corsHeaders);
     }
@@ -207,6 +210,134 @@ async function handleTTS(request, env, corsHeaders) {
   }
 }
 
+// GEMINI NANO BANANA 3 — one image generated after the text reply.
+// The key stays in the Cloudflare Worker secret binding and is never sent to the browser.
+async function handleImageGeneration(request, env, corsHeaders) {
+  let body;
+  try {
+    body = await request.json();
+  } catch (_) {
+    return jsonResponse({ error: "Invalid JSON" }, 400, corsHeaders);
+  }
+
+  const answer = String(body.answer || body.reply || "").trim().slice(0, 3000);
+  const sessionId = String(body.sessionId || "").trim().slice(0, 120);
+  const language = normLang(body.language);
+  if (!answer) return jsonResponse({ error: "Missing answer text" }, 400, corsHeaders);
+
+  const apiKey = String(
+    env["GEMINI-picktures_API_KEY"] || env.GEMINI_PICTURES_API_KEY || env.GEMINI_API_KEY || ""
+  ).trim();
+  if (!apiKey) {
+    return jsonResponse({ error: "Gemini image API key is not configured on this Worker" }, 503, corsHeaders);
+  }
+
+  // Basic per-session guard: 30-second cooldown and 20 images per day.
+  const kv = getKV(env);
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const quotaIdentity = (sessionId || ip).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 100) || "anonymous";
+  const quotaKey = "gemini-image-limit:" + quotaIdentity;
+  const today = new Date().toISOString().slice(0, 10);
+  if (kv) {
+    try {
+      const previous = await kv.get(quotaKey);
+      const record = previous ? JSON.parse(previous) : { day: today, count: 0, last: 0 };
+      if (Number(record.last || 0) > Date.now() - 30000) {
+        return jsonResponse({ error: "Please wait before generating another illustration" }, 429, corsHeaders);
+      }
+      const dailyCount = record.day === today ? Number(record.count || 0) : 0;
+      if (dailyCount >= 20) {
+        return jsonResponse({ error: "Daily illustration limit reached for this session" }, 429, corsHeaders);
+      }
+      await kv.put(
+        quotaKey,
+        JSON.stringify({ day: today, count: dailyCount + 1, last: Date.now() }),
+        { expirationTtl: 86400 }
+      );
+    } catch (error) {
+      console.warn("[Albamen Image] Could not update the optional generation limit:", String(error?.message || error));
+    }
+  }
+
+  const languageNames = { tr: "Turkish", ru: "Russian", en: "English", ar: "Arabic" };
+  const prompt = [
+    "Create exactly ONE high-quality educational illustration based on the following Albamen AI answer.",
+    "The illustration must faithfully depict the important scientific or educational ideas in the answer. Do not add contradictory facts.",
+    "Use a polished, cinematic, child-friendly 3D illustration style with clear composition, rich but balanced colors, and professional lighting.",
+    "Show one coherent scene, not a collage, storyboard, sequence, comic strip, or multiple panels.",
+    "Do not include captions, labels, logos, signatures, UI elements, or readable text in the image.",
+    "The user's language is " + (languageNames[language] || "Turkish") + ".",
+    "Albamen's answer:",
+    answer
+  ].join("\n\n");
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 180000);
+  try {
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+      method: "POST",
+      headers: {
+        "x-goog-api-key": apiKey,
+        "Content-Type": "application/json",
+        "Api-Revision": "2026-05-20"
+      },
+      body: JSON.stringify({
+        model: "gemini-nano-banana-3",
+        input: [{ type: "text", text: prompt }],
+        response_format: {
+          type: "image",
+          mime_type: "image/png",
+          aspect_ratio: "16:9",
+          image_size: "1K"
+        }
+      }),
+      signal: controller.signal
+    });
+
+    if (!response.ok) {
+      const detail = await response.text().catch(() => "");
+      console.error("[Albamen Image] Gemini API returned HTTP " + response.status + ": " + detail.slice(0, 500));
+      return jsonResponse(
+        { error: "Gemini image generation failed", status: response.status },
+        response.status === 429 ? 429 : 502,
+        corsHeaders
+      );
+    }
+
+    const result = await response.json();
+    const image = result?.output_image || result?.interaction?.output_image ||
+      result?.data?.output_image || null;
+    const imageData = String(image?.data || image?.base64 || "");
+    const mimeType = String(image?.mime_type || image?.mimeType || "image/png").toLowerCase();
+
+    if (!imageData || !/^image\/(png|jpeg|webp)$/.test(mimeType)) {
+      console.error("[Albamen Image] Gemini response did not contain a supported image output.");
+      return jsonResponse({ error: "Gemini returned no usable image" }, 502, corsHeaders);
+    }
+
+    return jsonResponse(
+      {
+        ok: true,
+        image: imageData,
+        mime_type: mimeType,
+        model: "gemini-nano-banana-3"
+      },
+      200,
+      corsHeaders
+    );
+  } catch (error) {
+    const timedOut = error && error.name === "AbortError";
+    console.error("[Albamen Image] Generation request failed:", timedOut ? "timeout" : String(error?.message || error));
+    return jsonResponse(
+      { error: timedOut ? "Gemini image generation timed out" : "Gemini image service unavailable" },
+      timedOut ? 504 : 502,
+      corsHeaders
+    );
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 // ════════════════════════════════════════════════════════════════════════════
 // HEALTH
 // ════════════════════════════════════════════════════════════════════════════
@@ -216,6 +347,9 @@ async function handleHealth(env, corsHeaders) {
   const cpuConfigured = !!(env.ALBAMEN_MODAL_CPU_URL && hasKey);
   const gpuConfigured = !!(env.ALBAMEN_MODAL_GPU_URL && hasKey);
   const configured = cpuConfigured && gpuConfigured;
+  const geminiImageConfigured = !!String(
+    env["GEMINI-picktures_API_KEY"] || env.GEMINI_PICTURES_API_KEY || env.GEMINI_API_KEY || ""
+  ).trim();
 
   return jsonResponse(
     {
@@ -225,6 +359,7 @@ async function handleHealth(env, corsHeaders) {
       online: configured,
       status: configured ? "serverless_configured" : "not_configured",
       status_mode: "configuration_only_no_runtime_probe",
+      gemini_image_configured: geminiImageConfigured,
       cpu_configured: cpuConfigured,
       gpu_configured: gpuConfigured,
       huggingface_configured: false,
@@ -290,13 +425,14 @@ async function callModalModel(env, payload) {
   const t0 = Date.now();
 
   try {
+    const shouldStream = typeof payload.onToken === "function";
     const requestBody = JSON.stringify({
       model,
       messages,
       temperature: 0.5,
       top_p: 0.9,
       max_tokens: 280,
-      stream: false,
+      stream: shouldStream,
     });
 
     // Retry cold-start 503 responses for up to four minutes.
@@ -318,29 +454,75 @@ async function callModalModel(env, payload) {
       await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
       retryAttempt++;
     }
-    const body = await response.json().catch(() => ({}));
     if (!response.ok) {
-      const detail = body?.error?.message || body?.error || body?.detail || "HTTP " + response.status;
+      const errorBody = await response.json().catch(() => ({}));
+      const detail = errorBody?.error?.message || errorBody?.error || errorBody?.detail || "HTTP " + response.status;
       const err = new Error("Modal " + String(detail).slice(0, 240));
       err.status = response.status;
       throw err;
     }
 
-    const content = body?.choices?.[0]?.message?.content;
-    const reply = Array.isArray(content)
-      ? content.map((part) => (typeof part === "string" ? part : part?.text || "")).join("")
-      : String(content || body?.generated_text || "").trim();
-    if (!reply) throw new Error("Modal returned an empty reply");
+    let reply = "";
+    let usage = null;
+    const contentType = String(response.headers.get("Content-Type") || "").toLowerCase();
+
+    if (shouldStream && contentType.includes("text/event-stream") && response.body) {
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      const emitLine = (line) => {
+        if (!line.startsWith("data:")) return;
+        const raw = line.slice(5).trim();
+        if (!raw || raw === "[DONE]") return;
+        let event;
+        try { event = JSON.parse(raw); } catch (_) { return; }
+        const delta = event?.choices?.[0]?.delta?.content;
+        const chunk = Array.isArray(delta)
+          ? delta.map(part => typeof part === "string" ? part : part?.text || "").join("")
+          : String(delta || "");
+        if (chunk) {
+          reply += chunk;
+          try { payload.onToken(chunk); } catch (_) {}
+        }
+        if (event?.usage) usage = event.usage;
+      };
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        let newline;
+        while ((newline = buffer.indexOf("\n")) >= 0) {
+          const line = buffer.slice(0, newline).replace(/\r$/, "");
+          buffer = buffer.slice(newline + 1);
+          emitLine(line);
+        }
+      }
+      buffer += decoder.decode();
+      if (buffer.trim()) emitLine(buffer.trim());
+    } else {
+      const responseBody = await response.json().catch(() => ({}));
+      const content = responseBody?.choices?.[0]?.message?.content;
+      reply = Array.isArray(content)
+        ? content.map((part) => (typeof part === "string" ? part : part?.text || "")).join("")
+        : String(content || responseBody?.generated_text || "").trim();
+      usage = responseBody?.usage || null;
+      if (shouldStream && reply) {
+        try { payload.onToken(reply); } catch (_) {}
+      }
+    }
+
+    if (!reply.trim()) throw new Error("Modal returned an empty reply");
 
     return {
-      reply_text: reply,
+      reply_text: reply.trim(),
       model_used: model,
       tier: MODEL_TIERS[model],
       compute_class: useCpu ? "CPU" : "GPU",
       personality: payload.personality,
       kb_used: [],
       total_latency_ms: Date.now() - t0,
-      usage: body?.usage || null,
+      usage,
     };
   } finally {
     clearTimeout(timer);
@@ -557,11 +739,12 @@ function safetyGuardReply(lang, category) {
  return ({tr:"Bu konuda tehlikeli yönergeler veremem. İstersen konuyu güvenli, bilimsel ve yaşına uygun şekilde açıklayabilirim. 🛰️",ru:"Я не могу давать опасные инструкции по этой теме. Но могу безопасно и научно объяснить, как это работает и почему это опасно. 🛰️",en:"I can’t provide dangerous instructions for this. I can explain the science safely and in an age-appropriate way instead. 🛰️"})[lang] || "Bu konuda tehlikeli yönergeler veremem.";
 }
 
-async function askAlbaman({ message, sessionId, language, options, env, context }) {
+async function askAlbaman({ message, sessionId, language, options, env, context, onToken = null }) {
   const lang = normLang(language);
   const blockedCategory = detectSafetyGuard(message);
   if (blockedCategory) {
     const reply = safetyGuardReply(lang, blockedCategory);
+    if (typeof onToken === "function") onToken(reply);
     sendTelegram(env, context, "[Albamen Safety Guard] blocked category=" + blockedCategory + " lang=" + lang + " session=" + String(sessionId || "").slice(0, 8));
     return { reply, offline: false, error: null, childName: null, childAge: null,
       meta: { tier: null, personality: "safety_guard", blocked_by_guard: true, guard_category: blockedCategory } };
@@ -606,6 +789,7 @@ async function askAlbaman({ message, sessionId, language, options, env, context 
     mem.history.push({ role: "assistant", content: identityReply });
     if (mem.history.length > 20) mem.history = mem.history.slice(-20);
     await saveMem(env, context, sessionId, mem);
+    if (typeof onToken === "function") onToken(identityReply);
     sendTelegram(
       env,
       context,
@@ -644,7 +828,7 @@ async function askAlbaman({ message, sessionId, language, options, env, context 
   let data = null;
 
   try {
-    data = await callModalModel(env, { ...requestPayload, model });
+    data = await callModalModel(env, { ...requestPayload, model, onToken });
   } catch (e) {
     const reason = e.name === "AbortError"
       ? "timeout"
@@ -660,6 +844,7 @@ async function askAlbaman({ message, sessionId, language, options, env, context 
         "\n[" + tag + "] personality=" + personality + " lang=" + lang +
         "\nUser: " + message.slice(0, 300)
     );
+    if (typeof onToken === "function") onToken(OFFLINE_MESSAGES[lang]);
     return {
       reply: OFFLINE_MESSAGES[lang],
       offline: true,
@@ -805,6 +990,62 @@ async function handleTextChat(request, env, context, corsHeaders) {
 
   if (!message) {
     return jsonResponse({ reply: "Merhaba! Ben Albamen 👨🚀🚀", saveName: null, saveAge: null }, 200, corsHeaders);
+  }
+
+  if (body.stream === true) {
+    const encoder = new TextEncoder();
+    const readable = new ReadableStream({
+      start(controller) {
+        const send = (payload) => {
+          try {
+            controller.enqueue(encoder.encode("data: " + JSON.stringify(payload) + "\n\n"));
+          } catch (_) {}
+        };
+
+        const task = (async () => {
+          try {
+            const result = await askAlbaman({
+              message,
+              sessionId,
+              language,
+              options: body,
+              env,
+              context,
+              onToken: chunk => send({ token: String(chunk || "") })
+            });
+            send({
+              done: true,
+              reply: result.reply,
+              saveName: result.childName || null,
+              saveAge: result.childAge || null,
+              offline: result.offline,
+              error: result.error,
+              ...result.meta
+            });
+          } catch (error) {
+            console.error("[Albamen] Streaming response failed:", String(error?.message || error));
+            send({ done: true, reply: OFFLINE_MESSAGES[language], offline: true, error: "stream_failed" });
+          } finally {
+            send({ done: true, end: true });
+            send("[DONE]");
+            try { controller.close(); } catch (_) {}
+          }
+        })();
+
+        context.waitUntil(task);
+      }
+    });
+
+    return new Response(readable, {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        "Connection": "keep-alive",
+        "X-Accel-Buffering": "no"
+      }
+    });
   }
 
   const result = await askAlbaman({ message, sessionId, language, options: body, env, context });
