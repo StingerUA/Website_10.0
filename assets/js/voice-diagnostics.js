@@ -33,7 +33,7 @@ const VoiceDiagnostics = {
     
     const apis = {
       'SpeechRecognition': !!(window.SpeechRecognition || window.webkitSpeechRecognition),
-      'SpeechSynthesis': !!'speechSynthesis' in window,
+      'Server TTS module': typeof window.albamenSpeak === 'function',
       'MediaDevices': !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
       'Fetch API': !!window.fetch,
       'localStorage': !!window.localStorage,
@@ -51,7 +51,7 @@ const VoiceDiagnostics = {
   async checkWorkerConnection() {
     console.group('🌐 Worker Connection Check');
     
-    const WORKER_URL = 'https://albamen-voice.nncdecdgc.workers.dev';
+    const WORKER_URL = 'https://divine-flower-a0ae.nncdecdgc.workers.dev';
     const timeout = 10000;
     
     try {
@@ -178,30 +178,33 @@ const VoiceDiagnostics = {
     }
   },
 
-  // Тест синтеза речи
-  testSpeechSynthesis() {
-    console.group('🔊 Speech Synthesis Test');
-    
-    if (!('speechSynthesis' in window)) {
-      console.log('❌ SpeechSynthesis not available');
-      console.groupEnd();
-      return false;
-    }
+  // Server-side male TTS test. Browser speech synthesis is intentionally not used.
+  async testServerTTS() {
+    console.group('🔊 Albamen Server TTS Test');
+
+    const speak = async () => {
+      if (typeof window.albamenSpeak !== 'function') {
+        throw new Error('albamen-tts.js module is not loaded');
+      }
+      return window.albamenSpeak('Merhaba! Ben Albamen.', 'tr');
+    };
 
     try {
-      const utterance = new SpeechSynthesisUtterance('Merhaba, ben Albamen');
-      utterance.lang = 'tr-TR';
-      
-      utterance.onstart = () => console.log('🔊 Speaking started...');
-      utterance.onend = () => {
-        console.log('✅ Speaking ended');
-        console.groupEnd();
-      };
-      
-      window.speechSynthesis.speak(utterance);
+      if (typeof window.albamenSpeak !== 'function') {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = '/assets/js/albamen-tts.js?v=20261220-chatterbox-v3';
+          script.onload = resolve;
+          script.onerror = () => reject(new Error('Could not load the server TTS module'));
+          document.head.appendChild(script);
+        });
+      }
+      await speak();
+      console.log('✅ Server-side male TTS request completed.');
+      console.groupEnd();
       return true;
     } catch (err) {
-      console.log(`❌ Speech synthesis error: ${err.message}`);
+      console.log('❌ Server TTS error:', err.message);
       console.groupEnd();
       return false;
     }
@@ -218,7 +221,7 @@ Available commands:
   VoiceDiagnostics.checkWorkerConnection() - Test Worker connection
   VoiceDiagnostics.checkStorage()        - Check localStorage
   VoiceDiagnostics.testMicrophone()      - Test microphone access
-  VoiceDiagnostics.testSpeechSynthesis() - Test speech synthesis
+  VoiceDiagnostics.testServerTTS()     - Test Chatterbox server voice
   VoiceDiagnostics.help()                - Show this help message
 
 Example: VoiceDiagnostics.runFullDiagnostics()
