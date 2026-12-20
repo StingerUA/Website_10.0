@@ -754,6 +754,7 @@ runAfterDomReady(() => {
     const path = window.location.pathname || '/';
     const isEn = path.startsWith('/eng/');
     const isRu = path.startsWith('/rus/');
+    const isAr = path.startsWith('/ar/');
 
     const strings = isEn ? {
       placeholder: 'Send a message...',
@@ -773,6 +774,15 @@ runAfterDomReady(() => {
       welcomeBack: 'С возвращением, ',
       voiceNotSupported: 'Голос не поддерживается',
       connectionError: 'Ошибка соединения.'
+    } : isAr ? {
+      placeholder: 'اكتب رسالة...',
+      listening: 'أستمع...',
+      connect: 'جارٍ تشغيل ألبامين… قد يستغرق الرد الأول بضع دقائق.',
+      initialStatus: 'كيف يمكنني مساعدتك اليوم؟',
+      talkPrompt: 'اضغط وتحدث 🔊',
+      welcomeBack: 'مرحباً بعودتك، ',
+      voiceNotSupported: 'الصوت غير مدعوم',
+      connectionError: 'خطأ في الاتصال.'
     } : {
       placeholder: 'Bir mesaj yazın...',
       listening: 'Dinliyorum...',
@@ -1071,9 +1081,9 @@ runAfterDomReady(() => {
     async function generateAlbamenIllustration(answer, language) {
       const workerUrl = 'https://divine-flower-a0ae.nncdecdgc.workers.dev';
       const loadingId = 'image-loading-' + Date.now();
-      const loadingText = isRu ? 'Создаю иллюстрацию через Gemini…' : isEn ? 'Creating your Gemini illustration…' : 'Gemini ile gorsel olusturuluyor…';
-      const failureText = isRu ? 'Не удалось создать иллюстрацию. Текстовый ответ сохранён.' : isEn ? 'The illustration could not be generated. Your text reply is safe.' : 'Gorsel olusturulamadi. Metin yaniti korunuyor.';
-      const captionText = isRu ? 'Иллюстрация Albamen' : isEn ? 'Albamen illustration' : 'Albamen gorseli';
+      const loadingText = isRu ? 'Создаю иллюстрацию через Gemini…' : isEn ? 'Creating your Gemini illustration…' : isAr ? 'أُنشئ رسماً توضيحياً عبر Gemini…' : 'Gemini ile gorsel olusturuluyor…';
+      const failureText = isRu ? 'Не удалось создать иллюстрацию. Текстовый ответ сохранён.' : isEn ? 'The illustration could not be generated. Your text reply is safe.' : isAr ? 'تعذّر إنشاء الرسم التوضيحي. تم الاحتفاظ بالإجابة النصية.' : 'Gorsel olusturulamadi. Metin yaniti korunuyor.';
+      const captionText = isRu ? 'Иллюстрация Albamen' : isEn ? 'Albamen illustration' : isAr ? 'رسم توضيحي من ألبامين' : 'Albamen gorseli';
       addMessage(loadingText, 'bot', loadingId);
 
       const controller = new AbortController();
@@ -1137,7 +1147,7 @@ runAfterDomReady(() => {
       const currentName = localStorage.getItem('albamen_user_name') || null;
       const currentAge  = localStorage.getItem('albamen_user_age')  || null;
       const historySlice = chatHistory.slice(-10);
-      const requestLanguage = isEn ? 'en' : isRu ? 'ru' : 'tr';
+      const requestLanguage = isEn ? 'en' : isRu ? 'ru' : isAr ? 'ar' : 'tr';
 
       fetch(workerUrl, {
         method: 'POST',
@@ -1310,7 +1320,7 @@ runAfterDomReady(() => {
       statusText.textContent = strings.listening;
       statusText.style.display = 'block';
       inputField.focus();
-      recognition.lang = isEn ? 'en-US' : isRu ? 'ru-RU' : 'tr-TR';
+      recognition.lang = isEn ? 'en-US' : isRu ? 'ru-RU' : isAr ? 'ar-SA' : 'tr-TR';
       recognition.interimResults = true;
       recognition.maxAlternatives = 1;
       isListening = true;

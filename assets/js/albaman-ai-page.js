@@ -8,6 +8,14 @@
 
   var mountedPanel = null;
   var reopenTimerStarted = false;
+  var activeLanguage = (document.documentElement.lang || 'tr').toLowerCase();
+  var panelLabels = {
+    tr: 'Albamen AI sohbeti',
+    ru: 'Чат Albamen AI',
+    en: 'Albamen AI chat',
+    ar: 'محادثة Albamen AI'
+  };
+  mount.setAttribute('dir', activeLanguage === 'ar' ? 'rtl' : 'ltr');
 
   function removeFloatingLaunchers() {
     var toggle = document.getElementById('ai-widget-toggle-btn');
@@ -28,7 +36,7 @@
     panel.classList.remove('ai-fullscreen');
     panel.classList.add('albaman-ai-embedded', 'ai-open');
     panel.setAttribute('role', 'region');
-    panel.setAttribute('aria-label', 'Albamen AI sohbeti');
+    panel.setAttribute('aria-label', panelLabels[activeLanguage] || panelLabels.tr);
 
     var fullscreen = panel.querySelector('.ai-fullscreen-btn');
     var close = panel.querySelector('.ai-close-icon');
