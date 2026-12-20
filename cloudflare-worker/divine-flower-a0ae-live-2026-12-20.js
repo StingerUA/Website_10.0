@@ -21,7 +21,7 @@
  * does not wake a serverless CPU/GPU container or create inference compute charges.
  */
 
-const VALID_LANGS = ["tr", "ru", "en"];
+const VALID_LANGS = ["tr", "ru", "en", "ar"];
 const DEFAULT_MODEL = "albamen-16gb";
 const VALID_MODELS = [
   "albamen-true-2gb",
