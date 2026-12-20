@@ -128,14 +128,35 @@ async function handleTTS(request, env, corsHeaders) {
   }
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 300000);
+  const timer = setTimeout(() => controller.abort(), 480000);
   try {
-    const ttsResponse = await fetch(ttsUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, language: lang }),
-      signal: controller.signal,
-    });
+    const requestBody = JSON.stringify({ text, language: lang });
+    const retryWindowEndsAt = Date.now() + 240000;
+    let retryAttempt = 0;
+    let ttsResponse;
+
+    while (true) {
+      ttsResponse = await fetch(ttsUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: requestBody,
+        signal: controller.signal,
+      });
+
+      if (ttsResponse.status !== 503 || Date.now() >= retryWindowEndsAt) break;
+
+      const retryDelayMs = retryAttempt === 0
+        ? 5000
+        : retryAttempt === 1
+          ? 10000
+          : Math.min(15000 + (retryAttempt - 2) * 5000, 30000);
+
+      if (Date.now() + retryDelayMs >= retryWindowEndsAt) break;
+
+      console.warn("[Albamen TTS] Modal cold-start 503; retrying in " + retryDelayMs + "ms.");
+      await new Promise(resolve => setTimeout(resolve, retryDelayMs));
+      retryAttempt++;
+    }
 
     if (!ttsResponse.ok) {
       const detail = await ttsResponse.text().catch(() => "");
