@@ -170,6 +170,7 @@ async function handleTTS(request, env, corsHeaders) {
         "X-Albamen-TTS-Voice": voice,
         "X-Albamen-TTS-Provider": "Chatterbox-Multilingual-V3",
         "X-Albamen-TTS-Language": lang,
+        "Access-Control-Expose-Headers": "X-Albamen-TTS-Gender, X-Albamen-TTS-Voice, X-Albamen-TTS-Provider, X-Albamen-TTS-Language",
       },
     });
   } catch (error) {
