@@ -306,14 +306,52 @@ async function handleImageGeneration(request, env, corsHeaders) {
     }
 
     const result = await response.json();
-    const image = result?.output_image || result?.interaction?.output_image ||
-      result?.data?.output_image || null;
-    const imageData = String(image?.data || image?.base64 || "");
-    const mimeType = String(image?.mime_type || image?.mimeType || "image/png").toLowerCase();
+    // REST Interactions responses may expose the generated image in steps[].content[],
+    // while some SDK-shaped responses expose output_image directly. Accept both.
+    const outputContainers = [result, result?.interaction, result?.data, result?.data?.interaction].filter(Boolean);
+    const imageCandidates = [];
+    for (const container of outputContainers) {
+      if (container.output_image) imageCandidates.push(container.output_image);
+      for (const step of Array.isArray(container.steps) ? container.steps : []) {
+        if (step?.type !== "model_output") continue;
+        for (const part of Array.isArray(step.content) ? step.content : []) {
+          if (part?.type === "image") imageCandidates.push(part);
+        }
+      }
+    }
+    const image = imageCandidates.find((candidate) =>
+      candidate && (candidate.data || candidate.base64 || candidate.inline_data?.data || candidate.inlineData?.data)
+    ) || null;
+    let imageData = String(
+      image?.data || image?.base64 || image?.inline_data?.data || image?.inlineData?.data || ""
+    );
+    let mimeType = String(
+      image?.mime_type || image?.mimeType ||
+      image?.inline_data?.mime_type || image?.inlineData?.mimeType || "image/png"
+    ).toLowerCase();
+
+    // Also accept a data URL in case a compatible API wrapper returns one.
+    const dataUrlMatch = imageData.match(/^data:(image\/(?:png|jpeg|webp));base64,(.+)$/i);
+    if (dataUrlMatch) {
+      if (!image?.mime_type && !image?.mimeType) mimeType = dataUrlMatch[1].toLowerCase();
+      imageData = dataUrlMatch[2];
+    }
 
     if (!imageData || !/^image\/(png|jpeg|webp)$/.test(mimeType)) {
-      console.error("[Albamen Image] Gemini response did not contain a supported image output.");
-      return jsonResponse({ error: "Gemini returned no usable image" }, 502, corsHeaders);
+      const stepTypes = outputContainers.flatMap(container =>
+        (Array.isArray(container.steps) ? container.steps : []).map(step =>
+          String(step?.type || "unknown") + ":" +
+          (Array.isArray(step?.content) ? step.content.map(part => String(part?.type || "unknown")).join(",") : "no-content")
+        )
+      ).join("|").slice(0, 240);
+      console.error("[Albamen Image] Gemini returned no usable image. status=" +
+        String(result?.status || result?.interaction?.status || "unknown") +
+        " steps=" + (stepTypes || "none"));
+      return jsonResponse({
+        error: "Gemini returned no usable image",
+        response_status: result?.status || result?.interaction?.status || null,
+        response_steps: stepTypes || null
+      }, 502, corsHeaders);
     }
 
     return jsonResponse(
@@ -396,7 +434,7 @@ async function handleModalProbe(request, env, probe, corsHeaders) {
         configured: true,
         reachable: response.ok,
         http_status: response.status,
-        authenticated: response.status !== 401 && response.status !== 403,
+        authenticated: response.ok ? true : (response.status === 401 || response.status === 403 ? false : null),
         issue,
         model_ids: modelIds
       };
@@ -446,6 +484,8 @@ async function handleHealth(request, env, corsHeaders) {
       online: configured,
       status: configured ? "serverless_configured" : "not_configured",
       status_mode: "configuration_only_no_runtime_probe",
+      runtime_tested: false,
+      inference_tested: false,
       gemini_image_configured: geminiImageConfigured,
       cpu_configured: cpuConfigured,
       gpu_configured: gpuConfigured,
@@ -506,7 +546,7 @@ async function callModalModel(env, payload) {
   messages.push({ role: "user", content: String(payload.text || "").slice(0, 1000) });
 
   // Keep the client connected through Modal cold start and first inference.
-  const timeoutMs = 480000;
+  const timeoutMs = Number(payload.timeoutMs) || 480000;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   const t0 = Date.now();
@@ -522,9 +562,10 @@ async function callModalModel(env, payload) {
       stream: shouldStream,
     });
 
-    // Retry cold-start 503 responses for up to four minutes.
+    // Retry cold-start 503 responses for a configurable window.
     // Never retry an ambiguous completed generation or a non-503 error.
-    const retryWindowEndsAt = Date.now() + 240000;
+    const retryWindowMs = Number(payload.retryWindowMs) || 240000;
+    const retryWindowEndsAt = Date.now() + retryWindowMs;
     let retryAttempt = 0;
     let response;
     while (true) {
@@ -916,36 +957,118 @@ async function askAlbaman({ message, sessionId, language, options, env, context,
   };
 
   const isCpuModel = CPU_MODELS.has(model);
-  const routeUsed = isCpuModel ? "modal_cpu" : "modal_gpu";
+  let effectiveModel = model;
+  let effectiveTier = tier;
+  let routeUsed = isCpuModel ? "modal_cpu" : "modal_gpu";
+  let fallbackFromModel = null;
   let data = null;
+  let streamedAnyToken = false;
+  const forwardToken = typeof onToken === "function"
+    ? (chunk) => {
+        if (chunk) streamedAnyToken = true;
+        try { onToken(chunk); } catch (_) {}
+      }
+    : null;
 
   try {
-    data = await callModalModel(env, { ...requestPayload, model, onToken });
-  } catch (e) {
-    const reason = e.name === "AbortError"
+    data = await callModalModel(env, {
+      ...requestPayload,
+      model,
+      onToken: forwardToken,
+      timeoutMs: isCpuModel ? 300000 : 150000,
+      retryWindowMs: isCpuModel ? 150000 : 90000,
+    });
+  } catch (primaryError) {
+    const primaryReason = primaryError.name === "AbortError"
       ? "timeout"
-      : e.status
-        ? "http_" + e.status
+      : primaryError.status
+        ? "http_" + primaryError.status
         : "modal_unavailable";
-    console.error("[Albamen] Modal inference failed:", model, String(e.message || e));
-    sendTelegram(
-      env,
-      context,
-      "⚠️ Albamen MODAL OFFLINE (" + reason + ")\n" +
-        "model=" + model + " | compute=" + (isCpuModel ? "CPU" : "GPU") +
-        "\n[" + tag + "] personality=" + personality + " lang=" + lang +
-        "\nDetail: " + String(e.message || e).replace(/\s+/g, " ").slice(0, 240) +
-        "\nUser: " + message.slice(0, 300)
-    );
-    if (typeof onToken === "function") onToken(OFFLINE_MESSAGES[lang]);
-    return {
-      reply: OFFLINE_MESSAGES[lang],
-      offline: true,
-      error: reason,
-      childName: childName || null,
-      childAge: childAge || null,
-      meta: { model_used: model, tier, route: routeUsed, compute_class: isCpuModel ? "CPU" : "GPU", personality },
-    };
+    const cpuFallbackAvailable = !isCpuModel && !!env.ALBAMEN_MODAL_CPU_URL && !streamedAnyToken;
+
+    if (cpuFallbackAvailable) {
+      // Do not switch after streamed text has started, to avoid mixing
+      // two different generations in the same chat bubble.
+      fallbackFromModel = model;
+      effectiveModel = "albamen-2gb";
+      effectiveTier = MODEL_TIERS[effectiveModel];
+      routeUsed = "modal_cpu_fallback";
+      console.warn("[Albamen] GPU inference failed; switching to CPU fallback:", model,
+        String(primaryError.message || primaryError));
+      sendTelegram(
+        env,
+        context,
+        "⚠️ Albamen GPU inference failed; trying CPU fallback\n" +
+          "model=" + model + " -> " + effectiveModel +
+          "\n[" + tag + "] personality=" + personality + " lang=" + lang +
+          "\nGPU detail: " + String(primaryError.message || primaryError).replace(/\s+/g, " ").slice(0, 240)
+      );
+
+      try {
+        data = await callModalModel(env, {
+          ...requestPayload,
+          model: effectiveModel,
+          onToken: forwardToken,
+          timeoutMs: 300000,
+          retryWindowMs: 150000,
+        });
+      } catch (fallbackError) {
+        const fallbackReason = fallbackError.name === "AbortError"
+          ? "timeout"
+          : fallbackError.status
+            ? "http_" + fallbackError.status
+            : "modal_unavailable";
+        console.error("[Albamen] CPU fallback also failed:", effectiveModel, String(fallbackError.message || fallbackError));
+        sendTelegram(
+          env,
+          context,
+          "❌ Albamen GPU + CPU fallback failed\n" +
+            "GPU=" + model + " (" + primaryReason + "): " +
+            String(primaryError.message || primaryError).replace(/\s+/g, " ").slice(0, 180) +
+            "\nCPU=" + effectiveModel + " (" + fallbackReason + "): " +
+            String(fallbackError.message || fallbackError).replace(/\s+/g, " ").slice(0, 180) +
+            "\n[" + tag + "] lang=" + lang
+        );
+        if (typeof onToken === "function") onToken(OFFLINE_MESSAGES[lang]);
+        return {
+          reply: OFFLINE_MESSAGES[lang],
+          offline: true,
+          error: "modal_gpu_and_cpu_failed",
+          childName: childName || null,
+          childAge: childAge || null,
+          meta: {
+            model_used: model,
+            fallback_model: effectiveModel,
+            tier,
+            route: "modal_gpu_then_cpu_failed",
+            compute_class: "GPU/CPU",
+            personality,
+            primary_error: primaryReason,
+            fallback_error: fallbackReason,
+          },
+        };
+      }
+    } else {
+      console.error("[Albamen] Modal inference failed:", model, String(primaryError.message || primaryError));
+      sendTelegram(
+        env,
+        context,
+        "⚠️ Albamen MODAL OFFLINE (" + primaryReason + ")\n" +
+          "model=" + model + " | compute=" + (isCpuModel ? "CPU" : "GPU") +
+          "\n[" + tag + "] personality=" + personality + " lang=" + lang +
+          "\nDetail: " + String(primaryError.message || primaryError).replace(/\s+/g, " ").slice(0, 240) +
+          "\nUser: " + message.slice(0, 300)
+      );
+      if (typeof onToken === "function") onToken(OFFLINE_MESSAGES[lang]);
+      return {
+        reply: OFFLINE_MESSAGES[lang],
+        offline: true,
+        error: primaryReason,
+        childName: childName || null,
+        childAge: childAge || null,
+        meta: { model_used: model, tier, route: routeUsed, compute_class: isCpuModel ? "CPU" : "GPU", personality },
+      };
+    }
   }
 
   const roundtrip = Date.now() - t0;
@@ -957,7 +1080,7 @@ async function askAlbaman({ message, sessionId, language, options, env, context,
       error: "empty_reply",
       childName: childName || null,
       childAge: childAge || null,
-      meta: { model_used: model, tier, route: routeUsed, compute_class: isCpuModel ? "CPU" : "GPU", personality },
+      meta: { model_used: effectiveModel, tier: effectiveTier, route: routeUsed, compute_class: CPU_MODELS.has(effectiveModel) ? "CPU" : "GPU", personality },
     };
   }
 
@@ -967,10 +1090,11 @@ async function askAlbaman({ message, sessionId, language, options, env, context,
   await saveMem(env, context, sessionId, mem);
 
   const meta = {
-    model_used: data.model_used || model,
-    tier: data.tier || tier,
+    model_used: data.model_used || effectiveModel,
+    tier: data.tier || effectiveTier,
     route: routeUsed,
-    compute_class: data.compute_class || (isCpuModel ? "CPU" : "GPU"),
+    compute_class: data.compute_class || (CPU_MODELS.has(effectiveModel) ? "CPU" : "GPU"),
+    ...(fallbackFromModel ? { fallback_from_model: fallbackFromModel } : {}),
     usage: data.usage || null,
     personality: data.personality || personality,
     child_name: childName || null,
