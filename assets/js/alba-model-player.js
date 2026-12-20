@@ -7,7 +7,7 @@
  * Порядок воспроизведения:
  *   1. /assets/audio/pro/models/{slug}.mp3  ← треки для обычных страниц
  *   2. /assets/audio/models/{slug}.mp3      ← треки для atlas-страниц
- *   3. Google TTS через воркер              ← если MP3 нет
+ *   3. Chatterbox TTS через Worker           ← если MP3 нет
  *   4. При недоступности сервера звук не воспроизводится; браузерный TTS отключён
  *
  * Подключение: одна строка в include.js (уже добавлена)
@@ -293,6 +293,7 @@
     const p = window.location.pathname;
     if (p.startsWith('/rus/')) return 'ru';
     if (p.startsWith('/eng/')) return 'en';
+    if (p.startsWith('/ar/')) return 'ar';
     return 'tr'; // всё остальное — турецкий
   }
 
@@ -376,6 +377,7 @@
     let audio     = null;
     let loading   = false;
     let ttsActive = false;
+    let ttsRequestController = null;
 
     // ── Громкость ───────────────────────────────────────────────
     const VOL_KEY = 'albaPlayerVolume';
@@ -493,54 +495,109 @@
       });
     }
 
-    // ── Фолбэк 1: Google TTS через воркер ─────────────────────
+    // ── Server-side Chatterbox TTS fallback (WAV stream) ─────────
     function fallbackTTS() {
       const lang = detectLang();
       const text = (title + '. ' + desc).slice(0, 800);
       ttsActive = true;
+      loading = true;
       applyState('tts');
+
+      if (ttsRequestController) {
+        try { ttsRequestController.abort(); } catch (_) {}
+      }
+
+      const controller = new AbortController();
+      ttsRequestController = controller;
+      const timeoutId = setTimeout(() => controller.abort(), 300000);
 
       fetch(WORKER_URL + '/tts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, language: lang })
+        body: JSON.stringify({ text, language: lang }),
+        signal: controller.signal
       })
-        .then(r => r.ok ? r.json() : Promise.reject(r.status))
-        .then(data => {
-          if (!data.audioBase64) throw new Error('no audio');
-          const bin = atob(data.audioBase64);
-          const buf = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
-          const blob = new Blob([buf], { type: 'audio/mpeg' });
-          const url  = URL.createObjectURL(blob);
-          audio = new Audio(url);
+        .then(async response => {
+          if (!response.ok) {
+            const detail = await response.json().catch(() => ({}));
+            throw new Error(detail.error || detail.detail || ('TTS HTTP ' + response.status));
+          }
+
+          const gender = String(response.headers.get('X-Albamen-TTS-Gender') || '').toUpperCase();
+          const contentType = String(response.headers.get('Content-Type') || '');
+          if (gender !== 'MALE') throw new Error('Server did not confirm a male TTS voice.');
+          if (!/^audio\//i.test(contentType)) throw new Error('TTS response is not an audio stream.');
+
+          return response.blob();
+        })
+        .then(blob => {
+          if (!blob || !blob.size) throw new Error('Chatterbox returned an empty audio file.');
+
+          const objectUrl = URL.createObjectURL(blob);
+          let settled = false;
+          const releaseUrl = () => {
+            if (settled) return;
+            settled = true;
+            URL.revokeObjectURL(objectUrl);
+          };
+          const failPlayback = (error) => {
+            releaseUrl();
+            loading = false;
+            ttsActive = false;
+            destroyAudio();
+            console.warn('[AlbaModelPlayer] Chatterbox playback failed:', error || 'unknown error');
+            maleTtsUnavailable(text, lang);
+          };
+
+          audio = new Audio(objectUrl);
+          audio.preload = 'auto';
           audio.volume = volume;
 
           audio.addEventListener('loadedmetadata', () => {
             el.dur.textContent = fmt(audio.duration);
-          });
+          }, { once: true });
+
           audio.addEventListener('timeupdate', () => {
-            if (!audio.duration) return;
+            if (!audio || !audio.duration) return;
             const pct = (audio.currentTime / audio.duration) * 100;
             el.fill.style.width = pct + '%';
             el.thumb.style.left = pct + '%';
-            el.cur.textContent  = fmt(audio.currentTime);
+            el.cur.textContent = fmt(audio.currentTime);
           });
-          el.bar.classList.add('vis');
-          audio.play()
-            .then(() => applyState('playing'))
-            .catch(() => { URL.revokeObjectURL(url); maleTtsUnavailable(text, lang); });
+
+          audio.addEventListener('canplay', () => {
+            loading = false;
+            audio.play()
+              .then(() => applyState('playing'))
+              .catch(failPlayback);
+          }, { once: true });
 
           audio.addEventListener('ended', () => {
-            URL.revokeObjectURL(url);
+            releaseUrl();
             destroyAudio();
             ttsActive = false;
+            loading = false;
             applyState('stopped');
-          });
+          }, { once: true });
+
+          audio.addEventListener('error', () => {
+            failPlayback('audio element error');
+          }, { once: true });
+
+          el.bar.classList.add('vis');
+          audio.load();
         })
-        .catch(() => {
+        .catch(error => {
+          loading = false;
           ttsActive = false;
-          maleTtsUnavailable((title + '. ' + desc).slice(0, 600), lang);
+          if (error && error.name !== 'AbortError') {
+            console.warn('[AlbaModelPlayer] Chatterbox request failed:', error.message || error);
+          }
+          maleTtsUnavailable(text, lang);
+        })
+        .finally(() => {
+          clearTimeout(timeoutId);
+          if (ttsRequestController === controller) ttsRequestController = null;
         });
     }
 
@@ -552,7 +609,12 @@
     }
 
     function stopAll() {
+      if (ttsRequestController) {
+        try { ttsRequestController.abort(); } catch (_) {}
+        ttsRequestController = null;
+      }
       destroyAudio();
+      loading = false;
       ttsActive = false;
       applyState('stopped');
     }
