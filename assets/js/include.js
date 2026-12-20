@@ -381,7 +381,7 @@ runAfterDomReady(() => {
       .ai-settings-btn { width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid rgba(148,163,184,.34);background:rgba(15,23,42,.78);color:#eaf4ff;cursor:pointer; }
       .ai-settings-btn:hover,.ai-settings-btn[aria-expanded="true"] { border-color:rgba(56,189,248,.8);background:rgba(14,116,144,.28); }
       .ai-settings-btn svg { width:19px;height:19px; }
-      .ai-settings-menu { display:none;position:absolute;right:0;top:calc(100% + 10px);width:min(290px,82vw);padding:16px;border-radius:16px;border:1px solid rgba(125,211,252,.28);background:rgba(5,12,28,.98);box-shadow:0 18px 50px rgba(0,0,0,.55);z-index:30;backdrop-filter:blur(16px); }
+      .ai-settings-menu { display:none;position:absolute;right:0;top:calc(100% + 10px);width:min(290px,82vw);max-height:min(78vh,560px);overflow:auto;padding:16px;border-radius:16px;border:1px solid rgba(125,211,252,.28);background:rgba(5,12,28,.98);box-shadow:0 18px 50px rgba(0,0,0,.55);z-index:30;backdrop-filter:blur(16px); }
       .ai-settings-wrap.is-open .ai-settings-menu { display:block; }
       .ai-settings-title { margin:0 0 12px;color:#fff;font-size:14px;font-weight:800;letter-spacing:.02em; }
       .ai-settings-label { display:block;margin:0 0 7px;color:#a8c3df;font-size:12px;font-weight:700; }
@@ -582,7 +582,7 @@ runAfterDomReady(() => {
         const saveChildProfile = () => {
           const childName = nameInput.value.trim().slice(0, 40);
           const ageRaw = ageInput.value.trim();
-          const childAge = ageRaw && /^\\d{1,2}$/.test(ageRaw) && Number(ageRaw) >= 1 && Number(ageRaw) <= 99
+          const childAge = ageRaw && /^\d{1,2}$/.test(ageRaw) && Number(ageRaw) >= 1 && Number(ageRaw) <= 99
             ? String(Number(ageRaw))
             : '';
           if (ageRaw && !childAge) {
