@@ -22,8 +22,14 @@ if (-not (Test-Path $pythonFile)) {
 
 # Generate a private 256-bit token for this deployment.
 $randomBytes = New-Object byte[] 32
-[Security.Cryptography.RandomNumberGenerator]::Fill($randomBytes)
-$token = ([Convert]::ToHexString($randomBytes)).ToLowerInvariant()
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+try {
+    $rng.GetBytes($randomBytes)
+    $token = [System.BitConverter]::ToString($randomBytes).Replace("-", "").ToLowerInvariant()
+}
+finally {
+    $rng.Dispose()
+}
 $env:ALBAMEN_TTS_ROUTE_TOKEN = $token
 
 try {
@@ -40,18 +46,18 @@ try {
     }
 
     $joinedOutput = ($deployOutput | ForEach-Object { "$_" }) -join [Environment]::NewLine
-    $matches = [regex]::Matches($joinedOutput, 'https://[A-Za-z0-9.-]+\.modal\.run')
-    if ($matches.Count -eq 0) {
-        $matches = [regex]::Matches($joinedOutput, 'https://[A-Za-z0-9.-]+\.modal\.direct')
+    $urlMatches = [regex]::Matches($joinedOutput, 'https://[A-Za-z0-9.-]+\.modal\.run')
+    if ($urlMatches.Count -eq 0) {
+        $urlMatches = [regex]::Matches($joinedOutput, 'https://[A-Za-z0-9.-]+\.modal\.direct')
     }
 
-    if ($matches.Count -eq 0) {
+    if ($urlMatches.Count -eq 0) {
         Write-Host ""
         Write-Host "Deployment finished, but the endpoint URL was not detected." -ForegroundColor Yellow
         Write-Host "Open Modal Dashboard > Apps > albamen-chatterbox-tts and copy its web endpoint." -ForegroundColor Yellow
         Write-Host "Append this path to that URL: /api/tts/$token"
     } else {
-        $baseUrl = $matches[$matches.Count - 1].Value.TrimEnd("/")
+        $baseUrl = $urlMatches[$urlMatches.Count - 1].Value.TrimEnd("/")
         $privateUrl = "$baseUrl/api/tts/$token"
 
         Write-Host ""
