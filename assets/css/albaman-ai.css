@@ -1,0 +1,462 @@
+/* Albamen AI full-page app. Shared AlbaSpace header/footer remain untouched. */
+html {
+  min-height: 100%;
+  background: #020617;
+}
+
+body.albaman-ai-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 !important;
+  width: 100%;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  color: #e5edf8;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(20, 91, 150, .2), transparent 44%),
+    linear-gradient(180deg, rgba(2, 6, 23, .58), rgba(2, 6, 23, .93)),
+    url('/assets/images/space-bg11.jpg') center top / cover no-repeat;
+}
+
+body.albaman-ai-page > .albaman-ai-header-slot,
+body.albaman-ai-page > .albaman-ai-footer-slot {
+  flex: 0 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+body.albaman-ai-page > .albaman-ai-main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: clamp(14px, 2.2vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.8vw, 22px);
+  min-height: clamp(650px, calc(100dvh - 300px), 1120px);
+}
+
+.albaman-ai-intro {
+  flex: 0 0 auto;
+  padding: 2px 2px 0;
+}
+
+.albaman-ai-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .17em;
+  margin-bottom: 8px;
+}
+
+.albaman-ai-live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 12px rgba(52, 211, 153, .85);
+}
+
+.albaman-ai-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.albaman-ai-intro h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(27px, 3vw, 42px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+.albaman-ai-intro p {
+  margin: 8px 0 0;
+  color: #a9bad1;
+  font-size: clamp(13px, 1.25vw, 16px);
+  line-height: 1.5;
+}
+
+.albaman-ai-language-note {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  border: 1px solid rgba(148, 163, 184, .18);
+  border-radius: 999px;
+  background: rgba(7, 18, 38, .58);
+}
+
+.albaman-ai-language-note span {
+  min-width: 30px;
+  padding: 5px 7px;
+  border-radius: 999px;
+  color: #b6cae2;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-align: center;
+  background: rgba(148, 163, 184, .08);
+}
+
+.albaman-ai-chat-root {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(520px, calc(100dvh - 390px), 920px);
+  overflow: visible;
+}
+
+.albaman-ai-loading {
+  display: flex;
+  flex: 1;
+  min-height: 300px;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: #a9bad1;
+  font-size: 14px;
+}
+
+.albaman-ai-loading-orbit {
+  width: 28px;
+  height: 28px;
+  border: 2px solid rgba(56, 189, 248, .2);
+  border-top-color: #38bdf8;
+  border-right-color: #a78bfa;
+  border-radius: 50%;
+  animation: albaman-ai-spin 1s linear infinite;
+}
+
+@keyframes albaman-ai-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* The existing global Albamen chat is moved into this mount by albaman-ai-page.js. */
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 520px !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  z-index: 1 !important;
+  border: 1px solid rgba(125, 211, 252, .2) !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(14, 116, 144, .16), transparent 42%),
+    linear-gradient(145deg, rgba(5, 15, 34, .97), rgba(2, 8, 22, .97)) !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .42), 0 0 45px rgba(14, 165, 233, .08) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-panel-header {
+  flex: 0 0 auto !important;
+  min-height: 62px;
+  padding: 11px 16px !important;
+  border-bottom: 1px solid rgba(148, 163, 184, .13);
+  background: rgba(3, 12, 29, .68) !important;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-fullscreen-btn,
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-close-icon {
+  display: none !important;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-panel-body {
+  position: relative !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  gap: clamp(12px, 1.8vw, 24px) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: clamp(12px, 1.8vw, 22px) !important;
+  overflow: hidden !important;
+  text-align: left !important;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-animation-stage {
+  display: flex !important;
+  flex: 0 0 clamp(230px, 31%, 410px) !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  align-self: stretch !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(125, 211, 252, .12);
+  border-radius: 20px !important;
+  background:
+    radial-gradient(ellipse at center, rgba(14, 165, 233, .14), rgba(2, 6, 23, .25)) !important;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-animation-stage img,
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-animation-stage video {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-chat-column {
+  position: relative !important;
+  display: flex !important;
+  flex: 1 1 0 !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: auto !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-chat-column .ai-messages-list {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 12px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  border: 1px solid rgba(148, 163, 184, .1);
+  border-radius: 16px !important;
+  background: rgba(1, 8, 22, .34) !important;
+  overscroll-behavior: contain;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-chat-column .ai-status-text {
+  color: #dbeafe !important;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-input-area {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  border-radius: 16px !important;
+  border-color: rgba(148, 163, 184, .22) !important;
+  background: #f8fafc !important;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-input {
+  min-width: 0;
+  min-height: 54px;
+  max-height: 150px;
+  font-size: 16px !important;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-speak-btn,
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-send-btn-panel {
+  min-width: 44px;
+  min-height: 44px;
+  flex: 0 0 auto;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-demo-select {
+  flex: 0 0 auto;
+  min-height: 42px;
+  font-size: 14px;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-msg {
+  max-width: min(88%, 760px);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-msg.bot {
+  color: #e6f2ff;
+  background: rgba(15, 37, 65, .92);
+  border: 1px solid rgba(56, 189, 248, .13);
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-msg.user {
+  color: #031321;
+  background: linear-gradient(135deg, #7dd3fc, #a5b4fc);
+}
+
+@media (max-width: 900px) {
+  body.albaman-ai-page > .albaman-ai-main {
+    padding: 14px;
+    min-height: clamp(620px, calc(100dvh - 270px), 1000px);
+  }
+
+  .albaman-ai-chat-root {
+    min-height: clamp(520px, calc(100dvh - 400px), 760px);
+  }
+
+  #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-animation-stage {
+    flex-basis: clamp(185px, 29%, 280px) !important;
+  }
+}
+
+@media (max-width: 680px) {
+  body.albaman-ai-page {
+    background-attachment: scroll !important;
+  }
+
+  body.albaman-ai-page > .albaman-ai-main {
+    flex: 1 0 auto;
+    min-height: 0;
+    padding: 12px 10px 18px;
+    gap: 12px;
+  }
+
+  .albaman-ai-title-row {
+    align-items: center;
+  }
+
+  .albaman-ai-intro h1 {
+    font-size: 29px;
+  }
+
+  .albaman-ai-language-note {
+    gap: 3px;
+    padding: 4px;
+  }
+
+  .albaman-ai-language-note span {
+    min-width: 25px;
+    padding: 5px 4px;
+    font-size: 9px;
+  }
+
+  .albaman-ai-chat-root {
+    flex: 1 0 auto;
+    min-height: 590px;
+  }
+
+  #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded {
+    min-height: 590px !important;
+    border-radius: 18px !important;
+  }
+
+  #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-panel-header {
+    min-height: 54px;
+    padding: 8px 12px !important;
+  }
+
+  #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-panel-body {
+    flex-direction: column !important;
+    gap: 10px !important;
+    min-height: 0 !important;
+    padding: 10px !important;
+    overflow: hidden !important;
+  }
+
+  #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-animation-stage {
+    flex: 0 0 112px !important;
+    width: 100% !important;
+    height: 112px !important;
+    min-height: 112px !important;
+    max-height: 112px !important;
+    border-radius: 14px !important;
+  }
+
+  #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-chat-column {
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    gap: 8px !important;
+  }
+
+  #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-chat-column .ai-messages-list {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding: 9px !important;
+  }
+
+  #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-msg {
+    max-width: 94%;
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+
+  #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-input-area {
+    gap: 6px !important;
+    padding: 6px 8px !important;
+    border-radius: 15px !important;
+  }
+
+  #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-input {
+    min-height: 48px;
+    max-height: 112px;
+    padding: 8px 5px;
+    font-size: 16px !important;
+  }
+
+  #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-speak-btn {
+    min-width: 42px;
+    max-width: 76px;
+    padding: 8px 10px !important;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .albaman-ai-language-note span {
+    min-width: 22px;
+    padding-inline: 3px;
+  }
+
+  #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-speak-btn {
+    min-width: 38px;
+    padding-inline: 7px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .albaman-ai-loading-orbit {
+    animation: none;
+  }
+}

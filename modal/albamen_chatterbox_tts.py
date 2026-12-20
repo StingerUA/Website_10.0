@@ -41,7 +41,6 @@ image = (
     image=image,
     gpu="T4",
     memory=24576,
-    ephemeral_disk=20480,
     timeout=900,
     startup_timeout=900,
     scaledown_window=120,
