@@ -843,7 +843,7 @@ runAfterDomReady(() => {
     if (!window.__albamenHistory) window.__albamenHistory = [];
     const chatHistory = window.__albamenHistory;
 
-    // ── Server-side Google Cloud TTS. Browser speech synthesis is never used. ──
+    // ── Server-side Chatterbox TTS. Browser speech synthesis is never used. ──
     function speakAlbamen(text) {
       const clean = String(text || '')
         .replace(/[\\u{1F000}-\\u{1FFFF}]/gu, '')
@@ -874,7 +874,7 @@ runAfterDomReady(() => {
       let script = document.querySelector('script[data-albamen-tts-loader]');
       if (!script) {
         script = document.createElement('script');
-        script.src = '/assets/js/albamen-tts.js?v=20261220-male-cloud';
+        script.src = '/assets/js/albamen-tts.js?v=20261220-chatterbox-v3';
         script.dataset.albamenTtsLoader = '1';
         script.async = true;
         script.addEventListener('load', play, { once: true });
