@@ -514,7 +514,7 @@
 
       const controller = new AbortController();
       ttsRequestController = controller;
-      const timeoutId = setTimeout(() => controller.abort(), 300000);
+      const timeoutId = setTimeout(() => controller.abort(), 510000);
 
       fetch(WORKER_URL + '/tts', {
         method: 'POST',
