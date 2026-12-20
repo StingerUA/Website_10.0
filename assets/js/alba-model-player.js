@@ -544,29 +544,16 @@
         });
     }
 
-    // ── Фолбэк 2: Браузерный speechSynthesis (только /rus/) ───
+    // ── Male-only policy: never fall back to a device/browser voice. ───
     function fallbackBrowser(text, lang) {
-      // Браузерный голос — только на русской версии сайта
-      const isRusPage = window.location.pathname.startsWith('/rus/');
-      if (!isRusPage) { applyState('error'); return; }
-
-      if (!window.speechSynthesis) { applyState('error'); return; }
-      applyState('tts');
-      window.speechSynthesis.cancel();
-      const utt  = new SpeechSynthesisUtterance(text);
-      utt.lang   = lang === 'ru' ? 'ru-RU' : lang === 'en' ? 'en-US' : 'tr-TR';
-      utt.pitch  = 0.70;
-      utt.rate   = 0.88;
-      utt.volume = volume;
-      utt.onend  = () => { ttsActive = false; applyState('stopped'); };
-      utt.onerror= () => { ttsActive = false; applyState('error'); };
-      window.speechSynthesis.speak(utt);
+      ttsActive = false;
+      console.warn('[AlbaModelPlayer] Server TTS failed; browser voice fallback is disabled.');
+      applyState('error');
     }
 
     function stopAll() {
       destroyAudio();
       ttsActive = false;
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
       applyState('stopped');
     }
 
