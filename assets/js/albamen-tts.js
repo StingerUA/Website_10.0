@@ -14,6 +14,7 @@
   let sequence = 0;
 
   function detectLanguage(text) {
+    if (/[\u0600-\u06FF]/.test(text)) return "ar";
     if (/[а-яёА-ЯЁ]/.test(text)) return "ru";
     if (/[ğüşıöçĞÜŞİÖÇ]/.test(text)) return "tr";
     return "en";
@@ -54,7 +55,7 @@
 
     albamenStopSpeaking();
     const thisSequence = sequence;
-    const lang = ["ru", "tr", "en"].includes(String(language || "").toLowerCase())
+    const lang = ["ru", "tr", "en", "ar"].includes(String(language || "").toLowerCase())
       ? String(language).toLowerCase()
       : detectLanguage(clean);
 
