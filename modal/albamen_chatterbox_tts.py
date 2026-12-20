@@ -216,7 +216,7 @@ def web_app():
             "service": "albamen-chatterbox-tts",
             "model": "Chatterbox Multilingual V3",
             "gpu": "T4",
-            "languages": ["ru", "tr", "en"],
+            "languages": ["ru", "tr", "en", "ar"],
             "voice_gender": "MALE",
             "voice_reference": (
                 "albamen" if engine["voice_path"] == user_reference_path else "temporary_male"
@@ -234,7 +234,7 @@ def web_app():
         text = str(body.get("text") or "").strip()
         language = str(body.get("language") or "tr").lower().strip()
 
-        if language not in {"ru", "tr", "en"}:
+        if language not in {"ru", "tr", "en", "ar"}:
             raise HTTPException(status_code=400, detail="Unsupported language")
         if not text:
             raise HTTPException(status_code=400, detail="Text is empty")
