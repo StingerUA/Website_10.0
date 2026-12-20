@@ -529,7 +529,7 @@
           el.bar.classList.add('vis');
           audio.play()
             .then(() => applyState('playing'))
-            .catch(() => { URL.revokeObjectURL(url); fallbackBrowser(text, lang); });
+            .catch(() => { URL.revokeObjectURL(url); maleTtsUnavailable(text, lang); });
 
           audio.addEventListener('ended', () => {
             URL.revokeObjectURL(url);
@@ -540,12 +540,12 @@
         })
         .catch(() => {
           ttsActive = false;
-          fallbackBrowser((title + '. ' + desc).slice(0, 600), lang);
+          maleTtsUnavailable((title + '. ' + desc).slice(0, 600), lang);
         });
     }
 
     // ── Male-only policy: never fall back to a device/browser voice. ───
-    function fallbackBrowser(text, lang) {
+    function maleTtsUnavailable(text, lang) {
       ttsActive = false;
       console.warn('[AlbaModelPlayer] Server TTS failed; browser voice fallback is disabled.');
       applyState('error');
