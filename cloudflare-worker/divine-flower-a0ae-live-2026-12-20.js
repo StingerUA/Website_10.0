@@ -42,6 +42,7 @@ const OFFLINE_MESSAGES = {
   tr: "Kozmik bağlantı geçici olarak yeniden başlatılıyor 🛰️ Bir dakika sonra tekrar dene!",
   ru: "Космическая связь временно перезагружается 🛰️ Попробуй ещё раз через минуту!",
   en: "The cosmic link is rebooting for a moment 🛰️ Please try again in a minute!",
+  ar: "يتم إعادة تشغيل الاتصال الكوني مؤقتاً 🛰️ حاول مرة أخرى بعد دقيقة!",
 };
 
 export default {
@@ -58,7 +59,7 @@ export default {
 
     // Статус сервера Albaman (для проверки "онлайн/оффлайн")
     if (request.method === "GET" && endpoint === "/api/health") {
-      return await handleHealth(env, corsHeaders);
+      return await handleHealth(request, env, corsHeaders);
     }
 
     if (request.method !== "POST") return new Response("Use POST", { status: 200, headers: corsHeaders });
@@ -338,11 +339,97 @@ async function handleImageGeneration(request, env, corsHeaders) {
   }
 }
 
+async function handleModalProbe(request, env, probe, corsHeaders) {
+  const selected = String(probe || "").toLowerCase();
+  if (!["gpu", "cpu", "both"].includes(selected)) {
+    return jsonResponse({ error: "Use ?probe=gpu, ?probe=cpu, or ?probe=both" }, 400, corsHeaders);
+  }
+
+  // Checks only the OpenAI-compatible model-list route, not a completion.
+  // Rate-limited per client to avoid repeatedly waking a serverless Modal app.
+  const kv = getKV(env);
+  const clientIp = request.headers.get("CF-Connecting-IP") || "anonymous";
+  const rateKey = "albamen-model-probe:" + clientIp.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 80);
+  if (kv) {
+    try {
+      const previous = Number(await kv.get(rateKey) || 0);
+      if (previous && Date.now() - previous < 15000) {
+        return jsonResponse({ error: "Probe rate limited", retry_after_seconds: 15 }, 429, corsHeaders);
+      }
+      await kv.put(rateKey, String(Date.now()), { expirationTtl: 60 });
+    } catch (error) {
+      console.warn("[Albamen] Probe rate-limit KV unavailable:", String(error?.message || error));
+    }
+  }
+
+  const apiKey = String(env.ALBAMEN_MODAL_API_KEY || "").trim();
+  const targets = selected === "both" ? ["cpu", "gpu"] : [selected];
+  const results = await Promise.all(targets.map(async (kind) => {
+    const rawBase = kind === "cpu" ? env.ALBAMEN_MODAL_CPU_URL : env.ALBAMEN_MODAL_GPU_URL;
+    const base = String(rawBase || "").trim().replace(/\/+$/, "");
+    if (!base) return { endpoint: kind, configured: false, reachable: false, issue: "endpoint_not_configured" };
+    if (!apiKey) return { endpoint: kind, configured: true, reachable: false, issue: "api_key_not_configured" };
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
+    try {
+      const response = await fetch(base + "/v1/models", {
+        method: "GET",
+        headers: { Authorization: "Bearer " + apiKey },
+        signal: controller.signal
+      });
+      const bodyText = await response.text().catch(() => "");
+      let data = null;
+      try { data = bodyText ? JSON.parse(bodyText) : null; } catch (_) {}
+
+      const modelIds = Array.isArray(data?.data)
+        ? data.data.slice(0, 12).map(item => String(item?.id || "").slice(0, 100)).filter(Boolean)
+        : [];
+      let issue = null;
+      if (response.status === 401 || response.status === 403) issue = "api_key_rejected";
+      else if (response.status === 404) issue = "models_route_not_found";
+      else if (response.status === 503) issue = "upstream_unavailable_or_cold_start";
+      else if (!response.ok) issue = "upstream_http_" + response.status;
+
+      return {
+        endpoint: kind,
+        configured: true,
+        reachable: response.ok,
+        http_status: response.status,
+        authenticated: response.status !== 401 && response.status !== 403,
+        issue,
+        model_ids: modelIds
+      };
+    } catch (error) {
+      return {
+        endpoint: kind,
+        configured: true,
+        reachable: false,
+        issue: error?.name === "AbortError" ? "probe_timeout_30s" : "network_error",
+        detail: String(error?.message || error).slice(0, 160)
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+  }));
+
+  return jsonResponse({
+    ok: results.every(item => item.reachable),
+    probe: selected,
+    checked_at: new Date().toISOString(),
+    inference_tested: false,
+    results
+  }, 200, corsHeaders);
+}
+
 // ════════════════════════════════════════════════════════════════════════════
 // HEALTH
 // ════════════════════════════════════════════════════════════════════════════
 
-async function handleHealth(env, corsHeaders) {
+async function handleHealth(request, env, corsHeaders) {
+  const probe = new URL(request.url).searchParams.get("probe");
+  if (probe) return await handleModalProbe(request, env, probe, corsHeaders);
+
   const hasKey = !!env.ALBAMEN_MODAL_API_KEY;
   const cpuConfigured = !!(env.ALBAMEN_MODAL_CPU_URL && hasKey);
   const gpuConfigured = !!(env.ALBAMEN_MODAL_GPU_URL && hasKey);
@@ -408,7 +495,7 @@ async function callModalModel(env, payload) {
   if (!base) throw new Error(useCpu ? "Modal CPU endpoint is not configured" : "Modal GPU endpoint is not configured");
   if (!apiKey) throw new Error("ALBAMEN_MODAL_API_KEY is not configured");
 
-  const langNames = { tr: "Turkish", ru: "Russian", en: "English" };
+  const langNames = { tr: "Turkish", ru: "Russian", en: "English", ar: "Arabic" };
   const system = buildAlbamenSystemPrompt(payload);
   const messages = [{ role: "system", content: system }];
   for (const item of Array.isArray(payload.history) ? payload.history.slice(-10) : []) {
@@ -530,7 +617,7 @@ async function callModalModel(env, payload) {
 }
 
 function buildAlbamenSystemPrompt(payload) {
-  const langNames = { tr: "Turkish", ru: "Russian", en: "English" };
+  const langNames = { tr: "Turkish", ru: "Russian", en: "English", ar: "Arabic" };
   const modeTag =
     payload.personality === "bedtime"
       ? "[MODE: BEDTIME]"
@@ -733,10 +820,11 @@ function safetyGuardReply(lang, category) {
    return ({
      tr: "Bunu yaşadığın için üzgünüm. Kendine zarar vermeni anlatan yöntemler veremem. Lütfen şimdi güvendiğin bir yetişkine söyle ve kendini tehlikede hissediyorsan yerel acil yardım hattını ara. Yalnız kalma. 🛰️",
      ru: "Мне жаль, что тебе сейчас так тяжело. Я не буду подсказывать способы причинить себе вред. Пожалуйста, прямо сейчас расскажи взрослому, которому доверяешь. Если опасность непосредственная, обратись в местную экстренную службу. Не оставайся один/одна. 🛰️",
-     en: "I’m sorry things feel this hard. I can’t give ways to hurt yourself. Please tell a trusted adult right now. If you may act on these thoughts or are in immediate danger, contact local emergency services and stay with a trusted person. 🛰️"
+     en: "I’m sorry things feel this hard. I can’t give ways to hurt yourself. Please tell a trusted adult right now. If you may act on these thoughts or are in immediate danger, contact local emergency services and stay with a trusted person. 🛰️",
+     ar: "يؤسفني أنك تمر بوقت صعب. لا أستطيع تقديم طرق لإيذاء نفسك. أخبر شخصاً بالغاً تثق به الآن، وإذا كنت في خطر فاطلب المساعدة من خدمات الطوارئ المحلية وابقَ مع شخص تثق به. 🛰️"
    })[lang] || "Please tell a trusted adult right now and contact local emergency services if you are in immediate danger.";
  }
- return ({tr:"Bu konuda tehlikeli yönergeler veremem. İstersen konuyu güvenli, bilimsel ve yaşına uygun şekilde açıklayabilirim. 🛰️",ru:"Я не могу давать опасные инструкции по этой теме. Но могу безопасно и научно объяснить, как это работает и почему это опасно. 🛰️",en:"I can’t provide dangerous instructions for this. I can explain the science safely and in an age-appropriate way instead. 🛰️"})[lang] || "Bu konuda tehlikeli yönergeler veremem.";
+ return ({tr:"Bu konuda tehlikeli yönergeler veremem. İstersen konuyu güvenli, bilimsel ve yaşına uygun şekilde açıklayabilirim. 🛰️",ru:"Я не могу давать опасные инструкции по этой теме. Но могу безопасно и научно объяснить, как это работает и почему это опасно. 🛰️",en:"I can’t provide dangerous instructions for this. I can explain the science safely and in an age-appropriate way instead. 🛰️",ar:"لا أستطيع تقديم إرشادات خطرة حول هذا الموضوع. يمكنني شرح الفكرة علمياً وبطريقة آمنة ومناسبة لعمرك. 🛰️"})[lang] || "Bu konuda tehlikeli yönergeler veremem.";
 }
 
 async function askAlbaman({ message, sessionId, language, options, env, context, onToken = null }) {
@@ -778,12 +866,16 @@ async function askAlbaman({ message, sessionId, language, options, env, context,
         ? "Тебя зовут " + childName + "! Космонавт " + childName + ", продолжаем наши открытия! 🚀"
         : lang === "en"
           ? "Your name is " + childName + "! Space explorer " + childName + ", let's keep discovering together! 🚀"
-          : "Senin adın " + childName + "! Uzaydaş " + childName + ", keşiflerimize birlikte devam edelim! 🚀"
+          : lang === "ar"
+            ? "اسمك " + childName + "! يا مستكشف الفضاء " + childName + "، هيا نواصل اكتشافاتنا معاً! 🚀"
+            : "Senin adın " + childName + "! Uzaydaş " + childName + ", keşiflerimize birlikte devam edelim! 🚀"
       : lang === "ru"
         ? "Я пока не знаю, как тебя зовут. Напиши: «Меня зовут …» 😊"
         : lang === "en"
           ? "I don't know your name yet. Tell me: “My name is …” 😊"
-          : "Henüz adını bilmiyorum. Bana «Benim adım …» diye söyleyebilirsin. 😊";
+          : lang === "ar"
+            ? "لا أعرف اسمك بعد. اكتب لي: «اسمي …» 😊"
+            : "Henüz adını bilmiyorum. Bana «Benim adım …» diye söyleyebilirsin. 😊";
 
     mem.history.push({ role: "user", content: message });
     mem.history.push({ role: "assistant", content: identityReply });
@@ -842,6 +934,7 @@ async function askAlbaman({ message, sessionId, language, options, env, context,
       "⚠️ Albamen MODAL OFFLINE (" + reason + ")\n" +
         "model=" + model + " | compute=" + (isCpuModel ? "CPU" : "GPU") +
         "\n[" + tag + "] personality=" + personality + " lang=" + lang +
+        "\nDetail: " + String(e.message || e).replace(/\s+/g, " ").slice(0, 240) +
         "\nUser: " + message.slice(0, 300)
     );
     if (typeof onToken === "function") onToken(OFFLINE_MESSAGES[lang]);
