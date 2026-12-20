@@ -378,6 +378,7 @@
     let loading   = false;
     let ttsActive = false;
     let ttsRequestController = null;
+    let ttsObjectUrl = null;
 
     // ── Громкость ───────────────────────────────────────────────
     const VOL_KEY = 'albaPlayerVolume';
@@ -453,6 +454,10 @@
 
     function destroyAudio() {
       if (audio) { audio.pause(); audio.src = ''; audio = null; }
+      if (ttsObjectUrl) {
+        URL.revokeObjectURL(ttsObjectUrl);
+        ttsObjectUrl = null;
+      }
       resetProgress();
     }
 
@@ -534,11 +539,13 @@
           if (!blob || !blob.size) throw new Error('Chatterbox returned an empty audio file.');
 
           const objectUrl = URL.createObjectURL(blob);
+          ttsObjectUrl = objectUrl;
           let settled = false;
           const releaseUrl = () => {
             if (settled) return;
             settled = true;
             URL.revokeObjectURL(objectUrl);
+            if (ttsObjectUrl === objectUrl) ttsObjectUrl = null;
           };
           const failPlayback = (error) => {
             releaseUrl();
@@ -590,9 +597,8 @@
         .catch(error => {
           loading = false;
           ttsActive = false;
-          if (error && error.name !== 'AbortError') {
-            console.warn('[AlbaModelPlayer] Chatterbox request failed:', error.message || error);
-          }
+          if (error && error.name === 'AbortError') return;
+          console.warn('[AlbaModelPlayer] Chatterbox request failed:', error && error.message ? error.message : error);
           maleTtsUnavailable(text, lang);
         })
         .finally(() => {
