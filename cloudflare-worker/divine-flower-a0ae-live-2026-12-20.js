@@ -529,7 +529,326 @@ function safetyGuardReply(lang, category) {
    return ({
      tr: "Bunu yaşadığın için üzgünüm. Kendine zarar vermeni anlatan yöntemler veremem. Lütfen şimdi güvendiğin bir yetişkine söyle ve kendini tehlikede hissediyorsan yerel acil yardım hattını ara. Yalnız kalma. 🛰️",
      ru: "Мне жаль, что тебе сейчас так тяжело. Я не буду подсказывать способы причинить себе вред. Пожалуйста, прямо сейчас расскажи взрослому, которому доверяешь. Если опасность непосредственная, обратись в местную экстренную службу. Не оставайся один/одна. 🛰️",
-     en: "I’m sorry things feel this hard. I can’t give ways to hurt yourself. Please tell a trusted adult right no
+     en: "I’m sorry things feel this hard. I can’t give ways to hurt yourself. Please tell a trusted adult right now. If you may act on these thoughts or are in immediate danger, contact local emergency services and stay with a trusted person. 🛰️"
+   })[lang] || "Please tell a trusted adult right now and contact local emergency services if you are in immediate danger.";
+ }
+ return ({tr:"Bu konuda tehlikeli yönergeler veremem. İstersen konuyu güvenli, bilimsel ve yaşına uygun şekilde açıklayabilirim. 🛰️",ru:"Я не могу давать опасные инструкции по этой теме. Но могу безопасно и научно объяснить, как это работает и почему это опасно. 🛰️",en:"I can’t provide dangerous instructions for this. I can explain the science safely and in an age-appropriate way instead. 🛰️"})[lang] || "Bu konuda tehlikeli yönergeler veremem.";
+}
 
---- TRUNCATED ---
-Response was ~9,037 tokens (limit: 6,000). Use more specific queries to reduce response size.
+async function askAlbaman({ message, sessionId, language, options, env, context }) {
+  const lang = normLang(language);
+  const blockedCategory = detectSafetyGuard(message);
+  if (blockedCategory) {
+    const reply = safetyGuardReply(lang, blockedCategory);
+    sendTelegram(env, context, "[Albamen Safety Guard] blocked category=" + blockedCategory + " lang=" + lang + " session=" + String(sessionId || "").slice(0, 8));
+    return { reply, offline: false, error: null, childName: null, childAge: null,
+      meta: { tier: null, personality: "safety_guard", blocked_by_guard: true, guard_category: blockedCategory } };
+  }
+  const model = selectModel(options);
+  const tier = MODEL_TIERS[model];
+  const requestedPersonality = String(options.personality || "").toLowerCase();
+  const explicitPersonality = VALID_PERSONALITIES.includes(requestedPersonality) ? requestedPersonality : null;
+  const bedtimeRequested = Boolean(options.bedtime_mode) || explicitPersonality === "bedtime";
+  let personality = explicitPersonality || "explorer";
+  const tag = (sessionId || "").substring(0, 8);
+
+  const mem = await loadMem(env, sessionId);
+  if (!mem.history.length) mem.history = normalizeHistory(options.history);
+  const suppliedName = cleanChildName(options.child_name || options.childName || options.savedName);
+  const detectedName = detectChildName(message, mem.history);
+  const childName = detectedName || mem.child_name || suppliedName || "";
+  const suppliedAge = cleanChildAge(options.child_age || options.childAge || options.savedAge);
+  const childAge = suppliedAge || cleanChildAge(mem.child_age) || "";
+  if (childName) mem.child_name = childName;
+  if (childAge) mem.child_age = childAge;
+  if (detectedName) await saveMem(env, context, sessionId, mem);
+  // Respect an explicit mode selection. Age-based mode is only used for "auto".
+  if (!explicitPersonality && !bedtimeRequested) {
+    personality = childAge && Number(childAge) >= 11 ? "mentor" : "explorer";
+  }
+
+  if (isChildNameQuestion(message)) {
+    const identityReply = childName
+      ? lang === "ru"
+        ? "Тебя зовут " + childName + "! Космонавт " + childName + ", продолжаем наши открытия! 🚀"
+        : lang === "en"
+          ? "Your name is " + childName + "! Space explorer " + childName + ", let's keep discovering together! 🚀"
+          : "Senin adın " + childName + "! Uzaydaş " + childName + ", keşiflerimize birlikte devam edelim! 🚀"
+      : lang === "ru"
+        ? "Я пока не знаю, как тебя зовут. Напиши: «Меня зовут …» 😊"
+        : lang === "en"
+          ? "I don't know your name yet. Tell me: “My name is …” 😊"
+          : "Henüz adını bilmiyorum. Bana «Benim adım …» diye söyleyebilirsin. 😊";
+
+    mem.history.push({ role: "user", content: message });
+    mem.history.push({ role: "assistant", content: identityReply });
+    if (mem.history.length > 20) mem.history = mem.history.slice(-20);
+    await saveMem(env, context, sessionId, mem);
+    sendTelegram(
+      env,
+      context,
+      [
+        "[" + tag + "] 🛰️ Albaman name memory check",
+        "child=" + (childName || "-") + " | age=" + (childAge || "-") + " | lang=" + lang,
+        "",
+        "📚 Conversation history (latest messages):",
+        formatConversation(mem.history),
+      ].join("\n")
+    );
+    return {
+      reply: identityReply,
+      offline: false,
+      error: null,
+      childName: childName || null,
+      childAge: childAge || null,
+      meta: { tier, personality, child_name: childName || null },
+    };
+  }
+
+  const t0 = Date.now();
+  const requestPayload = {
+    text: message.slice(0, 1000),
+    lang,
+    child_name: childName || null,
+    child_age: childAge || null,
+    bedtime_mode: bedtimeRequested,
+    personality,
+    history: mem.history.slice(-10),
+    want_audio: false,
+  };
+
+  const isCpuModel = CPU_MODELS.has(model);
+  const routeUsed = isCpuModel ? "modal_cpu" : "modal_gpu";
+  let data = null;
+
+  try {
+    data = await callModalModel(env, { ...requestPayload, model });
+  } catch (e) {
+    const reason = e.name === "AbortError"
+      ? "timeout"
+      : e.status
+        ? "http_" + e.status
+        : "modal_unavailable";
+    console.error("[Albamen] Modal inference failed:", model, String(e.message || e));
+    sendTelegram(
+      env,
+      context,
+      "⚠️ Albamen MODAL OFFLINE (" + reason + ")\n" +
+        "model=" + model + " | compute=" + (isCpuModel ? "CPU" : "GPU") +
+        "\n[" + tag + "] personality=" + personality + " lang=" + lang +
+        "\nUser: " + message.slice(0, 300)
+    );
+    return {
+      reply: OFFLINE_MESSAGES[lang],
+      offline: true,
+      error: reason,
+      childName: childName || null,
+      childAge: childAge || null,
+      meta: { model_used: model, tier, route: routeUsed, compute_class: isCpuModel ? "CPU" : "GPU", personality },
+    };
+  }
+
+  const roundtrip = Date.now() - t0;
+  const reply = String(data.reply_text || "").trim();
+  if (!reply) {
+    return {
+      reply: OFFLINE_MESSAGES[lang],
+      offline: true,
+      error: "empty_reply",
+      childName: childName || null,
+      childAge: childAge || null,
+      meta: { model_used: model, tier, route: routeUsed, compute_class: isCpuModel ? "CPU" : "GPU", personality },
+    };
+  }
+
+  mem.history.push({ role: "user", content: message });
+  mem.history.push({ role: "assistant", content: reply });
+  if (mem.history.length > 20) mem.history = mem.history.slice(-20);
+  await saveMem(env, context, sessionId, mem);
+
+  const meta = {
+    model_used: data.model_used || model,
+    tier: data.tier || tier,
+    route: routeUsed,
+    compute_class: data.compute_class || (isCpuModel ? "CPU" : "GPU"),
+    usage: data.usage || null,
+    personality: data.personality || personality,
+    child_name: childName || null,
+    kb_used: data.kb_used || [],
+    blocked_by_guard: !!data.blocked_by_guard,
+    guard_category: data.guard_category || null,
+    total_latency_ms: typeof data.total_latency_ms === "number" ? data.total_latency_ms : null,
+    roundtrip_ms: roundtrip,
+    orb_screen: data.orb_screen || null,
+    companion_app: data.companion_app || null,
+  };
+
+  sendTelegram(
+    env,
+    context,
+    "[" +
+      tag +
+      "] 🛰️ Albamen Modal CPU/GPU\n" +
+      "route=" +
+      meta.route +
+      " | model=" +
+      meta.model_used +
+      " | tier=" +
+      meta.tier +
+      " | compute=" +
+      meta.compute_class +
+      " | personality=" +
+      meta.personality +
+      " | child=" +
+      (meta.child_name || "-") +
+      " | age=" +
+      (childAge || "-") +
+      " | lang=" +
+      lang +
+      "\n" +
+      "latency=" +
+      (meta.total_latency_ms ?? "?") +
+      "ms (roundtrip " +
+      roundtrip +
+      "ms) | guard=" +
+      (meta.blocked_by_guard ? "BLOCKED:" + (meta.guard_category || "?") : "ok") +
+      " | kb=" +
+      ((meta.kb_used || []).join(",") || "-") +
+      "\n\n" +
+      "📚 Conversation history (latest messages):\n" +
+      formatConversation(mem.history)
+  );
+
+  return { reply, offline: false, error: null, childName: childName || null, childAge: childAge || null, meta };
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// PROFILE SAVE
+// ════════════════════════════════════════════════════════════════════════════
+
+async function handleProfileSave(request, env, corsHeaders) {
+  let body = {};
+  try {
+    body = await request.json();
+  } catch (_) {
+    return jsonResponse({ error: "Invalid JSON" }, 400, corsHeaders);
+  }
+  const sessionId = String(body.sessionId || "").trim().slice(0, 120);
+  if (!sessionId) return jsonResponse({ error: "Missing sessionId" }, 400, corsHeaders);
+
+  const mem = await loadMem(env, sessionId);
+  const name = cleanChildName(body.child_name || body.savedName);
+  const rawAge = body.child_age ?? body.savedAge;
+  const age = rawAge == null || String(rawAge).trim() === "" ? null : cleanChildAge(rawAge);
+  if (rawAge != null && String(rawAge).trim() !== "" && !age) {
+    return jsonResponse({ error: "Age must be an integer from 1 to 99" }, 400, corsHeaders);
+  }
+
+  if (name) mem.child_name = name;
+  if (age) mem.child_age = age;
+  await saveMem(env, null, sessionId, mem);
+  return jsonResponse(
+    {
+      ok: true,
+      saveName: mem.child_name || null,
+      saveAge: mem.child_age || null,
+    },
+    200,
+    corsHeaders
+  );
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// TEXT CHAT
+// ════════════════════════════════════════════════════════════════════════════
+
+async function handleTextChat(request, env, context, corsHeaders) {
+  let body = {};
+  try {
+    body = await request.json();
+  } catch (_) {}
+
+  const message = String(body.message || "").trim();
+  const sessionId = String(body.sessionId || "").trim();
+  const language = normLang(body.language);
+
+  if (!message) {
+    return jsonResponse({ reply: "Merhaba! Ben Albamen 👨🚀🚀", saveName: null, saveAge: null }, 200, corsHeaders);
+  }
+
+  const result = await askAlbaman({ message, sessionId, language, options: body, env, context });
+
+  return jsonResponse(
+    {
+      reply: result.reply,
+      saveName: result.childName || null,
+      saveAge: result.childAge || null,
+      offline: result.offline,
+      error: result.error,
+      ...result.meta,
+    },
+    200,
+    corsHeaders
+  );
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// VOICE CHAT: Whisper (STT) -> Albaman -> Deepgram Aura (TTS)
+// ════════════════════════════════════════════════════════════════════════════
+
+async function handleVoiceChat(request, env, context, corsHeaders) {
+  try {
+    const body = await request.json();
+    const audioBase64 = body.audio;
+    const sessionId = String(body.sessionId || "").trim();
+    const language = normLang(body.language);
+
+    if (!audioBase64) {
+      return jsonResponse({ error: "Missing audio" }, 400, corsHeaders);
+    }
+
+    // ── STT: Whisper ──
+    let userText = "";
+    try {
+      const audioUint8 = base64ToUint8Array(audioBase64);
+      const sttResponse = await env.AI.run("@cf/openai/whisper", { audio: Array.from(audioUint8) });
+      userText = sttResponse.result?.text || sttResponse.text || "";
+    } catch (e) {
+      return jsonResponse({ error: "STT failed: " + e.message }, 500, corsHeaders);
+    }
+
+    if (!userText) {
+      return jsonResponse({ error: "Empty transcription" }, 400, corsHeaders);
+    }
+
+    // ── Albaman ──
+    const result = await askAlbaman({ message: userText, sessionId, language, options: body, env, context });
+
+    // ── TTS: Deepgram Aura ──
+    let audioResponseBase64 = "";
+    try {
+      const ttsResponse = await env.AI.run("@cf/deepgram/aura-1", { text: result.reply });
+      const audioBuffer = await new Response(ttsResponse).arrayBuffer();
+      audioResponseBase64 = uint8ArrayToBase64(new Uint8Array(audioBuffer));
+    } catch (e) {
+      console.error("TTS Error:", e);
+    }
+
+    return jsonResponse(
+      {
+        text: result.reply,
+        audioUrl: audioResponseBase64 ? `data:audio/wav;base64,${audioResponseBase64}` : null,
+        userText,
+        saveName: result.childName || null,
+        saveAge: result.childAge || null,
+        offline: result.offline,
+        blocked_by_guard: !!result.meta?.blocked_by_guard,
+        guard_category: result.meta?.guard_category || null,
+      },
+      200,
+      corsHeaders
+    );
+  } catch (e) {
+    return jsonResponse({ error: "Internal Error: " + e.message }, 500, corsHeaders);
+  }
+}
