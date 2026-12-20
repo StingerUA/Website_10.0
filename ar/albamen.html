@@ -648,7 +648,7 @@ html[dir="rtl"] .timeline-item:nth-child(even)::after {
 
     <div data-include-html="/footer-ar.html"></div>
 
-    <script src="/assets/js/include.js"></script>
+    <script src="/assets/js/include.js?v=20261220-albamen-ux"></script>
 
     <script>
       // ===========================
@@ -840,7 +840,7 @@ html[dir="rtl"] .timeline-item:nth-child(even)::after {
         });
 
         albaAudio.addEventListener('error', () => {
-          // MP3 не найден — фолбэк на Google TTS
+          // MP3 не найден — фолбэк на Chatterbox TTS
           albaIsLoading = false;
           albaSetState('error');
           albaDestroyAudio();
@@ -985,8 +985,8 @@ html[dir="rtl"] .timeline-item:nth-child(even)::after {
       }
   </script>
 
-<!-- Google TTS модуль Альбамена — подключаем ПОСЛЕДНИМ -->
-<script src="/assets/js/albamen-tts.js"></script>
+<!-- Chatterbox TTS модуль Альбамена — подключаем ПОСЛЕДНИМ -->
+<script src="/assets/js/albamen-tts.js?v=20261220-chatterbox-v3"></script>
 <script src="/assets/js/particles.js"></script>
 
 
