@@ -467,6 +467,26 @@ runAfterDomReady(() => {
         .ai-animation-stage { flex:0 0 150px;height:150px;min-height:150px; }
         .ai-animation-stage img,.ai-animation-stage video { max-height:150px; }
         .ai-chat-column { min-height:0;flex:1; }
+      }
+      /* Portal the settings panel outside transformed/clipped chat containers. */
+      .ai-settings-menu {
+        position:fixed!important;
+        width:min(380px,calc(100vw - 24px))!important;
+        max-width:calc(100vw - 24px)!important;
+        right:auto!important;
+        top:12px;
+        left:12px;
+        z-index:2147483000!important;
+        box-sizing:border-box!important;
+      }
+      .ai-settings-menu.is-open { display:block!important; }
+      @media(max-width:640px) {
+        .ai-settings-menu {
+          width:min(360px,calc(100vw - 24px))!important;
+          max-width:calc(100vw - 24px)!important;
+          max-height:min(72dvh,520px)!important;
+          padding:14px!important;
+        }
       }`;
     document.head.appendChild(style);
     const enhance = (panel) => {
@@ -635,14 +655,46 @@ runAfterDomReady(() => {
           ageInput,
           settingsHint
         );
-        settingsWrap.append(settingsButton, settingsMenu);
+        // Keep the menu at document level so panel transforms/overflow cannot
+        // squeeze it into a narrow column or clip it at the viewport edge.
+        settingsMenu.dataset.albamenSettingsPortal = 'true';
+        document.body.appendChild(settingsMenu);
+        settingsWrap.appendChild(settingsButton);
         headerActions.insertBefore(settingsWrap, headerActions.firstChild);
+
+        const positionSettingsMenu = () => {
+          if (!settingsMenu.classList.contains('is-open')) return;
+          const rect = settingsButton.getBoundingClientRect();
+          const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+          const viewportHeight = window.visualViewport?.height || window.innerHeight;
+          const menuWidth = Math.max(0, Math.min(380, viewportWidth - 24));
+          const left = Math.max(12, Math.min(rect.right - menuWidth, viewportWidth - menuWidth - 12));
+          const maxHeight = Math.max(180, Math.min(Math.floor(viewportHeight * 0.72), 560));
+          settingsMenu.style.width = menuWidth + 'px';
+          settingsMenu.style.maxWidth = menuWidth + 'px';
+          settingsMenu.style.left = left + 'px';
+          settingsMenu.style.right = 'auto';
+          settingsMenu.style.maxHeight = maxHeight + 'px';
+          let top = rect.bottom + 8;
+          const measuredHeight = Math.min(settingsMenu.scrollHeight || maxHeight, maxHeight);
+          if (top + measuredHeight > viewportHeight - 12) {
+            const above = rect.top - measuredHeight - 8;
+            top = above >= 12 ? above : Math.max(12, viewportHeight - measuredHeight - 12);
+          }
+          settingsMenu.style.top = Math.max(12, top) + 'px';
+        };
+
         settingsButton.addEventListener('click', event => {
           event.preventDefault();
           event.stopPropagation();
-          const open = settingsWrap.classList.toggle('is-open');
+          const open = !settingsMenu.classList.contains('is-open');
+          settingsWrap.classList.toggle('is-open', open);
+          settingsMenu.classList.toggle('is-open', open);
           settingsButton.setAttribute('aria-expanded', String(open));
+          if (open) positionSettingsMenu();
         });
+        window.addEventListener('resize', positionSettingsMenu);
+        window.addEventListener('scroll', positionSettingsMenu, true);
         personalitySelect.addEventListener('change', () => {
           localStorage.setItem('albamen_personality', personalitySelect.value);
         });
@@ -701,8 +753,9 @@ runAfterDomReady(() => {
         ageInput.addEventListener('change', saveChildProfile);
         ageInput.addEventListener('blur', saveChildProfile);
         document.addEventListener('click', event => {
-          if (!settingsWrap.contains(event.target)) {
+          if (!settingsWrap.contains(event.target) && !settingsMenu.contains(event.target)) {
             settingsWrap.classList.remove('is-open');
+            settingsMenu.classList.remove('is-open');
             settingsButton.setAttribute('aria-expanded', 'false');
           }
         });
@@ -1174,8 +1227,8 @@ runAfterDomReady(() => {
       } catch (error) {
         const loader = document.getElementById(loadingId);
         if (loader) loader.remove();
+        // Image generation is optional: keep the text reply and fail silently in the UI.
         console.warn('[Albamen Image] Generation failed:', error && error.message ? error.message : error);
-        addMessage(failureText, 'bot');
       } finally {
         clearTimeout(timeout);
       }
