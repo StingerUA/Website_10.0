@@ -1276,16 +1276,31 @@ runAfterDomReady(() => {
             data.safety_guard === true || data.safetyGuard === true || data.status === 'blocked' ||
             data.code === 'SAFETY_BLOCKED' || data.guard_category != null;
 
-          const isGreeting = /^(?:hi|hey|hello(?: there)?|привет|здравствуй(?:те)?|здравствуйте|хай|merhaba|selam|günaydın|iyi günler)(?:[!,.\s]|$)/i.test(txt.trim());
-          if (isGreeting && !blocked) {
+          if (!blocked && data.offline !== true) {
             const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
             const key = 'albamen_greeting_' + day;
             if (!localStorage.getItem(key)) {
-              const isRussian = /[а-яё]/i.test(reply);
-              const isTurkish = /[ğışüöçĞİŞÜÖÇ]/.test(reply) || /\b(merhaba|uzay|yıldız|gezegen)\b/i.test(reply);
-              const dailyGreeting = isRussian ? 'Космический Привет, космо-друг!' :
-                isTurkish ? 'Uzaylarca Selam, Uzaydash!' : 'Stellar Salut Spacemate!';
-              reply = dailyGreeting + '\n\n' + reply;
+              // Normalize greetings from all supported languages before checking the first daily message.
+              const normalizedFirstMessage = String(txt || '')
+                .normalize('NFKD')
+                .replace(/и\u0306/g, 'й')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+                .replace(/[أإآٱ]/g, 'ا')
+                .replace(/[ıİ]/g, 'i')
+                .toLowerCase();
+              const containsGreeting = /(?:^|[^\p{L}\p{N}])(?:hi(?:\s+there)?|hey(?:\s+there)?|hello(?:\s+there)?|hiya|howdy|greetings|good\s+(?:morning|afternoon|evening)|how\s+are\s+you|привет(?:ик|ствую)?|здравств(?:уй|уйте)|хай|салют|здорово|доброе\s+утро|добрый\s+(?:день|вечер)|доброго\s+(?:дня|вечера)|merhaba(?:lar)?|selam(?:lar)?|gunaydin|iyi\s+(?:gunler|aksamlar|geceler)|selamun\s+aleykum|aleykum\s+selam|nasilsin|ne\s+haber|مرحبا|اهلا(?:\s+وسهلا)?|السلام\s+عليكم|صباح\s+الخير|مساء\s+الخير|كيف\s+حالك)(?=$|[^\p{L}\p{N}])/u.test(normalizedFirstMessage);
+              if (!containsGreeting) {
+                const dailyGreetings = {
+                  tr: 'Uzaylarca Selam, Uzaydash!',
+                  ru: 'Космический Привет, космо-друг!',
+                  en: 'Stellar Salut Spacemate!',
+                  ar: 'تحية كونية يا صديق الفضاء!'
+                };
+                const dailyGreeting = dailyGreetings[requestLanguage] || dailyGreetings.en;
+                reply = dailyGreeting + '\n\n' + reply;
+              }
+              // The first successful reply consumes today's greeting, even when Albamen already greeted naturally.
               localStorage.setItem(key, '1');
             }
           }
