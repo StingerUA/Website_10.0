@@ -1,6 +1,11 @@
 // Unified include.js for Alba Space website (Turkish)
 // Includes: Dynamic Header/Footer,   l AI Widget (Text+Voice), Analytics (GA4 + Yandex)
 runAfterDomReady(() => {
+  // Keep shared navigation independent from optional analytics, model viewers and AI widgets.
+  const safeIncludeInit = (label, initializer) => {
+    try { return initializer(); }
+    catch (error) { console.error("[include.js] optional initializer failed:", label, error); return null; }
+  };
   // Native AR applications cannot fetch premium model data from a tab-scoped blob: URL.
   // Atlas pages replace it with a short-lived, model-specific HTTPS handoff URL.
   const _atlasParts = window.location.pathname.split('/').filter(Boolean);
@@ -49,7 +54,7 @@ runAfterDomReady(() => {
   }
   
   // 1. ЗАПУСК АНАЛИТИКИ (В первую очередь)
-  injectAnalytics();
+  safeIncludeInit("analytics", injectAnalytics);
 
   // Load lang-switch.js dynamically if not present
   if (!document.querySelector('script[src*="lang-switch.js"]')) {
@@ -143,12 +148,12 @@ runAfterDomReady(() => {
   })();
 
   // 3. Загружаем CSS и скрипт для model-viewer
-  injectModelViewerStyles();
-  ensureModelViewerLoaded();
+  safeIncludeInit("model viewer styles", injectModelViewerStyles);
+  safeIncludeInit("model viewer loader", ensureModelViewerLoaded);
   // 3.1. Фикс фона и ширины на iOS
-  injectBackgroundFix();
+  safeIncludeInit("background fix", injectBackgroundFix);
   // 3.2. Загружаем dropdown z-index fix
-  injectDropdownZIndexFix();
+  safeIncludeInit("dropdown z-index fix", injectDropdownZIndexFix);
   try {
     const p = (window.location && window.location.pathname ? window.location.pathname : '/') || '/';
     const path = String(p).toLowerCase();
@@ -161,10 +166,10 @@ runAfterDomReady(() => {
   } catch (e) {}
 
   // 4. Создаём лоадеры
-  const ensurePreloaderScript = createPreloaderLoader();
-  const ensureModelPreloader = createModelPreloaderLoader();
-  const ensureModelNavLoader = createModelNavLoader();
-  const ensureAlbaModelPlayer = createAlbaModelPlayerLoader();
+  const ensurePreloaderScript = safeIncludeInit("preloader loader", createPreloaderLoader) || (() => {});
+  const ensureModelPreloader = safeIncludeInit("model preloader", createModelPreloaderLoader) || (() => {});
+  const ensureModelNavLoader = safeIncludeInit("model nav loader", createModelNavLoader) || (() => {});
+  const ensureAlbaModelPlayer = safeIncludeInit("model player loader", createAlbaModelPlayerLoader) || (() => {});
   // 5. Mobile nav override - REMOVED, using site.css mobile styles instead
   // The override was causing pointer-events issues with menu toggle
   // 6. Load includes (Header / Footer)
@@ -176,19 +181,35 @@ runAfterDomReady(() => {
       const tryPaths = [url];
       if (url.startsWith("/")) {
         tryPaths.push(url.slice(1));
+      } else if (!url.startsWith("http://") && !url.startsWith("https://") && !url.startsWith("//")) {
+        tryPaths.push("/" + url);
       }
+      const expectedIncludeTag = url.toLowerCase().includes("header-")
+        ? /<header\b/i
+        : url.toLowerCase().includes("footer-")
+          ? /<footer\b/i
+          : null;
+      const fetchFreshInclude = async (path) => {
+        const target = new URL(path, window.location.href);
+        target.searchParams.set("_alba_shell", "20261221-resilient");
+        const res = await fetch(target.toString(), { cache: "no-store", credentials: "same-origin" });
+        if (!res.ok) throw new Error("Failed " + res.status + " for " + path);
+        const content = await res.text();
+        if (!content.trim()) throw new Error("Empty include response for " + path);
+        if (expectedIncludeTag && !expectedIncludeTag.test(content)) {
+          throw new Error("Invalid " + (url.toLowerCase().includes("header-") ? "header" : "footer") + " fragment returned for " + path);
+        }
+        return content;
+      };
       const loadFragment = async () => {
         let html = "";
         let lastErr;
-        for (const path of tryPaths) {
-          try {
-            const res = await fetch(path, { cache: "default" });
-            if (!res.ok) throw new Error("Failed " + res.status + " for " + path);
-            html = await res.text();
-            break;
-          } catch (e) {
-            lastErr = e;
+        for (let attempt = 0; attempt < 3 && !html; attempt += 1) {
+          for (const path of tryPaths) {
+            try { html = await fetchFreshInclude(path); break; }
+            catch (e) { lastErr = e; }
           }
+          if (!html && attempt < 2) await new Promise(resolve => setTimeout(resolve, 250 * (attempt + 1)));
         }
         if (!html) throw lastErr || new Error("Unknown include error for " + url);
         // Вставка HTML и выполнение скриптов
@@ -199,6 +220,8 @@ runAfterDomReady(() => {
           if (s.parentNode) s.parentNode.removeChild(s);
         });
         el.innerHTML = tmp.innerHTML;
+        el.dataset.includeLoaded = "true";
+        delete el.dataset.includeError;
           // Process any nested data-include elements inside the injected fragment
           const processNestedIncludes = async (rootEl) => {
             const nested = Array.from(rootEl.querySelectorAll('[data-include], [data-include-html]'));
@@ -207,13 +230,19 @@ runAfterDomReady(() => {
               if (!nestedUrl) continue;
               const nestedTry = [nestedUrl];
               if (nestedUrl.startsWith('/')) nestedTry.push(nestedUrl.slice(1));
+              else if (!nestedUrl.startsWith('http://') && !nestedUrl.startsWith('https://') && !nestedUrl.startsWith('//')) nestedTry.push('/' + nestedUrl);
               let nestedHtml = '';
               let nestedErr;
               for (const p of nestedTry) {
                 try {
-                  const res2 = await fetch(p, { cache: 'default' });
+                  const nestedTarget = new URL(p, window.location.href);
+                  nestedTarget.searchParams.set('_alba_shell', '20261221-resilient');
+                  const res2 = await fetch(nestedTarget.toString(), { cache: 'no-store', credentials: 'same-origin' });
                   if (!res2.ok) throw new Error('Failed ' + res2.status + ' for ' + p);
                   nestedHtml = await res2.text();
+                  if (!nestedHtml.trim()) throw new Error('Empty nested include for ' + p);
+                  if (nestedUrl.toLowerCase().includes('header-') && !/<header\b/i.test(nestedHtml)) throw new Error('Invalid nested header fragment for ' + p);
+                  if (nestedUrl.toLowerCase().includes('footer-') && !/<footer\b/i.test(nestedHtml)) throw new Error('Invalid nested footer fragment for ' + p);
                   break;
                 } catch (ee) { nestedErr = ee; }
               }
@@ -226,6 +255,8 @@ runAfterDomReady(() => {
               const scripts2 = Array.from(tmp2.querySelectorAll('script'));
               scripts2.forEach((s) => { if (s.parentNode) s.parentNode.removeChild(s); });
               n.innerHTML = tmp2.innerHTML;
+              n.dataset.includeLoaded = "true";
+              delete n.dataset.includeError;
               scripts2.forEach((oldScript) => {
                 const newScript = document.createElement('script');
                 Array.from(oldScript.attributes || []).forEach(({ name, value }) => {
@@ -318,7 +349,11 @@ runAfterDomReady(() => {
             if (typeof initScrollReveal === 'function') initScrollReveal();
           } catch (e) { /* ignore errors during init */ }
         })
-        .catch((err) => console.error("[include.js] include failed", url, err));
+        .catch((err) => {
+          el.dataset.includeLoaded = "false";
+          el.dataset.includeError = String(err && err.message ? err.message : err).slice(0, 240);
+          console.error("[include.js] include failed", url, err);
+        });
     });
   } else {
     ensureModelPreloader();
