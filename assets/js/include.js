@@ -382,15 +382,15 @@ runAfterDomReady(() => {
       .ai-panel-global.chat-active .ai-chat-avatar-large { display:none!important; }
       .ai-panel-header { position:relative!important; z-index:6!important; }
       .ai-header-actions { display:flex!important;align-items:center!important;gap:8px!important; }
-      .ai-settings-wrap { position:relative;display:inline-flex;align-items:center; }
-      .ai-settings-btn { width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid rgba(148,163,184,.34);background:rgba(15,23,42,.78);color:#eaf4ff;cursor:pointer; }
+      .ai-settings-wrap { position:relative;display:inline-flex;align-items:center;z-index:60; }
+      .ai-settings-btn { width:40px;height:40px;flex:0 0 40px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid rgba(56,189,248,.38);background:rgba(7,20,42,.88);color:#38bdf8;cursor:pointer;box-shadow:inset 0 0 14px rgba(56,189,248,.10),0 0 14px rgba(56,189,248,.12); }
       .ai-settings-btn:hover,.ai-settings-btn[aria-expanded="true"] { border-color:rgba(56,189,248,.8);background:rgba(14,116,144,.28); }
-      .ai-settings-btn svg { width:19px;height:19px; }
-      .ai-settings-menu { display:none;position:absolute;right:0;top:calc(100% + 10px);width:min(290px,82vw);max-height:min(78vh,560px);overflow:auto;padding:16px;border-radius:16px;border:1px solid rgba(125,211,252,.28);background:rgba(5,12,28,.98);box-shadow:0 18px 50px rgba(0,0,0,.55);z-index:30;backdrop-filter:blur(16px); }
+      .ai-settings-btn svg { width:22px;height:22px;filter:drop-shadow(0 0 3px rgba(56,189,248,.95)) drop-shadow(0 0 7px rgba(14,165,233,.55)); }
+      .ai-settings-menu { display:none;position:absolute;right:0;left:auto;top:calc(100% + 8px);width:min(300px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:min(78vh,560px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:16px;border-radius:16px;border:1px solid rgba(125,211,252,.32);background:rgba(5,12,28,.98);box-shadow:0 18px 50px rgba(0,0,0,.55);z-index:80;backdrop-filter:blur(16px);-webkit-overflow-scrolling:touch; }
       .ai-settings-wrap.is-open .ai-settings-menu { display:block; }
       .ai-settings-title { margin:0 0 12px;color:#fff;font-size:14px;font-weight:800;letter-spacing:.02em; }
       .ai-settings-label { display:block;margin:0 0 7px;color:#a8c3df;font-size:12px;font-weight:700; }
-      .ai-personality-select { width:100%;min-height:42px;padding:9px 11px;border-radius:11px;border:1px solid rgba(148,163,184,.35);background:#0b1628;color:#f1f5f9;font:inherit; }
+      .ai-personality-select { display:block;width:100%;max-width:100%;min-width:0;min-height:44px;box-sizing:border-box;padding:9px 11px;border-radius:11px;border:1px solid rgba(56,189,248,.35);background:#0b1628;color:#f1f5f9;font:inherit;font-size:16px; }
       .ai-settings-input { width:100%;min-height:42px;padding:9px 11px;border-radius:11px;border:1px solid rgba(148,163,184,.35);background:#0b1628;color:#f1f5f9;font:inherit;box-sizing:border-box; }
       .ai-settings-image-toggle { display:flex;align-items:flex-start;gap:10px;margin-top:14px;color:#e2e8f0;font-size:12px;line-height:1.45;cursor:pointer; }
       .ai-settings-image-toggle input { width:18px;height:18px;flex:0 0 18px;margin:1px 0 0;accent-color:#38bdf8; }
@@ -421,7 +421,10 @@ runAfterDomReady(() => {
         .ai-panel-global.ai-fullscreen { width:100vw!important;height:100vh!important;height:100dvh!important; }
         .ai-panel-global.ai-fullscreen .ai-panel-body { height:calc(100vh - 58px)!important;height:calc(100dvh - 58px)!important; }
         .ai-chat-column .ai-messages-list { min-height:180px;max-height:none; }
-        .ai-settings-menu { right:-44px;width:min(280px,86vw); }
+        .ai-settings-wrap { position:relative;z-index:90; }
+        .ai-settings-menu { right:0;left:auto;width:min(300px,calc(100vw - 20px));max-width:calc(100vw - 20px);max-height:min(72dvh,520px);padding:14px; }
+        .ai-settings-menu .ai-settings-title { font-size:14px; }
+        .ai-settings-menu .ai-personality-select,.ai-settings-menu .ai-settings-input { width:100%;min-width:0;font-size:16px; }
       }
       @media(max-width:640px) {
         .ai-panel-global { width:96vw!important;height:min(88vh,760px)!important;right:2vw!important; }
@@ -459,7 +462,7 @@ runAfterDomReady(() => {
               hint:'Выбор модели, режима и данные ребёнка сохраняются для следующих сообщений.',
               saved:'Данные профиля сохранены.',
               options:[['auto','Автоматически'],['explorer','Исследователь'],['mentor','Научный наставник'],['bedtime','Сказка на ночь']],
-              models:[['albamen-true-2gb','Albamen True — 2 GB'],['albamen-2gb','Albamen — 2 GB'],['albamen-8gb','Albamen — 8 GB'],['albamen-16gb','Albamen — 16 GB']]
+              models:[['albamen-true-2gb','2GB'],['albamen-2gb','4GB'],['albamen-8gb','6GB'],['albamen-16gb','8GB']]
             }
           : settingsLang === 'en'
             ? {
@@ -475,7 +478,7 @@ runAfterDomReady(() => {
                 hint:'Your model, mode and child profile are saved for future messages.',
                 saved:'Profile saved.',
                 options:[['auto','Automatic'],['explorer','Explorer'],['mentor','Science mentor'],['bedtime','Bedtime story']],
-                models:[['albamen-true-2gb','Albamen True — 2 GB'],['albamen-2gb','Albamen — 2 GB'],['albamen-8gb','Albamen — 8 GB'],['albamen-16gb','Albamen — 16 GB']]
+                models:[['albamen-true-2gb','2GB'],['albamen-2gb','4GB'],['albamen-8gb','6GB'],['albamen-16gb','8GB']]
               }
             : {
                 title:'Widget ayarları',
@@ -490,7 +493,7 @@ runAfterDomReady(() => {
                 hint:'Model, mod ve çocuk profili sonraki mesajlar için kaydedilir.',
                 saved:'Profil kaydedildi.',
                 options:[['auto','Otomatik'],['explorer','Kaşif'],['mentor','Bilim mentoru'],['bedtime','Uyku hikâyesi']],
-                models:[['albamen-true-2gb','Albamen True — 2 GB'],['albamen-2gb','Albamen — 2 GB'],['albamen-8gb','Albamen — 8 GB'],['albamen-16gb','Albamen — 16 GB']]
+                models:[['albamen-true-2gb','2GB'],['albamen-2gb','4GB'],['albamen-8gb','6GB'],['albamen-16gb','8GB']]
               };
         const settingsWrap = document.createElement('div');
         settingsWrap.className = 'ai-settings-wrap';
@@ -500,7 +503,7 @@ runAfterDomReady(() => {
         settingsButton.setAttribute('aria-label', settingsCopy.title);
         settingsButton.setAttribute('aria-expanded', 'false');
         settingsButton.title = settingsCopy.title;
-        settingsButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>';
+        settingsButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5H20M7 12H17M4 17.5H20"/></svg>';
         const settingsMenu = document.createElement('div');
         settingsMenu.className = 'ai-settings-menu';
         const settingsTitle = document.createElement('p');
