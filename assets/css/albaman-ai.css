@@ -163,19 +163,45 @@ body.albaman-ai-page > .albaman-ai-main {
 #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-animation-stage {
   display: flex !important;
   flex: 0 0 clamp(230px, 31%, 410px) !important;
+  flex-direction: column !important;
   width: auto !important;
   min-width: 0 !important;
   min-height: 0 !important;
   height: auto !important;
   max-height: none !important;
   align-self: stretch !important;
-  align-items: center !important;
+  align-items: stretch !important;
   justify-content: center !important;
+  gap: 12px !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
   overflow: hidden !important;
   border: 1px solid rgba(125, 211, 252, .12);
   border-radius: 20px !important;
   background:
     radial-gradient(ellipse at center, rgba(14, 165, 233, .14), rgba(2, 6, 23, .25)) !important;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-animation-media {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  border-radius: 14px !important;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-animation-stage .alba-player-widget {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin-top: 0 !important;
+}
+
+#albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-animation-stage .alba-player-widget.is-hidden {
+  display: none !important;
 }
 
 #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-animation-stage img,
@@ -347,12 +373,21 @@ body.albaman-ai-page > .albaman-ai-main {
   }
 
   #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-animation-stage {
-    flex: 0 0 112px !important;
+    flex: 0 0 auto !important;
     width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    gap: 8px !important;
+    padding: 8px !important;
+    border-radius: 14px !important;
+  }
+
+  #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-animation-media {
+    flex: 0 0 112px !important;
     height: 112px !important;
     min-height: 112px !important;
     max-height: 112px !important;
-    border-radius: 14px !important;
   }
 
   #albaman-ai-chat-root .ai-panel-global.albaman-ai-embedded .ai-chat-column {
