@@ -396,6 +396,13 @@ runAfterDomReady(() => {
     if (window.__albamenUxEnhancer) return;
     window.__albamenUxEnhancer = true;
     const style = document.createElement('style');
+    if (!document.getElementById('alba-player-css')) {
+      const playerCss = document.createElement('link');
+      playerCss.id = 'alba-player-css';
+      playerCss.rel = 'stylesheet';
+      playerCss.href = '/assets/css/alba-player.css?v=20261221-albamen-player';
+      document.head.appendChild(playerCss);
+    }
     style.id = 'albamen-ux-enhancement';
     style.textContent = `
       .ai-panel-global { width:min(860px,96vw)!important; height:min(680px,88vh)!important; }
@@ -403,8 +410,12 @@ runAfterDomReady(() => {
       .ai-panel-brand { display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;letter-spacing:.12em;font-size:13px; }
       .ai-panel-brand img { width:34px;height:34px;object-fit:contain; }
       .ai-panel-body { display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:16px;padding:12px!important;text-align:left!important; }
-      .ai-animation-stage { flex:0 0 34%;min-width:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at center,rgba(14,165,233,.18),rgba(2,6,23,.2)); }
+      .ai-animation-stage { flex:0 0 34%;min-width:150px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:12px;padding:12px;box-sizing:border-box;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at center,rgba(14,165,233,.18),rgba(2,6,23,.2)); }
+      .ai-animation-media { flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:14px; }
       .ai-animation-stage img,.ai-animation-stage video { width:100%;height:100%;max-height:560px;object-fit:contain; }
+      .ai-animation-stage .alba-player-widget { flex:0 0 auto;width:100%;box-sizing:border-box;margin-top:0!important;padding:14px 16px 10px;background:linear-gradient(135deg,rgba(2,6,23,.92),rgba(15,23,42,.95));border:1px solid rgba(56,189,248,.25);border-radius:16px;box-shadow:0 0 0 1px rgba(56,189,248,.08),0 8px 32px rgba(0,0,0,.6),0 0 24px rgba(56,189,248,.12);font-family:'Courier New',monospace; }
+      .ai-animation-stage .alba-player-widget .alba-player-row { direction:ltr; }
+      .ai-animation-stage .alba-player-widget.is-hidden { display:none!important; }
       .ai-animation-loop { display:block; }
       .ai-chat-column { position:relative;display:flex;flex:1;min-width:0;flex-direction:column;gap:8px; }
       .ai-chat-column .ai-messages-list { position:relative;top:auto;bottom:auto;left:auto;right:auto;flex:1;min-height:150px;opacity:1;pointer-events:auto;background:rgba(2,6,23,.2);border-radius:14px; }
@@ -464,7 +475,8 @@ runAfterDomReady(() => {
       @media(max-width:640px) {
         .ai-panel-global { width:96vw!important;height:min(88vh,760px)!important;right:2vw!important; }
         .ai-panel-body { flex-direction:column!important;overflow:auto!important; }
-        .ai-animation-stage { flex:0 0 150px;height:150px;min-height:150px; }
+        .ai-animation-stage { flex:0 0 auto;height:auto;min-height:0;gap:10px;padding:10px; }
+        .ai-animation-media { flex:0 0 auto;height:150px;min-height:150px; }
         .ai-animation-stage img,.ai-animation-stage video { max-height:150px; }
         .ai-chat-column { min-height:0;flex:1; }
       }
@@ -764,7 +776,41 @@ runAfterDomReady(() => {
       if (!body) return;
       const stage = document.createElement('aside');
       stage.className = 'ai-animation-stage';
-      stage.innerHTML = '<video class="ai-animation-loop" muted loop playsinline preload="auto" aria-label="Albamen"><source src="/assets/video/albamen-loop.mp4" type="video/mp4"></video>';
+      const playerLocale = (location.pathname || '').toLowerCase();
+      const playerLang = playerLocale.startsWith('/eng/') ? 'en' : playerLocale.startsWith('/rus/') ? 'ru' : playerLocale.startsWith('/ar/') ? 'ar' : 'tr';
+      const playerCopy = playerLang === 'ru'
+        ? { track: 'Голос Альбамена', play: 'Воспроизвести', pause: 'Пауза', stop: 'Стоп', ready: 'Готово к воспроизведению' }
+        : playerLang === 'en'
+          ? { track: 'Albamen Voice', play: 'Play', pause: 'Pause', stop: 'Stop', ready: 'Ready to play' }
+          : playerLang === 'ar'
+            ? { track: 'صوت ألبامين', play: 'تشغيل', pause: 'إيقاف مؤقت', stop: 'إيقاف', ready: 'جاهز للتشغيل' }
+            : { track: 'Albamen Sesi', play: 'Oynat', pause: 'Duraklat', stop: 'Durdur', ready: 'Oynatmaya hazır' };
+      stage.innerHTML = `
+        <div class="ai-animation-media">
+          <video class="ai-animation-loop" muted loop playsinline preload="auto" aria-label="Albamen"><source src="/assets/video/albamen-loop.mp4" type="video/mp4"></video>
+        </div>
+        <div id="albamenVoicePlayer" class="alba-player-widget is-hidden" data-alba-inline-player="true" aria-label="${playerCopy.track}">
+          <div class="alba-track-name"><span class="alba-track-dot"></span><span class="alba-track-title">${playerCopy.track}</span></div>
+          <div class="alba-player-row">
+            <button type="button" class="alba-btn alba-btn-play" aria-label="${playerCopy.play}">
+              <svg class="alba-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+              <svg class="alba-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none;"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+            </button>
+            <button type="button" class="alba-btn alba-btn-stop" aria-label="${playerCopy.stop}">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"></rect></svg>
+            </button>
+            <div class="alba-progress-wrap">
+              <div class="alba-loading-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="alba-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="alba-progress-track">
+                <div class="alba-progress-fill"></div>
+                <div class="alba-progress-thumb"></div>
+              </div>
+            </div>
+            <div class="alba-time"><span class="alba-time-current">0:00</span><span class="alba-time-sep">/</span><span class="alba-time-total">0:00</span></div>
+          </div>
+          <div class="alba-status">${playerCopy.ready}</div>
+        </div>`;
       const column = document.createElement('div');
       column.className = 'ai-chat-column';
       Array.from(body.children).forEach(node => column.appendChild(node));
@@ -1101,6 +1147,7 @@ runAfterDomReady(() => {
       panel.classList.add('ai-open');
     };
     const closePanel = () => {
+      try { albamenTtsPlayer.stop(true); } catch (_) {}
       panel.classList.remove('ai-open');
       panel.classList.remove('chat-active');
       statusText.style.display = 'block';
@@ -1142,7 +1189,205 @@ runAfterDomReady(() => {
     if (!window.__albamenHistory) window.__albamenHistory = [];
     const chatHistory = window.__albamenHistory;
 
-    // ── Server-side Chatterbox TTS. Browser speech synthesis is never used. ──
+    // ── Server-side Chatterbox TTS wired to the docked #albaPlayer below albamen-loop.mp4 ──
+    const albamenTtsPlayer = (() => {
+      let audio = null;
+      let objectUrl = null;
+      let abortCtrl = null;
+      let requestSeq = 0;
+
+      const fmt = sec => {
+        const s = Number.isFinite(sec) && sec > 0 ? Math.floor(sec) : 0;
+        return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+      };
+
+      const ui = () => {
+        const root = panel.querySelector('#albamenVoicePlayer');
+        if (!root) return null;
+        return {
+          root,
+          playBtn: root.querySelector('.alba-btn-play'),
+          stopBtn: root.querySelector('.alba-btn-stop'),
+          iconPlay: root.querySelector('.alba-icon-play'),
+          iconPause: root.querySelector('.alba-icon-pause'),
+          loadingBars: root.querySelector('.alba-loading-bars'),
+          eq: root.querySelector('.alba-eq'),
+          track: root.querySelector('.alba-progress-track'),
+          fill: root.querySelector('.alba-progress-fill'),
+          thumb: root.querySelector('.alba-progress-thumb'),
+          cur: root.querySelector('.alba-time-current'),
+          tot: root.querySelector('.alba-time-total'),
+          status: root.querySelector('.alba-status'),
+        };
+      };
+
+      const t = (ru, en, ar, tr) => isRu ? ru : isEn ? en : isAr ? ar : tr;
+
+      const setMode = (mode, statusTextMsg, isError = false) => {
+        const els = ui();
+        if (!els) return;
+        els.root.classList.remove('is-hidden');
+        els.loadingBars.classList.toggle('visible', mode === 'loading');
+        els.eq.classList.toggle('visible', false);
+        els.track.classList.toggle('visible', mode === 'playing' || mode === 'paused' || mode === 'ready');
+        if (els.iconPlay && els.iconPause) {
+          els.iconPlay.style.display = mode === 'playing' ? 'none' : 'block';
+          els.iconPause.style.display = mode === 'playing' ? 'block' : 'none';
+        }
+        if (els.playBtn) {
+          els.playBtn.setAttribute('aria-label', mode === 'playing' ? t('Пауза', 'Pause', 'إيقاف مؤقت', 'Duraklat') : t('Воспроизвести', 'Play', 'تشغيل', 'Oynat'));
+        }
+        if (els.status && typeof statusTextMsg === 'string') {
+          els.status.textContent = statusTextMsg;
+          els.status.classList.toggle('active', mode === 'playing' || mode === 'loading');
+          els.status.classList.toggle('error', !!isError);
+        }
+      };
+
+      const emitVoice = playing => {
+        window.__albamenVoicePlaying = !!playing;
+        window.dispatchEvent(new CustomEvent(playing ? 'albamen-voice-start' : 'albamen-voice-stop'));
+      };
+
+      const resetProgress = () => {
+        const els = ui();
+        if (!els) return;
+        els.fill.style.width = '0%';
+        els.thumb.style.left = '0%';
+        els.cur.textContent = '0:00';
+      };
+
+      const stop = (keepReady = true) => {
+        if (abortCtrl) {
+          abortCtrl.abort();
+          abortCtrl = null;
+        }
+        if (audio) {
+          audio.pause();
+          try { audio.currentTime = 0; } catch (_) {}
+        }
+        emitVoice(false);
+        resetProgress();
+        if (audio && keepReady) {
+          setMode('paused', t('Остановлено', 'Stopped', 'متوقف', 'Durduruldu'));
+        } else {
+          setMode('ready', t('Готово к воспроизведению', 'Ready to play', 'جاهز للتشغيل', 'Oynatmaya hazır'));
+        }
+      };
+
+      const togglePlay = () => {
+        if (!audio) return;
+        if (audio.paused) {
+          audio.play().then(() => {
+            emitVoice(true);
+            setMode('playing', t('Воспроизведение…', 'Playing…', 'جارٍ التشغيل…', 'Oynatılıyor…'));
+          }).catch(err => {
+            console.warn('[Albamen TTS] Play failed:', err);
+            setMode('paused', t('Нажми Play, чтобы слушать', 'Tap Play to listen', 'اضغط تشغيل للاستماع', "Dinlemek için Oynat'a dokun"));
+          });
+        } else {
+          audio.pause();
+          emitVoice(false);
+          setMode('paused', t('Пауза', 'Paused', 'إيقاف مؤقت', 'Duraklatıldı'));
+        }
+      };
+
+      const bindControls = () => {
+        const els = ui();
+        if (!els || els.root.dataset.albaPlayerBound === '1') return;
+        els.root.dataset.albaPlayerBound = '1';
+        els.playBtn?.addEventListener('click', togglePlay);
+        els.stopBtn?.addEventListener('click', () => stop(true));
+        els.track?.addEventListener('click', ev => {
+          if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+          const rect = els.track.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+          audio.currentTime = ratio * audio.duration;
+        });
+      };
+
+      const loadAndPlay = async (clean, lang) => {
+        bindControls();
+        const mySeq = ++requestSeq;
+        if (abortCtrl) abortCtrl.abort();
+        if (audio) { audio.pause(); audio = null; }
+        if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }
+        emitVoice(false);
+        resetProgress();
+        const els = ui();
+        if (els) els.tot.textContent = '0:00';
+        setMode('loading', t('Загружаю голос Альбамена…', 'Loading Albamen voice…', 'جارٍ تحميل صوت ألبامين…', 'Albamen sesi yükleniyor…'));
+
+        abortCtrl = new AbortController();
+        const workerUrl = 'https://divine-flower-a0ae.nncdecdgc.workers.dev';
+        try {
+          const response = await fetch(workerUrl + '/tts', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: clean, language: lang }),
+            signal: abortCtrl.signal
+          });
+          if (mySeq !== requestSeq) return;
+          if (!response.ok) {
+            throw new Error('TTS HTTP ' + response.status);
+          }
+          const blob = await response.blob();
+          if (mySeq !== requestSeq) return;
+          if (!blob || blob.size < 256) throw new Error('Empty audio response');
+
+          objectUrl = URL.createObjectURL(blob);
+          const nextAudio = new Audio(objectUrl);
+          audio = nextAudio;
+
+          nextAudio.addEventListener('loadedmetadata', () => {
+            if (audio !== nextAudio) return;
+            const c = ui();
+            if (c) c.tot.textContent = fmt(nextAudio.duration);
+          });
+          nextAudio.addEventListener('timeupdate', () => {
+            if (audio !== nextAudio) return;
+            const c = ui();
+            if (!c || !Number.isFinite(nextAudio.duration) || nextAudio.duration <= 0) return;
+            const pct = Math.max(0, Math.min(100, (nextAudio.currentTime / nextAudio.duration) * 100));
+            c.fill.style.width = pct.toFixed(2) + '%';
+            c.thumb.style.left = pct.toFixed(2) + '%';
+            c.cur.textContent = fmt(nextAudio.currentTime);
+          });
+          nextAudio.addEventListener('ended', () => {
+            if (audio !== nextAudio) return;
+            emitVoice(false);
+            setMode('paused', t('Готово — можно переслушать', 'Done — tap Play to replay', 'انتهى — اضغط تشغيل للإعادة', 'Bitti — tekrar dinle'));
+          });
+          nextAudio.addEventListener('error', () => {
+            if (audio !== nextAudio) return;
+            emitVoice(false);
+            setMode('ready', t('Ошибка воспроизведения аудио', 'Audio playback error', 'خطأ في تشغيل الصوت', 'Ses oynatma hatası'), true);
+          });
+
+          try {
+            await nextAudio.play();
+            if (audio !== nextAudio) return;
+            emitVoice(true);
+            setMode('playing', t('Воспроизведение…', 'Playing…', 'جارٍ التشغيل…', 'Oynatılıyor…'));
+          } catch (_) {
+            if (audio !== nextAudio) return;
+            emitVoice(false);
+            setMode('paused', t('Нажми Play, чтобы слушать', 'Tap Play to listen', 'اضغط تشغيل للاستماع', "Dinlemek için Oynat'a dokun"));
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          if (mySeq !== requestSeq) return;
+          console.warn('[Albamen TTS] Male server voice unavailable:', err && err.message ? err.message : err);
+          emitVoice(false);
+          setMode('ready', t('Голос временно недоступен', 'Voice temporarily unavailable', 'الصوت غير متاح مؤقتاً', 'Ses geçici olarak kullanılamıyor'), true);
+        } finally {
+          if (mySeq === requestSeq) abortCtrl = null;
+        }
+      };
+
+      return { loadAndPlay, stop };
+    })();
+
     function speakAlbamen(text) {
       const clean = String(text || '')
         .replace(/[\u{1F000}-\u{1FFFF}]/gu, '')
@@ -1153,38 +1398,11 @@ runAfterDomReady(() => {
         .trim();
       if (!clean) return;
 
-      const isAr = /[\u0600-\u06FF]/.test(clean);
-      const isRu = /[а-яёА-ЯЁ]/.test(clean);
-      const isTr = /[ğışüöçĞÜŞİÖÇ]/.test(clean) && !isRu;
-      const lang = isAr ? 'ar' : isRu ? 'ru' : isTr ? 'tr' : 'en';
-      const play = () => {
-        if (typeof window.albamenSpeak !== 'function') {
-          console.warn('[Albamen TTS] Server voice module is unavailable; no browser voice fallback will be used.');
-          return;
-        }
-        window.albamenSpeak(clean, lang).catch(error => {
-          console.warn('[Albamen TTS] Male server voice unavailable:', error && error.message ? error.message : error);
-        });
-      };
-
-      if (typeof window.albamenSpeak === 'function') {
-        play();
-        return;
-      }
-      let script = document.querySelector('script[data-albamen-tts-loader]');
-      if (!script) {
-        script = document.createElement('script');
-        script.src = '/assets/js/albamen-tts.js?v=20261220-chatterbox-v3';
-        script.dataset.albamenTtsLoader = '1';
-        script.async = true;
-        script.addEventListener('load', play, { once: true });
-        script.addEventListener('error', () => console.warn('[Albamen TTS] Could not load the server TTS module.'), { once: true });
-        document.head.appendChild(script);
-      } else if (script.dataset.loaded === '1') {
-        play();
-      } else {
-        script.addEventListener('load', play, { once: true });
-      }
+      const isArText = /[\u0600-\u06FF]/.test(clean);
+      const isRuText = /[а-яёА-ЯЁ]/.test(clean);
+      const isTrText = /[ğışüöçĞÜŞİÖÇ]/.test(clean) && !isRuText;
+      const lang = isArText ? 'ar' : isRuText ? 'ru' : isTrText ? 'tr' : 'en';
+      albamenTtsPlayer.loadAndPlay(clean, lang);
     }
 
     async function generateAlbamenIllustration(answer, language) {
