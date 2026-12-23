@@ -337,6 +337,30 @@
 
     /* MEDIA QUERIES FOR FINE TUNING */
     
+    /* 1024–1279px (small laptops, tablets in landscape): everything shrinks a little with the
+       window, so the menu never runs over the logo or the language flag */
+    @media (max-width: 1279px) {
+        .site-header .header-inner {
+            --fit: calc((100vw - 1024px) / 255); /* 0px at 1024, 1px at 1279 */
+            gap: calc(10px + 10 * var(--fit)) !important;
+            padding: 0 calc(12px + 8 * var(--fit)) !important;
+        }
+        .site-header .logo-sub-icons { gap: calc(7px + 5 * var(--fit)) !important; padding-left: calc(10 * var(--fit)) !important; padding-right: 0 !important; }
+        html[dir="rtl"] .site-header .logo-sub-icons { padding-left: 0 !important; padding-right: calc(10 * var(--fit)) !important; }
+        .site-header .main-center-logo { margin-left: calc(10 * var(--fit)) !important; }
+        .site-header .main-center-logo .albaspace-img {
+            height: calc(24px + 9 * var(--fit)) !important;
+            max-height: calc(24px + 9 * var(--fit)) !important;
+        }
+        .site-header .header-inner .main-nav { gap: calc(4px + 11 * var(--fit)) !important; }
+        .site-header .header-inner .main-nav > a,
+        .site-header .header-inner .main-nav > .dropdown > .dropdown-trigger {
+            padding-left: calc(6px + 6 * var(--fit)) !important;
+            padding-right: calc(6px + 6 * var(--fit)) !important;
+            font-size: calc(13px + var(--fit)) !important;
+        }
+    }
+
     /* 1280px (Laptop) */
     @media (min-width: 1280px) {
         .header-inner { gap: 30px !important; padding: 0 40px !important; }
