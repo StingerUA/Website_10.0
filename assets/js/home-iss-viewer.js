@@ -26,7 +26,7 @@
     frame = document.createElement('iframe');
     frame.className = 'home-iss-frame';
     frame.title = title;
-    frame.src = sourcePath + '?embed=home&v=20261223';
+    frame.src = sourcePath + '?embed=home&v=20261223c';
     frame.allow = 'fullscreen; xr-spatial-tracking';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -38,7 +38,32 @@
     if (event.data === 'alba-iss-ready') showcase.classList.add('is-ready');
   });
 
+  // Without a working graphics accelerator 3D would freeze the whole page:
+  // keep the floating picture there and start the 3D station only on a tap.
+  const has3dAcceleration = () => {
+    try {
+      const probe = document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: true });
+      if (!probe) return false;
+      probe.getExtension('WEBGL_lose_context')?.loseContext();
+      return true;
+    } catch (_) { return false; }
+  };
+  const mountOnTap = () => {
+    const open = event => {
+      if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      showcase.classList.remove('is-tap');
+      ['click', 'keydown'].forEach(type => showcase.removeEventListener(type, open));
+      showcase.removeAttribute('role'); showcase.removeAttribute('tabindex');
+      mount();
+    };
+    showcase.classList.add('is-tap');
+    showcase.setAttribute('role', 'button'); showcase.tabIndex = 0;
+    ['click', 'keydown'].forEach(type => showcase.addEventListener(type, open));
+  };
+
   const whenNear = () => {
+    if (!has3dAcceleration()) { mountOnTap(); return; }
     if (!('IntersectionObserver' in window)) { mount(); return; }
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;

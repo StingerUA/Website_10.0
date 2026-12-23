@@ -66,6 +66,7 @@ body.home-page .home-iss-frame {
 }
 body.home-page .home-iss-showcase.is-ready .home-iss-frame { opacity: 1; pointer-events: auto; }
 body.home-page .home-iss-showcase.is-ready .home-iss-poster { opacity: 0; animation-play-state: paused; }
+body.home-page .home-iss-showcase.is-tap { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   body.home-page .home-iss-poster { animation: none; }
 }
