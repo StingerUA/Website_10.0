@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Curiosity – Alba Space</title>
+  <title>Toyota C-HR – Alba Space</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <script type="module" src="/assets/js/alba-viewer.js?v=20261223"></script>
   <!-- styles via site.css -->
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const params = new URLSearchParams(window.location.search);
-      const lang = params.get('lang') || 'tr';
+      const lang = params.get('lang') || document.documentElement.lang || 'tr';
       document.documentElement.lang = lang;
       const trBtn = document.getElementById('lang-tr');
       const enBtn = document.getElementById('lang-en');
@@ -78,7 +78,7 @@ Bu 3D modelin her eğrisine, farına ve iç mekânına bakın; nasıl monte edil
 Lara ile ben, merakı her zaman destekleriz. Deneyin, sorun, yeniden hayal edin — yeni fikirler bizi ileri taşır.<br><br>
 
 Vael-khrun — Bilgi ışığı çocukları yıldızlara ulaştırsın.</p>
-    <model-viewer data-track="model_view" data-model-name="perseverance" data-src="/assets/models/toyota.glb" camera-controls ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
+    <model-viewer data-track="model_view" data-model-name="toyota" data-src="/assets/models/toyota.glb" camera-controls ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
   </div>
   <div data-include="/footer-tr.html"></div>
 

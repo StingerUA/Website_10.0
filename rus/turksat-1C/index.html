@@ -11,7 +11,7 @@
 <script>
     document.addEventListener('DOMContentLoaded', function() {
       const params = new URLSearchParams(window.location.search);
-      const lang = params.get('lang') || 'tr';
+      const lang = params.get('lang') || document.documentElement.lang || 'tr';
       document.documentElement.lang = lang;
       const trBtn = document.getElementById('lang-tr');
       const enBtn = document.getElementById('lang-en');
@@ -73,7 +73,7 @@ TÜRKSAT 1C — это турецкий спутник связи, инжене�
 Если вам интересно, попробуйте сделать модель спутника из бумаги, наблюдать за ночным небом или читать о волнах и антеннах с взрослыми. Любопытство — первый шаг к звёздам. 🔭<br><br>
 
 Идите смело вперёд, исследуйте, задавайте вопросы и помогайте друг другу открывать мир. Vael-khrun — пусть свет знания ведёт детей к звёздам.</p>
-<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="turksat-3b" data-track="model_view" src="/assets/models/turksat-3B.glb"></model-viewer>
+<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="turksat-1c" data-track="model_view" src="/assets/models/turksat-1b.glb"></model-viewer>
 </div>
 <div data-include="/footer-ru.html"></div>
 <!-- Model Viewer Fix Script - Direct initialization -->

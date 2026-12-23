@@ -11,7 +11,7 @@
 <script>
     document.addEventListener('DOMContentLoaded', function() {
       const params = new URLSearchParams(window.location.search);
-      const lang = params.get('lang') || 'tr';
+      const lang = params.get('lang') || document.documentElement.lang || 'tr';
       document.documentElement.lang = lang;
       const trBtn = document.getElementById('lang-tr');
       const enBtn = document.getElementById('lang-en');
@@ -77,7 +77,7 @@
 Лара и я всегда рады вашим вопросам. Пробуйте, придумывайте и создавайте — так рождаются исследователи.<br><br>
 
 Vael-khrun — да свет знаний ведёт детей к звёздам.</p>
-<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="perseverance" data-track="model_view" src="/assets/models/toyota.glb"></model-viewer>
+<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="toyota" data-track="model_view" src="/assets/models/toyota.glb"></model-viewer>
 </div>
 <div data-include="/footer-ru.html"></div>
 <!-- Model Viewer Fix Script - Direct initialization -->

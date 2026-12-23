@@ -242,27 +242,40 @@
 .amp-status.err { color: #f87171; }
 `;
 
+  // ── Тексты плеера ────────────────────────────────────────────
+  const UI = {
+    tr: { track: 'Sesli Anlatım', vol: 'Ses seviyesi', mute: 'Sesi kapat / aç', play: 'Oynat', playPause: 'Oynat / Duraklat', stop: 'Durdur',
+          idle: 'Sesli anlatımı dinlemek için oynat', loading: 'Yükleniyor...', playing: 'Oynatılıyor', paused: 'Duraklatıldı', stopped: 'Durduruldu', tts: 'Sesli okunuyor (TTS)', error: 'Sesli okunuyor...' },
+    en: { track: 'Audio story', vol: 'Volume', mute: 'Mute / unmute', play: 'Play', playPause: 'Play / Pause', stop: 'Stop',
+          idle: 'Press play to listen', loading: 'Loading...', playing: 'Playing', paused: 'Paused', stopped: 'Stopped', tts: 'Reading aloud (TTS)', error: 'Reading aloud...' },
+    ru: { track: 'Аудиорассказ', vol: 'Громкость', mute: 'Выключить / включить звук', play: 'Слушать', playPause: 'Слушать / Пауза', stop: 'Стоп',
+          idle: 'Нажмите, чтобы послушать рассказ', loading: 'Загрузка...', playing: 'Воспроизведение', paused: 'Пауза', stopped: 'Остановлено', tts: 'Читаем вслух (TTS)', error: 'Читаем вслух...' },
+    ar: { track: 'السرد الصوتي', vol: 'مستوى الصوت', mute: 'كتم / تشغيل الصوت', play: 'تشغيل', playPause: 'تشغيل / إيقاف مؤقت', stop: 'إيقاف',
+          idle: 'اضغط للاستماع إلى السرد الصوتي', loading: 'جارٍ التحميل...', playing: 'قيد التشغيل', paused: 'متوقف مؤقتًا', stopped: 'تم الإيقاف', tts: 'قراءة صوتية (TTS)', error: 'قراءة صوتية...' }
+  };
+
   // ── HTML шаблон ───────────────────────────────────────────────
   function buildHTML(trackName) {
+    const t = UI[detectLang()];
     return `
 <div id="albaModelPlayer">
   <div class="amp-volume" id="ampVolume">
-    <button class="amp-vol-btn" id="ampVolBtn" title="Sesi kapat / aç" aria-label="Ses seviyesi">
+    <button class="amp-vol-btn" id="ampVolBtn" title="${t.mute}" aria-label="${t.vol}">
       <svg id="ampIcoVolOn" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 12c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.74 2.5-2.26 2.5-4.02z"/><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
       <svg id="ampIcoVolOff" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M19 12l2.5-2.5-1.41-1.41L17.59 10.5 15.09 8 13.68 9.41 16.18 11.9l-2.5 2.5 1.41 1.41L17.59 13.32l2.5 2.5L21.5 14.41 19 11.91z"/></svg>
     </button>
-    <input type="range" id="ampVolSlider" class="amp-vol-slider" min="0" max="100" value="100" aria-label="Ses seviyesi" />
+    <input type="range" id="ampVolSlider" class="amp-vol-slider" min="0" max="100" value="100" aria-label="${t.vol}" />
   </div>
   <div class="amp-track">
     <span class="amp-dot"></span>
     <span id="ampLabel">${trackName}</span>
   </div>
   <div class="amp-row">
-    <button class="amp-btn" id="ampPlay" title="Oynat / Duraklat" aria-label="Oynat">
+    <button class="amp-btn" id="ampPlay" title="${t.playPause}" aria-label="${t.play}">
       <svg id="ampIcoPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
       <svg id="ampIcoPause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
     </button>
-    <button class="amp-btn amp-btn-stop" id="ampStop" title="Durdur" aria-label="Durdur">
+    <button class="amp-btn amp-btn-stop" id="ampStop" title="${t.stop}" aria-label="${t.stop}">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"/></svg>
     </button>
     <div class="amp-mid" id="ampMid">
@@ -284,7 +297,7 @@
       <span id="ampDur">—:——</span>
     </div>
   </div>
-  <div class="amp-status" id="ampStatus">▶ Sesli anlatımı dinlemek için oynat</div>
+  <div class="amp-status" id="ampStatus">▶ ${t.idle}</div>
 </div>`;
   }
 
@@ -322,7 +335,7 @@
         .map(node => node.textContent.trim()).filter(Boolean).join('\n\n');
       if (story) desc = story;
     }
-    const trackName = title + ' — Sesli Anlatım';
+    const trackName = title + ' — ' + UI[detectLang()].track;
 
     // Инжектируем CSS
     if (!document.getElementById('alba-model-player-css')) {
@@ -424,14 +437,15 @@
     updateVolUI();
 
     // Состояния
+    const t = UI[detectLang()];
     const STATE = {
-      idle:    { load: 0, eq: 0, bar: 0, iPlay: 1, iPause: 0, statusCls: '',    statusTxt: '▶ Sesli anlatımı dinlemek için oynat' },
-      loading: { load: 1, eq: 0, bar: 0, iPlay: 1, iPause: 0, statusCls: 'on',  statusTxt: 'Yükleniyor...' },
-      playing: { load: 0, eq: 1, bar: 1, iPlay: 0, iPause: 1, statusCls: 'on',  statusTxt: 'Oynatılıyor ▶' },
-      paused:  { load: 0, eq: 0, bar: 1, iPlay: 1, iPause: 0, statusCls: '',    statusTxt: 'Duraklatıldı ⏸' },
-      stopped: { load: 0, eq: 0, bar: 0, iPlay: 1, iPause: 0, statusCls: '',    statusTxt: 'Durduruldu ⏹' },
-      tts:     { load: 0, eq: 1, bar: 0, iPlay: 0, iPause: 1, statusCls: 'on',  statusTxt: 'Sesli okunuyor (TTS) ▶' },
-      error:   { load: 0, eq: 0, bar: 0, iPlay: 1, iPause: 0, statusCls: 'err', statusTxt: 'Sesli okunuyor...' },
+      idle:    { load: 0, eq: 0, bar: 0, iPlay: 1, iPause: 0, statusCls: '',    statusTxt: '▶ ' + t.idle },
+      loading: { load: 1, eq: 0, bar: 0, iPlay: 1, iPause: 0, statusCls: 'on',  statusTxt: t.loading },
+      playing: { load: 0, eq: 1, bar: 1, iPlay: 0, iPause: 1, statusCls: 'on',  statusTxt: t.playing + ' ▶' },
+      paused:  { load: 0, eq: 0, bar: 1, iPlay: 1, iPause: 0, statusCls: '',    statusTxt: t.paused + ' ⏸' },
+      stopped: { load: 0, eq: 0, bar: 0, iPlay: 1, iPause: 0, statusCls: '',    statusTxt: t.stopped + ' ⏹' },
+      tts:     { load: 0, eq: 1, bar: 0, iPlay: 0, iPause: 1, statusCls: 'on',  statusTxt: t.tts + ' ▶' },
+      error:   { load: 0, eq: 0, bar: 0, iPlay: 1, iPause: 0, statusCls: 'err', statusTxt: t.error },
     };
 
     function applyState(name) {

@@ -10,7 +10,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const params = new URLSearchParams(window.location.search);
-      const lang = params.get('lang') || 'tr';
+      const lang = params.get('lang') || document.documentElement.lang || 'tr';
       document.documentElement.lang = lang;
       const trBtn = document.getElementById('lang-tr');
       const enBtn = document.getElementById('lang-en');
@@ -82,7 +82,7 @@ Küçük bir gözlem: radyo dalgalarını deneyerek, kendi mini anten modelinizi
 Haydi, sorularınızla ve takım ruhunuzla gökyüzünü keşfetmeye devam edelim. Her bağlantı bir insanı daha yakın yapar. 😊<br><br>
 
 Vael-khrun — Bilgi ışığı çocukları yıldızlara götürsün.</p>
-      <model-viewer data-src="/assets/models/turksat-1c.glb" data-model-name="turksat-1c" camera-controls ar ar-modes="webxr scene-viewer quick-look" auto-rotate></model-viewer>
+      <model-viewer data-src="/assets/models/turksat-1b.glb" data-model-name="turksat-1c" camera-controls ar ar-modes="webxr scene-viewer quick-look" auto-rotate></model-viewer>
 
     </div>
   <div data-include="/footer-tr.html"></div>

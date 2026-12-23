@@ -10,7 +10,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const params = new URLSearchParams(window.location.search);
-      const lang = params.get('lang') || 'tr';
+      const lang = params.get('lang') || document.documentElement.lang || 'tr';
       document.documentElement.lang = lang;
       const trBtn = document.getElementById('lang-tr');
       const enBtn = document.getElementById('lang-en');
@@ -83,7 +83,7 @@ Benim bilgi ve algılama yetilerim, uyduların yaptığı işleri anlama konusun
 Merak edin, soru sorun, modeller yapın ve küçük deneyler yapın — çünkü her soru yeni bir keşif kapısıdır. 🚀<br><br>
 
 Vael-khrun — Bilgi ışığı, çocukları yıldızlara götürsün.</p>
-    <model-viewer data-track="model_view" data-model-name="turksat-1a" data-src="/assets/models/turksat-1A.glb" camera-controls ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
+    <model-viewer data-track="model_view" data-model-name="turksat-1a" data-src="/assets/models/turksat-1a.glb" camera-controls ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
   </div>
   
   <!-- ═══════════════════════════════════════

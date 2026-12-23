@@ -266,6 +266,13 @@ select, select option {
 
 .reveal[data-direction="right"] { transform: translateX(70px); }
 
+/* Phones and tablets: a sideways start makes the page wider than the screen,
+   and the browser then opens it zoomed out. Slide up instead. */
+@media (max-width: 1023px) {
+  .reveal[data-direction="left"],
+  .reveal[data-direction="right"] { transform: translateY(28px); }
+}
+
 .reveal.is-visible {
 
   opacity: 1;
@@ -3716,6 +3723,25 @@ body.index-page .hero-content h1 {
 @media (max-width: 1023px) {
   .site-header .main-nav .dropdown-menu a[href$="/kubesat.html"],
   .site-header .main-nav .dropdown-menu a[href$="/kupsat.html"] {
+    display: none !important;
+  }
+}
+
+/* Phones: the five menu items stay on one line and inside the screen on every page. */
+@media (max-width: 430px) {
+  .header-inner .main-nav.main-nav > a,
+  .header-inner .main-nav.main-nav > .dropdown > a.dropdown-trigger {
+    font-size: clamp(8.5px, 2.6vw, 10.5px) !important;
+    padding-left: 3px !important;
+    padding-right: 3px !important;
+    white-space: nowrap !important;
+  }
+  .header-inner .main-nav.main-nav {
+    gap: 3px !important;
+    max-width: 100% !important;
+  }
+  /* A closed submenu is wider than its item and stretched the page sideways. */
+  .header-inner .main-nav.main-nav > .dropdown:not(.active) > .dropdown-menu {
     display: none !important;
   }
 }

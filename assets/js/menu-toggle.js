@@ -43,7 +43,7 @@
         { href: '/eng/etkinlikler.html', label: 'Upcoming Events' },
         { href: '/eng/kupsat.html', label: 'Cubesat' },
         { href: '/eng/holobag.html', label: 'Holo-bag' },
-        { href: 'https://albaspace.com.tr/hyperclub', label: 'Hyper Club', external: true }
+        { href: 'https://albaspace.com.tr/eng/hyperclub', label: 'Hyper Club', external: true }
       ],
       albamen: [
         { href: '/eng/albamen.html', label: 'ALBAMAN' },
@@ -104,6 +104,7 @@
     if (path.startsWith('/eng/')) return 'en';
     if (path.startsWith('/rus/')) return 'ru';
     if (path.startsWith('/ar/')) return 'ar';
+    if (path.startsWith('/orbital-')) return 'ru'; // root orbital-* pages are Russian
     return 'tr';
   }
 

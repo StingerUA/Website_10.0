@@ -10,7 +10,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const params = new URLSearchParams(window.location.search);
-      const lang = params.get('lang') || 'tr';
+      const lang = params.get('lang') || document.documentElement.lang || 'tr';
       document.documentElement.lang = lang;
       const trBtn = document.getElementById('lang-tr');
       const enBtn = document.getElementById('lang-en');
@@ -81,7 +81,7 @@ Eğer merak ediyorsanız, sorular sorun, küçük deneyler yapın ve takım çal
 Lara ile birlikte sizleri keşfetmeye ve öğrenmeye davet ediyorum; gezegenimizdeki bağlantıları anlamak büyük bir macera.<br><br>
 
 Vael-khrun — Bilgi ışığı çocukları yıldızlara götürsün.</p>
-    <model-viewer data-track="model_view" data-model-name="turksat-3b" data-src="/assets/models/turksat-3B.glb" camera-controls ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
+    <model-viewer data-track="model_view" data-model-name="turksat-1b" data-src="/assets/models/turksat-1b.glb" camera-controls ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
   </div>
   
   <!-- ═══════════════════════════════════════

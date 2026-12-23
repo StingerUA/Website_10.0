@@ -956,3 +956,24 @@ html, body {
         max-width: 100% !important;
     }
 }
+
+/* Active menu item: ::after is the arrow, so the blue underline moves to ::before.
+   Without this the underline rule from site.css drags the arrow under the text. */
+.header-inner .main-nav a.dropdown-trigger.active {
+    position: relative !important;
+}
+.header-inner .main-nav a.dropdown-trigger.active::after {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    background: none !important;
+}
+.header-inner .main-nav a.dropdown-trigger.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background: #00c2ff;
+}

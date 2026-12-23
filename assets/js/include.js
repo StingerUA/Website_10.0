@@ -2194,9 +2194,12 @@ function enhanceFooter(root) {
   const isEnglish = window.location.pathname.startsWith('/eng/');
   const headOfficeRegex = isEnglish ? /Head Office/i : /Merkez Ofis/i;
   const branchOfficeRegex = isEnglish ? /Branch Office/i : /Adana Şube/i;
-  const phoneHint = isEnglish ? 'Tap to call' : 'Aramak için dokunun';
-  const emailHint = isEnglish ? 'Write to us' : 'Bize yazın';
-  const mapHint = isEnglish ? 'Tap to open map' : 'Haritayı açmak için dokunun';
+  const [phoneHint, emailHint, mapHint] = {
+    tr: ['Aramak için dokunun', 'Bize yazın', 'Haritayı açmak için dokunun'],
+    en: ['Tap to call', 'Write to us', 'Tap to open map'],
+    ru: ['Нажмите, чтобы позвонить', 'Напишите нам', 'Нажмите, чтобы открыть карту'],
+    ar: ['اضغط للاتصال', 'راسلنا', 'اضغط لفتح الخريطة']
+  }[albaPageLang()];
   const merkezBlock = extractSection(rawAddrText, headOfficeRegex, branchOfficeRegex);
   const mailAnchors = footer.querySelectorAll('a[href^="mailto:"]');
   mailAnchors.forEach((el) => el.remove());
@@ -2205,7 +2208,7 @@ function enhanceFooter(root) {
   const phoneBtn = document.createElement('a');
   phoneBtn.className = 'alba-footer-action';
   phoneBtn.href = 'tel:+905387781018';
-  phoneBtn.innerHTML = `<div class="action-row"><span class="action-icon">☎</span><span class="action-text">+90 538 778 10 18</span></div><div class="action-hint alba-blink">${phoneHint}</div>`;
+  phoneBtn.innerHTML = `<div class="action-row"><span class="action-icon">☎</span><span class="action-text" dir="ltr">+90 538 778 10 18</span></div><div class="action-hint alba-blink">${phoneHint}</div>`;
   contactPanel.appendChild(phoneBtn);
   const emailBtn = document.createElement('a');
   emailBtn.className = 'alba-footer-action';
@@ -2314,3 +2317,80 @@ if (document.querySelector('model-viewer') ||
   scannerBtnScript.defer = true;
   document.head.appendChild(scannerBtnScript);
 }
+
+// ── Флаг языка открывает ту же страницу на другом языке ──────────
+// Ссылки в шапке ведут на главную. При открытии меню ищем перевод текущей
+// страницы; если его нет, остаётся главная выбранного языка.
+function albaPageLang() {
+  const p = window.location.pathname;
+  if (/^\/eng(\/|$)/.test(p)) return 'en';
+  if (/^\/rus(\/|$)/.test(p)) return 'ru';
+  if (/^\/ar(\/|$)/.test(p)) return 'ar';
+  if (/^\/orbital-/.test(p)) return 'ru'; // корневые orbital-* — русские
+  return 'tr';
+}
+
+(function () {
+  const PREFIX = { tr: '', en: '/eng', ru: '/rus', ar: '/ar' };
+  const found = {};
+
+  function candidates(lang) {
+    let rest = window.location.pathname.replace(/^\/(eng|rus|ar|tr)(?=\/)/, '');
+    if (rest === '/' || /^\/index(\.html)?$/.test(rest)) return [];
+    rest = rest.replace(/^(\/games\/[^/]+\/)(tr|en|ru|ar)(?=\/)/, '$1' + lang);
+    const own = PREFIX[lang] + rest;
+    const list = /^\/orbital-/.test(rest)
+      ? { tr: ['/tr' + rest], ru: [rest] }[lang] || [own]
+      : [own];
+    if (/^\/games\//.test(rest) && lang !== 'tr') list.push(rest);
+    if (/^\/games\//.test(rest)) list.push(PREFIX[lang] + '/games/index.html');
+    if (/^\/blog\//.test(rest)) list.push(PREFIX[lang] + '/blog.html');
+    if (document.querySelector('model-viewer, .iss-viewer') || /^\/atlas\//.test(rest)) list.push(PREFIX[lang] + '/atlas.html');
+    return list;
+  }
+
+  function resolve(lang) {
+    if (!found[lang]) {
+      found[lang] = (async () => {
+        for (const url of candidates(lang)) {
+          try {
+            const r = await fetch(url, { method: 'HEAD', credentials: 'same-origin' });
+            if (r.ok) return url;
+          } catch (e) { /* нет сети — оставляем главную */ }
+        }
+        return null;
+      })();
+    }
+    return found[lang];
+  }
+
+  function prepare(link) {
+    const lang = link.getAttribute('data-lang');
+    if (!(lang in PREFIX) || link.dataset.samePage) return Promise.resolve();
+    if (lang === albaPageLang()) {
+      link.dataset.samePage = '1';
+      link.setAttribute('href', window.location.pathname + window.location.search);
+      return Promise.resolve();
+    }
+    return resolve(lang).then((url) => {
+      link.dataset.samePage = '1';
+      if (url) link.setAttribute('href', url + window.location.search);
+    });
+  }
+
+  function warm(e) {
+    const box = e.target.closest && e.target.closest('.lang-dropdown');
+    if (box) box.querySelectorAll('.lang-dropdown-menu a[data-lang]').forEach(prepare);
+  }
+  document.addEventListener('pointerdown', warm, true);
+  document.addEventListener('click', warm, true);
+
+  // Нажали раньше, чем нашёлся перевод: ждём ответа не дольше полутора секунд.
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest && e.target.closest('.lang-dropdown-menu a[data-lang]');
+    if (!link || link.dataset.samePage || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    Promise.race([prepare(link), new Promise((r) => setTimeout(r, 1500))])
+      .then(() => { window.location.href = link.getAttribute('href'); });
+  });
+})();

@@ -11,7 +11,7 @@
 <script>
     document.addEventListener('DOMContentLoaded', function() {
       const params = new URLSearchParams(window.location.search);
-      const lang = params.get('lang') || 'tr';
+      const lang = params.get('lang') || document.documentElement.lang || 'tr';
       document.documentElement.lang = lang;
       const trBtn = document.getElementById('lang-tr');
       const enBtn = document.getElementById('lang-en');
@@ -79,7 +79,7 @@
 Задавайте вопросы, наблюдайте за небом и узнавайте, как небесные технологии помогают нам на земле. Лара и я всегда рады новым открытиям и приглашаем вас в путешествие знаний.<br><br>
 
 Vael-khrun — Пусть свет знания ведёт детей к звёздам.</p>
-<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="turksat-3b" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
+<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="turksat-2a" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
 </div>
 
   <!-- ═══════════════════════════════════════
@@ -88,7 +88,7 @@ Vael-khrun — Пусть свет знания ведёт детей к звё�
   <div class="mv-add-cart-wrap" id="mvCartWrap">
     <button class="mv-add-cart-btn" id="mvAddCartBtn">
       <svg viewBox="0 0 24 24" style="width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;flex-shrink:0"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-      Sepete Ekle
+      В корзину
     </button>
     <span class="mv-price-label">50 TL</span>
   </div>
@@ -123,7 +123,7 @@ Vael-khrun — Пусть свет знания ведёт детей к звё�
         t.className = 'alba-cart-toast';
         document.body.appendChild(t);
       }
-      t.textContent = '\uD83D\uDED2 ' + name + ' sepete eklendi!';
+      t.textContent = '\uD83D\uDED2 ' + name + ' добавлено в корзину!';
       t.classList.add('show');
       clearTimeout(t._timer);
       t._timer = setTimeout(function(){ t.classList.remove('show'); }, 2500);

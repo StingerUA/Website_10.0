@@ -10,7 +10,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const params = new URLSearchParams(window.location.search);
-      const lang = params.get('lang') || 'tr';
+      const lang = params.get('lang') || document.documentElement.lang || 'tr';
       document.documentElement.lang = lang;
       const trBtn = document.getElementById('lang-tr');
       const enBtn = document.getElementById('lang-en');
@@ -81,7 +81,7 @@ Bir karşılaştırma yapayım: uydu, gökte asılı duran bir fener; sinyaller 
 Merak etmeye devam edin; sorular sorun, modeller çizin, küçük deneyler yapın. Uzay ve mühendislik, sabır ve merakla öğrenilir.<br><br>
 
 Vael-khrun — Bilgi ışığı çocukları yıldızlara ulaştırsın.</p>
-    <model-viewer data-track="model_view" data-model-name="turksat-4a" data-src="/assets/models/turksat-4A.glb" camera-controls ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
+    <model-viewer data-track="model_view" data-model-name="turksat-4a" data-src="/assets/models/turksat-4a.glb" camera-controls ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
   </div>
   
   <!-- ═══════════════════════════════════════
