@@ -246,3 +246,4 @@
 /* Same loading screen as on the other model pages, fitted into the station viewer */
 .iss-orbital-explorer .iss-station-loading{z-index:40;border-radius:inherit;pointer-events:auto;align-items:center;padding-bottom:0;background:linear-gradient(180deg,rgba(2,6,23,.72),rgba(2,6,23,.92))}
 .iss-orbital-explorer .iss-station-loading .loading-text,.iss-orbital-explorer .iss-station-loading .loading-subtext{max-width:none;margin-left:auto;margin-right:auto;text-align:center}
+.iss-orbital-explorer .iss-station-loading.is-error :is(.loader-orb,.loading-subtext,.progress-shell,.overlay-hint){display:none}
