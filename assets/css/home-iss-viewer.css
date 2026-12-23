@@ -90,6 +90,3 @@ body.home-page .home-iss-showcase.is-tap { cursor: pointer; }
     height: 580px;
   }
 }
-
-/* Blocks that slide in from the side must not make the page scroll sideways */
-body.home-page { overflow-x: clip; }
