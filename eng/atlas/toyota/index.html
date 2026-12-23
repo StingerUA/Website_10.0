@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Toyota – Alba Space</title>
 <link href="/favicon.png" rel="icon" type="image/png"/>
-<script type="module" src="/assets/js/alba-viewer.js?v=20261218"></script>
+<script type="module" src="/assets/js/alba-viewer.js?v=20261223"></script>
 <!-- styles via site.css -->
 <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -97,7 +97,7 @@ Vael-khrun — may the light of knowledge guide children to the stars.</p>
     if (!btn) return;
     function getName(){ var h=document.querySelector('h1'); return h ? h.textContent.trim() : document.title.split('\u2013')[0].trim(); }
     function getSlug(){ var m=window.location.pathname.match(/atlas-[^\/]+/); return m ? m[0] : 'model'; }
-    function getImg(){ var v=document.getElementById('mainViewer'); if(v){var s=v.getAttribute('src')||'',m=s.match(/\/assets\/models\/([^.]+)\.glb/);if(m)return '/assets/models-pictures/'+m[1]+'.png';} return '/assets/icons/alien.png'; }
+    function getImg(){ var v=document.getElementById('mainViewer'); if(v){var s=v.getAttribute('src')||'',m=s.match(/\/assets\/models\/([^.]+)\.glb/);if(m)return '/assets/models-pictures/'+m[1]+'.png';} return '/assets/icons/alien.webp'; }
     function toast(n){ var t=document.getElementById('albaCartToast'); if(!t){t=document.createElement('div');t.id='albaCartToast';t.className='alba-cart-toast';document.body.appendChild(t);} t.textContent='\uD83D\uDED2 '+n+' added!'; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove('show');},2500); }
     btn.addEventListener('click', function(){
       var id=getSlug(), name=getName(), img=getImg(), price=50;

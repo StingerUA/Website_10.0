@@ -1,6 +1,7 @@
 /* AlbaSpace homepage ISS viewer.
-   Run the original ISS page in an isolated iframe so its canvas sizing,
-   DOM IDs, controls and Three.js lifecycle remain identical to /iss/. */
+   A light transparent picture of the station floats over the page background first.
+   The real 3D station (the /iss/ page in an isolated iframe) is loaded only after the page
+   itself is ready and the block is near the screen, then it softly replaces the picture. */
 (() => {
   'use strict';
   const hero = document.querySelector('body.home-page .home-main section.hero');
@@ -14,19 +15,39 @@
     ru: 'Интерактивная 3D-модель Международной космической станции',
     ar: 'نموذج ثلاثي الأبعاد تفاعلي لمحطة الفضاء الدولية'
   };
-  const host = hero.querySelector(':scope > .hero-image');
-  if (!host) return;
-  const frame = document.createElement('iframe');
-  frame.className = 'home-iss-frame';
-  frame.title = labels[lang] || labels.tr;
-  frame.src = sourcePath + '?embed=home&v=20261207-isolated';
-  frame.loading = 'eager';
-  frame.allow = 'fullscreen; xr-spatial-tracking';
-  frame.allowFullscreen = true;
-  frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  const showcase = document.createElement('aside');
-  showcase.className = 'home-iss-showcase';
-  showcase.setAttribute('aria-label', frame.title);
-  showcase.appendChild(frame);
-  host.replaceWith(showcase);
+  const showcase = hero.querySelector(':scope > .home-iss-showcase');
+  if (!showcase) return;
+  const title = labels[lang] || labels.tr;
+  showcase.setAttribute('aria-label', title);
+
+  let frame = null;
+  const mount = () => {
+    if (frame) return;
+    frame = document.createElement('iframe');
+    frame.className = 'home-iss-frame';
+    frame.title = title;
+    frame.src = sourcePath + '?embed=home&v=20261223';
+    frame.allow = 'fullscreen; xr-spatial-tracking';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    showcase.appendChild(frame);
+  };
+  // the station says when it is really on screen; until then (or if 3D fails) the picture stays
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || !frame || event.source !== frame.contentWindow) return;
+    if (event.data === 'alba-iss-ready') showcase.classList.add('is-ready');
+  });
+
+  const whenNear = () => {
+    if (!('IntersectionObserver' in window)) { mount(); return; }
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      mount();
+    }, { rootMargin: '300px' });
+    observer.observe(showcase);
+  };
+  const idle = () => ('requestIdleCallback' in window) ? requestIdleCallback(whenNear, { timeout: 2000 }) : setTimeout(whenNear, 400);
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, { once: true });
 })();

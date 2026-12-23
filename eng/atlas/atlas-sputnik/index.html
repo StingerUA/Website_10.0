@@ -8,7 +8,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Sputnik – Alba Space</title>
 <link href="/favicon.png" rel="icon" type="image/png"/>
-<script type="module" src="/assets/js/alba-viewer.js?v=20261218"></script>
+<script type="module" src="/assets/js/alba-viewer.js?v=20261223"></script>
 <!-- Глобальные стили и include для хедера/футера -->
 <link href="/assets/css/site.css" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/fix-layout.css">
@@ -97,7 +97,7 @@ Vael-khrun — May the light of knowledge guide children to the stars.</p>
         var m = src.match(/\/assets\/models\/([^.]+)\.glb/);
         if (m) return '/assets/models-pictures/' + m[1] + '.png';
       }
-      return '/assets/icons/alien.png';
+      return '/assets/icons/alien.webp';
     }
     function showToast(name) {
       var t = document.getElementById('albaCartToast');

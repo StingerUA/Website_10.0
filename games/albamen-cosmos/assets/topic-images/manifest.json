@@ -2,903 +2,903 @@
   "version": "20261008-1",
   "quiz": {
     "Q-STR-001": {
-      "front": "04-stars/stellar-core-front.png",
-      "back": "04-stars/stellar-core-fusion-back.png"
+      "front": "04-stars/stellar-core-front.webp",
+      "back": "04-stars/stellar-core-fusion-back.webp"
     },
     "Q-STR-002": {
-      "front": "04-stars/sun-class-front.png",
-      "back": "04-stars/sun-overview-back.png"
+      "front": "04-stars/sun-class-front.webp",
+      "back": "04-stars/sun-overview-back.webp"
     },
     "Q-STR-003": {
-      "front": "04-stars/star-colors-front.png",
-      "back": "04-stars/star-temperature-back.png"
+      "front": "04-stars/star-colors-front.webp",
+      "back": "04-stars/star-temperature-back.webp"
     },
     "Q-STR-004": {
-      "front": "04-stars/stellar-evolution-diagram-front.png",
-      "back": "04-stars/stellar-lifecycle-back.png"
+      "front": "04-stars/stellar-evolution-diagram-front.webp",
+      "back": "04-stars/stellar-lifecycle-back.webp"
     },
     "Q-STR-005": {
-      "front": "04-stars/red-giant-front.png",
-      "back": "04-stars/red-giant-back.png"
+      "front": "04-stars/red-giant-front.webp",
+      "back": "04-stars/red-giant-back.webp"
     },
     "Q-STR-006": {
-      "front": "04-stars/white-dwarf-front.png",
-      "back": "04-stars/stellar-remnants-back.png"
+      "front": "04-stars/white-dwarf-front.webp",
+      "back": "04-stars/stellar-remnants-back.webp"
     },
     "Q-STR-007": {
-      "front": "04-stars/star-formation-back.png",
-      "back": "04-stars/nebula-back.png"
+      "front": "04-stars/star-formation-back.webp",
+      "back": "04-stars/nebula-back.webp"
     },
     "Q-STR-008": {
-      "front": "04-stars/stellar-interior-front.png",
-      "back": "04-stars/stellar-core-fusion-back.png"
+      "front": "04-stars/stellar-interior-front.webp",
+      "back": "04-stars/stellar-core-fusion-back.webp"
     },
     "Q-STR-009": {
-      "front": "04-stars/neutron-star-back.png",
-      "back": "04-stars/neutron-star-back.png"
+      "front": "04-stars/neutron-star-back.webp",
+      "back": "04-stars/neutron-star-back.webp"
     },
     "Q-STR-010": {
-      "front": "04-stars/stellar-evolution-front.png",
-      "back": "04-stars/stellar-lifecycle-back.png"
+      "front": "04-stars/stellar-evolution-front.webp",
+      "back": "04-stars/stellar-lifecycle-back.webp"
     },
     "Q-MON-001": {
-      "front": "03-moon/moon-orbit-front.png",
-      "back": "03-moon/moon-orbit-back.png"
+      "front": "03-moon/moon-orbit-front.webp",
+      "back": "03-moon/moon-orbit-back.webp"
     },
     "Q-MON-002": {
-      "front": "03-moon/moon-observation-front.png",
-      "back": "03-moon/synchronous-rotation-back.png"
+      "front": "03-moon/moon-observation-front.webp",
+      "back": "03-moon/synchronous-rotation-back.webp"
     },
     "Q-MON-003": {
-      "front": "03-moon/lunar-craters-front.png",
-      "back": "03-moon/crater-formation-back.png"
+      "front": "03-moon/lunar-craters-front.webp",
+      "back": "03-moon/crater-formation-back.webp"
     },
     "Q-MON-004": {
-      "front": "03-moon/lunar-eclipse-front.png",
-      "back": "03-moon/lunar-eclipse-back.png"
+      "front": "03-moon/lunar-eclipse-front.webp",
+      "back": "03-moon/lunar-eclipse-back.webp"
     },
     "Q-MON-005": {
-      "front": "03-moon/moon-surface-front.png",
-      "back": "03-moon/lunar-craters-front.png"
+      "front": "03-moon/moon-surface-front.webp",
+      "back": "03-moon/lunar-craters-front.webp"
     },
     "Q-MON-006": {
-      "front": "03-moon/tides-front.png",
-      "back": "03-moon/tides-back.png"
+      "front": "03-moon/tides-front.webp",
+      "back": "03-moon/tides-back.webp"
     },
     "Q-MON-007": {
-      "front": "03-moon/lunar-craters-front.png",
-      "back": "03-moon/crater-impact-diagram-back.png"
+      "front": "03-moon/lunar-craters-front.webp",
+      "back": "03-moon/crater-impact-diagram-back.webp"
     },
     "Q-MON-008": {
-      "front": "03-moon/lunar-gravity-jump.png",
-      "back": "03-moon/lunar-gravity-comparison.png"
+      "front": "03-moon/lunar-gravity-jump.webp",
+      "back": "03-moon/lunar-gravity-comparison.webp"
     },
     "Q-MON-009": {
-      "front": "03-moon/lunar-phases-front.png",
-      "back": "03-moon/lunar-phases-back.png"
+      "front": "03-moon/lunar-phases-front.webp",
+      "back": "03-moon/lunar-phases-back.webp"
     },
     "Q-MON-010": {
-      "front": "03-moon/apollo-landing-front.png",
-      "back": "03-moon/apollo-landing-back.png"
+      "front": "03-moon/apollo-landing-front.webp",
+      "back": "03-moon/apollo-landing-back.webp"
     },
     "Q-AST-001": {
-      "front": "05-asteroids-comets/Q-AST-001_F.png",
-      "back": "05-asteroids-comets/Q-AST-001_B.png"
+      "front": "05-asteroids-comets/Q-AST-001_F.webp",
+      "back": "05-asteroids-comets/Q-AST-001_B.webp"
     },
     "Q-AST-002": {
-      "front": "05-asteroids-comets/Q-AST-002_F.png",
-      "back": "05-asteroids-comets/Q-AST-002_B.png"
+      "front": "05-asteroids-comets/Q-AST-002_F.webp",
+      "back": "05-asteroids-comets/Q-AST-002_B.webp"
     },
     "Q-AST-003": {
-      "front": "05-asteroids-comets/Q-AST-003_F.png",
-      "back": "05-asteroids-comets/Q-AST-003_B.png"
+      "front": "05-asteroids-comets/Q-AST-003_F.webp",
+      "back": "05-asteroids-comets/Q-AST-003_B.webp"
     },
     "Q-AST-004": {
-      "front": "05-asteroids-comets/Q-AST-004_F.png",
-      "back": "05-asteroids-comets/Q-AST-004_B.png"
+      "front": "05-asteroids-comets/Q-AST-004_F.webp",
+      "back": "05-asteroids-comets/Q-AST-004_B.webp"
     },
     "Q-AST-005": {
-      "front": "05-asteroids-comets/Q-AST-005_F.png",
-      "back": "05-asteroids-comets/Q-AST-005_B.png"
+      "front": "05-asteroids-comets/Q-AST-005_F.webp",
+      "back": "05-asteroids-comets/Q-AST-005_B.webp"
     },
     "Q-AST-006": {
-      "front": "05-asteroids-comets/Q-AST-006_F.png",
-      "back": "05-asteroids-comets/Q-AST-006_B.png"
+      "front": "05-asteroids-comets/Q-AST-006_F.webp",
+      "back": "05-asteroids-comets/Q-AST-006_B.webp"
     },
     "Q-AST-007": {
-      "front": "05-asteroids-comets/Q-AST-007_F.png",
-      "back": "05-asteroids-comets/Q-AST-007_B.png"
+      "front": "05-asteroids-comets/Q-AST-007_F.webp",
+      "back": "05-asteroids-comets/Q-AST-007_B.webp"
     },
     "Q-AST-008": {
-      "front": "05-asteroids-comets/Q-AST-009_F.png",
-      "back": "05-asteroids-comets/Q-AST-002_B.png"
+      "front": "05-asteroids-comets/Q-AST-009_F.webp",
+      "back": "05-asteroids-comets/Q-AST-002_B.webp"
     },
     "Q-AST-009": {
-      "front": "05-asteroids-comets/Q-AST-008_F.png",
-      "back": "05-asteroids-comets/Q-AST-008_B.png"
+      "front": "05-asteroids-comets/Q-AST-008_F.webp",
+      "back": "05-asteroids-comets/Q-AST-008_B.webp"
     },
     "Q-AST-010": {
-      "front": "05-asteroids-comets/Q-AST-002_F.png",
-      "back": "05-asteroids-comets/Q-AST-007_B.png"
+      "front": "05-asteroids-comets/Q-AST-002_F.webp",
+      "back": "05-asteroids-comets/Q-AST-007_B.webp"
     },
     "Q-SNV-001": {
-      "front": "06-supernovae/stellar-explosion-front.png",
-      "back": "06-supernovae/stellar-explosion-back.png"
+      "front": "06-supernovae/stellar-explosion-front.webp",
+      "back": "06-supernovae/stellar-explosion-back.webp"
     },
     "Q-SNV-002": {
-      "front": "06-supernovae/core-collapse-front.png",
-      "back": "06-supernovae/stellar-remnants-back.png"
+      "front": "06-supernovae/core-collapse-front.webp",
+      "back": "06-supernovae/stellar-remnants-back.webp"
     },
     "Q-SNV-003": {
-      "front": "06-supernovae/heavy-elements-front.png",
-      "back": "06-supernovae/heavy-elements-back.png"
+      "front": "06-supernovae/heavy-elements-front.webp",
+      "back": "06-supernovae/heavy-elements-back.webp"
     },
     "Q-SNV-004": {
-      "front": "06-supernovae/stellar-remnant-front.png",
-      "back": "06-supernovae/stellar-remnants-back.png"
+      "front": "06-supernovae/stellar-remnant-front.webp",
+      "back": "06-supernovae/stellar-remnants-back.webp"
     },
     "Q-SNV-005": {
-      "front": "06-supernovae/distance-measurement-front.png",
-      "back": "06-supernovae/distance-measurement-back.png"
+      "front": "06-supernovae/distance-measurement-front.webp",
+      "back": "06-supernovae/distance-measurement-back.webp"
     },
     "Q-SNV-006": {
-      "front": "06-supernovae/element-dispersal-front.png",
-      "back": "06-supernovae/shock-wave-back.png"
+      "front": "06-supernovae/element-dispersal-front.webp",
+      "back": "06-supernovae/shock-wave-back.webp"
     },
     "Q-SNV-007": {
-      "front": "06-supernovae/supernova-brightness-front.png",
-      "back": "06-supernovae/supernova-brightness-back.png"
+      "front": "06-supernovae/supernova-brightness-front.webp",
+      "back": "06-supernovae/supernova-brightness-back.webp"
     },
     "Q-SNV-008": {
-      "front": "06-supernovae/supernova-remnant-front.png",
-      "back": "06-supernovae/supernova-remnant-back.png"
+      "front": "06-supernovae/supernova-remnant-front.webp",
+      "back": "06-supernovae/supernova-remnant-back.webp"
     },
     "Q-SNV-009": {
-      "front": "06-supernovae/stellar-explosion-front.png",
-      "back": "06-supernovae/stellar-explosion-back.png"
+      "front": "06-supernovae/stellar-explosion-front.webp",
+      "back": "06-supernovae/stellar-explosion-back.webp"
     },
     "Q-SNV-010": {
-      "front": "06-supernovae/stellar-evolution-front.png",
-      "back": "06-supernovae/supernova-research-back.png"
+      "front": "06-supernovae/stellar-evolution-front.webp",
+      "back": "06-supernovae/supernova-research-back.webp"
     },
     "Q-BH-001": {
-      "front": "07-black-holes/black-hole-front.png",
-      "back": "07-black-holes/event-horizon-back.png"
+      "front": "07-black-holes/black-hole-front.webp",
+      "back": "07-black-holes/event-horizon-back.webp"
     },
     "Q-BH-002": {
-      "front": "07-black-holes/event-horizon-front.png",
-      "back": "07-black-holes/event-horizon-back.png"
+      "front": "07-black-holes/event-horizon-front.webp",
+      "back": "07-black-holes/event-horizon-back.webp"
     },
     "Q-BH-003": {
-      "front": "07-black-holes/black-hole-observations-front.png",
-      "back": "07-black-holes/black-hole-research-back.png"
+      "front": "07-black-holes/black-hole-observations-front.webp",
+      "back": "07-black-holes/black-hole-research-back.webp"
     },
     "Q-BH-004": {
-      "front": "07-black-holes/accretion-disk-front.png",
-      "back": "07-black-holes/accretion-disk-overview-front.png"
+      "front": "07-black-holes/accretion-disk-front.webp",
+      "back": "07-black-holes/accretion-disk-overview-front.webp"
     },
     "Q-BH-005": {
-      "front": "07-black-holes/galactic-center-front.png",
-      "back": "07-black-holes/galactic-center-back.png"
+      "front": "07-black-holes/galactic-center-front.webp",
+      "back": "07-black-holes/galactic-center-back.webp"
     },
     "Q-BH-006": {
-      "front": "07-black-holes/black-hole-space-view-front.png",
-      "back": "07-black-holes/black-hole-formation-back.png"
+      "front": "07-black-holes/black-hole-space-view-front.webp",
+      "back": "07-black-holes/black-hole-formation-back.webp"
     },
     "Q-BH-007": {
-      "front": "07-black-holes/binary-black-holes-back.png",
-      "back": "07-black-holes/gravitational-waves-back.png"
+      "front": "07-black-holes/binary-black-holes-back.webp",
+      "back": "07-black-holes/gravitational-waves-back.webp"
     },
     "Q-BH-008": {
-      "front": "07-black-holes/spacetime-curvature-front.png",
-      "back": "07-black-holes/black-hole-quantum-model-back.png"
+      "front": "07-black-holes/spacetime-curvature-front.webp",
+      "back": "07-black-holes/black-hole-quantum-model-back.webp"
     },
     "Q-BH-009": {
-      "front": "07-black-holes/galactic-center-front.png",
-      "back": "07-black-holes/galactic-center-back.png"
+      "front": "07-black-holes/galactic-center-front.webp",
+      "back": "07-black-holes/galactic-center-back.webp"
     },
     "Q-BH-010": {
-      "front": "07-black-holes/spacetime-curvature-front.png",
-      "back": "07-black-holes/gravity-model-back.png"
+      "front": "07-black-holes/spacetime-curvature-front.webp",
+      "back": "07-black-holes/gravity-model-back.webp"
     },
     "Q-GAL-001": {
-      "front": "08-galaxies/galaxy-travel-front.png",
-      "back": "08-galaxies/galaxy-cluster-display-back.png"
+      "front": "08-galaxies/galaxy-travel-front.webp",
+      "back": "08-galaxies/galaxy-cluster-display-back.webp"
     },
     "Q-GAL-002": {
-      "front": "08-galaxies/milky-way-front.png",
-      "back": "08-galaxies/milky-way-location-back.png"
+      "front": "08-galaxies/milky-way-front.webp",
+      "back": "08-galaxies/milky-way-location-back.webp"
     },
     "Q-GAL-003": {
-      "front": "08-galaxies/galaxy-shapes-front.png",
-      "back": "08-galaxies/galaxy-shapes-back.png"
+      "front": "08-galaxies/galaxy-shapes-front.webp",
+      "back": "08-galaxies/galaxy-shapes-back.webp"
     },
     "Q-GAL-004": {
-      "front": "08-galaxies/galactic-center-front.png",
-      "back": "08-galaxies/galactic-center-front.png"
+      "front": "08-galaxies/galactic-center-front.webp",
+      "back": "08-galaxies/galactic-center-front.webp"
     },
     "Q-GAL-005": {
-      "front": "08-galaxies/spiral-galaxy-front.png",
-      "back": "08-galaxies/spiral-structure-back.png"
+      "front": "08-galaxies/spiral-galaxy-front.webp",
+      "back": "08-galaxies/spiral-structure-back.webp"
     },
     "Q-GAL-006": {
-      "front": "08-galaxies/galactic-orbits-front.png",
-      "back": "08-galaxies/galaxy-rotation-curve-back.png"
+      "front": "08-galaxies/galactic-orbits-front.webp",
+      "back": "08-galaxies/galaxy-rotation-curve-back.webp"
     },
     "Q-GAL-007": {
-      "front": "08-galaxies/galaxy-cluster-back.png",
-      "back": "08-galaxies/galaxy-cluster-map-back.png"
+      "front": "08-galaxies/galaxy-cluster-back.webp",
+      "back": "08-galaxies/galaxy-cluster-map-back.webp"
     },
     "Q-GAL-008": {
-      "front": "08-galaxies/galaxy-collision-back.png",
-      "back": "08-galaxies/galaxy-collision-back.png"
+      "front": "08-galaxies/galaxy-collision-back.webp",
+      "back": "08-galaxies/galaxy-collision-back.webp"
     },
     "Q-GAL-009": {
-      "front": "08-galaxies/galaxy-display-front.png",
-      "back": "08-galaxies/galaxy-collision-back.png"
+      "front": "08-galaxies/galaxy-display-front.webp",
+      "back": "08-galaxies/galaxy-collision-back.webp"
     },
     "Q-GAL-010": {
-      "front": "08-galaxies/galaxy-spectrum-back.png",
-      "back": "08-galaxies/galaxy-spectrum-comparison-back.png"
+      "front": "08-galaxies/galaxy-spectrum-back.webp",
+      "back": "08-galaxies/galaxy-spectrum-comparison-back.webp"
     },
     "Q-EXO-001": {
-      "front": "09-exoplanets/extrasolar-orbits-front.png",
-      "back": "09-exoplanets/extrasolar-orbits-back.png"
+      "front": "09-exoplanets/extrasolar-orbits-front.webp",
+      "back": "09-exoplanets/extrasolar-orbits-back.webp"
     },
     "Q-EXO-002": {
-      "front": "09-exoplanets/direct-imaging-front.png",
-      "back": "09-exoplanets/direct-imaging-back.png"
+      "front": "09-exoplanets/direct-imaging-front.webp",
+      "back": "09-exoplanets/direct-imaging-back.webp"
     },
     "Q-EXO-003": {
-      "front": "09-exoplanets/transit-front.png",
-      "back": "09-exoplanets/transit-back.png"
+      "front": "09-exoplanets/transit-front.webp",
+      "back": "09-exoplanets/transit-back.webp"
     },
     "Q-EXO-004": {
-      "front": "09-exoplanets/habitable-zone-front.png",
-      "back": "09-exoplanets/habitable-zone-back.png"
+      "front": "09-exoplanets/habitable-zone-front.webp",
+      "back": "09-exoplanets/habitable-zone-back.webp"
     },
     "Q-EXO-005": {
-      "front": "09-exoplanets/radial-velocity-front.png",
-      "back": "09-exoplanets/radial-velocity-back.png"
+      "front": "09-exoplanets/radial-velocity-front.webp",
+      "back": "09-exoplanets/radial-velocity-back.webp"
     },
     "Q-EXO-006": {
-      "front": "09-exoplanets/planetary-system-diversity-front.png",
-      "back": "09-exoplanets/planetary-system-diversity-back.png"
+      "front": "09-exoplanets/planetary-system-diversity-front.webp",
+      "back": "09-exoplanets/planetary-system-diversity-back.webp"
     },
     "Q-EXO-007": {
-      "front": "11-telescopes/Q-TEL-008_F.png",
-      "back": "11-telescopes/Q-TEL-008_B.png"
+      "front": "11-telescopes/Q-TEL-008_F.webp",
+      "back": "11-telescopes/Q-TEL-008_B.webp"
     },
     "Q-EXO-008": {
-      "front": "11-telescopes/Q-TEL-004_F.png",
-      "back": "11-telescopes/Q-TEL-004_B.png"
+      "front": "11-telescopes/Q-TEL-004_F.webp",
+      "back": "11-telescopes/Q-TEL-004_B.webp"
     },
     "Q-EXO-009": {
-      "front": "09-exoplanets/habitability-comparison-front.png",
-      "back": "09-exoplanets/habitability-comparison-back.png"
+      "front": "09-exoplanets/habitability-comparison-front.webp",
+      "back": "09-exoplanets/habitability-comparison-back.webp"
     },
     "Q-EXO-010": {
-      "front": "09-exoplanets/planetary-system-diversity-front.png",
-      "back": "09-exoplanets/planetary-system-diversity-back.png"
+      "front": "09-exoplanets/planetary-system-diversity-front.webp",
+      "back": "09-exoplanets/planetary-system-diversity-back.webp"
     },
     "Q-SYS-001": {
-      "front": "01-solar-system/sun.png",
-      "back": "01-solar-system/sun.png"
+      "front": "01-solar-system/sun.webp",
+      "back": "01-solar-system/sun.webp"
     },
     "Q-SYS-002": {
-      "front": "12-space-missions/Q-MIS-002_B.png",
-      "back": "12-space-missions/Q-MIS-002_B.png"
+      "front": "12-space-missions/Q-MIS-002_B.webp",
+      "back": "12-space-missions/Q-MIS-002_B.webp"
     },
     "Q-SYS-003": {
-      "front": "02-planets/jupiter.png",
-      "back": "02-planets/jupiter.png"
+      "front": "02-planets/jupiter.webp",
+      "back": "02-planets/jupiter.webp"
     },
     "Q-SYS-004": {
-      "front": "05-asteroids-comets/Q-AST-002_F.png",
-      "back": "05-asteroids-comets/Q-AST-002_B.png"
+      "front": "05-asteroids-comets/Q-AST-002_F.webp",
+      "back": "05-asteroids-comets/Q-AST-002_B.webp"
     },
     "Q-SYS-005": {
-      "front": "02-planets/mercury.png",
-      "back": "02-planets/mercury.png"
+      "front": "02-planets/mercury.webp",
+      "back": "02-planets/mercury.webp"
     },
     "Q-SYS-006": {
-      "front": "02-planets/jupiter.png",
-      "back": "02-planets/jupiter.png"
+      "front": "02-planets/jupiter.webp",
+      "back": "02-planets/jupiter.webp"
     },
     "Q-SYS-007": {
-      "front": "05-asteroids-comets/Q-AST-004_B.png",
-      "back": "05-asteroids-comets/Q-AST-004_B.png"
+      "front": "05-asteroids-comets/Q-AST-004_B.webp",
+      "back": "05-asteroids-comets/Q-AST-004_B.webp"
     },
     "Q-SYS-008": {
-      "front": "12-space-missions/Q-MIS-007_B.png",
-      "back": "12-space-missions/Q-MIS-007_B.png"
+      "front": "12-space-missions/Q-MIS-007_B.webp",
+      "back": "12-space-missions/Q-MIS-007_B.webp"
     },
     "Q-SYS-009": {
-      "front": "05-asteroids-comets/Q-AST-003_F.png",
-      "back": "05-asteroids-comets/Q-AST-003_B.png"
+      "front": "05-asteroids-comets/Q-AST-003_F.webp",
+      "back": "05-asteroids-comets/Q-AST-003_B.webp"
     },
     "Q-SYS-010": {
-      "front": "04-stars/star-formation-back.png",
-      "back": "04-stars/nebula-back.png"
+      "front": "04-stars/star-formation-back.webp",
+      "back": "04-stars/nebula-back.webp"
     },
     "Q-PLN-001": {
-      "front": "02-planets/venus.png",
-      "back": "02-planets/venus.png"
+      "front": "02-planets/venus.webp",
+      "back": "02-planets/venus.webp"
     },
     "Q-PLN-002": {
-      "front": "03-moon/moon-orbit-front.png",
-      "back": "03-moon/moon-orbit-back.png"
+      "front": "03-moon/moon-orbit-front.webp",
+      "back": "03-moon/moon-orbit-back.webp"
     },
     "Q-PLN-003": {
-      "front": "02-planets/saturn.png",
-      "back": "02-planets/saturn.png"
+      "front": "02-planets/saturn.webp",
+      "back": "02-planets/saturn.webp"
     },
     "Q-PLN-004": {
-      "front": "02-planets/mars.png",
-      "back": "02-planets/mars.png"
+      "front": "02-planets/mars.webp",
+      "back": "02-planets/mars.webp"
     },
     "Q-PLN-005": {
-      "front": "02-planets/jupiter.png",
-      "back": "02-planets/jupiter.png"
+      "front": "02-planets/jupiter.webp",
+      "back": "02-planets/jupiter.webp"
     },
     "Q-PLN-006": {
-      "front": "02-planets/uranus.png",
-      "back": "02-planets/uranus.png"
+      "front": "02-planets/uranus.webp",
+      "back": "02-planets/uranus.webp"
     },
     "Q-PLN-007": {
-      "front": "02-planets/neptune.png",
-      "back": "02-planets/neptune.png"
+      "front": "02-planets/neptune.webp",
+      "back": "02-planets/neptune.webp"
     },
     "Q-PLN-008": {
-      "front": "02-planets/earth.png",
-      "back": "02-planets/earth.png"
+      "front": "02-planets/earth.webp",
+      "back": "02-planets/earth.webp"
     },
     "Q-PLN-009": {
-      "front": "02-planets/mercury.png",
-      "back": "02-planets/mercury.png"
+      "front": "02-planets/mercury.webp",
+      "back": "02-planets/mercury.webp"
     },
     "Q-PLN-010": {
-      "front": "02-planets/neptune.png",
-      "back": "02-planets/neptune.png"
+      "front": "02-planets/neptune.webp",
+      "back": "02-planets/neptune.webp"
     },
     "Q-SPC-001": {
-      "front": "05-asteroids-comets/Q-AST-001_F.png",
-      "back": "05-asteroids-comets/Q-AST-008_F.png"
+      "front": "05-asteroids-comets/Q-AST-001_F.webp",
+      "back": "05-asteroids-comets/Q-AST-008_F.webp"
     },
     "Q-SPC-002": {
-      "front": "12-space-missions/Q-MIS-009_F.png",
-      "back": "12-space-missions/Q-MIS-008_F.png"
+      "front": "12-space-missions/Q-MIS-009_F.webp",
+      "back": "12-space-missions/Q-MIS-008_F.webp"
     },
     "Q-SPC-003": {
-      "front": "12-space-missions/Q-MIS-010_F.png",
-      "back": "12-space-missions/Q-MIS-010_B.png"
+      "front": "12-space-missions/Q-MIS-010_F.webp",
+      "back": "12-space-missions/Q-MIS-010_B.webp"
     },
     "Q-SPC-004": {
-      "front": "12-space-missions/Q-MIS-003_B.png",
-      "back": "12-space-missions/Q-MIS-003_B.png"
+      "front": "12-space-missions/Q-MIS-003_B.webp",
+      "back": "12-space-missions/Q-MIS-003_B.webp"
     },
     "Q-SPC-005": {
-      "front": "12-space-missions/Q-MIS-006_F.png",
-      "back": "12-space-missions/Q-MIS-009_B.png"
+      "front": "12-space-missions/Q-MIS-006_F.webp",
+      "back": "12-space-missions/Q-MIS-009_B.webp"
     },
     "Q-SPC-006": {
-      "front": "05-asteroids-comets/Q-AST-001_F.png",
-      "back": "12-space-missions/Q-MIS-009_F.png"
+      "front": "05-asteroids-comets/Q-AST-001_F.webp",
+      "back": "12-space-missions/Q-MIS-009_F.webp"
     },
     "Q-SPC-007": {
-      "front": "12-space-missions/Q-MIS-010_F.png",
-      "back": "12-space-missions/Q-MIS-010_B.png"
+      "front": "12-space-missions/Q-MIS-010_F.webp",
+      "back": "12-space-missions/Q-MIS-010_B.webp"
     },
     "Q-SPC-008": {
-      "front": "05-asteroids-comets/Q-AST-008_F.png",
-      "back": "05-asteroids-comets/Q-AST-001_F.png"
+      "front": "05-asteroids-comets/Q-AST-008_F.webp",
+      "back": "05-asteroids-comets/Q-AST-001_F.webp"
     },
     "Q-SPC-009": {
-      "front": "12-space-missions/Q-MIS-008_F.png",
-      "back": "12-space-missions/Q-MIS-008_B.png"
+      "front": "12-space-missions/Q-MIS-008_F.webp",
+      "back": "12-space-missions/Q-MIS-008_B.webp"
     },
     "Q-SPC-010": {
-      "front": "12-space-missions/Q-MIS-002_B.png",
-      "back": "12-space-missions/Q-MIS-010_F.png"
+      "front": "12-space-missions/Q-MIS-002_B.webp",
+      "back": "12-space-missions/Q-MIS-010_F.webp"
     }
   },
   "cards": {
     "FC-AST-001": {
-      "front": "05-asteroids-comets/Q-AST-001_F.png",
-      "back": "05-asteroids-comets/Q-AST-001_B.png"
+      "front": "05-asteroids-comets/Q-AST-001_F.webp",
+      "back": "05-asteroids-comets/Q-AST-001_B.webp"
     },
     "FC-AST-002": {
-      "front": "05-asteroids-comets/Q-AST-002_F.png",
-      "back": "05-asteroids-comets/Q-AST-002_B.png"
+      "front": "05-asteroids-comets/Q-AST-002_F.webp",
+      "back": "05-asteroids-comets/Q-AST-002_B.webp"
     },
     "FC-AST-003": {
-      "front": "05-asteroids-comets/Q-AST-003_F.png",
-      "back": "05-asteroids-comets/Q-AST-003_B.png"
+      "front": "05-asteroids-comets/Q-AST-003_F.webp",
+      "back": "05-asteroids-comets/Q-AST-003_B.webp"
     },
     "FC-AST-004": {
-      "front": "05-asteroids-comets/Q-AST-004_F.png",
-      "back": "05-asteroids-comets/Q-AST-004_B.png"
+      "front": "05-asteroids-comets/Q-AST-004_F.webp",
+      "back": "05-asteroids-comets/Q-AST-004_B.webp"
     },
     "FC-AST-005": {
-      "front": "05-asteroids-comets/Q-AST-005_F.png",
-      "back": "05-asteroids-comets/Q-AST-005_B.png"
+      "front": "05-asteroids-comets/Q-AST-005_F.webp",
+      "back": "05-asteroids-comets/Q-AST-005_B.webp"
     },
     "FC-AST-006": {
-      "front": "05-asteroids-comets/Q-AST-006_F.png",
-      "back": "05-asteroids-comets/Q-AST-006_B.png"
+      "front": "05-asteroids-comets/Q-AST-006_F.webp",
+      "back": "05-asteroids-comets/Q-AST-006_B.webp"
     },
     "FC-AST-007": {
-      "front": "05-asteroids-comets/Q-AST-007_F.png",
-      "back": "05-asteroids-comets/Q-AST-007_B.png"
+      "front": "05-asteroids-comets/Q-AST-007_F.webp",
+      "back": "05-asteroids-comets/Q-AST-007_B.webp"
     },
     "FC-AST-008": {
-      "front": "05-asteroids-comets/Q-AST-008_F.png",
-      "back": "05-asteroids-comets/Q-AST-008_B.png"
+      "front": "05-asteroids-comets/Q-AST-008_F.webp",
+      "back": "05-asteroids-comets/Q-AST-008_B.webp"
     },
     "FC-AST-009": {
-      "front": "05-asteroids-comets/Q-AST-009_F.png",
-      "back": "05-asteroids-comets/Q-AST-002_B.png"
+      "front": "05-asteroids-comets/Q-AST-009_F.webp",
+      "back": "05-asteroids-comets/Q-AST-002_B.webp"
     },
     "FC-AST-010": {
-      "front": "05-asteroids-comets/Q-AST-002_F.png",
-      "back": "05-asteroids-comets/Q-AST-007_B.png"
+      "front": "05-asteroids-comets/Q-AST-002_F.webp",
+      "back": "05-asteroids-comets/Q-AST-007_B.webp"
     },
     "FC-STAR-001": {
-      "front": "04-stars/sun-class-front.png",
-      "back": "04-stars/sun-overview-back.png"
+      "front": "04-stars/sun-class-front.webp",
+      "back": "04-stars/sun-overview-back.webp"
     },
     "FC-STAR-002": {
-      "front": "04-stars/stellar-core-front.png",
-      "back": "04-stars/stellar-core-fusion-back.png"
+      "front": "04-stars/stellar-core-front.webp",
+      "back": "04-stars/stellar-core-fusion-back.webp"
     },
     "FC-STAR-003": {
-      "front": "04-stars/star-colors-front.png",
-      "back": "04-stars/star-temperature-back.png"
+      "front": "04-stars/star-colors-front.webp",
+      "back": "04-stars/star-temperature-back.webp"
     },
     "FC-STAR-004": {
-      "front": "04-stars/star-formation-back.png",
-      "back": "04-stars/nebula-back.png"
+      "front": "04-stars/star-formation-back.webp",
+      "back": "04-stars/nebula-back.webp"
     },
     "FC-STAR-005": {
-      "front": "04-stars/stellar-interior-front.png",
-      "back": "04-stars/stellar-core-fusion-back.png"
+      "front": "04-stars/stellar-interior-front.webp",
+      "back": "04-stars/stellar-core-fusion-back.webp"
     },
     "FC-STAR-006": {
-      "front": "04-stars/red-giant-front.png",
-      "back": "04-stars/red-giant-back.png"
+      "front": "04-stars/red-giant-front.webp",
+      "back": "04-stars/red-giant-back.webp"
     },
     "FC-STAR-007": {
-      "front": "04-stars/white-dwarf-front.png",
-      "back": "04-stars/stellar-remnants-back.png"
+      "front": "04-stars/white-dwarf-front.webp",
+      "back": "04-stars/stellar-remnants-back.webp"
     },
     "FC-STAR-008": {
-      "front": "06-supernovae/stellar-explosion-front.png",
-      "back": "06-supernovae/stellar-explosion-back.png"
+      "front": "06-supernovae/stellar-explosion-front.webp",
+      "back": "06-supernovae/stellar-explosion-back.webp"
     },
     "FC-STAR-009": {
-      "front": "04-stars/stellar-evolution-diagram-front.png",
-      "back": "04-stars/stellar-lifecycle-back.png"
+      "front": "04-stars/stellar-evolution-diagram-front.webp",
+      "back": "04-stars/stellar-lifecycle-back.webp"
     },
     "FC-STAR-010": {
-      "front": "04-stars/sun-class-front.png",
-      "back": "04-stars/sun-overview-back.png"
+      "front": "04-stars/sun-class-front.webp",
+      "back": "04-stars/sun-overview-back.webp"
     },
     "FC-SUN-001": {
-      "front": "01-solar-system/sun.png",
-      "back": "01-solar-system/sun.png"
+      "front": "01-solar-system/sun.webp",
+      "back": "01-solar-system/sun.webp"
     },
     "FC-SUN-002": {
-      "front": "04-stars/stellar-core-front.png",
-      "back": "04-stars/stellar-core-fusion-back.png"
+      "front": "04-stars/stellar-core-front.webp",
+      "back": "04-stars/stellar-core-fusion-back.webp"
     },
     "FC-SUN-003": {
-      "front": "04-stars/stellar-core-front.png",
-      "back": "04-stars/stellar-core-fusion-back.png"
+      "front": "04-stars/stellar-core-front.webp",
+      "back": "04-stars/stellar-core-fusion-back.webp"
     },
     "FC-SUN-004": {
-      "front": "01-solar-system/sun.png",
-      "back": "01-solar-system/sun.png"
+      "front": "01-solar-system/sun.webp",
+      "back": "01-solar-system/sun.webp"
     },
     "FC-SUN-005": {
-      "front": "01-solar-system/sun.png",
-      "back": "01-solar-system/sun.png"
+      "front": "01-solar-system/sun.webp",
+      "back": "01-solar-system/sun.webp"
     },
     "FC-SUN-006": {
-      "front": "04-stars/stellar-interior-front.png",
-      "back": "04-stars/sun-overview-back.png"
+      "front": "04-stars/stellar-interior-front.webp",
+      "back": "04-stars/sun-overview-back.webp"
     },
     "FC-SUN-007": {
-      "front": "01-solar-system/sun.png",
-      "back": "01-solar-system/sun.png"
+      "front": "01-solar-system/sun.webp",
+      "back": "01-solar-system/sun.webp"
     },
     "FC-SUN-008": {
-      "front": "04-stars/sun-overview-back.png",
-      "back": "04-stars/sun-overview-back.png"
+      "front": "04-stars/sun-overview-back.webp",
+      "back": "04-stars/sun-overview-back.webp"
     },
     "FC-SUN-009": {
-      "front": "01-solar-system/sun.png",
-      "back": "01-solar-system/sun.png"
+      "front": "01-solar-system/sun.webp",
+      "back": "01-solar-system/sun.webp"
     },
     "FC-SUN-010": {
-      "front": "04-stars/red-giant-front.png",
-      "back": "04-stars/white-dwarf-front.png"
+      "front": "04-stars/red-giant-front.webp",
+      "back": "04-stars/white-dwarf-front.webp"
     },
     "FC-PLANET-001": {
-      "front": "12-space-missions/Q-MIS-002_B.png",
-      "back": "12-space-missions/Q-MIS-002_B.png"
+      "front": "12-space-missions/Q-MIS-002_B.webp",
+      "back": "12-space-missions/Q-MIS-002_B.webp"
     },
     "FC-PLANET-002": {
-      "front": "02-planets/mercury.png",
-      "back": "02-planets/mercury.png"
+      "front": "02-planets/mercury.webp",
+      "back": "02-planets/mercury.webp"
     },
     "FC-PLANET-003": {
-      "front": "02-planets/jupiter.png",
-      "back": "02-planets/jupiter.png"
+      "front": "02-planets/jupiter.webp",
+      "back": "02-planets/jupiter.webp"
     },
     "FC-PLANET-004": {
-      "front": "02-planets/saturn.png",
-      "back": "02-planets/saturn.png"
+      "front": "02-planets/saturn.webp",
+      "back": "02-planets/saturn.webp"
     },
     "FC-PLANET-005": {
-      "front": "03-moon/moon-orbit-front.png",
-      "back": "03-moon/moon-orbit-back.png"
+      "front": "03-moon/moon-orbit-front.webp",
+      "back": "03-moon/moon-orbit-back.webp"
     },
     "FC-PLANET-006": {
-      "front": "02-planets/venus.png",
-      "back": "02-planets/venus.png"
+      "front": "02-planets/venus.webp",
+      "back": "02-planets/venus.webp"
     },
     "FC-PLANET-007": {
-      "front": "02-planets/mars.png",
-      "back": "02-planets/mars.png"
+      "front": "02-planets/mars.webp",
+      "back": "02-planets/mars.webp"
     },
     "FC-PLANET-008": {
-      "front": "02-planets/uranus.png",
-      "back": "02-planets/uranus.png"
+      "front": "02-planets/uranus.webp",
+      "back": "02-planets/uranus.webp"
     },
     "FC-PLANET-009": {
-      "front": "02-planets/neptune.png",
-      "back": "02-planets/neptune.png"
+      "front": "02-planets/neptune.webp",
+      "back": "02-planets/neptune.webp"
     },
     "FC-PLANET-010": {
-      "front": "12-space-missions/Q-MIS-007_B.png",
-      "back": "12-space-missions/Q-MIS-007_B.png"
+      "front": "12-space-missions/Q-MIS-007_B.webp",
+      "back": "12-space-missions/Q-MIS-007_B.webp"
     },
     "FC-MOON-001": {
-      "front": "03-moon/moon-orbit-front.png",
-      "back": "03-moon/moon-orbit-back.png"
+      "front": "03-moon/moon-orbit-front.webp",
+      "back": "03-moon/moon-orbit-back.webp"
     },
     "FC-MOON-002": {
-      "front": "03-moon/moon-observation-front.png",
-      "back": "03-moon/moon-surface-front.png"
+      "front": "03-moon/moon-observation-front.webp",
+      "back": "03-moon/moon-surface-front.webp"
     },
     "FC-MOON-003": {
-      "front": "03-moon/lunar-phases-front.png",
-      "back": "03-moon/lunar-phases-back.png"
+      "front": "03-moon/lunar-phases-front.webp",
+      "back": "03-moon/lunar-phases-back.webp"
     },
     "FC-MOON-004": {
-      "front": "03-moon/moon-surface-front.png",
-      "back": "03-moon/lunar-craters-front.png"
+      "front": "03-moon/moon-surface-front.webp",
+      "back": "03-moon/lunar-craters-front.webp"
     },
     "FC-MOON-005": {
-      "front": "03-moon/lunar-craters-front.png",
-      "back": "03-moon/crater-formation-back.png"
+      "front": "03-moon/lunar-craters-front.webp",
+      "back": "03-moon/crater-formation-back.webp"
     },
     "FC-MOON-006": {
-      "front": "03-moon/tides-front.png",
-      "back": "03-moon/tides-back.png"
+      "front": "03-moon/tides-front.webp",
+      "back": "03-moon/tides-back.webp"
     },
     "FC-MOON-007": {
-      "front": "03-moon/moon-observation-front.png",
-      "back": "03-moon/synchronous-rotation-back.png"
+      "front": "03-moon/moon-observation-front.webp",
+      "back": "03-moon/synchronous-rotation-back.webp"
     },
     "FC-MOON-008": {
-      "front": "03-moon/lunar-eclipse-front.png",
-      "back": "03-moon/lunar-eclipse-back.png"
+      "front": "03-moon/lunar-eclipse-front.webp",
+      "back": "03-moon/lunar-eclipse-back.webp"
     },
     "FC-MOON-009": {
-      "front": "03-moon/moon-phases-orbit-front.png",
-      "back": "03-moon/lunar-phases-back.png"
+      "front": "03-moon/moon-phases-orbit-front.webp",
+      "back": "03-moon/lunar-phases-back.webp"
     },
     "FC-MOON-010": {
-      "front": "03-moon/moon-orbit-front.png",
-      "back": "03-moon/crater-formation-back.png"
+      "front": "03-moon/moon-orbit-front.webp",
+      "back": "03-moon/crater-formation-back.webp"
     },
     "FC-SN-001": {
-      "front": "06-supernovae/stellar-explosion-front.png",
-      "back": "06-supernovae/stellar-explosion-back.png"
+      "front": "06-supernovae/stellar-explosion-front.webp",
+      "back": "06-supernovae/stellar-explosion-back.webp"
     },
     "FC-SN-002": {
-      "front": "06-supernovae/stellar-evolution-front.png",
-      "back": "06-supernovae/stellar-evolution-back.png"
+      "front": "06-supernovae/stellar-evolution-front.webp",
+      "back": "06-supernovae/stellar-evolution-back.webp"
     },
     "FC-SN-003": {
-      "front": "06-supernovae/core-collapse-front.png",
-      "back": "06-supernovae/stellar-remnants-back.png"
+      "front": "06-supernovae/core-collapse-front.webp",
+      "back": "06-supernovae/stellar-remnants-back.webp"
     },
     "FC-SN-004": {
-      "front": "06-supernovae/distance-measurement-front.png",
-      "back": "06-supernovae/distance-measurement-back.png"
+      "front": "06-supernovae/distance-measurement-front.webp",
+      "back": "06-supernovae/distance-measurement-back.webp"
     },
     "FC-SN-005": {
-      "front": "06-supernovae/heavy-elements-front.png",
-      "back": "06-supernovae/heavy-elements-back.png"
+      "front": "06-supernovae/heavy-elements-front.webp",
+      "back": "06-supernovae/heavy-elements-back.webp"
     },
     "FC-SN-006": {
-      "front": "06-supernovae/stellar-remnant-front.png",
-      "back": "06-supernovae/stellar-remnants-back.png"
+      "front": "06-supernovae/stellar-remnant-front.webp",
+      "back": "06-supernovae/stellar-remnants-back.webp"
     },
     "FC-SN-007": {
-      "front": "06-supernovae/supernova-remnant-front.png",
-      "back": "06-supernovae/supernova-remnant-back.png"
+      "front": "06-supernovae/supernova-remnant-front.webp",
+      "back": "06-supernovae/supernova-remnant-back.webp"
     },
     "FC-SN-008": {
-      "front": "06-supernovae/element-dispersal-front.png",
-      "back": "06-supernovae/galactic-enrichment-back.png"
+      "front": "06-supernovae/element-dispersal-front.webp",
+      "back": "06-supernovae/galactic-enrichment-back.webp"
     },
     "FC-SN-009": {
-      "front": "06-supernovae/element-dispersal-front.png",
-      "back": "06-supernovae/shock-wave-back.png"
+      "front": "06-supernovae/element-dispersal-front.webp",
+      "back": "06-supernovae/shock-wave-back.webp"
     },
     "FC-SN-010": {
-      "front": "06-supernovae/stellar-evolution-front.png",
-      "back": "06-supernovae/supernova-research-back.png"
+      "front": "06-supernovae/stellar-evolution-front.webp",
+      "back": "06-supernovae/supernova-research-back.webp"
     },
     "FC-BH-001": {
-      "front": "07-black-holes/black-hole-front.png",
-      "back": "07-black-holes/event-horizon-back.png"
+      "front": "07-black-holes/black-hole-front.webp",
+      "back": "07-black-holes/event-horizon-back.webp"
     },
     "FC-BH-002": {
-      "front": "07-black-holes/event-horizon-front.png",
-      "back": "07-black-holes/event-horizon-back.png"
+      "front": "07-black-holes/event-horizon-front.webp",
+      "back": "07-black-holes/event-horizon-back.webp"
     },
     "FC-BH-003": {
-      "front": "07-black-holes/black-hole-observations-front.png",
-      "back": "07-black-holes/black-hole-research-back.png"
+      "front": "07-black-holes/black-hole-observations-front.webp",
+      "back": "07-black-holes/black-hole-research-back.webp"
     },
     "FC-BH-004": {
-      "front": "07-black-holes/accretion-disk-front.png",
-      "back": "07-black-holes/accretion-disk-overview-front.png"
+      "front": "07-black-holes/accretion-disk-front.webp",
+      "back": "07-black-holes/accretion-disk-overview-front.webp"
     },
     "FC-BH-005": {
-      "front": "07-black-holes/black-hole-space-view-front.png",
-      "back": "07-black-holes/black-hole-formation-back.png"
+      "front": "07-black-holes/black-hole-space-view-front.webp",
+      "back": "07-black-holes/black-hole-formation-back.webp"
     },
     "FC-BH-006": {
-      "front": "07-black-holes/stellar-gravity-comparison-back.png",
-      "back": "07-black-holes/orbital-gravity-back.png"
+      "front": "07-black-holes/stellar-gravity-comparison-back.webp",
+      "back": "07-black-holes/orbital-gravity-back.webp"
     },
     "FC-BH-007": {
-      "front": "07-black-holes/galactic-center-front.png",
-      "back": "07-black-holes/galactic-center-back.png"
+      "front": "07-black-holes/galactic-center-front.webp",
+      "back": "07-black-holes/galactic-center-back.webp"
     },
     "FC-BH-008": {
-      "front": "07-black-holes/binary-black-holes-back.png",
-      "back": "07-black-holes/gravitational-waves-back.png"
+      "front": "07-black-holes/binary-black-holes-back.webp",
+      "back": "07-black-holes/gravitational-waves-back.webp"
     },
     "FC-BH-009": {
-      "front": "07-black-holes/spacetime-curvature-front.png",
-      "back": "07-black-holes/black-hole-quantum-model-back.png"
+      "front": "07-black-holes/spacetime-curvature-front.webp",
+      "back": "07-black-holes/black-hole-quantum-model-back.webp"
     },
     "FC-BH-010": {
-      "front": "07-black-holes/spacetime-curvature-front.png",
-      "back": "07-black-holes/gravity-model-back.png"
+      "front": "07-black-holes/spacetime-curvature-front.webp",
+      "back": "07-black-holes/gravity-model-back.webp"
     },
     "FC-GAL-001": {
-      "front": "08-galaxies/galaxy-travel-front.png",
-      "back": "08-galaxies/galaxy-cluster-display-back.png"
+      "front": "08-galaxies/galaxy-travel-front.webp",
+      "back": "08-galaxies/galaxy-cluster-display-back.webp"
     },
     "FC-GAL-002": {
-      "front": "08-galaxies/milky-way-front.png",
-      "back": "08-galaxies/milky-way-location-back.png"
+      "front": "08-galaxies/milky-way-front.webp",
+      "back": "08-galaxies/milky-way-location-back.webp"
     },
     "FC-GAL-003": {
-      "front": "08-galaxies/galaxy-shapes-front.png",
-      "back": "08-galaxies/galaxy-shapes-back.png"
+      "front": "08-galaxies/galaxy-shapes-front.webp",
+      "back": "08-galaxies/galaxy-shapes-back.webp"
     },
     "FC-GAL-004": {
-      "front": "08-galaxies/galactic-center-front.png",
-      "back": "08-galaxies/galactic-center-front.png"
+      "front": "08-galaxies/galactic-center-front.webp",
+      "back": "08-galaxies/galactic-center-front.webp"
     },
     "FC-GAL-005": {
-      "front": "08-galaxies/galaxy-spectrum-back.png",
-      "back": "08-galaxies/galaxy-spectrum-comparison-back.png"
+      "front": "08-galaxies/galaxy-spectrum-back.webp",
+      "back": "08-galaxies/galaxy-spectrum-comparison-back.webp"
     },
     "FC-GAL-006": {
-      "front": "08-galaxies/galaxy-cluster-back.png",
-      "back": "08-galaxies/galaxy-cluster-map-back.png"
+      "front": "08-galaxies/galaxy-cluster-back.webp",
+      "back": "08-galaxies/galaxy-cluster-map-back.webp"
     },
     "FC-GAL-007": {
-      "front": "08-galaxies/spiral-galaxy-front.png",
-      "back": "08-galaxies/spiral-structure-back.png"
+      "front": "08-galaxies/spiral-galaxy-front.webp",
+      "back": "08-galaxies/spiral-structure-back.webp"
     },
     "FC-GAL-008": {
-      "front": "08-galaxies/galaxy-collision-back.png",
-      "back": "08-galaxies/galaxy-collision-back.png"
+      "front": "08-galaxies/galaxy-collision-back.webp",
+      "back": "08-galaxies/galaxy-collision-back.webp"
     },
     "FC-GAL-009": {
-      "front": "08-galaxies/galactic-orbits-front.png",
-      "back": "08-galaxies/galaxy-rotation-curve-back.png"
+      "front": "08-galaxies/galactic-orbits-front.webp",
+      "back": "08-galaxies/galaxy-rotation-curve-back.webp"
     },
     "FC-GAL-010": {
-      "front": "08-galaxies/galaxy-display-front.png",
-      "back": "08-galaxies/galaxy-collision-back.png"
+      "front": "08-galaxies/galaxy-display-front.webp",
+      "back": "08-galaxies/galaxy-collision-back.webp"
     },
     "FC-EXO-001": {
-      "front": "09-exoplanets/extrasolar-orbits-front.png",
-      "back": "09-exoplanets/extrasolar-orbits-back.png"
+      "front": "09-exoplanets/extrasolar-orbits-front.webp",
+      "back": "09-exoplanets/extrasolar-orbits-back.webp"
     },
     "FC-EXO-002": {
-      "front": "09-exoplanets/direct-imaging-front.png",
-      "back": "09-exoplanets/direct-imaging-back.png"
+      "front": "09-exoplanets/direct-imaging-front.webp",
+      "back": "09-exoplanets/direct-imaging-back.webp"
     },
     "FC-EXO-003": {
-      "front": "09-exoplanets/transit-front.png",
-      "back": "09-exoplanets/transit-back.png"
+      "front": "09-exoplanets/transit-front.webp",
+      "back": "09-exoplanets/transit-back.webp"
     },
     "FC-EXO-004": {
-      "front": "09-exoplanets/radial-velocity-front.png",
-      "back": "09-exoplanets/radial-velocity-back.png"
+      "front": "09-exoplanets/radial-velocity-front.webp",
+      "back": "09-exoplanets/radial-velocity-back.webp"
     },
     "FC-EXO-005": {
-      "front": "09-exoplanets/habitable-zone-front.png",
-      "back": "09-exoplanets/habitable-zone-back.png"
+      "front": "09-exoplanets/habitable-zone-front.webp",
+      "back": "09-exoplanets/habitable-zone-back.webp"
     },
     "FC-EXO-006": {
-      "front": "09-exoplanets/habitability-comparison-front.png",
-      "back": "09-exoplanets/habitability-comparison-back.png"
+      "front": "09-exoplanets/habitability-comparison-front.webp",
+      "back": "09-exoplanets/habitability-comparison-back.webp"
     },
     "FC-EXO-007": {
-      "front": "11-telescopes/Q-TEL-008_F.png",
-      "back": "11-telescopes/Q-TEL-008_B.png"
+      "front": "11-telescopes/Q-TEL-008_F.webp",
+      "back": "11-telescopes/Q-TEL-008_B.webp"
     },
     "FC-EXO-008": {
-      "front": "09-exoplanets/planetary-system-diversity-front.png",
-      "back": "09-exoplanets/planetary-system-diversity-back.png"
+      "front": "09-exoplanets/planetary-system-diversity-front.webp",
+      "back": "09-exoplanets/planetary-system-diversity-back.webp"
     },
     "FC-EXO-009": {
-      "front": "09-exoplanets/planetary-system-diversity-front.png",
-      "back": "09-exoplanets/planetary-system-diversity-back.png"
+      "front": "09-exoplanets/planetary-system-diversity-front.webp",
+      "back": "09-exoplanets/planetary-system-diversity-back.webp"
     },
     "FC-EXO-010": {
-      "front": "11-telescopes/Q-TEL-004_F.png",
-      "back": "11-telescopes/Q-TEL-004_B.png"
+      "front": "11-telescopes/Q-TEL-004_F.webp",
+      "back": "11-telescopes/Q-TEL-004_B.webp"
     },
     "FC-SPC-001": {
-      "front": "05-asteroids-comets/Q-AST-001_F.png",
-      "back": "05-asteroids-comets/Q-AST-008_F.png"
+      "front": "05-asteroids-comets/Q-AST-001_F.webp",
+      "back": "05-asteroids-comets/Q-AST-008_F.webp"
     },
     "FC-SPC-002": {
-      "front": "12-space-missions/Q-MIS-002_B.png",
-      "back": "12-space-missions/Q-MIS-010_F.png"
+      "front": "12-space-missions/Q-MIS-002_B.webp",
+      "back": "12-space-missions/Q-MIS-010_F.webp"
     },
     "FC-SPC-003": {
-      "front": "12-space-missions/Q-MIS-009_F.png",
-      "back": "12-space-missions/Q-MIS-008_F.png"
+      "front": "12-space-missions/Q-MIS-009_F.webp",
+      "back": "12-space-missions/Q-MIS-008_F.webp"
     },
     "FC-SPC-004": {
-      "front": "12-space-missions/Q-MIS-003_B.png",
-      "back": "12-space-missions/Q-MIS-003_B.png"
+      "front": "12-space-missions/Q-MIS-003_B.webp",
+      "back": "12-space-missions/Q-MIS-003_B.webp"
     },
     "FC-SPC-005": {
-      "front": "12-space-missions/Q-MIS-006_F.png",
-      "back": "12-space-missions/Q-MIS-009_B.png"
+      "front": "12-space-missions/Q-MIS-006_F.webp",
+      "back": "12-space-missions/Q-MIS-009_B.webp"
     },
     "FC-SPC-006": {
-      "front": "05-asteroids-comets/Q-AST-001_F.png",
-      "back": "12-space-missions/Q-MIS-009_F.png"
+      "front": "05-asteroids-comets/Q-AST-001_F.webp",
+      "back": "12-space-missions/Q-MIS-009_F.webp"
     },
     "FC-SPC-007": {
-      "front": "05-asteroids-comets/Q-AST-008_F.png",
-      "back": "05-asteroids-comets/Q-AST-001_F.png"
+      "front": "05-asteroids-comets/Q-AST-008_F.webp",
+      "back": "05-asteroids-comets/Q-AST-001_F.webp"
     },
     "FC-SPC-008": {
-      "front": "12-space-missions/Q-MIS-010_F.png",
-      "back": "12-space-missions/Q-MIS-010_B.png"
+      "front": "12-space-missions/Q-MIS-010_F.webp",
+      "back": "12-space-missions/Q-MIS-010_B.webp"
     },
     "FC-SPC-009": {
-      "front": "12-space-missions/Q-MIS-010_F.png",
-      "back": "12-space-missions/Q-MIS-010_B.png"
+      "front": "12-space-missions/Q-MIS-010_F.webp",
+      "back": "12-space-missions/Q-MIS-010_B.webp"
     },
     "FC-SPC-010": {
-      "front": "12-space-missions/Q-MIS-008_F.png",
-      "back": "12-space-missions/Q-MIS-008_B.png"
+      "front": "12-space-missions/Q-MIS-008_F.webp",
+      "back": "12-space-missions/Q-MIS-008_B.webp"
     }
   },
   "reserved": {
     "Q-MIS-006": {
-      "front": "12-space-missions/Q-MIS-006_F.png",
-      "back": "12-space-missions/Q-MIS-006_B.png"
+      "front": "12-space-missions/Q-MIS-006_F.webp",
+      "back": "12-space-missions/Q-MIS-006_B.webp"
     },
     "Q-MIS-007": {
-      "front": "12-space-missions/Q-MIS-007_F.png",
-      "back": "12-space-missions/Q-MIS-007_B.png"
+      "front": "12-space-missions/Q-MIS-007_F.webp",
+      "back": "12-space-missions/Q-MIS-007_B.webp"
     },
     "Q-MIS-008": {
-      "front": "12-space-missions/Q-MIS-008_F.png",
-      "back": "12-space-missions/Q-MIS-008_B.png"
+      "front": "12-space-missions/Q-MIS-008_F.webp",
+      "back": "12-space-missions/Q-MIS-008_B.webp"
     },
     "Q-MIS-009": {
-      "front": "12-space-missions/Q-MIS-009_F.png",
-      "back": "12-space-missions/Q-MIS-009_B.png"
+      "front": "12-space-missions/Q-MIS-009_F.webp",
+      "back": "12-space-missions/Q-MIS-009_B.webp"
     },
     "Q-MIS-010": {
-      "front": "12-space-missions/Q-MIS-010_F.png",
-      "back": "12-space-missions/Q-MIS-010_B.png"
+      "front": "12-space-missions/Q-MIS-010_F.webp",
+      "back": "12-space-missions/Q-MIS-010_B.webp"
     },
     "Q-TEL-001": {
-      "front": "11-telescopes/Q-TEL-001_F.png",
-      "back": "11-telescopes/Q-TEL-001_B.png"
+      "front": "11-telescopes/Q-TEL-001_F.webp",
+      "back": "11-telescopes/Q-TEL-001_B.webp"
     },
     "Q-TEL-002": {
-      "front": "11-telescopes/Q-TEL-002_F.png",
-      "back": "11-telescopes/Q-TEL-002_B.png"
+      "front": "11-telescopes/Q-TEL-002_F.webp",
+      "back": "11-telescopes/Q-TEL-002_B.webp"
     },
     "Q-TEL-003": {
-      "front": "11-telescopes/Q-TEL-003_F.png",
-      "back": "11-telescopes/Q-TEL-003_B.png"
+      "front": "11-telescopes/Q-TEL-003_F.webp",
+      "back": "11-telescopes/Q-TEL-003_B.webp"
     },
     "Q-TEL-004": {
-      "front": "11-telescopes/Q-TEL-004_F.png",
-      "back": "11-telescopes/Q-TEL-004_B.png"
+      "front": "11-telescopes/Q-TEL-004_F.webp",
+      "back": "11-telescopes/Q-TEL-004_B.webp"
     },
     "Q-TEL-005": {
-      "front": "11-telescopes/Q-TEL-005_F.png",
-      "back": "11-telescopes/Q-TEL-005_B.png"
+      "front": "11-telescopes/Q-TEL-005_F.webp",
+      "back": "11-telescopes/Q-TEL-005_B.webp"
     },
     "Q-TEL-006": {
-      "front": "11-telescopes/Q-TEL-006_F.png",
-      "back": "11-telescopes/Q-TEL-006_B.png"
+      "front": "11-telescopes/Q-TEL-006_F.webp",
+      "back": "11-telescopes/Q-TEL-006_B.webp"
     },
     "Q-TEL-007": {
-      "front": "11-telescopes/Q-TEL-007_F.png",
-      "back": "11-telescopes/Q-TEL-007_B.png"
+      "front": "11-telescopes/Q-TEL-007_F.webp",
+      "back": "11-telescopes/Q-TEL-007_B.webp"
     },
     "Q-TEL-008": {
-      "front": "11-telescopes/Q-TEL-008_F.png",
-      "back": "11-telescopes/Q-TEL-008_B.png"
+      "front": "11-telescopes/Q-TEL-008_F.webp",
+      "back": "11-telescopes/Q-TEL-008_B.webp"
     },
     "Q-TEL-009": {
-      "front": "11-telescopes/Q-TEL-009_F.png",
-      "back": "11-telescopes/Q-TEL-009_B.png"
+      "front": "11-telescopes/Q-TEL-009_F.webp",
+      "back": "11-telescopes/Q-TEL-009_B.webp"
     },
     "Q-TEL-010": {
-      "front": "11-telescopes/Q-TEL-010_F.png",
-      "back": "11-telescopes/Q-TEL-010_B.png"
+      "front": "11-telescopes/Q-TEL-010_F.webp",
+      "back": "11-telescopes/Q-TEL-010_B.webp"
     },
     "Q-COS-001": {
-      "front": "13-cosmology/Q-COS-001_F.png",
-      "back": "13-cosmology/Q-COS-001_B.png"
+      "front": "13-cosmology/Q-COS-001_F.webp",
+      "back": "13-cosmology/Q-COS-001_B.webp"
     },
     "Q-COS-002": {
-      "front": "13-cosmology/Q-COS-002_F.png",
-      "back": "13-cosmology/Q-COS-002_B.png"
+      "front": "13-cosmology/Q-COS-002_F.webp",
+      "back": "13-cosmology/Q-COS-002_B.webp"
     },
     "Q-COS-003": {
-      "front": "13-cosmology/Q-COS-003_F.png",
-      "back": "13-cosmology/Q-COS-003_B.png"
+      "front": "13-cosmology/Q-COS-003_F.webp",
+      "back": "13-cosmology/Q-COS-003_B.webp"
     },
     "Q-COS-004": {
-      "front": "13-cosmology/Q-COS-004_F.png",
-      "back": "13-cosmology/Q-COS-004_B.png"
+      "front": "13-cosmology/Q-COS-004_F.webp",
+      "back": "13-cosmology/Q-COS-004_B.webp"
     },
     "Q-COS-005": {
-      "front": "13-cosmology/Q-COS-005_F.png",
-      "back": "13-cosmology/Q-COS-005_B.png"
+      "front": "13-cosmology/Q-COS-005_F.webp",
+      "back": "13-cosmology/Q-COS-005_B.webp"
     },
     "Q-MIS-001": {
-      "back": "12-space-missions/Q-MIS-001_B.png"
+      "back": "12-space-missions/Q-MIS-001_B.webp"
     },
     "Q-MIS-002": {
-      "back": "12-space-missions/Q-MIS-002_B.png"
+      "back": "12-space-missions/Q-MIS-002_B.webp"
     },
     "Q-MIS-003": {
-      "back": "12-space-missions/Q-MIS-003_B.png"
+      "back": "12-space-missions/Q-MIS-003_B.webp"
     },
     "Q-MIS-004": {
-      "back": "12-space-missions/Q-MIS-004_B.png"
+      "back": "12-space-missions/Q-MIS-004_B.webp"
     },
     "Q-MIS-005": {
-      "back": "12-space-missions/Q-MIS-005_B.png"
+      "back": "12-space-missions/Q-MIS-005_B.webp"
     }
   },
   "context_only": [

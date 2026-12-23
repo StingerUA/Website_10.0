@@ -233,7 +233,7 @@
     link.innerHTML =
       `<span class="header-cart-icon">`
         +
-        `<img src="/assets/icons/cart.png" alt="Cart">`
+        `<img src="/assets/icons/cart.webp" alt="Cart">`
         +
         `<span class="header-cart-count" data-cart-count>`
           +

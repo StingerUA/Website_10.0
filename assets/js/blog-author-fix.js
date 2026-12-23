@@ -2,7 +2,7 @@
   'use strict';
 
   var TARGET_SLUG = 'uzayi-copluge-ceviriyoruz-gelecegin-uzay-yolculuklari-tehlikede-mi';
-  var AUTHOR_IMAGE = '/assets/images/blog/authors/team-asli.jpg';
+  var AUTHOR_IMAGE = '/assets/images/blog/authors/team-asli.webp';
   var locale = (document.documentElement.getAttribute('lang') || 'tr').slice(0, 2).toLowerCase();
   if (['tr', 'en', 'ru', 'ar'].indexOf(locale) === -1) locale = 'tr';
 
@@ -127,7 +127,7 @@
       if (avatar.getAttribute('alt') !== name) avatar.setAttribute('alt', name);
       if (!avatar.dataset.asliFallback) {
         avatar.dataset.asliFallback = '1';
-        avatar.onerror = function () { this.onerror = null; this.src = '/assets/icons/alien.png'; };
+        avatar.onerror = function () { this.onerror = null; this.src = '/assets/icons/alien.webp'; };
       }
     }
 

@@ -61,7 +61,7 @@
           <img src="/assets/images/albaspace.png" alt="Alba Space" />
         </div>
 
-        <div class="loader-orb"><div class="orb-ring"></div><div class="orb-core"><img src="/assets/images/AlbaLogo.png" alt="" /></div></div>
+        <div class="loader-orb"><div class="orb-ring"></div><div class="orb-core"><img src="/assets/images/AlbaLogo.webp" alt="" /></div></div>
 
         <p class="loading-text">${t.loadingText}</p>
         <p class="loading-subtext">${t.loadingSubtext}</p>

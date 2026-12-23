@@ -34,7 +34,7 @@
     /* worker-auth sets this after checkUser() */
     try {
       var av = document.getElementById('accountAvatar');
-      if (av && av.src && !av.src.includes('alien.png')) return true;
+      if (av && av.src && !av.src.includes('/alien.')) return true;
       /* also check localStorage fallback */
       var u = localStorage.getItem('user');
       if (u) { var p = JSON.parse(u); return !!(p && p.id); }
@@ -264,7 +264,7 @@
     var lang = getLang();
     var t = STRINGS[lang] || STRINGS.tr;
     var GOOGLE_LOGO = 'https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg';
-    var ALBA_LOGO   = '/assets/images/albamenai.png';
+    var ALBA_LOGO   = '/assets/images/albamenai-png.webp';
 
     /* ── Desktop card ── */
     var card = document.createElement('div');

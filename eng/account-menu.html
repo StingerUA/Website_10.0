@@ -85,7 +85,7 @@
       </a>
 
       <div class="am-logo">
-        <img src="/assets/images/AlbaLogo.png" alt="Alba Space">
+        <img src="/assets/images/AlbaLogo.webp" alt="Alba Space">
         <span class="am-logo-text">Alba<span>Space</span></span>
       </div>
 
@@ -94,7 +94,7 @@
       <!-- LOGGED IN -->
       <div class="am-section" id="amSectionIn">
         <div class="am-user-card">
-          <img id="amPageAvatar" class="am-avatar" src="/assets/icons/alien.png" alt="">
+          <img id="amPageAvatar" class="am-avatar" src="/assets/icons/alien.webp" alt="">
           <div class="am-user-name" id="amPageName">User</div>
           <div class="am-user-email" id="amPageEmail"></div>
         </div>
@@ -129,7 +129,7 @@
         </div>
 
         <button class="am-btn-google" id="amGoogleBtn">
-          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" loading="lazy" decoding="async">
           Continue with Google
         </button>
 
@@ -227,7 +227,7 @@
       var av = document.getElementById('amPageAvatar');
       var nm = document.getElementById('amPageName');
       var em = document.getElementById('amPageEmail');
-      if (av) { av.src = user.avatar || '/assets/icons/alien.png'; if (user.avatar) av.crossOrigin='anonymous'; }
+      if (av) { av.src = user.avatar || '/assets/icons/alien.webp'; if (user.avatar) av.crossOrigin='anonymous'; }
       if (nm) nm.textContent = user.name || user.email || 'User';
       if (em) em.textContent = user.email || '';
     } else {

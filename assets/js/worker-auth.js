@@ -147,7 +147,7 @@ function updateAuthMenu(user) {
 
   // Avatar inside dropdown menu
   if (accountAvatar) {
-    accountAvatar.src = (user && user.avatar) ? user.avatar : '/assets/icons/alien.png';
+    accountAvatar.src = (user && user.avatar) ? user.avatar : '/assets/icons/alien.webp';
     accountAvatar.style.cssText = 'width:32px;height:32px;border-radius:50%;object-fit:cover;';
     if (user && user.avatar) accountAvatar.crossOrigin = 'anonymous';
   }
@@ -161,7 +161,7 @@ function updateAuthMenu(user) {
 
   // Trigger button avatar (the alien icon in header)
   if (triggerAvatar) {
-    triggerAvatar.src = (user && user.avatar) ? user.avatar : '/assets/icons/alien.png';
+    triggerAvatar.src = (user && user.avatar) ? user.avatar : '/assets/icons/alien.webp';
     triggerAvatar.style.cssText = 'width:32px;height:32px;border-radius:50%;object-fit:cover;display:block;';
     if (user && user.avatar) triggerAvatar.crossOrigin = 'anonymous';
     if (trigger) {

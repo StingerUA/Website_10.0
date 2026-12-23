@@ -1,4 +1,5 @@
 (function () {
+  if (document.documentElement.classList.contains('iss-embed-mode')) return; // the homepage draws its own stars
   // Инжектируем стили через <style> с !important — перебивают site.css
   const style = document.createElement('style');
   style.textContent = `

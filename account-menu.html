@@ -222,7 +222,7 @@
       <!-- ЗАЛОГИНЕН -->
       <div class="am-section" id="amSectionIn">
         <div class="am-user-card">
-          <img id="amPageAvatar" class="am-avatar" src="/assets/icons/alien.png" alt="">
+          <img id="amPageAvatar" class="am-avatar" src="/assets/icons/alien.webp" alt="">
           <div class="am-user-name" id="amPageName">Kullanıcı</div>
           <div class="am-user-email" id="amPageEmail"></div>
         </div>
@@ -359,7 +359,7 @@
       var av = document.getElementById('amPageAvatar');
       var nm = document.getElementById('amPageName');
       var em = document.getElementById('amPageEmail');
-      if (av) { av.src = user.avatar || '/assets/icons/alien.png'; if (user.avatar) av.crossOrigin='anonymous'; }
+      if (av) { av.src = user.avatar || '/assets/icons/alien.webp'; if (user.avatar) av.crossOrigin='anonymous'; }
       if (nm) nm.textContent = user.name || user.email || 'Kullanıcı';
       if (em) em.textContent = user.email || '';
     } else {

@@ -94,6 +94,17 @@ const CSS = `
 .fs-host .arpill{bottom:calc(env(safe-area-inset-bottom) + 16px)}
 `;
 
+/* The branded "please wait" screen (model-preloader.js) used to arrive only after the site header
+   had been fetched. Ask for it right away, so it covers the viewer from the first moment. */
+(() => {
+  if (document.querySelector('script[data-model-preloader]') || document.body?.dataset.disableModelExtras === 'true') return;
+  if (!document.querySelector('model-viewer')) return;
+  const s = document.createElement('script');
+  s.src = '/assets/js/model-preloader.js?v=20261223';
+  s.dataset.modelPreloader = 'true';
+  document.head.appendChild(s);
+})();
+
 /* ---------- shared resources ---------- */
 // three r147+ dropped KHR_materials_pbrSpecularGlossiness; several older models still use it
 class SpecGlossPlugin {

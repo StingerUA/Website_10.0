@@ -393,7 +393,7 @@
     { name: "Jack Hathaway", agency: "NASA", image: "/assets/images/orbital-crew/jack-hathaway.webp", profile: "https://www.nasa.gov/humans-in-space/astronauts/", mission: "Crew-12" },
     { name: "Sophie Adenot", agency: "ESA", image: "/assets/images/orbital-crew/sophie-adenot.webp", profile: "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Astronauts/Sophie_Adenot", mission: "Crew-12" },
     { name: "Andrey Fedyaev", agency: "Roscosmos", image: "/assets/images/orbital-crew/andrey-fedyaev.webp", profile: "https://www.gctc.ru/main.php?id=1716", mission: "Crew-12" },
-    { name: "Pyotr Dubrov", agency: "Roscosmos", image: "/assets/images/orbital-crew/pyotr-dubrov.jpg", profile: "https://www.gctc.ru/main.php?id=1704", mission: "Soyuz MS-29" },
+    { name: "Pyotr Dubrov", agency: "Roscosmos", image: "/assets/images/orbital-crew/pyotr-dubrov.webp", profile: "https://www.gctc.ru/main.php?id=1704", mission: "Soyuz MS-29" },
     { name: "Anna Kikina", agency: "Roscosmos", image: "/assets/images/orbital-crew/anna-kikina.webp", profile: "https://www.gctc.ru/main.php?id=1710", mission: "Soyuz MS-29" },
     { name: "Anil Menon", agency: "NASA", image: "/assets/images/orbital-crew/anil-menon.webp", profile: "https://www.nasa.gov/people/nasa-astronaut-anil-menon/", mission: "Soyuz MS-29" }
   ];
@@ -427,7 +427,7 @@
 
   const planetIcons = isDev
     ? { sun: "/manus-storage/sun_d727f9a3.png", venus: "/manus-storage/venus_c0383fbe.png", earth: "/manus-storage/earth_a7188212.png", mars: "/manus-storage/mars_8010c496.png", jupiter: "/manus-storage/jupiter_f35041cc.png", saturn: "/manus-storage/saturn_256fe28e.png", uranus: "/manus-storage/uranus_99b0a8c4.png", neptune: "/manus-storage/neptune_8974c7dc.png" }
-    : { sun: "/assets/images/orbital-planets/sun.png", venus: "/assets/images/orbital-planets/venus.png", earth: "/assets/images/orbital-planets/earth.png", mars: "/assets/images/orbital-planets/mars.png", jupiter: "/assets/images/orbital-planets/jupiter.png", saturn: "/assets/images/orbital-planets/saturn.png", uranus: "/assets/images/orbital-planets/uranus.png", neptune: "/assets/images/orbital-planets/neptune.png" };
+    : { sun: "/assets/images/orbital-planets/sun.webp", venus: "/assets/images/orbital-planets/venus.webp", earth: "/assets/images/orbital-planets/earth.webp", mars: "/assets/images/orbital-planets/mars.webp", jupiter: "/assets/images/orbital-planets/jupiter.webp", saturn: "/assets/images/orbital-planets/saturn.webp", uranus: "/assets/images/orbital-planets/uranus.webp", neptune: "/assets/images/orbital-planets/neptune.webp" };
   const planetIconSizes = { venus: 42, earth: 45, mars: 40, jupiter: 79, saturn: 74, uranus: 62, neptune: 58 };
   const planetModels = {
     mercury: { src: "/assets/models/mercury.glb", diameter: 4879 },

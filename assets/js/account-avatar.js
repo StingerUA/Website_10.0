@@ -2,7 +2,7 @@
   'use strict';
 
   const API_BASE = 'https://api.albaspace.com.tr';
-  const DEFAULT_AVATAR = '/assets/icons/alien.png';
+  const DEFAULT_AVATAR = '/assets/icons/alien.webp';
   const AUTH_TOKEN_KEY = 'albaspace_access_token';
   const ACCEPTED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
   const MAX_INPUT_BYTES = 8 * 1024 * 1024;

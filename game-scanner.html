@@ -486,6 +486,7 @@ function buildScene(mindUrl) {
 
   container.innerHTML = `
     <a-scene
+      gltf-model="dracoDecoderPath: /assets/vendor/three/draco/;"
       mindar-image="imageTargetSrc:${mindUrl};filterMinCF:0.001;filterBeta:0.01;missTolerance:5;warmupTolerance:3;"
       color-space="sRGB"
       renderer="colorManagement:true;physicallyCorrectLights:true"

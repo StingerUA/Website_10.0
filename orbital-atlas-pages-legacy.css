@@ -66,7 +66,7 @@
 .oa-section-note { max-width: 390px; margin: 0; color: var(--oa-muted); font-size: 14px; line-height: 1.55; }
 
 .oa-hero { position: relative; display: grid; align-items: end; min-height: 560px; overflow: hidden; border-bottom: 1px solid rgba(213,248,255,.08); }
-.oa-hero::before { position: absolute; z-index: -2; inset: 0; background: linear-gradient(90deg, #05080d 0%, rgba(5,8,13,.96) 35%, rgba(5,8,13,.48) 68%, rgba(5,8,13,.28) 100%), linear-gradient(0deg, #05080d 0%, transparent 46%), url('/assets/images/orbital-atlas/earth-hero.jpg') center/cover; content: ""; }
+.oa-hero::before { position: absolute; z-index: -2; inset: 0; background: linear-gradient(90deg, #05080d 0%, rgba(5,8,13,.96) 35%, rgba(5,8,13,.48) 68%, rgba(5,8,13,.28) 100%), linear-gradient(0deg, #05080d 0%, transparent 46%), url('/assets/images/orbital-atlas/earth-hero.webp') center/cover; content: ""; }
 .oa-hero::after { position: absolute; z-index: -1; inset: 0; opacity: .22; background-image: linear-gradient(90deg, rgba(202,247,255,.08) 1px, transparent 1px), linear-gradient(0deg, rgba(202,247,255,.06) 1px, transparent 1px); background-size: 78px 78px; mask-image: linear-gradient(90deg, #000, transparent 80%); content: ""; }
 .oa-hero__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(290px, .55fr); align-items: end; gap: 60px; padding: 96px 0 68px; }
 .oa-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 28px; }

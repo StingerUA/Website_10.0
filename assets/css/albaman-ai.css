@@ -17,7 +17,7 @@ body.albaman-ai-page {
   background:
     radial-gradient(ellipse at 50% 0%, rgba(20, 91, 150, .2), transparent 44%),
     linear-gradient(180deg, rgba(2, 6, 23, .58), rgba(2, 6, 23, .93)),
-    url('/assets/images/space-bg11.jpg') center top / cover no-repeat;
+    url('/assets/images/space-bg11.webp') center top / cover no-repeat;
 }
 
 body.albaman-ai-page > .albaman-ai-header-slot,

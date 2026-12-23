@@ -25,7 +25,7 @@
       "category": "astronomi",
       "startAt": "2026-08-13T21:00:00+03:00",
       "endAt": "2026-08-14T03:00:00+03:00",
-      "cover": "/assets/pictures/meteor-event.jpeg",
+      "cover": "/assets/pictures/meteor-event.webp",
       "location": "Pozantı / Belemedik",
       "contact": "0544 258 45 85",
       "organizers": [
@@ -82,7 +82,7 @@
       "category": "egitim",
       "startAt": "2026-08-15T00:00:00+03:00",
       "endAt": "2026-08-30T23:59:59+03:00",
-      "cover": "/assets/images/ivent.jpeg",
+      "cover": "/assets/images/ivent.webp",
       "location": "Adana / TÜRKİYE",
       "contact": "AlbaSpace",
       "organizers": [
@@ -135,7 +135,7 @@
       "category": "egitim",
       "startAt": "2026-09-07T00:00:00+03:00",
       "endAt": "2026-09-13T23:59:59+03:00",
-      "cover": "/assets/images/ivent1.jpeg",
+      "cover": "/assets/images/ivent1.webp",
       "location": "Ankara / TÜRKİYE",
       "contact": "AlbaSpace",
       "organizers": [
@@ -189,7 +189,7 @@
       "category": "egitim",
       "startAt": "2026-11-27T00:00:00+03:00",
       "endAt": "2026-11-27T23:59:59+03:00",
-      "cover": "/assets/images/ivent2.jpeg",
+      "cover": "/assets/images/ivent2.webp",
       "location": "Aydın / TÜRKİYE",
       "contact": "AlbaSpace",
       "organizers": [
@@ -243,7 +243,7 @@
       "category": "egitim",
       "startAt": "2026-10-05T00:00:00+03:00",
       "endAt": "2026-10-09T23:59:59+03:00",
-      "cover": "/assets/images/ivent3.jpeg",
+      "cover": "/assets/images/ivent3.webp",
       "location": "Antalya / TÜRKİYE",
       "contact": "AlbaSpace",
       "organizers": [
@@ -297,7 +297,7 @@
       "category": "astronomi",
       "startAt": "2026-10-04T00:00:00+03:00",
       "endAt": "2026-10-10T23:59:59+03:00",
-      "cover": "/assets/images/ivent4.jpeg",
+      "cover": "/assets/images/ivent4.webp",
       "location": "TÜRKİYE",
       "contact": "AlbaSpace",
       "organizers": [
@@ -350,7 +350,7 @@
       "category": "egitim",
       "startAt": "2026-10-18T00:00:00+03:00",
       "endAt": "2026-10-18T23:59:59+03:00",
-      "cover": "/assets/images/ivent5.jpeg",
+      "cover": "/assets/images/ivent5.webp",
       "location": "Adana / TÜRKİYE",
       "contact": "AlbaSpace",
       "organizers": [
@@ -404,7 +404,7 @@
       "category": "egitim",
       "startAt": "2026-11-14T00:00:00+03:00",
       "endAt": "2026-11-15T23:59:59+03:00",
-      "cover": "/assets/images/ivent6.jpeg",
+      "cover": "/assets/images/ivent6.webp",
       "location": "Adana / TÜRKİYE",
       "contact": "AlbaSpace",
       "organizers": [
@@ -950,7 +950,7 @@
       "category": "teknoloji",
       "startAt": "2026-12-02T00:00:00+03:00",
       "endAt": "2026-12-02T23:59:59+03:00",
-      "cover": "/assets/images/Startup.png",
+      "cover": "/assets/images/Startup.webp",
       "location": "Maltepe Üniversitesi, İstanbul / Türkiye",
       "contact": "AlbaSpace",
       "organizers": [
@@ -1027,7 +1027,7 @@
       "category": "teknoloji",
       "startAt": "2026-12-03T00:00:00+03:00",
       "endAt": "2026-12-03T23:59:59+03:00",
-      "cover": "/assets/images/Garanti.png",
+      "cover": "/assets/images/Garanti.webp",
       "location": "Wyndham Hotel, İstanbul / Türkiye",
       "contact": "AlbaSpace",
       "organizers": [
@@ -1104,7 +1104,7 @@
       "category": "teknoloji",
       "startAt": "2026-12-04T00:00:00+03:00",
       "endAt": "2026-12-04T23:59:59+03:00",
-      "cover": "/assets/images/TÜYAFED.png",
+      "cover": "/assets/images/TÜYAFED.webp",
       "location": "Nişantaşı Üniversitesi, İstanbul / Türkiye",
       "contact": "AlbaSpace",
       "organizers": [
@@ -1181,7 +1181,7 @@
       "category": "teknoloji",
       "startAt": "2026-12-15T13:00:00+03:00",
       "endAt": "2026-12-15T18:00:00+03:00",
-      "cover": "/assets/images/karaman-girisimcilik-zirvesi-2026.jpg",
+      "cover": "/assets/images/karaman-girisimcilik-zirvesi-2026.webp",
       "location": "Karamanoğlu Mehmet Bey Üniversitesi, Karaman / Türkiye",
       "contact": "AlbaSpace",
       "organizers": [

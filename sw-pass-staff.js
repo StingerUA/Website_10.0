@@ -8,7 +8,7 @@ const PRECACHE=[
   '/assets/js/include.js','/assets/js/menu-toggle.js','/assets/js/mobile-header-cart.js',
   '/assets/js/worker-auth.js','/assets/js/pass-api.js','/assets/js/pass-locale.js',
   '/assets/js/barcode-detector-qr-polyfill.js','/assets/js/pass-offline.js','/assets/js/pass-staff.js',
-  '/assets/icons/AlbaLogo.png','/assets/icons/alien.png'
+  '/assets/icons/AlbaLogo.webp','/assets/icons/alien.webp'
 ];
 
 self.addEventListener('install',event=>{

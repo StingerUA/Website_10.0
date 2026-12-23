@@ -16,7 +16,7 @@
       {name:'Andrey Fedyaev',agency:'Roscosmos',country:'Russia',image:'/assets/images/orbital-crew/andrey-fedyaev.webp',profile:'https://www.gctc.ru/main.php?id=1716',prior:16083604}
     ]},
     {id:'soyuz29',station:'ISS',name:'Soyuz MS-29',launch:'2026-07-14T14:47:43Z',members:[
-      {name:'Pyotr Dubrov',agency:'Roscosmos',country:'Russia',image:'/assets/images/orbital-crew/pyotr-dubrov.jpg',profile:'https://www.gctc.ru/main.php?id=1704',prior:30696928},
+      {name:'Pyotr Dubrov',agency:'Roscosmos',country:'Russia',image:'/assets/images/orbital-crew/pyotr-dubrov.webp',profile:'https://www.gctc.ru/main.php?id=1704',prior:30696928},
       {name:'Anna Kikina',agency:'Roscosmos',country:'Russia',image:'/assets/images/orbital-crew/anna-kikina.webp',profile:'https://www.gctc.ru/main.php?id=1710',prior:13600891},
       {name:'Anil Menon',agency:'NASA',country:'USA',image:'/assets/images/orbital-crew/anil-menon.webp',profile:'https://www.nasa.gov/people/nasa-astronaut-anil-menon/',prior:0}
     ]},

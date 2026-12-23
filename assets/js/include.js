@@ -1,6 +1,8 @@
 // Unified include.js for Alba Space website (Turkish)
 // Includes: Dynamic Header/Footer,   l AI Widget (Text+Voice), Analytics (GA4 + Yandex)
 runAfterDomReady(() => {
+  // The ISS page inside the homepage iframe shows the 3D station only: no second header, chat or analytics.
+  if (document.documentElement.classList.contains('iss-embed-mode')) return;
   // Keep shared navigation independent from optional analytics, model viewers and AI widgets.
   const safeIncludeInit = (label, initializer) => {
     try { return initializer(); }
@@ -78,7 +80,7 @@ runAfterDomReady(() => {
       }
       if (primary) {
         if (primary.getAttribute('href') === '/favicon.png') {
-          primary.setAttribute('href', '/assets/icons/AlbaLogo.png');
+          primary.setAttribute('href', '/assets/icons/AlbaLogo.webp');
         }
         return;
       }
@@ -303,7 +305,7 @@ runAfterDomReady(() => {
             // Keep Albamen portrait on the header launcher only; the chat panel stays portrait-free.
             const albamenHeaderToggle = el.querySelector(".ai-widget-toggle");
             if (albamenHeaderToggle) {
-              albamenHeaderToggle.innerHTML = '<img src="/assets/images/albamenai.png" alt="Albamen AI" width="32" height="32">';
+              albamenHeaderToggle.innerHTML = '<img src="/assets/images/albamenai-png.webp" alt="Albamen AI" width="32" height="32">';
             }
             markActiveNav();
             setupLangSwitch();
@@ -508,7 +510,7 @@ runAfterDomReady(() => {
       if (oldVoice) {
         const brand = document.createElement('div');
         brand.className = 'ai-panel-brand';
-        brand.innerHTML = '<img src="/assets/icons/AlbaLogo.png" alt="ALBA Space"><span>ALBAMEN AI</span>';
+        brand.innerHTML = '<img src="/assets/icons/AlbaLogo.webp" alt="ALBA Space"><span>ALBAMEN AI</span>';
         oldVoice.replaceWith(brand);
       }
       const headerActions = header && header.querySelector('.ai-header-actions');
@@ -787,7 +789,7 @@ runAfterDomReady(() => {
             : { track: 'Albamen Sesi', play: 'Oynat', pause: 'Duraklat', stop: 'Durdur', ready: 'Oynatmaya hazır' };
       stage.innerHTML = `
         <div class="ai-animation-media">
-          <video class="ai-animation-loop" muted loop playsinline preload="auto" aria-label="Albamen"><source src="/assets/video/albamen-loop.mp4" type="video/mp4"></video>
+          <video class="ai-animation-loop" muted loop playsinline preload="none" aria-label="Albamen"></video>
         </div>
         <div id="albamenVoicePlayer" class="alba-player-widget is-hidden" data-alba-inline-player="true" aria-label="${playerCopy.track}">
           <div class="alba-track-name"><span class="alba-track-dot"></span><span class="alba-track-title">${playerCopy.track}</span></div>
@@ -867,10 +869,19 @@ runAfterDomReady(() => {
           try { video.currentTime = 0; } catch (_) {}
         }
       };
+      // The animation is downloaded only when the visitor opens the chat (or a voice reply starts).
+      let videoRequested = false;
+      const requestVideo = () => {
+        if (!video || videoRequested) return;
+        videoRequested = true;
+        video.poster = '/assets/images/albamen-loop-poster.webp';
+        video.preload = 'auto';
+        video.src = '/assets/video/albamen-loop.mp4?v=20261223';
+      };
       const playWhileVoiceActive = () => {
         if (!video || !voiceActive || !video.paused) return;
         if (video.readyState < 2) {
-          if (video.networkState === 0) video.load();
+          requestVideo();
           return;
         }
         try { video.currentTime = 0; } catch (_) {}
@@ -892,7 +903,12 @@ runAfterDomReady(() => {
         resetToFirstFrame();
       });
       resetToFirstFrame();
-      if (video.readyState < 2 && video.networkState === 0) video.load();
+      if (panel.classList.contains('ai-open')) requestVideo();
+      else new MutationObserver((_, observer) => {
+        if (!panel.classList.contains('ai-open')) return;
+        observer.disconnect();
+        requestVideo();
+      }).observe(panel, { attributes: true, attributeFilter: ['class'] });
       if (voiceActive) playWhileVoiceActive();
       panel.dataset.albamenEnhanced='1';
     };
@@ -1166,7 +1182,7 @@ runAfterDomReady(() => {
         const orbit = document.createElement('span');
         orbit.className = 'ai-loading-orbit';
         const logo = document.createElement('img');
-        logo.src = '/assets/icons/AlbaLogo.png';
+        logo.src = '/assets/icons/AlbaLogo.webp';
         logo.alt = 'ALBA Space';
         orbit.appendChild(logo);
         const copy = document.createElement('span');
@@ -1902,7 +1918,7 @@ function ensureModelViewerLoaded() {
     if (!document.querySelector('script[src*="/assets/js/alba-viewer.js"]')) {
       const s = document.createElement('script');
       s.type = 'module';
-      s.src = '/assets/js/alba-viewer.js?v=20261218';
+      s.src = '/assets/js/alba-viewer.js?v=20261223';
       document.head.appendChild(s);
     }
     return;
@@ -2009,7 +2025,7 @@ function createModelPreloaderLoader() {
     if (!document.querySelector('model-viewer')) return;
     if (document.querySelector('script[data-model-preloader]')) { loaded = true; return; }
     const script = document.createElement("script");
-    script.src = '/assets/js/model-preloader.js';
+    script.src = '/assets/js/model-preloader.js?v=20261223';
     script.defer = true;
     script.dataset.modelPreloader = 'true';
     document.head.appendChild(script);
@@ -2279,10 +2295,12 @@ function getAlbamenIdentity() {
 }
 
 // ── Text Toggle ──────────────────────────────────
+if (!document.documentElement.classList.contains('iss-embed-mode')) {
 const textToggleScript = document.createElement('script');
 textToggleScript.src = '/assets/js/text-toggle.js';
 textToggleScript.defer = true;
 document.head.appendChild(textToggleScript);
+}
 
 // ── Scanner Button (AR-кнопка на всех страницах с model-viewer) ──
 if (document.querySelector('model-viewer') ||

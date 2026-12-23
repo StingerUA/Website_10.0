@@ -15,9 +15,9 @@
   // Get flag image for a language
   function getFlagImage(lang) {
     const flags = {
-      'tr': '/assets/icons/flag-tr.png',
-      'en': '/assets/icons/flag-us.png',
-      'ru': '/assets/icons/flag-rus.png'
+      'tr': '/assets/icons/flag-tr.webp',
+      'en': '/assets/icons/flag-us.webp',
+      'ru': '/assets/icons/flag-rus.webp'
     };
     return flags[lang] || flags['tr'];
   }

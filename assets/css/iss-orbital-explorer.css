@@ -11,8 +11,8 @@
 .iss-orbital-pin:hover,.iss-orbital-pin.selected{padding:5px 9px;gap:6px;transform:translate(-50%,-50%) scale(1.04);border-color:#38bdf8;background:rgba(14,165,233,.42);color:#fff;box-shadow:0 4px 18px rgba(56,189,248,.45)}
 .iss-orbital-pin-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#38bdf8;box-shadow:0 0 8px #38bdf8}
 .iss-orbital-pin.selected .iss-orbital-pin-dot{background:#fbbf24;box-shadow:0 0 10px #fbbf24}
-.iss-orbital-pin-label{max-width:0;overflow:hidden;opacity:0;transition:max-width .2s,opacity .18s}
-.iss-orbital-pin:hover .iss-orbital-pin-label,.iss-orbital-pin.selected .iss-orbital-pin-label{max-width:118px;opacity:1}
+.iss-orbital-pin-label{max-width:0!important;overflow:hidden;opacity:0;transition:max-width .2s,opacity .18s}
+.iss-orbital-pin:hover .iss-orbital-pin-label,.iss-orbital-pin.selected .iss-orbital-pin-label{max-width:118px!important;opacity:1}
 .iss-orbital-glass{background:var(--iss-glass);border:1px solid var(--iss-line);box-shadow:0 10px 30px rgba(0,0,0,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .iss-orbital-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 11px;border-radius:12px;border:1px solid rgba(148,197,255,.24);background:rgba(15,23,42,.82);color:#e2e8f0;font:650 11px/1.25 Inter,system-ui,sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}
 .iss-orbital-btn:hover{background:rgba(30,41,59,.94);border-color:rgba(56,189,248,.62)}
@@ -242,3 +242,7 @@
 #iss-orbital-explorer .iss-orbital-stage{width:100%!important;height:100%!important}
 #iss-orbital-explorer #iss-orbital-canvas{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important}
 #iss-orbital-explorer #iss-orbital-canvas>canvas{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
+
+/* Same loading screen as on the other model pages, fitted into the station viewer */
+.iss-orbital-explorer .iss-station-loading{z-index:40;border-radius:inherit;pointer-events:auto;align-items:center;padding-bottom:0;background:linear-gradient(180deg,rgba(2,6,23,.72),rgba(2,6,23,.92))}
+.iss-orbital-explorer .iss-station-loading .loading-text,.iss-orbital-explorer .iss-station-loading .loading-subtext{max-width:none;margin-left:auto;margin-right:auto;text-align:center}

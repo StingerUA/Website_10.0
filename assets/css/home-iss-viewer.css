@@ -22,18 +22,52 @@ body.home-page .home-iss-showcase {
   z-index: 2;
   width: 100%;
   min-width: 0;
-  overflow: hidden;
-  border-radius: 22px;
-  background: #020617;
+  height: clamp(590px, 68vh, 680px);
+  margin: 0;
+  background: none;
+  border: 0;
+}
+/* Transparent station floating over the page background: no box, no frame. */
+body.home-page .home-iss-poster {
+  position: absolute;
+  inset: 0;
+  width: min(86%, 560px);
+  height: auto;
+  margin: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .35));
+  animation: homeIssFloat 9s ease-in-out infinite;
+  transition: opacity .9s ease;
+  will-change: transform;
+}
+@keyframes homeIssFloat {
+  0%, 100% { transform: translate3d(0, 9px, 0) rotate(-1.2deg); }
+  50% { transform: translate3d(0, -13px, 0) rotate(1.2deg); }
 }
 body.home-page .home-iss-frame {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: clamp(590px, 68vh, 680px);
-  min-height: 590px;
+  height: 100% !important; /* the site-wide mobile rule sets iframes to height:auto */
+  min-height: 100%;
+  max-width: none;
   border: 0;
-  border-radius: inherit;
+  border-radius: 22px;
   background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .9s ease;
+}
+body.home-page .home-iss-showcase.is-ready .home-iss-frame { opacity: 1; pointer-events: auto; }
+body.home-page .home-iss-showcase.is-ready .home-iss-poster { opacity: 0; animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  body.home-page .home-iss-poster { animation: none; }
 }
 @media (max-width: 900px) {
   body.home-page .home-main section.hero {
@@ -46,14 +80,12 @@ body.home-page .home-iss-frame {
   }
   body.home-page .home-main section.hero > .hero-content { grid-row: 1; }
   body.home-page .home-main section.hero > .home-iss-showcase { grid-row: 2; }
-  body.home-page .home-iss-frame {
+  body.home-page .home-iss-showcase {
     height: 600px;
-    min-height: 600px;
   }
 }
 @media (max-width: 420px) {
-  body.home-page .home-iss-frame {
+  body.home-page .home-iss-showcase {
     height: 580px;
-    min-height: 580px;
   }
 }

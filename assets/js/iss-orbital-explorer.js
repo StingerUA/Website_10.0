@@ -2,7 +2,12 @@
 (() => {
 'use strict';
 const root=document.getElementById('iss-orbital-explorer');
-if(!root||root.dataset.initialized==='true'||!window.THREE)return;
+if(!root||root.dataset.initialized==='true')return;
+if(!window.THREE){/* the 3D library did not arrive: say so instead of an endless loading screen */
+ const failed=document.getElementById('loading-text'),l=(document.documentElement.lang||'tr').slice(0,2);
+ if(failed)failed.textContent={ru:'⚠️ Не удалось загрузить модель. Проверьте соединение.',en:'⚠️ Failed to load model. Please check your connection.',ar:'⚠️ تعذّر تحميل النموذج. يرجى التحقق من الاتصال.'}[l]||'⚠️ Model yüklenemedi. Lütfen internet bağlantınızı kontrol edin.';
+ return;
+}
 root.dataset.initialized='true';
 const CONFIG={
  stationModelUrl:new URL('/assets/models/iss.glb?v=20261214-2026config',location.origin).href,
@@ -50,9 +55,12 @@ let stationCenter=new THREE.Vector3(0,0,0),stationRadius=1.45;
 
 function module(id){return MODULES.find(m=>m.id===id)||null;}
 function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3300);}
-function showLoading(message,pct=25){loadingText.textContent=message;loadingBar.style.width=pct+'%';loading.hidden=false;}
+const stationLoadingText=loadingText.textContent;let loadingTimer=null;
+function showLoading(message,pct=0){clearTimeout(loadingTimer);loadingText.textContent=message||stationLoadingText;loadingBar.style.width=pct+'%';loading.classList.remove('fade-out');loading.setAttribute('aria-busy','true');loading.hidden=false;}
 function progress(pct){loadingBar.style.width=Math.max(4,Math.min(100,pct))+'%';}
-function hideLoading(){loading.hidden=true;}
+function hideLoading(){loadingBar.style.width='100%';loading.setAttribute('aria-busy','false');loading.classList.add('fade-out');clearTimeout(loadingTimer);loadingTimer=setTimeout(()=>{loading.hidden=true;},480);}
+/* the homepage keeps its floating picture until the station is really drawn */
+function announceReady(){if(window.parent===window)return;requestAnimationFrame(()=>requestAnimationFrame(()=>{try{window.parent.postMessage('alba-iss-ready',location.origin);}catch(_){}}));}
 async function fileExists(url){
  try{const head=await fetch(url,{method:'HEAD',cache:'no-store'});if(head.ok)return true;}catch(_){}
  try{
@@ -90,7 +98,7 @@ function createGLTFLoader(){
  if(THREE.DRACOLoader){
   if(!dracoLoader){
    dracoLoader=new THREE.DRACOLoader();
-   dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+   dracoLoader.setDecoderPath('/assets/vendor/three/draco/');
    if(typeof dracoLoader.setWorkerLimit==='function')dracoLoader.setWorkerLimit(2);
   }
   loader.setDRACOLoader(dracoLoader);
@@ -109,13 +117,13 @@ function disposeObject(object){
  object.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});
 }
 function loadStation(url){
- const seq=++requestSeq;showLoading(t().loading,25);
+ const seq=++requestSeq;showLoading('',2);
  loadGLTF(url,p=>{if(seq===requestSeq)progress(p);}).then(gltf=>{
   if(seq!==requestSeq){disposeObject(gltf.scene);return;}
   clearGroup(exteriorGroup);moduleMeshes.clear();clickableMeshes.length=0;
   const modelRoot=gltf.scene;modelRoot.traverse(o=>{if(!o.isMesh)return;if(o.material)o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();const id=moduleIdFrom(o);if(id)registerMesh(o,id);});
   MODULES.forEach(m=>{if(moduleMeshes.has(m.id))return;const [sx,sy,sz]=m.size;const hit=new THREE.Mesh(new THREE.BoxGeometry(Math.max(sx*1.8,.12),Math.max(sy*1.8,.12),Math.max(sz*1.8,.12)),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));hit.position.set(...m.pos);registerMesh(hit,m.id);modelRoot.add(hit);});
-  exteriorGroup.add(modelRoot);hideLoading();frameStation(modelRoot);showToast(t().loaded);
+  exteriorGroup.add(modelRoot);hideLoading();frameStation(modelRoot);showToast(t().loaded);announceReady();
  }).catch(error=>{
   if(seq!==requestSeq)return;console.warn('[ISS] Station GLB failed; using procedural station.',error);buildProceduralStation();hideLoading();
  });
@@ -274,7 +282,7 @@ function initScene(){
  const earthFallback=new THREE.Mesh(new THREE.SphereGeometry(14,64,48),new THREE.MeshPhongMaterial({color:0x17436c,emissive:0x061426,specular:0x4b8fc4,shininess:22}));
  earthFallback.position.copy(earthPosition);background.add(earthFallback);
  const halo=new THREE.Mesh(new THREE.SphereGeometry(14.22,64,48),new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:.18,side:THREE.BackSide}));halo.position.copy(earthPosition);background.add(halo);
- if(THREE.GLTFLoader){new THREE.GLTFLoader().load('/assets/models/earth.glb',gltf=>{
+ if(THREE.GLTFLoader){createGLTFLoader().load('/assets/models/earth.glb',gltf=>{
   const planet=gltf.scene;const bounds=new THREE.Box3().setFromObject(planet);const center=bounds.getCenter(new THREE.Vector3());const size=bounds.getSize(new THREE.Vector3());const maxDim=Math.max(size.x,size.y,size.z);
   if(maxDim>0){planet.position.sub(center);planet.scale.setScalar(28/maxDim);planet.position.copy(earthPosition);planet.traverse(o=>{if(o.isMesh&&o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(m.map)m.map.encoding=THREE.sRGBEncoding;if(m.emissiveMap)m.emissiveMap.encoding=THREE.sRGBEncoding;m.needsUpdate=true;});}});background.add(planet);earthFallback.visible=false;}
  },undefined,error=>console.warn('[ISS] Textured Earth model could not be loaded; using fallback sphere.',error));}
@@ -316,10 +324,10 @@ function wireButtons(){
  $('btn-launch-native-ar').addEventListener('click',()=>{const mv=$('ar-mount').querySelector('model-viewer');if(!mv||!mv.loaded)return;if(!mv.canActivateAR){$('ar-modal-status').textContent=t().arUnavailable;return;}try{Promise.resolve(mv.activateAR()).catch(()=>$('ar-modal-status').textContent=t().arFailed);}catch(_){$('ar-modal-status').textContent=t().arFailed;}});
 }
 async function resolveArUrl(requested){if(requested&&await fileExists(requested))return requested;if(await fileExists(CONFIG.arFallbackModelUrl))return CONFIG.arFallbackModelUrl;if(await fileExists(CONFIG.legacyArFallbackModelUrl))return CONFIG.legacyArFallbackModelUrl;return '';}
-async function loadModelViewer(){if(customElements.get('model-viewer'))return;if(state.arScriptPromise)return state.arScriptPromise;/* AlbaSpace viewer + AR camera (replaces Google model-viewer) */state.arScriptPromise=import('/assets/js/alba-viewer.js?v=20261218').then(()=>customElements.whenDefined('model-viewer'));return state.arScriptPromise;}
+async function loadModelViewer(){if(customElements.get('model-viewer'))return;if(state.arScriptPromise)return state.arScriptPromise;/* AlbaSpace viewer + AR camera (replaces Google model-viewer) */state.arScriptPromise=import('/assets/js/alba-viewer.js?v=20261223').then(()=>customElements.whenDefined('model-viewer'));return state.arScriptPromise;}
 async function openAr(requested,title){state.arOpen=true;state.activeArSrc=await resolveArUrl(requested);$('ar-modal-title').textContent=title||t().arTitle;$('ar-modal').hidden=false;$('ar-mount').textContent=state.activeArSrc?t().arLoading:t().arMissing;$('ar-modal-status').textContent=state.activeArSrc?t().arLoading:t().arMissing;$('btn-launch-native-ar').disabled=true;if(renderer&&renderer.forceContextLoss){try{renderer.forceContextLoss();}catch(_){}}if(!state.activeArSrc)return;try{await loadModelViewer();const mv=document.createElement('model-viewer');mv.id='lazy-model-viewer';mv.setAttribute('src',state.activeArSrc);mv.setAttribute('ar','');const ua=navigator.userAgent||'';const ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/i.test(ua);mv.setAttribute('ar-modes',ios?'quick-look':android?'scene-viewer webxr':'webxr scene-viewer quick-look');mv.setAttribute('camera-controls','');mv.setAttribute('shadow-intensity','1');mv.setAttribute('ar-scale','auto');mv.addEventListener('load',()=>{$('btn-launch-native-ar').disabled=false;$('ar-modal-status').textContent=t().arReady;});mv.addEventListener('error',()=>{$('ar-modal-status').textContent=t().arMissing;$('btn-launch-native-ar').disabled=true;});$('ar-mount').replaceChildren(mv);}catch(_){$('ar-mount').textContent=t().arUnavailable;$('ar-modal-status').textContent=t().arUnavailable;}}
 function closeAr(){ $('ar-modal').hidden=true;$('ar-mount').replaceChildren();$('btn-launch-native-ar').disabled=true;state.arOpen=false;if(renderer&&renderer.forceContextRestore){setTimeout(()=>{try{renderer.forceContextRestore();}catch(_){}resize();},180);}}
 function animate(now){requestAnimationFrame(animate);if(state.arOpen||!renderer||!renderer.getContext()||renderer.getContext().isContextLost())return;if(zoomSlider&&document.activeElement!==zoomSlider){const q=Math.log(controls.targetSpherical.radius/controls.maxDistance)/Math.log(controls.minDistance/controls.maxDistance);zoomSlider.value=String(Math.round(Math.max(0,Math.min(1,q))*100));}if(flyAnim){const p=Math.min(1,(now-flyAnim.start)/flyAnim.duration),e=1-Math.pow(1-p,3);camera.position.lerpVectors(flyAnim.from,flyAnim.to,e);controls.target.lerpVectors(flyAnim.fromTarget,flyAnim.toTarget,e);controls.syncFromCamera();camera.lookAt(controls.target);if(p>=1)flyAnim=null;}else controls.update();renderer.render(scene,camera);updatePins();}
 function init(){initScene();buildPins();buildStrip();wireButtons();updateUI();const ro=window.ResizeObserver?new ResizeObserver(()=>resize()):null;if(ro){ro.observe(root);ro.observe(viewport);}window.addEventListener('resize',resize,{passive:true});document.addEventListener('fullscreenchange',()=>requestAnimationFrame(resize));requestAnimationFrame(()=>requestAnimationFrame(resize));if(CONFIG.autoLoadRemoteStation){fileExists(CONFIG.stationModelUrl).then(exists=>{if(exists)loadStation(CONFIG.stationModelUrl);else{buildProceduralStation();frameStation(exteriorGroup);hideLoading();showToast(t().ready);}});}else{buildProceduralStation();hideLoading();}setTimeout(()=>showToast(t().tap),700);requestAnimationFrame(animate);}
-init();
+try{init();}catch(error){console.error('[ISS] 3D viewer could not start:',error);showLoading({ru:'⚠️ 3D не запускается в этом браузере.',en:'⚠️ 3D cannot start in this browser.',ar:'⚠️ تعذّر تشغيل العرض ثلاثي الأبعاد في هذا المتصفح.',tr:'⚠️ 3D bu tarayıcıda başlatılamadı.'}[state.lang],100);}
 })();

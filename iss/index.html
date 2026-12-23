@@ -25,9 +25,9 @@
 
   <link rel="stylesheet" href="/assets/css/site.css" />
   <link rel="stylesheet" href="/assets/css/fix-layout.css">
-  <script src="/assets/js/include.js?v=20261221-header-footer-resilience" defer></script>
+  <script src="/assets/js/include.js?v=20261223" defer></script>
   <script src="/assets/js/menu-toggle.js" defer></script>
-    <link rel="stylesheet" href="/assets/css/iss-orbital-explorer.css?v=20261203-camera-fit" />
+    <link rel="stylesheet" href="/assets/css/iss-orbital-explorer.css?v=20261223" />
 </head>
 
 <body>
@@ -144,8 +144,15 @@ Ben de sizinle birlikte öğrenmeye devam edeceğim.</p>
       <button id="btn-reset" type="button" class="iss-orbital-btn iss-orbital-icon-btn" title="Reset camera" aria-label="Reset camera">◎</button>
     </aside>
     <div id="toast" class="iss-orbital-toast iss-orbital-glass" role="status" aria-live="polite"></div>
-    <div id="loading-overlay" class="iss-orbital-loading" hidden>
-      <div class="iss-orbital-loading-card iss-orbital-glass"><div class="iss-orbital-loading-brand">Alba Space</div><div id="loading-text" class="iss-orbital-loading-text">Loading 3D model…</div><div class="iss-orbital-loader-track"><div id="loading-bar" class="iss-orbital-loader-fill"></div></div></div>
+    <div id="loading-overlay" class="model-loading-overlay iss-station-loading" aria-live="polite" aria-busy="true">
+      <div class="loader-card">
+        <div class="loading-logo"><img src="/assets/images/albaspace.png" alt="Alba Space"></div>
+        <div class="loader-orb"><div class="orb-ring"></div><div class="orb-core"><img src="/assets/images/AlbaLogo.webp" alt=""></div></div>
+        <p id="loading-text" class="loading-text">Lütfen bekleyin, 3D model yükleniyor…</p>
+        <p class="loading-subtext">Bu işlem internet hızınıza göre birkaç saniye sürebilir.</p>
+        <div class="progress-shell"><div class="progress-bar"><div id="loading-bar" class="progress-fill"></div></div><div class="progress-glow"></div></div>
+        <div class="overlay-hint">AR &amp; 3D deneyimi hazırlanıyor</div>
+      </div>
     </div>
     <div class="iss-orbital-bottom">
 
@@ -181,11 +188,11 @@ Ben de sizinle birlikte öğrenmeye devam edeceğim.</p>
   
   <script src="/assets/js/particles.js"></script>
   
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+  <script defer src="/assets/vendor/three-r128/three.min.js"></script>
+  <script defer src="/assets/vendor/three-r128/GLTFLoader.js"></script>
+  <script defer src="/assets/vendor/three-r128/DRACOLoader.js"></script>
   <script defer src="/assets/js/alba-mini-player.js?v=20261217"></script>
-  <script defer src="/assets/js/iss-orbital-explorer.js?v=20261218-pan"></script>
+  <script defer src="/assets/js/iss-orbital-explorer.js?v=20261223"></script>
 
 </body>
 </html>

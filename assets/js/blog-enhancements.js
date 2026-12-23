@@ -123,7 +123,7 @@
     (registry.authors || []).forEach(function (author) {
       map[author.id] = {
         id: author.id,
-        image: author.image || '/assets/icons/AlbaLogo.png',
+        image: author.image || '/assets/icons/AlbaLogo.webp',
         name: localized(author.name),
         role: localized(author.role),
         count: 0
@@ -135,7 +135,7 @@
       if (!map[id]) {
         map[id] = {
           id: id,
-          image: '/assets/icons/AlbaLogo.png',
+          image: '/assets/icons/AlbaLogo.webp',
           name: localized(post.author),
           role: localized(post.authorRole),
           count: 0
