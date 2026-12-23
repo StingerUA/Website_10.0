@@ -531,7 +531,7 @@ runAfterDomReady(() => {
               hint:'Выбор модели, режима и данные ребёнка сохраняются для следующих сообщений.',
               saved:'Данные профиля сохранены.',
               options:[['auto','Автоматически'],['explorer','Исследователь'],['mentor','Научный наставник'],['bedtime','Сказка на ночь']],
-              models:[['albamen-true-2gb','2GB'],['albamen-2gb','4GB'],['albamen-8gb','6GB'],['albamen-16gb','8GB']]
+              models:[['albamen-8gb','6GB'],['albamen-16gb','8GB']]
             }
           : settingsLang === 'en'
             ? {
@@ -547,7 +547,7 @@ runAfterDomReady(() => {
                 hint:'Your model, mode and child profile are saved for future messages.',
                 saved:'Profile saved.',
                 options:[['auto','Automatic'],['explorer','Explorer'],['mentor','Science mentor'],['bedtime','Bedtime story']],
-                models:[['albamen-true-2gb','2GB'],['albamen-2gb','4GB'],['albamen-8gb','6GB'],['albamen-16gb','8GB']]
+                models:[['albamen-8gb','6GB'],['albamen-16gb','8GB']]
               }
             : {
                 title:'Widget ayarları',
@@ -562,7 +562,7 @@ runAfterDomReady(() => {
                 hint:'Model, mod ve çocuk profili sonraki mesajlar için kaydedilir.',
                 saved:'Profil kaydedildi.',
                 options:[['auto','Otomatik'],['explorer','Kaşif'],['mentor','Bilim mentoru'],['bedtime','Uyku hikâyesi']],
-                models:[['albamen-true-2gb','2GB'],['albamen-2gb','4GB'],['albamen-8gb','6GB'],['albamen-16gb','8GB']]
+                models:[['albamen-8gb','6GB'],['albamen-16gb','8GB']]
               };
         const settingsWrap = document.createElement('div');
         settingsWrap.className = 'ai-settings-wrap';
@@ -608,7 +608,10 @@ runAfterDomReady(() => {
           modelSelect.appendChild(option);
         });
         const storedModel = localStorage.getItem('albamen_model') || 'albamen-16gb';
-        modelSelect.value = settingsCopy.models.some(option => option[0] === storedModel) ? storedModel : 'albamen-16gb';
+        const availableModel = settingsCopy.models.some(option => option[0] === storedModel) ? storedModel : 'albamen-16gb';
+        modelSelect.value = availableModel;
+        // CPU-only models stay available to backend fallback, but are no longer selectable in the website UI.
+        if (storedModel !== availableModel) localStorage.setItem('albamen_model', availableModel);
 
         const imageToggleLabel = document.createElement('label');
         imageToggleLabel.className = 'ai-settings-image-toggle';
