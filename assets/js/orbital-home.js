@@ -96,7 +96,7 @@
           const k = (now - a.ms) / (b.ms - a.ms || 1);
           let dl = b.longitude - a.longitude;
           if (dl > 180) dl -= 360; else if (dl < -180) dl += 360;
-          return { lat: a.latitude + (b.latitude - a.latitude) * k, lon: ((a.longitude + dl * k + 540) % 360) - 180, altitude: a.altitude, velocity: a.velocity };
+          return { lat: a.latitude + (b.latitude - a.latitude) * k, lon: ((a.longitude + dl * k + 540) % 360) - 180, altitude: a.altitudeKm ?? fixed?.altitude, velocity: fixed?.velocity };
         }
       }
       return fixed;
