@@ -1,0 +1,40 @@
+// Zaman çizelgesi: ses, altyazı ve nefesler (saniye). voice-tr.mp3 bu zamanlara göre kuruldu.
+export const DURATION = 120;
+export const LINES = [
+  [7.00, 8.40, "Uzaylarca selam,"],
+  [8.75, 10.10, "ben Albamen."],
+  [11.20, 14.99, "Bugün benimle meditasyon yapacağın için teşekkür ederim."],
+  [15.80, 17.87, "Hadi, yavaşça başlayalım."],
+  [18.40, 20.64, "Rahatça oturma pozisyonu al"],
+  [20.90, 24.18, "ve bulunduğun yerde derin bir nefes al."],
+  [27.20, 30.32, "Nefesini verirken, tüm nefesin boşalsın."],
+  [37.50, 40.40, "Nefes verirken omuzların gevşiyor."],
+  [46.20, 50.79, "Ve bir sonraki nefes verişinde kollar, bacaklar ağırlaşıyor."],
+  [53.60, 56.89, "Doğal nefesin nasıl akıyor, bunu hisset."],
+  [58.60, 63.36, "Her nefeste göğsün ve karnın etrafı yavaşça dalgalanıyor."],
+  [65.20, 66.32, "Nefes al."],
+  [69.80, 71.04, "Nefes ver."],
+  [76.00, 79.14, "Ve yavaşça, nerede olduğunun farkına var."],
+  [81.00, 82.90, "Kendine şunu hatırlat:"],
+  [83.10, 86.25, "Bu evrende küçücük bir toz zerresiyim."],
+  [88.80, 89.98, "Ne bir eksik,"],
+  [90.20, 91.42, "ne bir fazla."],
+  [93.70, 95.40, "Ben iyi bir insanım."],
+  [97.80, 100.48, "Ve iyi bir insan olmaya devam edeceğim."],
+  [102.80, 104.45, "Yavaşça nefes al."],
+  [107.20, 108.40, "Nefes ver."],
+  [111.40, 112.68, "Ve son olarak,"],
+  [113.00, 114.50, "kendine teşekkür et."],
+];
+// [nefes al başlar, biter, nefes ver başlar, biter]
+export const BREATHS = [
+  [22.6, 26.8, 27.1, 33.0],
+  [33.2, 37.2, 37.5, 43.0],
+  [43.2, 46.6, 46.9, 52.6],
+  [52.8, 57.0, 57.3, 62.6],
+  [65.2, 69.4, 69.8, 75.0],
+  [75.4, 79.6, 79.9, 84.6],
+  [84.9, 88.9, 89.2, 93.8],
+  [94.0, 97.7, 98.0, 102.5],
+  [102.9, 106.9, 107.2, 112.2],
+];

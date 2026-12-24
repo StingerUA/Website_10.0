@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<script>
+  // Sonunda "/" olmayan adres dosya yollarını bozar.
+  if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) location.replace(location.pathname + '/' + location.search);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Ay'da Meditasyon — Albamen ile VR nefes yolculuğu | Alba Space</title>
+<meta name="description" content="Albamen ile Ay'da iki dakikalık nefes meditasyonu. Meta Quest'te VR olarak, telefonda ve bilgisayarda tarayıcıda çalışır.">
+<link rel="canonical" href="https://albaspace.com.tr/games/moon-meditation/">
+<meta property="og:title" content="Ay'da Meditasyon — Albamen">
+<meta property="og:description" content="Ay'da iki dakikalık nefes meditasyonu.">
+<meta property="og:image" content="https://albaspace.com.tr/games/moon-meditation/assets/cover.jpg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/forum-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Forum;src:url(./fonts/forum-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0;font-display:swap}
+@font-face{font-family:Forum;src:url(./fonts/forum-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212;font-display:swap}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(./fonts/figtree-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0;font-display:swap}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(./fonts/figtree-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212;font-display:swap}
+:root{--night:#05070d;--regolith:#c9c6bf;--ice:#a9d4ff;--gold:#ffd99a;--dim:#98a2b5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--night);color:#eef2f8;font-family:Figtree,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+canvas{position:fixed;inset:0;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--ice);outline-offset:4px;border-radius:999px}
+[hidden]{display:none!important}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:max(22px,env(safe-area-inset-top)) clamp(22px,5vw,72px) max(26px,env(safe-area-inset-bottom));background:linear-gradient(90deg,rgba(5,7,13,.86) 0%,rgba(5,7,13,.62) 32%,rgba(5,7,13,0) 62%);transition:opacity 1.4s}
+#start.off{opacity:0;pointer-events:none}
+.back{align-self:flex-start;color:var(--regolith);text-decoration:none;font-size:15px;padding:10px 0}
+.back:hover{color:#fff}
+.copy{max-width:430px}
+h1{font-family:Forum,serif;font-weight:400;font-size:clamp(46px,6.4vw,86px);line-height:.98;margin:0 0 18px;text-wrap:balance}
+.copy p{margin:0 0 14px;font-size:17px;line-height:1.55;color:#d5dbe6}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.go{padding:15px 26px;border-radius:999px;font-weight:600;font-size:17px;background:var(--regolith);color:#0a0d14;transition:background .25s,opacity .25s}
+.go:hover{background:#fff}
+.go.alt{background:rgba(201,198,191,.12);color:#eef2f8;box-shadow:inset 0 0 0 1px rgba(201,198,191,.42)}
+.go.alt:hover{background:rgba(201,198,191,.24)}
+.go:disabled{opacity:.55;cursor:default}
+.foot{font-size:14px;color:var(--dim);min-height:20px;line-height:1.5}
+.foot small{font-size:12px;opacity:.75}
+#sub{position:fixed;left:50%;bottom:max(7vh,calc(env(safe-area-inset-bottom) + 34px));transform:translateX(-50%);width:min(92vw,760px);text-align:center;font-family:Forum,serif;font-size:clamp(23px,2.9vw,36px);line-height:1.25;text-shadow:0 1px 14px #000,0 0 3px rgba(0,0,0,.8);opacity:0;transition:opacity .6s;pointer-events:none;text-wrap:balance}
+#sub.cue{color:var(--ice)}
+#hud{position:fixed;top:max(16px,env(safe-area-inset-top));right:clamp(14px,3vw,30px);display:flex;gap:8px;opacity:.75;transition:opacity .4s}
+#hud button{min-height:44px;padding:0 18px;border-radius:999px;font-size:15px;background:rgba(5,7,13,.55);box-shadow:inset 0 0 0 1px rgba(201,198,191,.28)}
+#hud button:hover{background:rgba(40,48,66,.7)}
+#end{position:fixed;inset:auto 0 max(9vh,40px);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:0 20px;animation:in 1.6s both}
+#end p{font-family:Forum,serif;font-size:clamp(26px,3.4vw,42px);margin:0;text-shadow:0 1px 14px #000}
+#end .acts{margin:0;justify-content:center}
+#end a.go{text-decoration:none;background:rgba(5,7,13,.62)}
+@media (min-aspect-ratio:11/10){#end{left:clamp(22px,5vw,72px);right:auto;align-items:flex-start;text-align:left;padding:0}#end .acts{justify-content:flex-start}}
+@keyframes in{from{opacity:0}}
+@media (max-width:700px),(orientation:portrait){
+  #start{background:linear-gradient(0deg,rgba(5,7,13,.94) 0%,rgba(5,7,13,.72) 38%,rgba(5,7,13,0) 66%)}
+  .copy{margin-top:auto;margin-bottom:18px}.copy p{font-size:16px}
+}
+@media (max-height:480px) and (orientation:landscape){h1{font-size:40px;margin-bottom:8px}.copy p{font-size:14px;margin-bottom:6px}.acts{margin-top:10px}.go{padding:11px 20px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){#start,#sub{transition-duration:.01s}#end{animation:none}}
+</style>
+</head>
+<body>
+<main id="start">
+  <a class="back" href="/games/">← Oyunlar</a>
+  <div class="copy">
+    <h1>Ay'da Meditasyon</h1>
+    <p>Albamen ile Ay'da iki dakika. Rahatça otur, onun sesini ve nefesini takip et.</p>
+    <p id="how">Nefes alırken ellerini yavaşça kaldır, verirken indir. Her nefes gökyüzünde bir yıldız yakar.</p>
+    <div class="acts">
+      <button class="go" id="vr" hidden disabled>VR'da başla</button>
+      <button class="go" id="here" disabled>Yükleniyor…</button>
+    </div>
+  </div>
+  <div class="foot"><div id="foot" role="status"></div><small>Dünya dokusu: Solar System Scope, CC BY 4.0</small></div>
+</main>
+<div id="sub" aria-live="polite"></div>
+<div id="hud" hidden><button id="pause">Duraklat</button><button id="quit">Çık</button></div>
+<section id="end" hidden>
+  <p id="endText">9 nefes, 9 yıldız</p>
+  <div class="acts"><button class="go" id="again">Tekrar başla</button><a class="go alt" href="/games/">Oyunlar</a></div>
+</section>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
