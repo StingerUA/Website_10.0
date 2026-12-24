@@ -305,7 +305,7 @@ runAfterDomReady(() => {
             // Keep Albamen portrait on the header launcher only; the chat panel stays portrait-free.
             const albamenHeaderToggle = el.querySelector(".ai-widget-toggle");
             if (albamenHeaderToggle) {
-              albamenHeaderToggle.innerHTML = '<img src="/assets/images/albamenai-png.webp" alt="Albamen AI" width="32" height="32">';
+              albamenHeaderToggle.innerHTML = '<img src="/assets/images/albamenai-png.webp" alt="' + albaHeroName('Albamen AI') + '" width="32" height="32">';
             }
             markActiveNav();
             setupLangSwitch();
@@ -510,7 +510,7 @@ runAfterDomReady(() => {
       if (oldVoice) {
         const brand = document.createElement('div');
         brand.className = 'ai-panel-brand';
-        brand.innerHTML = '<img src="/assets/icons/AlbaLogo.webp" alt="ALBA Space"><span>ALBAMEN AI</span>';
+        brand.innerHTML = '<img src="/assets/icons/AlbaLogo.webp" alt="ALBA Space"><span>' + albaHeroName('ALBAMEN AI') + '</span>';
         oldVoice.replaceWith(brand);
       }
       const headerActions = header && header.querySelector('.ai-header-actions');
@@ -536,10 +536,10 @@ runAfterDomReady(() => {
           : settingsLang === 'en'
             ? {
                 title:'Widget settings',
-                label:'Albamen mode',
+                label:'Albaman mode',
                 modelLabel:'Text model',
                 imageLabel:'Generate an illustration',
-                imageHint:'After Albamen finishes the reply, Nano Banana creates one image.',
+                imageHint:'After Albaman finishes the reply, Nano Banana creates one image.',
                 nameLabel:"Child's name",
                 ageLabel:"Child's age",
                 namePlaceholder:'Enter name',
@@ -786,13 +786,13 @@ runAfterDomReady(() => {
       const playerCopy = playerLang === 'ru'
         ? { track: 'Голос Альбамена', play: 'Воспроизвести', pause: 'Пауза', stop: 'Стоп', ready: 'Готово к воспроизведению' }
         : playerLang === 'en'
-          ? { track: 'Albamen Voice', play: 'Play', pause: 'Pause', stop: 'Stop', ready: 'Ready to play' }
+          ? { track: 'Albaman Voice', play: 'Play', pause: 'Pause', stop: 'Stop', ready: 'Ready to play' }
           : playerLang === 'ar'
             ? { track: 'صوت ألبامين', play: 'تشغيل', pause: 'إيقاف مؤقت', stop: 'إيقاف', ready: 'جاهز للتشغيل' }
             : { track: 'Albamen Sesi', play: 'Oynat', pause: 'Duraklat', stop: 'Durdur', ready: 'Oynatmaya hazır' };
       stage.innerHTML = `
         <div class="ai-animation-media">
-          <video class="ai-animation-loop" muted loop playsinline preload="none" aria-label="Albamen"></video>
+          <video class="ai-animation-loop" muted loop playsinline preload="none" aria-label="${albaHeroName('Albamen')}"></video>
         </div>
         <div id="albamenVoicePlayer" class="alba-player-widget is-hidden" data-alba-inline-player="true" aria-label="${playerCopy.track}">
           <div class="alba-track-name"><span class="alba-track-dot"></span><span class="alba-track-title">${playerCopy.track}</span></div>
@@ -933,7 +933,7 @@ runAfterDomReady(() => {
     const strings = isEn ? {
       placeholder: 'Send a message...',
       listening: 'Listening...',
-      connect: 'Starting Albamen… the first reply can take a few minutes.',
+      connect: 'Starting Albaman… the first reply can take a few minutes.',
       initialStatus: 'How can I help you today?',
       talkPrompt: 'Tap and Talk 🔊',
       welcomeBack: 'Welcome back, ',
@@ -993,7 +993,7 @@ runAfterDomReady(() => {
     _fixFloatingPos();
     window.addEventListener('load', _fixFloatingPos, { once: true });
     floating.innerHTML = `
-      <div class="ai-hero-avatar" id="ai-avatar-trigger" aria-label="Albamen AI">
+      <div class="ai-hero-avatar" id="ai-avatar-trigger" aria-label="${albaHeroName('Albamen AI')}">
         <span class="ai-avatar-symbol" aria-hidden="true">✦</span>
       </div>
     `;
@@ -1191,7 +1191,7 @@ runAfterDomReady(() => {
         const copy = document.createElement('span');
         copy.className = 'ai-loading-copy';
         const title = document.createElement('strong');
-        title.textContent = isRu ? 'Запускаю Альбамена…' : isEn ? 'Waking up Albamen…' : 'Albamen uyandırılıyor…';
+        title.textContent = isRu ? 'Запускаю Альбамена…' : isEn ? 'Waking up Albaman…' : 'Albamen uyandırılıyor…';
         const detail = document.createElement('span');
         detail.textContent = isRu ? 'Первый ответ может занять несколько минут. Не закрывай чат.' : isEn ? 'The first reply can take a few minutes. Keep this chat open.' : 'İlk yanıt birkaç dakika sürebilir. Sohbeti açık tut.';
         copy.append(title, detail);
@@ -1335,7 +1335,7 @@ runAfterDomReady(() => {
         resetProgress();
         const els = ui();
         if (els) els.tot.textContent = '0:00';
-        setMode('loading', t('Загружаю голос Альбамена…', 'Loading Albamen voice…', 'جارٍ تحميل صوت ألبامين…', 'Albamen sesi yükleniyor…'));
+        setMode('loading', t('Загружаю голос Альбамена…', 'Loading Albaman voice…', 'جارٍ تحميل صوت ألبامين…', 'Albamen sesi yükleniyor…'));
 
         abortCtrl = new AbortController();
         const workerUrl = 'https://divine-flower-a0ae.nncdecdgc.workers.dev';
@@ -1429,7 +1429,7 @@ runAfterDomReady(() => {
       const loadingId = 'image-loading-' + Date.now();
       const loadingText = isRu ? 'Создаю иллюстрацию через Gemini…' : isEn ? 'Creating your Gemini illustration…' : isAr ? 'أُنشئ رسماً توضيحياً عبر Gemini…' : 'Gemini ile gorsel olusturuluyor…';
       const failureText = isRu ? 'Не удалось создать иллюстрацию. Текстовый ответ сохранён.' : isEn ? 'The illustration could not be generated. Your text reply is safe.' : isAr ? 'تعذّر إنشاء الرسم التوضيحي. تم الاحتفاظ بالإجابة النصية.' : 'Gorsel olusturulamadi. Metin yaniti korunuyor.';
-      const captionText = isRu ? 'Иллюстрация Albamen' : isEn ? 'Albamen illustration' : isAr ? 'رسم توضيحي من ألبامين' : 'Albamen gorseli';
+      const captionText = isRu ? 'Иллюстрация Albamen' : isEn ? 'Albaman illustration' : isAr ? 'رسم توضيحي من ألبامين' : 'Albamen gorseli';
       addMessage(loadingText, 'bot', loadingId);
 
       const controller = new AbortController();
@@ -1534,7 +1534,7 @@ runAfterDomReady(() => {
                 if (loader) loader.remove();
                 liveBubble = addMessage('', 'bot', streamMessageId);
               }
-              liveBubble.textContent += event.token;
+              liveBubble.textContent = albaHeroName(liveBubble.textContent + event.token);
               msgList.scrollTop = msgList.scrollHeight;
             }
             if (event.done === true && typeof event.reply === 'string') {
@@ -1599,7 +1599,7 @@ runAfterDomReady(() => {
             return;
           }
 
-          let reply = finalReply || strings.connectionError;
+          let reply = albaHeroName(finalReply || strings.connectionError);
           const blocked = data.blocked_by_guard === true || data.blocked === true || data.safetyBlocked === true ||
             data.safety_guard === true || data.safetyGuard === true || data.status === 'blocked' ||
             data.code === 'SAFETY_BLOCKED' || data.guard_category != null;
@@ -2321,6 +2321,13 @@ if (document.querySelector('model-viewer') ||
 // ── Флаг языка открывает ту же страницу на другом языке ──────────
 // Ссылки в шапке ведут на главную. При открытии меню ищем перевод текущей
 // страницы; если его нет, остаётся главная выбранного языка.
+// Имя героя: на английских страницах Albaman, на остальных Albamen.
+function albaHeroName(text) {
+  return albaPageLang() === 'en'
+    ? String(text).replace(/\bAlbamen\b/g, 'Albaman').replace(/\bALBAMEN\b/g, 'ALBAMAN')
+    : text;
+}
+
 function albaPageLang() {
   const p = window.location.pathname;
   if (/^\/eng(\/|$)/.test(p)) return 'en';

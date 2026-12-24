@@ -12,7 +12,7 @@
   var panelLabels = {
     tr: 'Albamen AI sohbeti',
     ru: 'Чат Albamen AI',
-    en: 'Albamen AI chat',
+    en: 'Albaman AI chat',
     ar: 'محادثة Albamen AI'
   };
   mount.setAttribute('dir', activeLanguage === 'ar' ? 'rtl' : 'ltr');
