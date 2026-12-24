@@ -11,11 +11,11 @@ if(!window.THREE){/* the 3D library did not arrive: say so instead of an endless
 }
 root.dataset.initialized='true';
 const CONFIG={
- stationModelUrl:new URL('/assets/models/iss.glb?v=20261214-2026config',location.origin).href,
+ stationModelUrl:new URL('/assets/models/iss.glb?v=20261224-8arrays',location.origin).href,
  moduleBaseUrl:new URL('/assets/models/',location.origin).href,
  interiorBaseUrl:new URL('/assets/models/interior/',location.origin).href,
- arFallbackModelUrl:new URL('/assets/models/iss.glb?v=20261214-2026config',location.origin).href,
- legacyArFallbackModelUrl:new URL('/assets/models/iss.glb?v=20261214-2026config',location.origin).href,
+ arFallbackModelUrl:new URL('/assets/models/iss.glb?v=20261224-8arrays',location.origin).href,
+ legacyArFallbackModelUrl:new URL('/assets/models/iss.glb?v=20261224-8arrays',location.origin).href,
  autoLoadRemoteStation:true
 };
 const MODULES=[

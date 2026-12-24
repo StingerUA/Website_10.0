@@ -108,7 +108,7 @@ function mountAR(){
 }
 mountAR();
 
-let modules=new Map(),current='exterior',activeSrc='';const exteriorURL='/assets/models/iss.glb?v=20261214-2026config';
+let modules=new Map(),current='exterior',activeSrc='';const exteriorURL='/assets/models/iss.glb?v=20261224-8arrays';
 const msg=(text,kind='info')=>{status.textContent=text;status.dataset.kind=kind;};
 quality.replaceChildren(new Option(ui.base,'optimized'),new Option(ui.next,'detailed'));quality.value='detailed';
 const note=document.createElement('p');note.className='iss-stage-note';note.textContent=ui.note;panel.querySelector('.iss-explorer-heading').insertAdjacentElement('afterend',note);
