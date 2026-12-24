@@ -8,7 +8,7 @@
      {"id": "neil-armstrong", "name": "Neil Armstrong", "year": 1969, "fact": "Ay'a ilk adımı atan insan.", "href": "/atlas/atlas-neil-armstrong/", "alt": "Neil Armstrong'un Ay giysisi"},
      {"id": "voyager2", "name": "Voyager 2", "year": 1977, "fact": "Uranüs ve Neptün'ü yakından gören tek uzay aracı."},
      {"id": "voyager1", "name": "Voyager 1", "year": 1977, "fact": "Dünya'dan en uzağa giden insan yapımı araç."},
-     {"id": "iss", "name": "ISS", "full": "Uluslararası Uzay İstasyonu", "year": 1998, "fact": "Dünya'yı 90 dakikada bir dolaşan uzay evi."}
+     {"id": "iss", "name": "ISS", "full": "Uluslararası Uzay İstasyonu", "year": 1998, "fact": "Dünya'yı 90 dakikada bir dolaşan uzay evi.", "href": "/iss/", "free": true}
    ]}]},
   {"id": "turk-uydulari", "title": "Türk uyduları", "short": "Türk uyduları", "count": "uydu", "icon": "gokturk-2",
    "intro": "Dünya'yı yukarıdan izleyen ve yayınlarımızı taşıyan uydularımız.",
@@ -50,7 +50,7 @@
      {"id": "exomars", "name": "ExoMars", "year": 2016, "fact": "Mars'ın havasındaki gazları “koklayan” araç."}]},
     {"title": "Mars'ın üstünde gezenler", "kind": "mars", "items": [
      {"id": "sojourner", "name": "Sojourner", "year": 1997, "fact": "Mars'ta gezen ilk araç. Mikrodalga fırın kadar küçüktü.", "href": "/sojourner/", "free": true},
-     {"id": "spirit", "pic": "opportunity", "name": "Spirit", "year": 2004, "fact": "90 gün için gönderildi, 6 yıl çalıştı."},
+     {"id": "spirit", "pic": "opportunity", "name": "Spirit", "year": 2004, "fact": "90 gün için gönderildi, 6 yıl çalıştı.", "href": "/spirit/", "free": true},
      {"id": "opportunity", "name": "Opportunity", "year": 2004, "fact": "Mars'ta 45 km yol gitti. Bir maratondan uzun!", "href": "/opportunity/", "free": true},
      {"id": "curiosity", "name": "Curiosity", "year": 2012, "fact": "Araba büyüklüğünde bir kâşif. Kayaları lazerle inceler."},
      {"id": "perseverance", "name": "Perseverance", "year": 2021, "fact": "Eski bir göl yatağında yaşam izi arıyor."},
