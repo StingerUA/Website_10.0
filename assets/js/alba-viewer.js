@@ -16,7 +16,7 @@ import {DRACOLoader} from '../vendor/three/addons/loaders/DRACOLoader.js';
 import {OrbitControls} from '../vendor/three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from '../vendor/three/addons/environments/RoomEnvironment.js';
 
-const VERSION = '20261224b';
+const VERSION = '20261225';
 const LANG = (() => {
   const l = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
   if (['tr', 'en', 'ru'].includes(l)) return l;
@@ -150,8 +150,8 @@ function loadClassic(src) {
     s.onload = res; s.onerror = rej; document.head.appendChild(s);
   });
 }
-let arCameraModule = null;
-const loadArCamera = () => arCameraModule || (arCameraModule = import('./alba-ar-camera.js?v=20261218'));
+let arLaunch = null;                                       // one AR button: alba-ar-launch.js picks the way
+const loadArLaunch = () => arLaunch || (arLaunch = import('./alba-ar-launch.js?v=20261225'));
 
 /* ---------- the element ---------- */
 class AlbaViewer extends HTMLElement {
@@ -384,6 +384,7 @@ class AlbaViewer extends HTMLElement {
     this._loaded = true;
     this._ui.load.hidden = true;
     this._ui.poster.style.opacity = '0';
+    if (!/zaglushka/i.test(this.src)) loadArLaunch();   // know in advance what this phone can do
     this._ui.arb.hidden = /zaglushka/i.test(this.src);   // no AR for the locked placeholder
     this._dirty = true; this._resume();
     this._emit('progress', {totalProgress: 1});
@@ -499,7 +500,7 @@ class AlbaViewer extends HTMLElement {
     if (this._fsHost) this._exitFs();
     const name = this.getAttribute('data-model-name') || '';
     const h1 = document.querySelector('h1')?.textContent?.trim();
-    // a clean copy in its assembled state
+    const getObject = () => {                              // a clean copy in its assembled state
     const saved = this._explode; this._setExplode(0);
     const obj = this._model.clone(true);
     this._setExplode(saved);
@@ -509,9 +510,11 @@ class AlbaViewer extends HTMLElement {
         o.material = Array.isArray(o.material) ? o.material.map(restore) : restore(o.material);
       }
     });
+    return obj;
+    };
     const placement = this.getAttribute('data-ar-placement') || (/neil|astronaut|albamen/i.test(name + this.src) ? 'stand' : 'float');
-    const {openArCamera} = await loadArCamera();
-    openArCamera({object: obj, title: (h1 && h1.length < 40 ? h1 : name.replace(/[-_]/g, ' ')), filePrefix: 'albaspace-' + (name || 'model'), placement});
+    const {launchAR} = await loadArLaunch();
+    await launchAR({src: this.src, name, title: (h1 && h1.length < 40 ? h1 : name.replace(/[-_]/g, ' ')), placement, getObject});
   }
 
   /* ---------- parts mode (open by default when details exist) ---------- */

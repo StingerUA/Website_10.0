@@ -1,22 +1,23 @@
 /* AlbaSpace "fix to the floor" AR: the model stays at one point in the room and you can walk around it.
  *  - Android Chrome: WebXR immersive-ar + hit-test (+ anchors when available), our own UI on top
  *  - iPhone / iPad:  Apple AR Quick Look with a USDZ built in the browser (native placement, photo, video)
- * startAnchoredAR({object, title, placement}) -> Promise<boolean> (false = not supported here)
+ * startAnchoredAR({object (or a promise of it), title, placement, onCamera}) -> Promise<boolean> (false = not supported here)
  * anchoredARSupport() -> Promise<'webxr' | 'quicklook' | null>
  */
 import * as THREE from '../vendor/three/three.module.min.js';
+import {RoomEnvironment} from '../vendor/three/addons/environments/RoomEnvironment.js';
 
 const LANG = (() => { const l = (document.documentElement.lang || 'tr').slice(0, 2); return ['tr', 'en', 'ru'].includes(l) ? l : 'en'; })();
 const T = {
   tr: {scan: 'Telefonu yavaşça hareket ettirip zemini tarayın', tap: 'Yerleştirmek için ekrana dokunun', placed: 'Model sabitlendi — etrafında dolaşabilirsiniz',
     move: 'Yeniden yerleştir', close: 'Kapat', bigger: 'Büyüt', smaller: 'Küçült', rotL: 'Sola döndür', rotR: 'Sağa döndür', real: 'Gerçek boyut',
-    shot: 'Fotoğraf veya video için telefonun ekran görüntüsü / ekran kaydı özelliğini kullanın', fail: 'AR başlatılamadı', prep: 'AR hazırlanıyor…'},
+    shot: 'Fotoğraf veya video için telefonun ekran görüntüsü / ekran kaydı özelliğini kullanın', fail: 'AR başlatılamadı', prep: 'AR hazırlanıyor…', cam: 'Fotoğraf ve video kamerası'},
   en: {scan: 'Move the phone slowly to scan the floor', tap: 'Tap the screen to place', placed: 'Model fixed in place — walk around it',
     move: 'Place again', close: 'Close', bigger: 'Bigger', smaller: 'Smaller', rotL: 'Rotate left', rotR: 'Rotate right', real: 'Real size',
-    shot: 'Use your phone screenshot / screen recording for photos and videos', fail: 'AR could not start', prep: 'Preparing AR…'},
+    shot: 'Use your phone screenshot / screen recording for photos and videos', fail: 'AR could not start', prep: 'Preparing AR…', cam: 'Photo and video camera'},
   ru: {scan: 'Медленно поводите телефоном, чтобы найти пол', tap: 'Нажмите на экран, чтобы поставить модель', placed: 'Модель закреплена — можно обойти вокруг',
     move: 'Переставить', close: 'Закрыть', bigger: 'Больше', smaller: 'Меньше', rotL: 'Повернуть влево', rotR: 'Повернуть вправо', real: 'Реальный размер',
-    shot: 'Для фото и видео используйте скриншот или запись экрана телефона', fail: 'Не удалось запустить AR', prep: 'Готовим AR…'}
+    shot: 'Для фото и видео используйте скриншот или запись экрана телефона', fail: 'Не удалось запустить AR', prep: 'Готовим AR…', cam: 'Камера для фото и видео'}
 }[LANG];
 
 const isIOS = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -28,7 +29,7 @@ export async function anchoredARSupport() {
   return null;
 }
 
-/* size in metres: keep real-size models (0.15–5 m), otherwise make them a comfortable 0.8 m; pivot on the floor */
+/* size in metres: keep real-size models (0.4–5 m), otherwise make them a comfortable 0.8 m; pivot on the floor */
 function prepare(object) {
   const obj = object.clone(true);
   const wrap = new THREE.Group(); wrap.add(obj);
@@ -36,7 +37,7 @@ function prepare(object) {
   const box = new THREE.Box3().setFromObject(obj);
   const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
   const big = Math.max(size.x, size.y, size.z) || 1;
-  const real = big >= .15 && big <= 5;
+  const real = big >= .4 && big <= 5;
   const k = real ? 1 : .8 / big;
   obj.position.sub(new THREE.Vector3(c.x, box.min.y, c.z));
   wrap.scale.setScalar(k);
@@ -59,7 +60,8 @@ async function startQuickLook({object, title}) {
   document.body.appendChild(note);
   try { return await buildQuickLook(object, title); } finally { note.remove(); }
 }
-async function buildQuickLook(object, title) {
+async function buildQuickLook(source, title) {
+  const object = await source;
   const {USDZExporter} = await import('../vendor/three/addons/exporters/USDZExporter.js');
   const model = prepare(object);
   const scene = new THREE.Scene(); scene.add(model);
@@ -89,6 +91,7 @@ const CSS = `
 .xa-pill.ghost{color:#fff;background:rgba(6,14,28,.55);border:1px solid rgba(255,255,255,.22)}
 .xa [hidden]{display:none!important}`;
 const SVG = {
+  cam: '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>',
   close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   minus: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
@@ -96,11 +99,11 @@ const SVG = {
   rotR: '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 3.5v4.5h-4.5"/></svg>'
 };
 
-async function startWebXR({object, placement}) {
+async function startWebXR({object, onCamera}) {
   if (!document.getElementById('xa-css')) { const st = document.createElement('style'); st.id = 'xa-css'; st.textContent = CSS; document.head.appendChild(st); }
   const ui = document.createElement('div'); ui.className = 'xa';
   ui.innerHTML = `
-    <div class="xa-top"><button class="xa-b" data-x aria-label="${T.close}">${SVG.close}</button><span></span></div>
+    <div class="xa-top"><button class="xa-b" data-x aria-label="${T.close}">${SVG.close}</button><button class="xa-b" data-cam aria-label="${T.cam}" hidden>${SVG.cam}</button></div>
     <div class="xa-msg" data-msg>${T.scan}</div>
     <div class="xa-rail" data-rail hidden>
       <button class="xa-b" data-plus aria-label="${T.bigger}">${SVG.plus}</button>
@@ -128,7 +131,8 @@ async function startWebXR({object, placement}) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, .01, 100);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x666655, 2.2));
+  { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(renderer), .04).texture; pm.dispose(); }
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x666655, .8));
   const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(1, 3, 2); scene.add(sun);
 
   // contact shadow + placement reticle
@@ -136,14 +140,19 @@ async function startWebXR({object, placement}) {
   const reticle = new THREE.Group(); reticle.add(disc(.09, .11, 0xffffff, .95), disc(0, .02, 0x8ff3ff, .9));
   reticle.matrixAutoUpdate = false; reticle.visible = false; scene.add(reticle);
 
-  const model = prepare(object);
   const shadowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
-  const box = new THREE.Box3().setFromObject(model), sz = box.getSize(new THREE.Vector3());
+  let model = null, base = 1;                       // base = largest footprint side in metres
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({map: shadowTex, transparent: true, depthWrite: false}));
-  shadow.scale.set(Math.max(sz.x, sz.z) * 1.4, 1, Math.max(sz.x, sz.z) * 1.4);
-  const holder = new THREE.Group(); holder.add(shadow, model); holder.visible = false; scene.add(holder);
+  const holder = new THREE.Group(); holder.add(shadow); holder.visible = false; scene.add(holder);
   let userScale = 1, yaw = 0, placed = false, anchor = null;
-  const apply = () => { model.scale.setScalar(model.userData.baseScale * userScale); shadow.scale.set(Math.max(sz.x, sz.z) * 1.4 * userScale, 1, Math.max(sz.x, sz.z) * 1.4 * userScale); holder.rotation.y = yaw; };
+  const apply = () => { if (!model) return; model.scale.setScalar(model.userData.baseScale * userScale); shadow.scale.set(base * 1.4 * userScale, 1, base * 1.4 * userScale); holder.rotation.y = yaw; };
+
+  // the model may still be loading while the phone looks for the floor
+  const loading = Promise.resolve(object).then(o => {
+    const m = prepare(o), sz = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3());
+    base = Math.max(sz.x, sz.z); model = m; holder.add(m); apply();
+  });
+  loading.catch(() => {});
 
   let session;
   try {
@@ -151,15 +160,21 @@ async function startWebXR({object, placement}) {
   } catch (e) {
     console.warn('[AR anchor]', e); cleanup(); return false;
   }
-  renderer.xr.setReferenceSpaceType('local');
-  await renderer.xr.setSession(session);
-  const refSpace = renderer.xr.getReferenceSpace();
-  const viewer = await session.requestReferenceSpace('viewer');
-  const hitSource = await session.requestHitTestSource({space: viewer});
+  let refSpace, hitSource, ended = false, toCamera = false;
+  session.addEventListener('end', () => { ended = true; cleanup(); if (toCamera && onCamera) onCamera(); });
+  loading.catch(e => { console.warn('[AR model]', e); if (!ended) session.end().catch(() => {}); });
+  try {
+    renderer.xr.setReferenceSpaceType('local');
+    await renderer.xr.setSession(session);
+    refSpace = renderer.xr.getReferenceSpace();
+    hitSource = await session.requestHitTestSource({space: await session.requestReferenceSpace('viewer')});
+  } catch (e) {
+    console.warn('[AR anchor]', e); if (!ended) await session.end().catch(() => {}); return false;
+  }
   let lastHit = null;
 
   const place = async () => {
-    if (!lastHit) return;
+    if (!lastHit || !model) return;
     const pose = lastHit.getPose(refSpace); if (!pose) return;
     holder.position.setFromMatrixPosition(new THREE.Matrix4().fromArray(pose.transform.matrix));
     // face the user
@@ -195,7 +210,7 @@ async function startWebXR({object, placement}) {
   ui.style.pointerEvents = 'auto';
 
   $('[data-x]').addEventListener('click', () => session.end());
-  session.addEventListener('end', cleanup);
+  if (onCamera) { $('[data-cam]').hidden = false; $('[data-cam]').addEventListener('click', () => { toCamera = true; session.end(); }); }
 
   renderer.setAnimationLoop((t, frame) => {
     if (!frame) return;
@@ -203,8 +218,8 @@ async function startWebXR({object, placement}) {
     lastHit = hits.length ? hits[0] : null;
     if (!placed) {
       const pose = lastHit && lastHit.getPose(refSpace);
-      reticle.visible = !!pose;
-      if (pose) { reticle.matrix.fromArray(pose.transform.matrix); if (msg.textContent === T.scan) msg.textContent = T.tap; }
+      reticle.visible = !!pose && !!model;
+      if (pose) { reticle.matrix.fromArray(pose.transform.matrix); if (model && msg.textContent === T.scan) msg.textContent = T.tap; }
     } else if (anchor && frame.trackedAnchors && frame.trackedAnchors.has(anchor)) {
       const p = frame.getPose(anchor.anchorSpace, refSpace);
       if (p) holder.position.setFromMatrixPosition(new THREE.Matrix4().fromArray(p.transform.matrix));
@@ -213,6 +228,7 @@ async function startWebXR({object, placement}) {
   });
 
   function cleanup() {
+    scene.environment?.dispose?.();
     renderer.setAnimationLoop(null);
     try { hitSource && hitSource.cancel(); } catch {}
     renderer.dispose(); renderer.domElement.remove(); ui.remove();

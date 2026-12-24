@@ -1,5 +1,5 @@
 /* AlbaSpace full-screen AR camera (shared by every 3D model page).
- * openArCamera({ modelUrl | object, title, filePrefix, placement: 'stand' | 'float' })
+ * openArCamera({ modelUrl | object, title, filePrefix, placement: 'stand' | 'float', facing: 'user' | 'environment' })
  * - Full-screen live camera, front / back switch
  * - Move (drag), resize (pinch / wheel / buttons), rotate (twist / buttons)
  * - "Me in front" person mask (MediaPipe), photo with timer, video up to 15 s
@@ -41,7 +41,6 @@ function createCamera() {
       noApi: 'Bu tarayıcı kamerayı desteklemiyor. Chrome veya Safari kullanın.',
       modelError: '3D model yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.',
       error: 'Kamera başlatılamadı.',
-      anchor: 'Zemine sabitle (etrafında dolaş)',
       retry: 'Tekrar dene', close: 'Kapat',
       photo: 'FOTO', video: 'VİDEO',
       flip: 'Kamerayı çevir', layerMe: 'Ben önde', layerModel: 'Model önde',
@@ -65,7 +64,6 @@ function createCamera() {
       noApi: 'This browser does not support the camera. Please use Chrome or Safari.',
       modelError: 'Could not load the 3D model. Check your connection and try again.',
       error: 'Could not start the camera.',
-      anchor: 'Fix to the floor (walk around it)',
       retry: 'Try again', close: 'Close',
       photo: 'PHOTO', video: 'VIDEO',
       flip: 'Switch camera', layerMe: 'Me in front', layerModel: 'Model in front',
@@ -89,7 +87,6 @@ function createCamera() {
       noApi: 'Этот браузер не поддерживает камеру. Используйте Chrome или Safari.',
       modelError: 'Не удалось загрузить 3D-модель. Проверьте интернет и попробуйте снова.',
       error: 'Не удалось запустить камеру.',
-      anchor: 'Закрепить на полу (обойти вокруг)',
       retry: 'Повторить', close: 'Закрыть',
       photo: 'ФОТО', video: 'ВИДЕО',
       flip: 'Сменить камеру', layerMe: 'Я впереди', layerModel: 'Модель впереди',
@@ -124,7 +121,6 @@ function createCamera() {
     rotR: '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 3.5v4.5h-4.5"/></svg>',
     reset: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
     save: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
-    pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
     share: '<svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 11H5v9h14v-9h-1"/></svg>'
   };
   modal.className = 'np-modal';
@@ -138,7 +134,6 @@ function createCamera() {
       <button type="button" class="np-btn" data-close aria-label="${t('close')}">${I.close}</button>
       <div class="np-title" data-title></div>
       <div class="np-top-right">
-        <button type="button" class="np-btn" data-anchor aria-label="${t('anchor')}" hidden>${I.pin}</button>
         <button type="button" class="np-btn" data-timer aria-label="${t('timer')}">${I.timer}<b data-timer-label></b></button>
         <button type="button" class="np-btn is-on" data-layer aria-label="${t('layerMe')}">${I.layer}</button>
       </div>
@@ -350,6 +345,7 @@ function createCamera() {
     placement = opts.placement === 'stand' ? 'stand' : 'float';
     $('[data-title]').textContent = 'ALBASPACE' + (title ? ' · ' + title : '');
     progressBar.style.width = '0%';
+    if (opts.facing) { facing = opts.facing; personFront = facing === 'user'; layerBtn.classList.toggle('is-on', personFront); }
     isOpen = true;
     modal.hidden = false;
     document.body.classList.add('neil-portrait-open');
@@ -538,22 +534,6 @@ function createCamera() {
   hold($('[data-rotl]'), () => { place.r -= .12; });
   hold($('[data-rotr]'), () => { place.r += .12; });
   $('[data-reset]').addEventListener('click', resetPlacement);
-
-  /* ---------- fix to the floor (world-anchored AR) ---------- */
-  const anchorBtn = $('[data-anchor]');
-  const anchorMod = import('./alba-ar-anchor.js?v=20261218');
-  anchorMod.then(m => m.anchoredARSupport()).then(mode => { anchorBtn.hidden = !mode; }).catch(() => {});
-  anchorBtn.addEventListener('click', async () => {
-    if (!model || recorder) return;
-    const obj = model.children[0];          // real-size model (the camera view only rescales its wrapper)
-    const keepPlacement = placement;
-    close();
-    try {
-      const m = await anchorMod;
-      const ok = await m.startAnchoredAR({object: obj, title, placement: keepPlacement});
-      if (!ok) console.warn('[AR anchor] not supported on this device');
-    } catch (e) { console.warn('[AR anchor]', e); }
-  });
 
   /* ---------- top controls ---------- */
   $('[data-close]').addEventListener('click', close);
