@@ -1,0 +1,130 @@
+{
+ "title": {
+  "tr": "Dünya — katmanlar",
+  "en": "Earth — layers",
+  "ru": "Земля — слои"
+ },
+ "orbit": "38deg 72deg 100%",
+ "parts": [
+  {
+   "id": "Atmosphere",
+   "nodes": {
+    "Atmosphere_A": [
+     -1134.53,
+     0,
+     0
+    ],
+    "Atmosphere_B": [
+     1134.53,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Atmosfer",
+    "en": "Atmosphere",
+    "ru": "Атмосфера"
+   },
+   "desc": {
+    "tr": "Bu ince mavi örtü, soluduğumuz havadır. Bizi göktaşlarından ve Güneş'in zararlı ışınlarından korur, ısıyı da tutar. Dünya bir elma olsaydı, atmosfer elmanın kabuğundan ince olurdu.",
+    "en": "This thin blue blanket is the air we breathe. It protects us from meteorites and the Sun's harmful rays, and it keeps us warm. If Earth were an apple, the atmosphere would be thinner than its skin.",
+    "ru": "Это тонкое голубое покрывало — воздух, которым мы дышим. Он защищает нас от метеоритов и вредных лучей Солнца и сохраняет тепло. Будь Земля яблоком, атмосфера была бы тоньше его кожуры."
+   }
+  },
+  {
+   "id": "Crust",
+   "nodes": {
+    "Crust_A": [
+     -759.53,
+     0,
+     0
+    ],
+    "Crust_B": [
+     759.53,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Kabuk",
+    "en": "Crust",
+    "ru": "Кора"
+   },
+   "desc": {
+    "tr": "Üzerinde yaşadığımız kabuk, okyanusların altında yaklaşık 7, dağların altında 70 kilometre kalınlığa ulaşır. Levhalara ayrılmıştır ve bu levhalar tırnağınızın uzadığı hızda hareket eder. Bu modelde kabuk iyi görünsün diye kalın çizildi.",
+    "en": "The crust we live on is about 7 kilometres thick under the oceans and up to 70 under mountains. It is broken into plates that move about as fast as your fingernails grow. In this model it is drawn thicker so you can see it.",
+    "ru": "Кора, на которой мы живём, под океанами толщиной около 7 километров, а под горами — до 70. Она разбита на плиты, и они движутся примерно с той же скоростью, с какой растут ногти. В этой модели кора толще, чтобы её было видно."
+   }
+  },
+  {
+   "id": "Mantle",
+   "nodes": {
+    "Mantle_A": [
+     -399.38,
+     0,
+     0
+    ],
+    "Mantle_B": [
+     399.38,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Manto",
+    "en": "Mantle",
+    "ru": "Мантия"
+   },
+   "desc": {
+    "tr": "Manto yaklaşık 2.900 kilometre kalınlığındadır ve Dünya'nın en büyük bölümüdür. Kayası katıdır ama milyonlarca yılda bal gibi akar. Bu yavaş akış kıtaları taşır, dağları ve volkanları oluşturur.",
+    "en": "The mantle is about 2,900 kilometres thick and makes up most of Earth. Its rock is solid, yet over millions of years it flows like honey. This slow flow carries the continents and creates mountains and volcanoes.",
+    "ru": "Мантия толщиной около 2900 километров — самая большая часть Земли. Её порода твёрдая, но за миллионы лет течёт, как мёд. Это медленное течение двигает материки, создаёт горы и вулканы."
+   }
+  },
+  {
+   "id": "Outer_Core",
+   "nodes": {
+    "Outer_Core_A": [
+     -174.2,
+     0,
+     0
+    ],
+    "Outer_Core_B": [
+     174.2,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Dış çekirdek",
+    "en": "Outer core",
+    "ru": "Внешнее ядро"
+   },
+   "desc": {
+    "tr": "Burada erimiş demir ve nikel akar. Akıntılar dev bir mıknatıs gibi çalışarak Dünya'nın manyetik alanını üretir. Bu alan bizi Güneş rüzgârından korur ve pusulanın iğnesini kuzeye çevirir.",
+    "en": "Molten iron and nickel flow here. The currents work like a giant magnet and create Earth's magnetic field. That field shields us from the solar wind and turns compass needles north.",
+    "ru": "Здесь текут расплавленные железо и никель. Потоки работают как гигантский магнит и создают магнитное поле Земли. Оно защищает нас от солнечного ветра и поворачивает стрелку компаса на север."
+   }
+  },
+  {
+   "id": "Inner_Core",
+   "nodes": {
+    "Inner_Core": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "İç çekirdek",
+    "en": "Inner core",
+    "ru": "Внутреннее ядро"
+   },
+   "desc": {
+    "tr": "Dünya'nın tam ortasında, Ay'dan biraz küçük katı bir demir top bulunur. Sıcaklığı 5.000 derecenin üstündedir, neredeyse Güneş'in yüzeyi kadar. Yine de erimez, çünkü üstündeki ağırlık onu sıkıştırır.",
+    "en": "At the very centre of Earth is a solid iron ball a little smaller than the Moon. It is over 5,000 degrees Celsius, almost as hot as the surface of the Sun. Still it does not melt, because the weight above squeezes it so hard.",
+    "ru": "В самом центре Земли находится твёрдый железный шар чуть меньше Луны. Там больше 5000 градусов — почти как на поверхности Солнца. И всё же он не плавится: его сжимает вес всего, что сверху."
+   }
+  }
+ ]
+}

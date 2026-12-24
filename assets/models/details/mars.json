@@ -1,0 +1,105 @@
+{
+ "title": {
+  "tr": "Mars — katmanlar",
+  "en": "Mars — layers",
+  "ru": "Марс — слои"
+ },
+ "orbit": "38deg 72deg 100%",
+ "parts": [
+  {
+   "id": "Crust",
+   "nodes": {
+    "Crust_A": [
+     -746,
+     0,
+     0
+    ],
+    "Crust_B": [
+     746,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Kabuk",
+    "en": "Crust",
+    "ru": "Кора"
+   },
+   "desc": {
+    "tr": "Mars'ın kırmızı rengi pastan gelir: yüzeydeki tozun içinde paslı demir vardır. Kabuk ortalama 50 kilometre kadar kalındır. Üzerinde Güneş Sistemi'nin en yüksek volkanı Olympus Dağı yükselir.",
+    "en": "Mars gets its red colour from rust: there is rusty iron in the dust on its surface. The crust is about 50 kilometres thick on average. On it stands Olympus Mons, the tallest volcano in the Solar System.",
+    "ru": "Красный цвет Марсу придаёт ржавчина: в пыли на поверхности много ржавого железа. Толщина коры в среднем около 50 километров. На ней возвышается гора Олимп, самый высокий вулкан Солнечной системы."
+   }
+  },
+  {
+   "id": "Mantle",
+   "nodes": {
+    "Mantle_A": [
+     -387.5,
+     0,
+     0
+    ],
+    "Mantle_B": [
+     387.5,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Manto",
+    "en": "Mantle",
+    "ru": "Мантия"
+   },
+   "desc": {
+    "tr": "Kabuğun altında sıcak kayadan bir manto uzanır. NASA'nın InSight aracı 2018'de yere bir deprem ölçer koydu ve binden fazla Mars sarsıntısı kaydetti. Gezegenin içini bu titreşimler sayesinde tanıdık.",
+    "en": "Beneath the crust lies a mantle of hot rock. In 2018 NASA's InSight lander placed a seismometer on the ground and recorded more than a thousand marsquakes. Those tremors showed us what the planet is like inside.",
+    "ru": "Под корой лежит мантия из горячей породы. В 2018 году аппарат НАСА InSight поставил на поверхность сейсмометр и записал больше тысячи марсотрясений. По этим колебаниям мы узнали, как устроена планета внутри."
+   }
+  },
+  {
+   "id": "Outer_Core",
+   "nodes": {
+    "Outer_Core_A": [
+     -167.6,
+     0,
+     0
+    ],
+    "Outer_Core_B": [
+     167.6,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Dış çekirdek",
+    "en": "Outer core",
+    "ru": "Внешнее ядро"
+   },
+   "desc": {
+    "tr": "Mars'ın çekirdeğinin büyük bölümü erimiş demirden oluşur ve gezegenin yarıçapının yaklaşık yarısına uzanır. İçinde kükürt gibi hafif elementler de vardır. Çok eskiden burada bir manyetik alan üretiliyordu, ama milyarlarca yıl önce söndü.",
+    "en": "Most of the Martian core is molten iron, reaching out to about half the planet's radius. It also contains lighter elements such as sulphur. Long ago it produced a magnetic field, but that died out billions of years ago.",
+    "ru": "Бо́льшая часть ядра Марса — расплавленное железо, оно занимает примерно половину радиуса планеты. В нём есть и лёгкие элементы, например сера. Когда-то здесь рождалось магнитное поле, но миллиарды лет назад оно угасло."
+   }
+  },
+  {
+   "id": "Inner_Core",
+   "nodes": {
+    "Inner_Core": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "İç çekirdek",
+    "en": "Inner core",
+    "ru": "Внутреннее ядро"
+   },
+   "desc": {
+    "tr": "2025'te bilim insanları InSight verilerini yeniden inceledi ve ortada katı bir çekirdek olduğuna dair işaretler buldu. Yarıçapı yaklaşık 600 kilometre. Bu yeni bir sonuç; başka araştırmacılar da onu sınamayı sürdürüyor.",
+    "en": "In 2025 scientists took another look at the InSight data and found signs of a solid core at the centre. Its radius is about 600 kilometres. This is a new result, and other researchers are still testing it.",
+    "ru": "В 2025 году учёные заново изучили данные InSight и нашли признаки твёрдого ядра в самом центре. Его радиус около 600 километров. Это новый результат, и другие исследователи ещё проверяют его."
+   }
+  }
+ ]
+}

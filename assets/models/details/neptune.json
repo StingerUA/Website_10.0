@@ -1,0 +1,105 @@
+{
+ "title": {
+  "tr": "Neptün — katmanlar",
+  "en": "Neptune — layers",
+  "ru": "Нептун — слои"
+ },
+ "orbit": "38deg 72deg 100%",
+ "parts": [
+  {
+   "id": "Clouds",
+   "nodes": {
+    "Clouds_A": [
+     -869.75,
+     0,
+     0
+    ],
+    "Clouds_B": [
+     869.75,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Bulutlar",
+    "en": "Clouds",
+    "ru": "Облака"
+   },
+   "desc": {
+    "tr": "Neptün'de Güneş Sistemi'nin en hızlı rüzgârları eser: saatte 2.000 kilometreye kadar. Beyaz çizgiler donmuş metandan bulutlardır. Voyager 2'nin 1989'da gördüğü büyük koyu leke birkaç yıl sonra kaybolmuştu; fırtınalar burada gelip geçer.",
+    "en": "Neptune has the fastest winds in the Solar System, up to 2,000 kilometres an hour. The white streaks are clouds of frozen methane. The great dark spot Voyager 2 saw in 1989 was gone a few years later: storms come and go here.",
+    "ru": "На Нептуне дуют самые быстрые ветры в Солнечной системе — до 2000 километров в час. Белые полоски — облака замёрзшего метана. Большое тёмное пятно, которое «Вояджер-2» увидел в 1989 году, через несколько лет исчезло: бури здесь приходят и уходят."
+   }
+  },
+  {
+   "id": "Gas_Envelope",
+   "nodes": {
+    "Gas_Envelope_A": [
+     -509.6,
+     0,
+     0
+    ],
+    "Gas_Envelope_B": [
+     509.6,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Gaz katmanı",
+    "en": "Gas envelope",
+    "ru": "Газовая оболочка"
+   },
+   "desc": {
+    "tr": "Bu katman hidrojen, helyum ve metandan oluşur. Neptün Güneş'e çok uzaktır, yine de ondan aldığının iki katından fazla ısı yayar. Bu iç ısı, güçlü fırtınaları besliyor olabilir.",
+    "en": "This layer is made of hydrogen, helium and methane. Neptune is very far from the Sun, yet it gives off more than twice the heat it receives. That inner heat may be what drives its powerful storms.",
+    "ru": "Этот слой состоит из водорода, гелия и метана. Нептун очень далеко от Солнца, но отдаёт больше чем вдвое тепла, чем получает. Возможно, именно это внутреннее тепло питает его мощные бури."
+   }
+  },
+  {
+   "id": "Ice_Mantle",
+   "nodes": {
+    "Ice_Mantle_A": [
+     -194,
+     0,
+     0
+    ],
+    "Ice_Mantle_B": [
+     194,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Buzlu manto",
+    "en": "Icy mantle",
+    "ru": "Ледяная мантия"
+   },
+   "desc": {
+    "tr": "Neptün'ün büyük bölümü bu sıcak ve yoğun su, amonyak ve metan karışımından oluşur. Karışım elektriği iletir ve gezegenin eğik manyetik alanını üretir. Alanın merkezi gezegenin merkezinde bile değildir!",
+    "en": "Most of Neptune is this hot, dense mix of water, ammonia and methane. The mix conducts electricity and creates the planet's tilted magnetic field. The centre of that field is not even at the centre of the planet!",
+    "ru": "Бо́льшая часть Нептуна — эта горячая плотная смесь воды, аммиака и метана. Она проводит электричество и создаёт наклонённое магнитное поле планеты. Центр этого поля даже не совпадает с центром планеты!"
+   }
+  },
+  {
+   "id": "Rocky_Core",
+   "nodes": {
+    "Rocky_Core": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Kayalık çekirdek",
+    "en": "Rocky core",
+    "ru": "Каменное ядро"
+   },
+   "desc": {
+    "tr": "Kaya ve metalden oluşan çekirdeğin, Dünya'nın tamamı kadar ağır olduğu tahmin ediliyor. Ortadaki sıcaklık 5.000 dereceyi buluyor. Neptün'ü yakından gören tek araç Voyager 2 oldu, bu yüzden pek çok şey hâlâ sır.",
+    "en": "The core of rock and metal is thought to weigh about as much as the whole Earth. The temperature at the centre reaches around 5,000 degrees Celsius. Voyager 2 is the only spacecraft to have seen Neptune up close, so much is still a mystery.",
+    "ru": "Ядро из камня и металла, по оценкам, весит примерно как вся Земля. Температура в центре около 5000 градусов. Вблизи Нептун видел только «Вояджер-2», поэтому многое остаётся тайной."
+   }
+  }
+ ]
+}

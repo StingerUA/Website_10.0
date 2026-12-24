@@ -16,7 +16,7 @@ import {DRACOLoader} from '../vendor/three/addons/loaders/DRACOLoader.js';
 import {OrbitControls} from '../vendor/three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from '../vendor/three/addons/environments/RoomEnvironment.js';
 
-const VERSION = '20261224';
+const VERSION = '20261224b';
 const LANG = (() => {
   const l = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
   if (['tr', 'en', 'ru'].includes(l)) return l;
@@ -604,7 +604,7 @@ class AlbaViewer extends HTMLElement {
         mat.transparent = mine ? b.t : true;
         mat.opacity = mine ? b.o : Math.min(.12, b.o);
         mat.depthWrite = mine ? b.dw : false;
-        if (mat.emissive) mat.emissive.copy(p && mine ? new THREE.Color(0x0a1a2e) : (b.e || new THREE.Color(0)));
+        if (mat.emissive) mat.emissive.copy(p && mine && !(b.e && b.e.getHex()) ? new THREE.Color(0x0a1a2e) : (b.e || new THREE.Color(0)));   // glowing parts keep their own glow
         mat.needsUpdate = true;
       });
     });
@@ -625,7 +625,14 @@ class AlbaViewer extends HTMLElement {
 
   _focus(p) {
     if (this._selected !== p) return;
-    const b = new THREE.Box3(); p.items.forEach(i => b.expandByObject(i.node));
+    // aim at the place where the part will stop, even while it is still flying out
+    const k = this._explodeAnim ? this._explodeAnim.to : this._explode, b = new THREE.Box3();
+    p.items.forEach(i => {
+      const at = i.node.position.clone();
+      i.node.position.copy(i.p0).addScaledVector(i.d, k); i.node.updateWorldMatrix(true, true);
+      b.expandByObject(i.node);
+      i.node.position.copy(at); i.node.updateWorldMatrix(true, true);
+    });
     const c = b.getCenter(new THREE.Vector3()), r = Math.max(b.getSize(new THREE.Vector3()).length() / 2, this._radius * .04);
     const dir = this._camera.position.clone().sub(this._controls.target).normalize();
     const f = (this._fsHost || this).clientWidth < (this._fsHost || this).clientHeight ? 3.6 : 2.6;

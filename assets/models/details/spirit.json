@@ -1,0 +1,225 @@
+{
+ "title": {
+  "tr": "Spirit — parçalar",
+  "en": "Spirit — parts",
+  "ru": "Spirit — детали"
+ },
+ "parts": [
+  {
+   "id": "Rover_Body",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "name": {
+    "tr": "Gövde",
+    "en": "Body",
+    "ru": "Корпус"
+   },
+   "desc": {
+    "tr": "Gezginin gövdesi, sıcak elektronik kutusudur. İçinde bilgisayar, lityum iyon bataryalar ve küçük ısıtıcılar bulunur. Spirit 4 Ocak 2004'te Gusev Krateri'ne indi; ikizi Opportunity üç hafta sonra gezegenin öbür yüzüne kondu.",
+    "en": "The rover's body is its warm electronics box. Inside are the computer, lithium-ion batteries and small heaters. Spirit landed in Gusev Crater on 4 January 2004; its twin Opportunity touched down three weeks later on the other side of the planet.",
+    "ru": "Корпус марсохода — тёплый электронный отсек. Внутри компьютер, литий-ионные батареи и маленькие нагреватели. Spirit сел в кратер Гусева 4 января 2004 года, а его близнец Opportunity — через три недели на другой стороне планеты."
+   }
+  },
+  {
+   "id": "Solar_Arrays",
+   "explode": [
+    0,
+    0.55,
+    0
+   ],
+   "name": {
+    "tr": "Güneş panelleri",
+    "en": "Solar arrays",
+    "ru": "Солнечные панели"
+   },
+   "desc": {
+    "tr": "Kuş kanadına benzeyen güneş panelleri gezginin tüm enerjisini üretti. Görevin üç ay sürmesi planlanmıştı. Mars'ın küçük hortumları panellerdeki tozu ara sıra süpürdü ve Spirit altı yıldan uzun çalıştı.",
+    "en": "The bird-wing shaped solar panels made all of the rover's power. The mission was planned to last three months. Now and then little Martian whirlwinds swept the dust off the panels, and Spirit kept going for more than six years.",
+    "ru": "Солнечные панели, похожие на птичьи крылья, давали марсоходу всю энергию. Миссию планировали на три месяца. Время от времени маленькие марсианские вихри сметали с панелей пыль, и Spirit проработал больше шести лет."
+   }
+  },
+  {
+   "id": "Pancam_Mast",
+   "explode": [
+    0,
+    0.4,
+    0.45
+   ],
+   "name": {
+    "tr": "Kamera direği",
+    "en": "Camera mast",
+    "ru": "Мачта с камерами"
+   },
+   "desc": {
+    "tr": "Direk, gezginin başı gibidir ve kameralarını insan boyu yüksekliğe taşır. Üzerinde renkli fotoğraflar çeken iki Pancam kamerası ve yol bulmak için iki navigasyon kamerası vardır. Bir kızılötesi alet, ayna aracılığıyla kayaların ısısını ölçer.",
+    "en": "The mast is like the rover's head, lifting its cameras to human eye height. On top are two Pancam cameras for colour photos and two navigation cameras for finding the way. An infrared instrument looks out through a mirror to measure the heat of rocks.",
+    "ru": "Мачта — это как голова марсохода, она поднимает камеры на высоту человеческого роста. Наверху две камеры Pancam для цветных снимков и две навигационные камеры для поиска пути. Инфракрасный прибор через зеркало измеряет тепло камней."
+   }
+  },
+  {
+   "id": "Science_Instruments",
+   "explode": [
+    0,
+    0.3,
+    -0.4
+   ],
+   "name": {
+    "tr": "Antenler ve donanım",
+    "en": "Antennas and equipment",
+    "ru": "Антенны и оборудование"
+   },
+   "desc": {
+    "tr": "Gövdenin üstünde haberleşme antenleri ve küçük donanımlar bulunur. Yüksek kazançlı anten doğrudan Dünya'ya bağlanır, UHF anteni ise mesajları Mars yörüngesindeki uydular üzerinden gönderir. Kameraların renklerini ayarlamak için kullanılan küçük bir güneş saati de buradadır.",
+    "en": "On top of the body sit the communication antennas and small equipment. The high-gain antenna talks straight to Earth, while the UHF antenna relays messages through satellites orbiting Mars. A small sundial used to check the camera colours is here too.",
+    "ru": "На корпусе сверху стоят антенны связи и мелкое оборудование. Остронаправленная антенна связывается прямо с Землёй, а антенна УКВ передаёт сообщения через спутники на орбите Марса. Здесь же маленькие солнечные часы для настройки цвета камер."
+   }
+  },
+  {
+   "id": "Robotic_Arm",
+   "explode": [
+    0,
+    -0.1,
+    0.6
+   ],
+   "name": {
+    "tr": "Robot kol",
+    "en": "Robotic arm",
+    "ru": "Манипулятор"
+   },
+   "desc": {
+    "tr": "Robot kolun ucunda dört alet vardır: bir mikroskop kamerası, iki spektrometre ve kayaların yüzeyini aşındıran bir taşlama aleti. Kol bu aletleri bir jeoloğun büyüteci gibi kayalara yaklaştırır. Spirit'in incelediği topraklar, burada bir zamanlar sıcak su kaynakları olabileceğini gösterdi.",
+    "en": "The robotic arm carries four tools at its tip: a microscope camera, two spectrometers and a grinder that scrapes away the surface of rocks. The arm brings them right up to a rock, like a geologist's magnifying glass. The soils Spirit studied showed that there may once have been hot springs here.",
+    "ru": "На конце манипулятора четыре инструмента: микроскопическая камера, два спектрометра и шлифовальный инструмент, который снимает верхний слой камня. Рука подносит их к камню, как геолог лупу. Изученный Spirit грунт показал, что когда-то здесь могли быть горячие источники."
+   }
+  },
+  {
+   "id": "Rocker_Bogie_Wheels",
+   "explode": [
+    0,
+    -0.35,
+    0
+   ],
+   "name": {
+    "tr": "Tekerlekler ve süspansiyon",
+    "en": "Wheels and suspension",
+    "ru": "Колёса и подвеска"
+   },
+   "desc": {
+    "tr": "Altı tekerleğin her birinin kendi motoru vardır. 2006'da ön tekerleklerden biri bozulunca Spirit geri geri gitmeyi öğrendi. Sürüklenen tekerlek toprağı kazdı ve altından, sıcak suyun izi olan bembeyaz silika çıktı! 2009'da kuma saplandı ve orada kaldı; toplam 7,7 kilometre yol almıştı.",
+    "en": "Each of the six wheels has its own motor. When a front wheel failed in 2006, Spirit learned to drive backwards. The dragging wheel dug up the soil and uncovered bright white silica, a sign of hot water! In 2009 it got stuck in sand and stayed there, after 7.7 kilometres in all.",
+    "ru": "У каждого из шести колёс свой мотор. Когда в 2006 году отказало переднее колесо, Spirit научился ездить задом наперёд. Волочившееся колесо вспахало грунт и открыло белоснежный кремнезём — след горячей воды! В 2009 году марсоход застрял в песке и остался там, проехав 7,7 километра."
+   }
+  },
+  {
+   "id": "WEB_Insulation",
+   "explode": [
+    0,
+    -0.02,
+    0
+   ],
+   "name": {
+    "tr": "Aerojel yalıtım",
+    "en": "Aerogel insulation",
+    "ru": "Изоляция из аэрогеля"
+   },
+   "desc": {
+    "tr": "Gövdenin iç duvarları, neredeyse tamamen havadan oluşan çok hafif silika aerojelle kaplıdır. Mars'ta geceleri sıcaklık eksi yüz dereceye kadar düşer. Bu yalıtım, elektroniğin ısısını bir termos gibi içeride tutar.",
+    "en": "The inside walls of the body are lined with silica aerogel, an ultra-light solid that is almost entirely air. Martian nights drop to about minus one hundred degrees. This lining keeps the electronics warm like a thermos.",
+    "ru": "Стенки корпуса изнутри покрыты кварцевым аэрогелем — сверхлёгким веществом, которое почти целиком состоит из воздуха. Ночью на Марсе бывает около минус ста градусов. Эта изоляция держит тепло электроники, как термос."
+   }
+  },
+  {
+   "id": "Rover_Electronics_Module",
+   "explode": [
+    0,
+    0.4,
+    0
+   ],
+   "name": {
+    "tr": "Ana elektronik modül",
+    "en": "Rover electronics module",
+    "ru": "Главный электронный модуль"
+   },
+   "desc": {
+    "tr": "Gezginin beyni burada. Radyasyona dayanıklı RAD altı bin işlemcili bilgisayar, kameralardan ve aletlerden gelen bilgiyi işler, yolu planlar ve tekerlek motorlarını yönetir. Yanındaki kartlar altı tekerleğin ve kolun motorlarını sürer.",
+    "en": "This is the rover's brain. A radiation-hardened RAD6000 computer processes data from the cameras and instruments, plans the route and runs the wheel motors. The boards beside it drive the motors of the six wheels and the arm.",
+    "ru": "Здесь находится мозг марсохода. Устойчивый к радиации компьютер RAD6000 обрабатывает данные камер и приборов, прокладывает путь и управляет моторами колёс. Платы рядом с ним приводят в движение шесть колёс и манипулятор."
+   }
+  },
+  {
+   "id": "Li_Ion_Batteries",
+   "explode": [
+    0,
+    0.25,
+    0
+   ],
+   "name": {
+    "tr": "Lityum iyon bataryalar",
+    "en": "Lithium-ion batteries",
+    "ru": "Литий-ионные батареи"
+   },
+   "desc": {
+    "tr": "İki lityum iyon batarya paketi, güneş panellerinin gündüz ürettiği enerjiyi depolar. Geceleri ve iletişim sırasında gezgin bu bataryalarla çalışır. Altlarındaki ısıtıcı şeritler, soğukta bataryaların donmasını önler.",
+    "en": "Two lithium-ion battery packs store the energy the solar panels make during the day. At night and during radio sessions the rover runs on these batteries. Heater strips underneath keep them from freezing.",
+    "ru": "Две литий-ионные батареи запасают энергию, которую солнечные панели вырабатывают днём. Ночью и во время сеансов связи марсоход работает от них. Нагревательные полосы снизу не дают им замёрзнуть."
+   }
+  },
+  {
+   "id": "Telecom_Radios",
+   "explode": [
+    0,
+    0.3,
+    -0.5
+   ],
+   "name": {
+    "tr": "Telsiz sistemleri",
+    "en": "Radios",
+    "ru": "Радиосистема"
+   },
+   "desc": {
+    "tr": "X bant vericisi ve güç yükselticisi, fotoğrafları doğrudan Dünya'daki dev antenlere gönderir. UHF telsizi ise mesajları Mars yörüngesindeki uydular üzerinden çok daha hızlı iletir. Spirit'in verilerinin çoğu bu yoldan geldi.",
+    "en": "The X-band transponder and its power amplifier send pictures straight to giant antennas on Earth. The UHF radio relays messages much faster through satellites orbiting Mars. Most of Spirit's data came home that way.",
+    "ru": "Передатчик икс-диапазона и его усилитель отправляют снимки прямо на огромные антенны на Земле. Радиостанция УКВ передаёт сообщения гораздо быстрее через спутники на орбите Марса. Большая часть данных Spirit пришла именно так."
+   }
+  },
+  {
+   "id": "IMU_and_Heaters",
+   "explode": [
+    0.45,
+    0.2,
+    0
+   ],
+   "name": {
+    "tr": "Jiroskop ve ısıtıcılar",
+    "en": "IMU and heaters",
+    "ru": "Гироскоп и нагреватели"
+   },
+   "desc": {
+    "tr": "Ataletsel ölçüm birimi, gezginin ne kadar eğildiğini ve döndüğünü ölçer, böylece dik yamaçlarda güvenle ilerler. Etrafındaki sekiz küçük ısıtıcı, içlerindeki az miktarda radyoaktif madde sayesinde elektrik harcamadan sürekli ısı verir.",
+    "en": "The inertial measurement unit senses how much the rover tilts and turns, so it can drive safely on steep slopes. The eight small heaters around it give off steady warmth from a tiny amount of radioactive material, using no electricity.",
+    "ru": "Инерциальный блок измеряет, насколько марсоход наклоняется и поворачивает, чтобы он безопасно ехал по крутым склонам. Восемь маленьких нагревателей вокруг постоянно дают тепло от крошечного количества радиоактивного вещества, не тратя электричество."
+   }
+  },
+  {
+   "id": "Mini_TES",
+   "explode": [
+    0,
+    0.2,
+    0.6
+   ],
+   "name": {
+    "tr": "Mini-TES spektrometresi",
+    "en": "Mini-TES spectrometer",
+    "ru": "Спектрометр Mini-TES"
+   },
+   "desc": {
+    "tr": "Bu kızılötesi spektrometre gövdenin içindedir ve direğin tepesindeki ayna sayesinde dışarıyı görür. Kayaların yaydığı ısıya bakarak hangi minerallerden oluştuklarını uzaktan anlayabilir. Bilim insanları en ilginç kayaları bu aletle seçti.",
+    "en": "This infrared spectrometer sits inside the body and looks out through a mirror at the top of the mast. By reading the heat that rocks give off it can tell from a distance which minerals they are made of. Scientists used it to pick the most interesting rocks.",
+    "ru": "Этот инфракрасный спектрометр стоит внутри корпуса и смотрит наружу через зеркало на верху мачты. По теплу, которое излучают камни, он издалека определяет, из каких минералов они состоят. С его помощью учёные выбирали самые интересные камни."
+   }
+  }
+ ]
+}

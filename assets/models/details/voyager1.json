@@ -1,0 +1,250 @@
+{
+ "title": {
+  "tr": "Voyager 1 — parçalar",
+  "en": "Voyager 1 — parts",
+  "ru": "Voyager 1 — детали"
+ },
+ "orbit": "58deg 72deg 92%",
+ "parts": [
+  {
+   "id": "High_Gain_Antenna",
+   "nodes": {
+    "High_Gain_Antenna": [
+     0,
+     2.6,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Büyük çanak anten",
+    "en": "Big dish antenna",
+    "ru": "Большая антенна"
+   },
+   "desc": {
+    "tr": "3,7 metrelik çanak hep Dünya'ya bakar. Vericisinin gücü bir buzdolabı ampulününki kadardır. Sinyal bize ulaştığında o kadar zayıflar ki, onu duymak için NASA'nın dev antenleri gerekir.",
+    "en": "The 3.7-metre dish always faces Earth. Its transmitter is about as powerful as a refrigerator light bulb. By the time the signal reaches us it is so faint that only NASA's giant antennas can hear it.",
+    "ru": "Тарелка диаметром 3,7 метра всегда смотрит на Землю. Мощность её передатчика примерно как у лампочки в холодильнике. До нас сигнал доходит таким слабым, что услышать его могут только гигантские антенны НАСА."
+   }
+  },
+  {
+   "id": "Spacecraft_Bus",
+   "nodes": {
+    "Spacecraft_Bus": [
+     0,
+     -1.5,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Ongen gövde",
+    "en": "Ten-sided body",
+    "ru": "Десятигранный корпус"
+   },
+   "desc": {
+    "tr": "Gövdenin on yüzünün arkasında elektronik kutuları vardır. Voyager 1, 5 Eylül 1977'de fırlatıldı ve bugün insan yapımı en uzak nesnedir. Işık bile ona ulaşmak için yaklaşık bir gün yol alır.",
+    "en": "Behind the ten sides of the body are boxes of electronics. Voyager 1 was launched on 5 September 1977 and is now the most distant object ever made by people. Even light needs about a day to reach it.",
+    "ru": "За десятью гранями корпуса стоят блоки электроники. «Вояджер-1» запустили 5 сентября 1977 года, и сейчас это самый далёкий предмет, созданный людьми. Даже свет летит до него около суток."
+   }
+  },
+  {
+   "id": "Golden_Record",
+   "nodes": {
+    "Golden_Record": [
+     1.7,
+     -1.1,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Altın Plak",
+    "en": "Golden Record",
+    "ru": "Золотая пластинка"
+   },
+   "desc": {
+    "tr": "Altın kaplı bu bakır plak, uzaylılara yazılmış bir mektuptur. İçinde 55 dilde selam (biri de Türkçe!), kuş ve dalga sesleri, müzikler ve 115 görüntü var. Kapağında plağın nasıl çalınacağı ve Dünya'nın yeri çizilidir.",
+    "en": "This gold-plated copper record is a letter to aliens. It holds greetings in 55 languages (Turkish is one of them!), the sounds of birds and waves, music and 115 images. Drawings on the cover show how to play it and where Earth is.",
+    "ru": "Эта медная пластинка с золотым покрытием — письмо инопланетянам. На ней приветствия на 55 языках (есть и турецкий!), голоса птиц и шум волн, музыка и 115 изображений. На обложке нарисовано, как её проиграть и где находится Земля."
+   }
+  },
+  {
+   "id": "Nuclear_Generators",
+   "nodes": {
+    "Nuclear_Generators": [
+     0,
+     0,
+     1.8
+    ]
+   },
+   "name": {
+    "tr": "Nükleer üreteçler",
+    "en": "Nuclear generators",
+    "ru": "Ядерные генераторы"
+   },
+   "desc": {
+    "tr": "Güneş buradan çok uzak ve sönük olduğu için güneş paneli işe yaramaz. Üç üreteç, plütonyumun ısısını elektriğe çevirir. Güçleri her yıl yaklaşık dört vat azalır, bu yüzden mühendisler aletleri birer birer kapatıyor.",
+    "en": "Out here the Sun is far too distant and dim for solar panels. Three generators turn the heat of plutonium into electricity. They lose about four watts every year, so engineers are switching off the instruments one by one.",
+    "ru": "Солнце отсюда слишком далёкое и тусклое, солнечные панели не помогут. Три генератора превращают тепло плутония в электричество. Каждый год они теряют около четырёх ватт, поэтому инженеры по одному выключают приборы."
+   }
+  },
+  {
+   "id": "Science_Boom",
+   "nodes": {
+    "Science_Boom": [
+     0,
+     0,
+     -1.3
+    ]
+   },
+   "name": {
+    "tr": "Bilim kolu",
+    "en": "Science boom",
+    "ru": "Научная штанга"
+   },
+   "desc": {
+    "tr": "Bu kol, algılayıcıları gövdeden uzak tutar. Üzerindeki aletler Güneş'ten ve yıldızlardan gelen parçacıkları sayar. Voyager'ın yıldızlararası uzaya geçtiğini bu ölçümler sayesinde anladık.",
+    "en": "This boom holds the sensors away from the body. Its instruments count particles coming from the Sun and from the stars. Those measurements told us when Voyager had crossed into interstellar space.",
+    "ru": "Эта штанга держит датчики подальше от корпуса. Приборы на ней считают частицы, прилетающие от Солнца и звёзд. По этим измерениям мы поняли, что «Вояджер» вышел в межзвёздное пространство."
+   }
+  },
+  {
+   "id": "Cameras_and_Spectrometers",
+   "nodes": {
+    "Cameras_and_Spectrometers": [
+     0,
+     0,
+     -2.3
+    ]
+   },
+   "name": {
+    "tr": "Kameralar ve tayfölçerler",
+    "en": "Cameras and spectrometers",
+    "ru": "Камеры и спектрометры"
+   },
+   "desc": {
+    "tr": "Bu kameralar Jüpiter'in uydusu Io'da patlayan volkanları ve Satürn'ün halkalarını yakından gösterdi. 14 Şubat 1990'da Voyager 1 arkasına dönüp Dünya'yı fotoğrafladı: karanlıkta “soluk mavi bir nokta”. Kameralar hemen ardından kapatıldı.",
+    "en": "These cameras showed us erupting volcanoes on Jupiter's moon Io and Saturn's rings up close. On 14 February 1990 Voyager 1 looked back and photographed Earth: a “pale blue dot” in the darkness. The cameras were switched off soon after.",
+    "ru": "Эти камеры показали вблизи извержения вулканов на спутнике Юпитера Ио и кольца Сатурна. 14 февраля 1990 года «Вояджер-1» обернулся и сфотографировал Землю: «бледно-голубую точку» в темноте. Вскоре камеры выключили."
+   }
+  },
+  {
+   "id": "Magnetometer_Boom",
+   "nodes": {
+    "Magnetometer_Boom": [
+     0,
+     1.4,
+     2.6
+    ]
+   },
+   "name": {
+    "tr": "Manyetometre kolu",
+    "en": "Magnetometer boom",
+    "ru": "Штанга магнитометра"
+   },
+   "desc": {
+    "tr": "Bu 13 metrelik incecik kol, fırlatmada küçük bir kutuya sıkıştırılmıştı ve uzayda yay gibi açıldı. Ucundaki algılayıcılar manyetik alanı ölçer. Uzun olmasının nedeni basit: uydunun kendi elektriği ölçümü bozmasın.",
+    "en": "This slender 13-metre boom was packed into a small canister for launch and sprang open in space. Sensors on it measure magnetic fields. The reason it is so long is simple: the spacecraft's own electricity must not disturb the measurement.",
+    "ru": "Эта тонкая 13-метровая штанга при запуске была сжата в маленьком контейнере, а в космосе распрямилась, как пружина. Датчики на ней измеряют магнитное поле. Такая длина нужна, чтобы собственное электричество аппарата не мешало измерениям."
+   }
+  },
+  {
+   "id": "Radio_Antennas",
+   "nodes": {
+    "Radio_Antennas": [
+     0,
+     -1.6,
+     1.4
+    ]
+   },
+   "name": {
+    "tr": "Radyo dalgası antenleri",
+    "en": "Radio wave antennas",
+    "ru": "Антенны для радиоволн"
+   },
+   "desc": {
+    "tr": "V biçimindeki iki uzun anten, gezegenlerin yaydığı radyo dalgalarını dinledi. Yıldırımların cızırtısını ve parçacıkların titreşimini kaydetti. Yıldızlararası gazın ne kadar yoğun olduğu da bu “seslerden” anlaşıldı.",
+    "en": "These two long antennas in a V shape listened to radio waves from the planets. They recorded the crackle of lightning and the vibration of particles. Such “sounds” also revealed how dense the gas between the stars is.",
+    "ru": "Две длинные антенны буквой V слушали радиоволны планет. Они записали треск молний и колебания частиц. По этим «звукам» узнали и то, насколько плотен межзвёздный газ."
+   }
+  },
+  {
+   "id": "Computers",
+   "nodes": {
+    "Computers": [
+     0.9,
+     0,
+     0.9
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayarlar",
+    "en": "Computers",
+    "ru": "Компьютеры"
+   },
+   "desc": {
+    "tr": "Voyager'da üç çift bilgisayar vardır. Hepsinin hafızası toplam yaklaşık 70 kilobayttır; tek bir telefon fotoğrafı bile sığmaz. Yine de 1977'den beri çalışıyorlar ve NASA onlara hâlâ yeni programlar gönderiyor.",
+    "en": "Voyager has three pairs of computers. All their memory together is about 70 kilobytes, too little for a single phone photo. Yet they have been working since 1977, and NASA still sends them new programs.",
+    "ru": "На «Вояджере» три пары компьютеров. Вся их память вместе — около 70 килобайт: не поместится даже одно фото с телефона. И всё же они работают с 1977 года, а НАСА до сих пор присылает им новые программы."
+   }
+  },
+  {
+   "id": "Tape_Recorder",
+   "nodes": {
+    "Tape_Recorder": [
+     -1.2,
+     0,
+     0.3
+    ]
+   },
+   "name": {
+    "tr": "Teyp kaydedici",
+    "en": "Tape recorder",
+    "ru": "Магнитофон"
+   },
+   "desc": {
+    "tr": "Uydu bir gezegenin yanından geçerken veriyi göndermeye yetişemezdi. Bu yüzden görüntüleri eski kasetlerdeki gibi manyetik banda yazar, sonra yavaş yavaş Dünya'ya yollardı.",
+    "en": "While flying past a planet, the spacecraft could not send its data fast enough. So it wrote the images onto magnetic tape, as in old cassettes, and then sent them slowly to Earth.",
+    "ru": "Пролетая мимо планеты, аппарат не успевал передавать данные. Поэтому он записывал снимки на магнитную ленту, как в старых кассетах, а потом не спеша отправлял их на Землю."
+   }
+  },
+  {
+   "id": "Radio_Transmitters",
+   "nodes": {
+    "Radio_Transmitters": [
+     0,
+     0,
+     -1.0
+    ]
+   },
+   "name": {
+    "tr": "Radyo vericileri",
+    "en": "Radio transmitters",
+    "ru": "Радиопередатчики"
+   },
+   "desc": {
+    "tr": "Vericiler, bilgisayardan gelen verileri radyo dalgasına çevirip çanağa yollar. Her birinin yedeği vardır. Bugün veri saniyede yalnızca 160 bit hızla gelir; bir fotoğrafın inmesi günler sürerdi.",
+    "en": "The transmitters turn data from the computers into radio waves and pass them to the dish. Each one has a spare. Today data arrives at only 160 bits per second, so a single photo would take days.",
+    "ru": "Передатчики превращают данные компьютеров в радиоволны и отправляют их на тарелку. У каждого есть запасной. Сейчас данные идут со скоростью всего 160 бит в секунду: одна фотография передавалась бы несколько дней."
+   }
+  },
+  {
+   "id": "Propellant_Tank",
+   "nodes": {
+    "Propellant_Tank": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Yakıt tankı",
+    "en": "Propellant tank",
+    "ru": "Топливный бак"
+   },
+   "desc": {
+    "tr": "Gövdenin tam ortasındaki titanyum kürede hidrazin yakıtı bulunur. Minik iticiler onunla çanağı Dünya'ya dönük tutar. İticiler her seferinde bir iki damlalık yakıt harcar, bu yüzden neredeyse elli yıldır yetiyor.",
+    "en": "The titanium ball in the very middle of the body holds hydrazine fuel. Tiny thrusters use it to keep the dish pointed at Earth. They burn so little each time that it has lasted for almost fifty years.",
+    "ru": "В титановом шаре в самой середине корпуса — топливо гидразин. На нём крошечные двигатели держат тарелку повёрнутой к Земле. Каждый раз они тратят так мало, что топлива хватает уже почти на пятьдесят лет."
+   }
+  }
+ ]
+}

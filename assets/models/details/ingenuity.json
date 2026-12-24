@@ -1,0 +1,210 @@
+{
+ "title": {
+  "tr": "Ingenuity — parçalar",
+  "en": "Ingenuity — parts",
+  "ru": "Ingenuity — детали"
+ },
+ "orbit": "38deg 74deg 95%",
+ "parts": [
+  {
+   "id": "Solar_Panel",
+   "nodes": {
+    "Object_3": [
+     0,
+     0.46,
+     0
+    ],
+    "Object_4": [
+     0,
+     0.46,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Güneş paneli",
+    "en": "Solar panel",
+    "ru": "Солнечная панель"
+   },
+   "desc": {
+    "tr": "Pervanelerin üstündeki bu panel bataryayı doldururdu. Bir günlük güneş, yaklaşık bir buçuk dakikalık uçuşa yetiyordu. Panelin altında Wright kardeşlerin 1903'teki ilk uçağından minik bir kumaş parçası da var.",
+    "en": "This panel above the blades charged the battery. A day of sunshine was enough for about a minute and a half of flight. Beneath it is a tiny piece of cloth from the Wright brothers' first aeroplane of 1903.",
+    "ru": "Эта панель над винтами заряжала батарею. Солнца за день хватало примерно на полторы минуты полёта. Под панелью закреплён крошечный кусочек ткани с первого самолёта братьев Райт 1903 года."
+   }
+  },
+  {
+   "id": "Antenna",
+   "nodes": {
+    "Object_6": [
+     0,
+     0.24,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Direk ve anten",
+    "en": "Mast and antenna",
+    "ru": "Мачта и антенна"
+   },
+   "desc": {
+    "tr": "Direğin tepesindeki incecik tel antendir. Ingenuity Dünya'yla doğrudan konuşamazdı: bu antenle Perseverance gezginine bağlanır, gezgin de haberleri uydular üzerinden bize iletirdi. İkisi arasındaki bağlantı yaklaşık bir kilometreye ulaşabiliyordu.",
+    "en": "The thin wire on top of the mast is the antenna. Ingenuity could not talk to Earth directly: with this antenna it linked to the Perseverance rover, which passed the news on to us through satellites. The link between them could reach about a kilometre.",
+    "ru": "Тонкая проволока на верху мачты — антенна. Напрямую с Землёй «Индженьюити» говорить не мог: через неё он связывался с марсоходом Perseverance, а тот передавал новости нам через спутники. Связь между ними действовала примерно до километра."
+   }
+  },
+  {
+   "id": "Rotor_Blades",
+   "nodes": {
+    "Object_11": [
+     0,
+     0.3,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Pervane kanatları",
+    "en": "Rotor blades",
+    "ru": "Лопасти"
+   },
+   "desc": {
+    "tr": "Mars'ın havası bizimkinin yüzde biri kadardır, bu yüzden uçmak çok zordur. İki pervane ters yönlerde, dakikada yaklaşık 2.400 tur dönerdi; Dünya'daki helikopterlerden kat kat hızlı. Kanatlar uçtan uca 1,2 metredir ve köpük üstüne karbon elyaftan yapılmıştır.",
+    "en": "The air on Mars is only about one percent as dense as ours, so flying is very hard. Two rotors spun in opposite directions at about 2,400 turns a minute, many times faster than helicopters on Earth. The blades are 1.2 metres from tip to tip and made of carbon fibre over foam.",
+    "ru": "Плотность воздуха на Марсе около одного процента земной, поэтому летать там очень трудно. Два винта вращались в разные стороны со скоростью около 2400 оборотов в минуту, во много раз быстрее земных вертолётов. Размах лопастей 1,2 метра, они из углепластика поверх пены."
+   }
+  },
+  {
+   "id": "Rotor_Hub",
+   "nodes": {
+    "Object_7": [
+     0,
+     0.14,
+     0
+    ],
+    "Object_8": [
+     0,
+     0.06,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Rotor göbeği ve mili",
+    "en": "Rotor hub and mast",
+    "ru": "Втулка и вал винтов"
+   },
+   "desc": {
+    "tr": "Göbek, kanatların açısını her turda değiştirir. Helikopter böylece yükselir, alçalır ve ileri geri gider. Bilgisayar bunu saniyede yüzlerce kez ayarlardı; hiçbir insan bu kadar hızlı uçuramaz.",
+    "en": "The hub changes the angle of the blades on every turn. That is how the helicopter climbs, descends and moves back and forth. The computer adjusted it hundreds of times a second; no human pilot could be that fast.",
+    "ru": "Втулка меняет угол лопастей на каждом обороте. Так вертолёт поднимается, опускается и летит вперёд или назад. Компьютер подстраивал его сотни раз в секунду: ни один пилот не смог бы так быстро."
+   }
+  },
+  {
+   "id": "Battery_Pack",
+   "nodes": {
+    "Battery_Pack": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Batarya",
+    "en": "Battery",
+    "ru": "Батарея"
+   },
+   "desc": {
+    "tr": "Altı lityum iyon hücre, helikopterin bütün enerjisini taşırdı. Bu enerjinin çoğu uçuşa değil, eksi 90 dereceye inen gecelerde donmamaya giderdi. Hücrelerin arasında küçük ısıtıcılar bulunur.",
+    "en": "Six lithium-ion cells held all the helicopter's energy. Most of it went not into flying but into surviving nights as cold as minus 90 degrees Celsius. Small heaters sit between the cells.",
+    "ru": "Шесть литий-ионных ячеек хранили всю энергию вертолёта. Бо́льшая её часть уходила не на полёт, а на то, чтобы не замёрзнуть ночью при минус 90 градусах. Между ячейками стоят маленькие нагреватели."
+   }
+  },
+  {
+   "id": "Flight_Electronics",
+   "nodes": {
+    "Flight_Electronics": [
+     0.3,
+     0.0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Uçuş elektroniği",
+    "en": "Flight electronics",
+    "ru": "Полётная электроника"
+   },
+   "desc": {
+    "tr": "Beş elektronik kart bataryanın çevresini bir kutu gibi sarar. Ana işlemcisi, 2014 model akıllı telefonlardakiyle aynı türdendi! Radyo sinyali Mars'a dakikalarca sürdüğü için Ingenuity bütün uçuşlarını kendi başına yaptı.",
+    "en": "Electronic boards wrap around the battery like a box. The main processor was the same kind used in smartphones of 2014! Because radio signals take minutes to reach Mars, Ingenuity made all its flights on its own.",
+    "ru": "Электронные платы окружают батарею, как коробка. Главный процессор такой же, как в смартфонах 2014 года! Радиосигнал идёт до Марса несколько минут, поэтому все полёты «Индженьюити» выполнял сам."
+   }
+  },
+  {
+   "id": "Fuselage",
+   "nodes": {
+    "Object_2": [
+     0,
+     -0.24,
+     0
+    ],
+    "Object_5": [
+     0,
+     -0.24,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Gövde kutusu",
+    "en": "Body box",
+    "ru": "Корпус"
+   },
+   "desc": {
+    "tr": "Peçete kutusu büyüklüğündeki bu gövde, bilgisayarı ve bataryayı sıcak tutar. Bütün helikopter yalnızca 1,8 kilogramdır. 19 Nisan 2021'de başka bir gezegende motorla uçan ilk araç oldu.",
+    "en": "This body, about the size of a tissue box, keeps the computer and battery warm. The whole helicopter weighs just 1.8 kilograms. On 19 April 2021 it became the first craft to make a powered flight on another planet.",
+    "ru": "Этот корпус размером с коробку салфеток держит компьютер и батарею в тепле. Весь вертолёт весит всего 1,8 килограмма. 19 апреля 2021 года он первым совершил управляемый полёт на другой планете."
+   }
+  },
+  {
+   "id": "Camera",
+   "nodes": {
+    "Navigation_Camera": [
+     0,
+     -0.42,
+     -0.05
+    ]
+   },
+   "name": {
+    "tr": "Yön bulma kamerası",
+    "en": "Navigation camera",
+    "ru": "Навигационная камера"
+   },
+   "desc": {
+    "tr": "Aşağı bakan kamera saniyede 30 kare çekerdi. Bilgisayar yerdeki taşların görüntüde nasıl kaydığına bakıp hızını ve yönünü bulurdu. Mars'ta GPS yoktur, bu yüzden helikopter yolunu kendi gözüyle bulmak zorundaydı.",
+    "en": "The camera looking down took 30 pictures a second. The computer worked out speed and direction from how the stones on the ground shifted between pictures. There is no GPS on Mars, so the helicopter had to find its way by eye.",
+    "ru": "Камера, смотрящая вниз, делала 30 снимков в секунду. Компьютер определял скорость и направление по тому, как смещаются камни на снимках. На Марсе нет GPS, поэтому вертолёт находил дорогу собственным глазом."
+   }
+  },
+  {
+   "id": "Landing_Legs",
+   "nodes": {
+    "Object_9": [
+     0.12,
+     -0.3,
+     0
+    ],
+    "Object_10": [
+     -0.12,
+     -0.3,
+     0
+    ]
+   },
+   "name": {
+    "tr": "İniş ayakları",
+    "en": "Landing legs",
+    "ru": "Посадочные опоры"
+   },
+   "desc": {
+    "tr": "Esnek karbon ayaklar inişteki sarsıntıyı yumuşatırdı. Beş deneme uçuşu için yapılan Ingenuity tam 72 kez uçtu ve toplam 17 kilometre yol aldı. 18 Ocak 2024'teki son inişte kanatları zarar görünce uçuşları sona erdi.",
+    "en": "The flexible carbon legs softened the bump of landing. Built for five test flights, Ingenuity flew 72 times and covered about 17 kilometres. Its flying ended on 18 January 2024, when its blades were damaged during the last landing.",
+    "ru": "Гибкие углепластиковые опоры смягчали удар при посадке. «Индженьюити» строили для пяти пробных полётов, а он летал 72 раза и преодолел около 17 километров. Полёты закончились 18 января 2024 года, когда при последней посадке повредились лопасти."
+   }
+  }
+ ]
+}

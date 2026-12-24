@@ -1,0 +1,105 @@
+{
+ "title": {
+  "tr": "Merkür — katmanlar",
+  "en": "Mercury — layers",
+  "ru": "Меркурий — слои"
+ },
+ "orbit": "38deg 72deg 100%",
+ "parts": [
+  {
+   "id": "Crust",
+   "nodes": {
+    "Crust_A": [
+     -911.0001,
+     0,
+     0
+    ],
+    "Crust_B": [
+     911.0001,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Kabuk",
+    "en": "Crust",
+    "ru": "Кора"
+   },
+   "desc": {
+    "tr": "Merkür'ün yüzeyi kraterlerle doludur, çünkü onu göktaşlarından koruyacak bir havası yoktur. Gündüz 430 dereceye kadar ısınır, gece eksi 180 dereceye düşer. Katmanlar iyi görünsün diye bu modelde kabuk olduğundan kalın çizildi.",
+    "en": "Mercury's surface is covered in craters, because it has no air to protect it from meteorites. It heats up to 430 degrees Celsius by day and drops to minus 180 at night. In this model the crust is drawn thicker than it really is, so that the layers are easy to see.",
+    "ru": "Поверхность Меркурия усеяна кратерами: у него нет воздуха, который защитил бы от метеоритов. Днём она нагревается до 430 градусов, ночью остывает до минус 180. Чтобы слои было хорошо видно, кора в этой модели толще, чем на самом деле."
+   }
+  },
+  {
+   "id": "Mantle",
+   "nodes": {
+    "Mantle_A": [
+     -552.5,
+     0,
+     0
+    ],
+    "Mantle_B": [
+     552.5,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Manto",
+    "en": "Mantle",
+    "ru": "Мантия"
+   },
+   "desc": {
+    "tr": "Merkür'ün mantosu şaşırtıcı derecede incedir: yalnızca 400 kilometre kadar. Bir düşünceye göre çok eskiden dev bir çarpışma bu gezegenin dış katmanlarının büyük bölümünü koparıp uzaya savurdu.",
+    "en": "Mercury's mantle is surprisingly thin, only about 400 kilometres. One idea is that a giant collision long ago tore away much of the planet's outer layers and threw them into space.",
+    "ru": "Мантия Меркурия удивительно тонкая: всего около 400 километров. По одной из версий, очень давно гигантское столкновение сорвало с планеты бо́льшую часть внешних слоёв и выбросило их в космос."
+   }
+  },
+  {
+   "id": "Outer_Core",
+   "nodes": {
+    "Outer_Core_A": [
+     -233.6,
+     0,
+     0
+    ],
+    "Outer_Core_B": [
+     233.6,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Dış çekirdek",
+    "en": "Outer core",
+    "ru": "Внешнее ядро"
+   },
+   "desc": {
+    "tr": "Merkür'ün çekirdeği, yarıçapının yaklaşık yüzde 85'ini kaplar; gezegen neredeyse kocaman bir demir toptur. Dıştaki demir hâlâ erimiş hâldedir. Hareketi, Merkür'ün zayıf manyetik alanını oluşturur.",
+    "en": "Mercury's core takes up about 85 percent of its radius, so the planet is almost one big ball of iron. The outer iron is still molten. Its movement creates Mercury's weak magnetic field.",
+    "ru": "Ядро занимает около 85 процентов радиуса Меркурия, так что планета — почти сплошной железный шар. Внешнее железо до сих пор расплавлено. Его движение создаёт слабое магнитное поле Меркурия."
+   }
+  },
+  {
+   "id": "Inner_Core",
+   "nodes": {
+    "Inner_Core": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "İç çekirdek",
+    "en": "Inner core",
+    "ru": "Внутреннее ядро"
+   },
+   "desc": {
+    "tr": "Tam ortada katı bir demir top vardır. Bilim insanları bunu, MESSENGER uydusunun Merkür çevresindeki hareketini ve gezegenin hafif yalpalamasını ölçerek anladı. Boyu, Dünya'nın iç çekirdeğine yakındır.",
+    "en": "In the very centre is a solid ball of iron. Scientists worked this out by measuring how the MESSENGER spacecraft moved around Mercury and how the planet wobbles slightly. It is close in size to Earth's inner core.",
+    "ru": "В самом центре находится твёрдый железный шар. Учёные поняли это, измеряя движение зонда «Мессенджер» вокруг Меркурия и лёгкое покачивание планеты. По размеру он близок к внутреннему ядру Земли."
+   }
+  }
+ ]
+}

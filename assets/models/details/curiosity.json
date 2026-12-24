@@ -1,0 +1,815 @@
+{
+ "title": {
+  "tr": "Curiosity — parçalar",
+  "en": "Curiosity — parts",
+  "ru": "Curiosity — детали"
+ },
+ "orbit": "38deg 66deg 92%",
+ "parts": [
+  {
+   "id": "Rover_Body",
+   "nodes": {
+    "body_0": [
+     0,
+     1.05,
+     0
+    ],
+    "body_1": [
+     0,
+     1.05,
+     0
+    ],
+    "body_2": [
+     0,
+     1.05,
+     0
+    ],
+    "body_3": [
+     0,
+     1.05,
+     0
+    ],
+    "body_4": [
+     0,
+     1.05,
+     0
+    ],
+    "body_5": [
+     0,
+     1.05,
+     0
+    ],
+    "Chassis_0": [
+     0,
+     1.05,
+     0
+    ],
+    "Chassis_1": [
+     0,
+     1.05,
+     0
+    ],
+    "Chassis_2": [
+     0,
+     1.05,
+     0
+    ],
+    "Chassis_3": [
+     0,
+     1.05,
+     0
+    ],
+    "sundial_0": [
+     0,
+     1.05,
+     0
+    ],
+    "cover_02_0": [
+     0,
+     1.05,
+     0
+    ],
+    "cover_03_0": [
+     0,
+     1.05,
+     0
+    ],
+    "cover_01_0": [
+     0,
+     1.05,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Gövde",
+    "en": "Body",
+    "ru": "Корпус"
+   },
+   "desc": {
+    "tr": "Curiosity küçük bir otomobil kadardır ve yaklaşık 900 kilogramdır. 6 Ağustos 2012'de Gale Krateri'ne, bir “gök vinci”nin iplerinden sarkarak indi. Gövde, bilgisayarları ve laboratuvarları Mars'ın soğuğundan koruyan ısıtmalı bir kutudur.",
+    "en": "Curiosity is the size of a small car and weighs about 900 kilograms. It landed in Gale Crater on 6 August 2012, lowered on ropes from a “sky crane”. The body is a heated box that protects the computers and laboratories from the Martian cold.",
+    "ru": "Curiosity размером с небольшой автомобиль и весит около 900 килограммов. 6 августа 2012 года он сел в кратер Гейла: его спустили на тросах с «небесного крана». Корпус — обогреваемая коробка, которая защищает компьютеры и лаборатории от марсианского холода."
+   }
+  },
+  {
+   "id": "Mast",
+   "nodes": {
+    "mast_01001_0": [
+     0,
+     1.9,
+     0.3
+    ],
+    "mast_02001_0": [
+     0,
+     1.9,
+     0.3
+    ],
+    "mast_03001_0": [
+     0,
+     1.9,
+     0.3
+    ],
+    "mast_01000_0": [
+     0,
+     1.9,
+     0.3
+    ]
+   },
+   "name": {
+    "tr": "Kamera direği",
+    "en": "Camera mast",
+    "ru": "Мачта с камерами"
+   },
+   "desc": {
+    "tr": "Direk yolculuk sırasında güverteye yatırılmıştı, inişten sonra doğruldu; burada katlı hâliyle görüyorsunuz. Açılınca kameraları iki metreden yükseğe, uzun boylu bir insanın göz hizasına taşır. Curiosity yolunu ve kayaları buradan seçer.",
+    "en": "The mast lay flat on the deck during the journey and stood up after landing; here you see it folded. Raised, it lifts the cameras more than two metres high, the eye level of a tall person. From there Curiosity picks its path and its rocks.",
+    "ru": "Во время перелёта мачта лежала на палубе и поднялась после посадки; здесь она показана сложенной. В поднятом виде она держит камеры выше двух метров, на уровне глаз высокого человека. Оттуда Curiosity выбирает путь и камни."
+   }
+  },
+  {
+   "id": "Mastcam_Navcam",
+   "nodes": {
+    "MastCam_0": [
+     0.2,
+     2.35,
+     0.4
+    ],
+    "NavCam_0": [
+     0.2,
+     2.15,
+     0.4
+    ]
+   },
+   "name": {
+    "tr": "Mastcam ve Navcam",
+    "en": "Mastcam and Navcam",
+    "ru": "Камеры Mastcam и Navcam"
+   },
+   "desc": {
+    "tr": "Mastcam renkli panoramalar ve videolar çeker; Mars'ın ünlü manzara fotoğraflarının çoğu ondan gelir. Navcam ise iki gözü sayesinde uzaklığı ölçer. Gezgin bu görüntülerle engelleri görür ve kendi yolunu çizebilir.",
+    "en": "Mastcam takes colour panoramas and videos; many of the famous views of Mars come from it. Navcam uses its pairs of eyes to judge distance. With those images the rover spots obstacles and can plan its own route.",
+    "ru": "Mastcam снимает цветные панорамы и видео: многие знаменитые виды Марса сделала она. Navcam измеряет расстояние парами глаз. По этим снимкам марсоход замечает препятствия и сам прокладывает путь."
+   }
+  },
+  {
+   "id": "ChemCam",
+   "nodes": {
+    "ChemCam_0": [
+     0.55,
+     1.95,
+     0.3
+    ]
+   },
+   "name": {
+    "tr": "ChemCam lazeri",
+    "en": "ChemCam laser",
+    "ru": "Лазер ChemCam"
+   },
+   "desc": {
+    "tr": "ChemCam yedi metre uzaktaki bir kayaya lazerle ateş eder ve minik bir noktayı parlayan buhara dönüştürür. Işığın renklerinden kayanın nelerden oluştuğunu okur. Bunun için kayanın yanına gitmesi bile gerekmez.",
+    "en": "ChemCam fires a laser at a rock up to seven metres away and turns a tiny spot into glowing vapour. From the colours of that light it reads what the rock is made of. It does not even have to drive up to it.",
+    "ru": "ChemCam стреляет лазером в камень на расстоянии до семи метров и превращает крошечную точку в светящийся пар. По цветам этого света он узнаёт, из чего состоит камень. Подъезжать к нему даже не нужно."
+   }
+  },
+  {
+   "id": "Robotic_Arm",
+   "nodes": {
+    "arm_01001_0": [
+     0,
+     0.1,
+     1.1
+    ],
+    "arm_01001_1": [
+     0,
+     0.1,
+     1.1
+    ],
+    "arm_02001_0": [
+     0,
+     0.1,
+     1.1
+    ],
+    "arm_02001_1": [
+     0,
+     0.1,
+     1.1
+    ],
+    "arm_02001_2": [
+     0,
+     0.1,
+     1.1
+    ],
+    "arm_02001_3": [
+     0,
+     0.1,
+     1.1
+    ],
+    "arm_03001_0": [
+     0,
+     0.1,
+     1.1
+    ],
+    "arm_03001_1": [
+     0,
+     0.1,
+     1.1
+    ],
+    "arm_03001_2": [
+     0,
+     0.1,
+     1.1
+    ],
+    "arm_03001_3": [
+     0,
+     0.1,
+     1.1
+    ],
+    "arm_04001_0": [
+     0,
+     0.1,
+     1.1
+    ],
+    "arm_04001_1": [
+     0,
+     0.1,
+     1.1
+    ],
+    "body001_0": [
+     0,
+     0.1,
+     1.1
+    ]
+   },
+   "name": {
+    "tr": "Robot kol",
+    "en": "Robotic arm",
+    "ru": "Манипулятор"
+   },
+   "desc": {
+    "tr": "İki metreyi aşan kolun omzu, dirseği ve bileği vardır, tıpkı sizinki gibi. Ucundaki aletleri kayaya yaklaştırır ve delikten çıkan tozu gövdedeki laboratuvarlara döker. Burada kol yolculuk konumunda katlı duruyor.",
+    "en": "More than two metres long, the arm has a shoulder, an elbow and a wrist, just like yours. It brings the tools at its tip to a rock and pours the drilled powder into the laboratories in the body. Here it is folded in its travel position.",
+    "ru": "Рука длиной больше двух метров, с плечом, локтем и запястьем, совсем как у вас. Она подносит инструменты к камню и высыпает порошок из скважины в лаборатории внутри корпуса. Здесь она сложена в походное положение."
+   }
+  },
+  {
+   "id": "Drill_Turret",
+   "nodes": {
+    "arm_05_head001_0": [
+     0.2,
+     0.5,
+     1.75
+    ],
+    "Drill_0": [
+     0.2,
+     0.75,
+     1.95
+    ],
+    "Drill_1": [
+     0.2,
+     0.75,
+     1.95
+    ],
+    "Dust_Removal_Tool_0": [
+     0.2,
+     0.5,
+     1.75
+    ],
+    "bit_01001_0": [
+     0.1,
+     0.2,
+     1.9
+    ],
+    "bit_02_0": [
+     0.1,
+     0.2,
+     1.9
+    ],
+    "bit_03_0": [
+     0.1,
+     0.2,
+     1.9
+    ],
+    "CHIMERA_0": [
+     0.2,
+     0.5,
+     1.75
+    ],
+    "CHIMERA_1": [
+     0.2,
+     0.5,
+     1.75
+    ]
+   },
+   "name": {
+    "tr": "Matkap ve alet başlığı",
+    "en": "Drill and tool turret",
+    "ru": "Бур и головка с инструментами"
+   },
+   "desc": {
+    "tr": "Başlık yaklaşık 30 kilogramdır ve beş aleti döndürerek seçer. Matkap kayayı birkaç santimetre delip toz çıkarır; bu, başka bir gezegenin kayasında açılan ilk deliklerdi. Yanındaki fırça da kayanın tozunu süpürür.",
+    "en": "The turret weighs about 30 kilograms and rotates to choose between five tools. The drill bores a few centimetres into rock and brings out powder; these were the first holes ever drilled into rock on another planet. A brush beside it sweeps dust off the rocks.",
+    "ru": "Головка весит около 30 килограммов и, поворачиваясь, выбирает один из пяти инструментов. Бур входит в камень на несколько сантиметров и достаёт порошок: это были первые скважины в породе другой планеты. Щётка рядом сметает с камней пыль."
+   }
+  },
+  {
+   "id": "MAHLI_APXS",
+   "nodes": {
+    "MAHLI_cal_target_0": [
+     0.75,
+     0.6,
+     1.8
+    ],
+    "MAHLI_0": [
+     0.75,
+     0.6,
+     1.8
+    ],
+    "MAHLI_LED_03_0": [
+     0.75,
+     0.6,
+     1.8
+    ],
+    "MAHLI_LED_02_0": [
+     0.75,
+     0.6,
+     1.8
+    ],
+    "MAHLI_LED_04_0": [
+     0.75,
+     0.6,
+     1.8
+    ],
+    "MAHLI_LED_01_0": [
+     0.75,
+     0.6,
+     1.8
+    ],
+    "MAHLI_lens_cover_0": [
+     0.75,
+     0.6,
+     1.8
+    ],
+    "APXS_0": [
+     0.4,
+     0.6,
+     2.2
+    ]
+   },
+   "name": {
+    "tr": "MAHLI ve APXS",
+    "en": "MAHLI and APXS",
+    "ru": "MAHLI и APXS"
+   },
+   "desc": {
+    "tr": "MAHLI, kolun ucundaki büyüteçli kameradır; Curiosity'nin özçekimlerini de o yapar. APXS ise kayaya dokunup hangi elementleri içerdiğini ölçer. Küçük beyaz ışıklar gece çekim yapmaya yarar.",
+    "en": "MAHLI is a magnifying camera at the tip of the arm, and it also takes Curiosity's selfies. APXS touches a rock and measures which elements it contains. The little white lights make it possible to shoot at night.",
+    "ru": "MAHLI — камера-лупа на конце руки, она же делает селфи Curiosity. APXS касается камня и измеряет, какие в нём элементы. Маленькие белые лампочки позволяют снимать ночью."
+   }
+  },
+  {
+   "id": "SAM_Laboratory",
+   "nodes": {
+    "SAM_Laboratory": [
+     0,
+     0.25,
+     0
+    ],
+    "SAM_0": [
+     0,
+     1.7,
+     0.1
+    ]
+   },
+   "name": {
+    "tr": "SAM kimya laboratuvarı",
+    "en": "SAM chemistry lab",
+    "ru": "Химическая лаборатория SAM"
+   },
+   "desc": {
+    "tr": "SAM gezginin en büyük aletidir ve bir odayı dolduracak laboratuvarı mikrodalga fırın boyuna sığdırır. Kaya tozunu minik fırınlarda bine yakın dereceye kadar ısıtır ve çıkan gazları koklar. Böylece Mars'ta karbon içeren organik moleküller bulundu.",
+    "en": "SAM is the rover's biggest instrument and squeezes a room-sized laboratory into the space of a microwave oven. It heats rock powder in tiny ovens to around a thousand degrees and sniffs the gases that come out. That is how organic, carbon-containing molecules were found on Mars.",
+    "ru": "SAM — самый большой прибор марсохода: лаборатория, которой нужна целая комната, уместилась в объём микроволновки. Он нагревает порошок в крошечных печах почти до тысячи градусов и «нюхает» выделившиеся газы. Так на Марсе нашли органические молекулы, содержащие углерод."
+   }
+  },
+  {
+   "id": "CheMin_Laboratory",
+   "nodes": {
+    "CheMin_Laboratory": [
+     0.25,
+     0.25,
+     0
+    ],
+    "CheMin_0": [
+     0,
+     1.7,
+     0.1
+    ]
+   },
+   "name": {
+    "tr": "CheMin mineral laboratuvarı",
+    "en": "CheMin mineral lab",
+    "ru": "Минеральная лаборатория CheMin"
+   },
+   "desc": {
+    "tr": "CheMin, toza X-ışını tutar ve ışının nasıl dağıldığına bakarak mineralleri tanır. Gale Krateri'nde kil buldu; kil ancak suyun uzun süre durduğu yerde oluşur. Demek ki burada bir zamanlar içilebilir su dolu bir göl vardı.",
+    "en": "CheMin shines X-rays through powder and recognises minerals by how the rays scatter. In Gale Crater it found clay, which forms only where water stands for a long time. So there was once a lake here with water fit to drink.",
+    "ru": "CheMin просвечивает порошок рентгеном и узнаёт минералы по тому, как рассеиваются лучи. В кратере Гейла он нашёл глину, а она образуется только там, где долго стоит вода. Значит, когда-то здесь было озеро с пригодной для питья водой."
+   }
+  },
+  {
+   "id": "Rover_Computers",
+   "nodes": {
+    "Rover_Computers": [
+     0,
+     0.45,
+     -0.1
+    ]
+   },
+   "name": {
+    "tr": "İkiz bilgisayarlar",
+    "en": "Twin computers",
+    "ru": "Компьютеры-близнецы"
+   },
+   "desc": {
+    "tr": "Curiosity'nin birbirinin aynı iki beyni vardır; biri çalışırken öteki yedekte bekler. Cep telefonunuzdan çok daha yavaştırlar ama uzay ışınımına dayanırlar. 2013'te birinde hafıza sorunu çıkınca görev ötekiyle sürdü.",
+    "en": "Curiosity has two identical brains; one works while the other waits as a spare. They are far slower than your phone, but they can stand up to space radiation. When one had a memory problem in 2013, the mission carried on with the other.",
+    "ru": "У Curiosity два одинаковых мозга: один работает, другой ждёт в запасе. Они намного медленнее вашего телефона, зато выдерживают космическую радиацию. Когда в 2013 году у одного возникли проблемы с памятью, миссия продолжилась на другом."
+   }
+  },
+  {
+   "id": "Batteries",
+   "nodes": {
+    "Batteries": [
+     0,
+     0.2,
+     -0.35
+    ]
+   },
+   "name": {
+    "tr": "Bataryalar",
+    "en": "Batteries",
+    "ru": "Батареи"
+   },
+   "desc": {
+    "tr": "Nükleer kaynak az ama sürekli elektrik verir. İki lityum iyon batarya bu elektriği biriktirir ve matkap ya da tekerlekler çalışırken, yani çok güç gerektiğinde geri verir. Gezgin bu yüzden arada bir “uyuyup” şarj olur.",
+    "en": "The nuclear source gives a small but steady supply of electricity. Two lithium-ion batteries save it up and hand it back when a lot is needed, for drilling or driving. That is why the rover takes a “nap” now and then to recharge.",
+    "ru": "Ядерный источник даёт немного электричества, зато постоянно. Две литий-ионные батареи копят его и отдают, когда нужно много: для бурения или езды. Поэтому марсоход время от времени «спит» и подзаряжается."
+   }
+  },
+  {
+   "id": "Heat_Loop",
+   "nodes": {
+    "Heat_Loop": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Isıtma borusu",
+    "en": "Heating loop",
+    "ru": "Контур обогрева"
+   },
+   "desc": {
+    "tr": "Bu borularda evlerdeki kalorifer gibi sıvı dolaşır. Sıvı, nükleer kaynağın fazla ısısını alıp elektroniğin çevresine taşır. Dışarısı geceleri eksi 90 dereceye inerken içerisi böyle sıcak kalır.",
+    "en": "Liquid flows through these pipes like in the radiators of a house. It picks up spare heat from the nuclear source and carries it around the electronics. That keeps the inside warm while the night outside drops to minus 90 degrees Celsius.",
+    "ru": "По этим трубам, как в домашнем отоплении, течёт жидкость. Она забирает лишнее тепло ядерного источника и разносит его вокруг электроники. Поэтому внутри тепло, даже когда ночью снаружи минус 90 градусов."
+   }
+  },
+  {
+   "id": "Nuclear_Generator",
+   "nodes": {
+    "RTG_0": [
+     0,
+     0.2,
+     -1.15
+    ],
+    "radiators_0": [
+     0,
+     0.2,
+     -1.15
+    ]
+   },
+   "name": {
+    "tr": "Nükleer güç kaynağı",
+    "en": "Nuclear power source",
+    "ru": "Ядерный источник питания"
+   },
+   "desc": {
+    "tr": "Curiosity'nin güneş paneli yoktur. Arkasındaki bu üretecin içinde kendiliğinden ısınan plütonyum bulunur ve ısı doğrudan elektriğe çevrilir. Toz fırtınası da kış da onu durduramaz.",
+    "en": "Curiosity has no solar panels. Inside this generator at the back is plutonium, which stays hot by itself, and the heat is turned straight into electricity. Neither dust storms nor winter can stop it.",
+    "ru": "У Curiosity нет солнечных панелей. В этом генераторе сзади лежит плутоний, который сам выделяет тепло, и оно напрямую превращается в электричество. Ни пыльные бури, ни зима ему не помеха."
+   }
+  },
+  {
+   "id": "Antennas",
+   "nodes": {
+    "antenna_HG_01_0": [
+     0.5,
+     1.75,
+     -0.3
+    ],
+    "antenna_HG_03_0": [
+     0.5,
+     1.75,
+     -0.3
+    ],
+    "antenna_UHF_0": [
+     -0.3,
+     1.75,
+     -0.5
+    ],
+    "antenna_LG_0": [
+     0.3,
+     1.75,
+     -0.5
+    ]
+   },
+   "name": {
+    "tr": "Antenler",
+    "en": "Antennas",
+    "ru": "Антенны"
+   },
+   "desc": {
+    "tr": "Silindir biçimli UHF anteni, verileri Mars çevresinde dönen uydulara yollar; fotoğrafların çoğu bu yolla gelir. Altıgen anten doğrudan Dünya'ya bakar ve günlük komutları alır. Sinyal uzaklığa göre 3 ile 22 dakika arasında yolculuk eder.",
+    "en": "The cylinder-shaped UHF antenna sends data to satellites circling Mars, and most pictures come home that way. The six-sided antenna points straight at Earth and receives the day's commands. Depending on the distance, the signal travels for 3 to 22 minutes.",
+    "ru": "Цилиндрическая УКВ-антенна передаёт данные спутникам на орбите Марса: так приходит большинство снимков. Шестиугольная смотрит прямо на Землю и принимает команды на день. В зависимости от расстояния сигнал идёт от 3 до 22 минут."
+   }
+  },
+  {
+   "id": "Environment_Sensors",
+   "nodes": {
+    "RAD_0": [
+     0.5,
+     1.75,
+     0.1
+    ],
+    "REMS_0": [
+     0,
+     1.95,
+     0.1
+    ],
+    "DAN_L_0": [
+     0,
+     0.1,
+     -0.75
+    ],
+    "DAN_R_0": [
+     0,
+     0.1,
+     -0.75
+    ],
+    "MARDI001_0": [
+     0.35,
+     -0.35,
+     0.35
+    ]
+   },
+   "name": {
+    "tr": "Çevre algılayıcıları",
+    "en": "Environment sensors",
+    "ru": "Датчики окружающей среды"
+   },
+   "desc": {
+    "tr": "RAD, gelecekte astronotların ne kadar ışınım alacağını ölçer. REMS hava durumunu bildirir. DAN tekerleklerin altındaki toprakta su arar, MARDI ise inişi yukarıdan aşağıya filme aldı.",
+    "en": "RAD measures how much radiation future astronauts would receive. REMS reports the weather. DAN looks for water in the ground beneath the wheels, and MARDI filmed the landing looking straight down.",
+    "ru": "RAD измеряет, сколько радиации получат будущие космонавты. REMS сообщает погоду. DAN ищет воду в грунте под колёсами, а MARDI сняла посадку, глядя прямо вниз."
+   }
+  },
+  {
+   "id": "Hazard_Cameras",
+   "nodes": {
+    "HazCam_-_front_0": [
+     0,
+     -0.3,
+     0.8
+    ],
+    "lens_covers_front_0": [
+     0,
+     -0.5,
+     0.8
+    ],
+    "HazCam_-_rear_0": [
+     0,
+     -0.3,
+     -0.7
+    ],
+    "lens_covers_rear_0": [
+     0,
+     -0.5,
+     -0.7
+    ]
+   },
+   "name": {
+    "tr": "Tehlike kameraları",
+    "en": "Hazard cameras",
+    "ru": "Камеры обзора препятствий"
+   },
+   "desc": {
+    "tr": "Öndeki ve arkadaki bu balık gözü kameralar yere yakın durur. Gezgin sürerken büyük taşları ve çukurları onlarla fark eder, tehlike görürse kendi kendine durur. Mars'tan gelen ilk fotoğrafı da bu kameralar çekti.",
+    "en": "These fish-eye cameras at the front and back sit close to the ground. While driving, the rover uses them to notice big rocks and holes, and it stops by itself if it sees danger. They also took Curiosity's very first picture from Mars.",
+    "ru": "Эти камеры «рыбий глаз» спереди и сзади стоят низко над грунтом. С их помощью марсоход на ходу замечает большие камни и ямы, а при опасности сам останавливается. Они же сделали первый снимок Curiosity с Марса."
+   }
+  },
+  {
+   "id": "Suspension",
+   "nodes": {
+    "suspension_xmember_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_xmember_1": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_axel_L_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_rod_L_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_arm_B_L_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_arm_B_L_1": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_arm_B2_L_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_arm_B2_L_1": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_steer_B_L_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_steer_B_L_1": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_arm_F_L_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_arm_F_L_1": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_steer_F_L_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_steer_F_L_1": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_axel_L2_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_axel_R_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_rod_R_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_arm_B_R_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_arm_B_R_1": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_arm_B2_R_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_arm_B2_R_1": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_steer_B_R_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_steer_B_R_1": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_arm_F_R_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_arm_F_R_1": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_steer_F_R_0": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_steer_F_R_1": [
+     0,
+     -0.42,
+     0
+    ],
+    "suspension_axel_R2_0": [
+     0,
+     -0.42,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Süspansiyon",
+    "en": "Suspension",
+    "ru": "Подвеска"
+   },
+   "desc": {
+    "tr": "Bu kollar yaysızdır, yine de altı tekerleği hep yerde tutar. Bir tekerlek taşa çıkınca öteki yanı aşağı iner ve gövde neredeyse düz kalır. Curiosity böylece tekerleğinden yüksek kayaların üstünden geçebilir.",
+    "en": "These arms have no springs, yet they keep all six wheels on the ground. When one wheel climbs a rock, the other side goes down and the body stays almost level. That lets Curiosity roll over rocks taller than its wheels.",
+    "ru": "У этих рычагов нет пружин, но все шесть колёс всегда стоят на грунте. Когда одно колесо наезжает на камень, другая сторона опускается, и корпус почти не наклоняется. Поэтому Curiosity переезжает камни выше своих колёс."
+   }
+  },
+  {
+   "id": "Wheels",
+   "nodes": {
+    "wheel_02_L_0": [
+     0.65,
+     -0.55,
+     0
+    ],
+    "wheel_03_L_0": [
+     0.65,
+     -0.55,
+     0
+    ],
+    "wheel_01_L_0": [
+     0.65,
+     -0.55,
+     0
+    ],
+    "wheel_03_R_0": [
+     -0.65,
+     -0.55,
+     0
+    ],
+    "wheel_02_R_0": [
+     -0.65,
+     -0.55,
+     0
+    ],
+    "wheel_01_R_0": [
+     -0.65,
+     -0.55,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Tekerlekler",
+    "en": "Wheels",
+    "ru": "Колёса"
+   },
+   "desc": {
+    "tr": "Yarım metre çapındaki altı alüminyum tekerleğin her birinin kendi motoru vardır. Yüzeylerindeki delikler Mars tozunda Mors alfabesiyle “JPL” yazar; gezgin bu izlere bakıp ne kadar yol aldığını ölçer. Keskin kayalar yüzünden tekerleklerde yırtıklar oluştu, ama Curiosity yoluna devam ediyor.",
+    "en": "Each of the six aluminium wheels, half a metre across, has its own motor. Holes in the treads print “JPL” in Morse code in the Martian dust, and the rover measures its progress by those marks. Sharp rocks have torn the wheels, but Curiosity keeps going.",
+    "ru": "У каждого из шести алюминиевых колёс диаметром полметра свой мотор. Отверстия в них печатают на марсианской пыли «JPL» азбукой Морзе, и по этим следам марсоход измеряет пройденный путь. Острые камни порвали колёса, но Curiosity едет дальше."
+   }
+  }
+ ]
+}

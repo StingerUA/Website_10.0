@@ -1,0 +1,105 @@
+{
+ "title": {
+  "tr": "Venüs — katmanlar",
+  "en": "Venus — layers",
+  "ru": "Венера — слои"
+ },
+ "orbit": "38deg 72deg 100%",
+ "parts": [
+  {
+   "id": "Clouds",
+   "nodes": {
+    "Clouds_A": [
+     -967.1,
+     0,
+     0
+    ],
+    "Clouds_B": [
+     967.1,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Bulutlar",
+    "en": "Clouds",
+    "ru": "Облака"
+   },
+   "desc": {
+    "tr": "Venüs'e bakınca yüzeyini değil, bu kalın bulutları görürüz. Bulutlar su değil, sülfürik asit damlacıklarından oluşur. Altlarındaki yoğun karbondioksit ısıyı hapseder ve Venüs'ü en sıcak gezegen yapar.",
+    "en": "When we look at Venus we see these thick clouds, not the surface. They are made of droplets of sulphuric acid, not water. The dense carbon dioxide beneath them traps heat and makes Venus the hottest planet.",
+    "ru": "Глядя на Венеру, мы видим не поверхность, а эти плотные облака. Они состоят из капелек серной кислоты, а не воды. Густой углекислый газ под ними удерживает тепло и делает Венеру самой горячей планетой."
+   }
+  },
+  {
+   "id": "Crust",
+   "nodes": {
+    "Crust_A": [
+     -608.6,
+     0,
+     0
+    ],
+    "Crust_B": [
+     608.6,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Kabuk",
+    "en": "Crust",
+    "ru": "Кора"
+   },
+   "desc": {
+    "tr": "Yüzeyde sıcaklık 465 derece civarındadır; kurşun bile erir. Hava basıncı, denizin 900 metre altındaki kadar güçlüdür. Her yanda volkanlar ve donmuş lav ovaları vardır; bazı volkanlar bugün de etkin olabilir.",
+    "en": "The surface is around 465 degrees Celsius, hot enough to melt lead. The air presses down as hard as the sea does 900 metres deep. There are volcanoes and plains of frozen lava everywhere, and some volcanoes may still be active today.",
+    "ru": "На поверхности около 465 градусов: там плавится даже свинец. Воздух давит так же сильно, как вода на глубине 900 метров. Повсюду вулканы и равнины застывшей лавы, и некоторые вулканы, возможно, действуют до сих пор."
+   }
+  },
+  {
+   "id": "Mantle",
+   "nodes": {
+    "Mantle_A": [
+     -266.6,
+     0,
+     0
+    ],
+    "Mantle_B": [
+     266.6,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Manto",
+    "en": "Mantle",
+    "ru": "Мантия"
+   },
+   "desc": {
+    "tr": "Manto sıcak kayadan oluşur ve çok yavaş akar. Dünya'da bu akış, kabuğun parçalarını hareket ettirir. Venüs'ün kabuğu ise tek parça gibidir; ısı daha çok volkanlardan dışarı çıkar.",
+    "en": "The mantle is hot rock that flows very slowly. On Earth this flow moves pieces of the crust around. Venus's crust seems to be one single piece, so heat escapes mostly through volcanoes.",
+    "ru": "Мантия — это горячая порода, которая очень медленно течёт. На Земле это течение двигает части коры. А кора Венеры похожа на одно целое, поэтому тепло выходит в основном через вулканы."
+   }
+  },
+  {
+   "id": "Core",
+   "nodes": {
+    "Core": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Çekirdek",
+    "en": "Core",
+    "ru": "Ядро"
+   },
+   "desc": {
+    "tr": "Venüs neredeyse Dünya kadar büyüktür, bu yüzden benzer bir demir çekirdeği olduğu düşünülüyor. Ama sıvı mı katı mı, henüz bilmiyoruz. Tuhaf olan şu: Venüs'ün kendine ait bir manyetik alanı yok.",
+    "en": "Venus is almost as big as Earth, so it probably has a similar iron core. But we do not know yet whether it is liquid or solid. The strange thing is that Venus has no magnetic field of its own.",
+    "ru": "Венера почти такая же большая, как Земля, поэтому, скорее всего, у неё похожее железное ядро. Но жидкое оно или твёрдое, пока неизвестно. Странно вот что: собственного магнитного поля у Венеры нет."
+   }
+  }
+ ]
+}

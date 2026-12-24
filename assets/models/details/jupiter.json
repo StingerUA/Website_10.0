@@ -1,0 +1,105 @@
+{
+ "title": {
+  "tr": "Jüpiter — katmanlar",
+  "en": "Jupiter — layers",
+  "ru": "Юпитер — слои"
+ },
+ "orbit": "38deg 72deg 100%",
+ "parts": [
+  {
+   "id": "Clouds",
+   "nodes": {
+    "Clouds_A": [
+     -1.8451,
+     0,
+     0
+    ],
+    "Clouds_B": [
+     1.8451,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Bulutlar",
+    "en": "Clouds",
+    "ru": "Облака"
+   },
+   "desc": {
+    "tr": "Gördüğünüz renkli kuşaklar, saatte yüzlerce kilometre hızla esen rüzgârların taşıdığı amonyak bulutlarıdır. Büyük Kırmızı Leke, Dünya'dan geniş bir fırtınadır. Jüpiter'in basacak bir yüzeyi yoktur.",
+    "en": "The coloured bands you see are ammonia clouds carried by winds of hundreds of kilometres an hour. The Great Red Spot is a storm wider than Earth. Jupiter has no surface to stand on.",
+    "ru": "Цветные полосы — это облака аммиака, которые несут ветры со скоростью в сотни километров в час. Большое Красное Пятно — буря шире Земли. Поверхности, на которую можно встать, у Юпитера нет."
+   }
+  },
+  {
+   "id": "Molecular_Hydrogen",
+   "nodes": {
+    "Molecular_Hydrogen_A": [
+     -1.1182,
+     0,
+     0
+    ],
+    "Molecular_Hydrogen_B": [
+     1.1182,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Moleküler hidrojen",
+    "en": "Molecular hydrogen",
+    "ru": "Молекулярный водород"
+   },
+   "desc": {
+    "tr": "Bulutların altında hidrojen ve helyum vardır. Derine indikçe basınç artar ve gaz yavaş yavaş sıvıya benzer. Arada keskin bir sınır, yani deniz yüzeyi gibi bir çizgi bulunmaz.",
+    "en": "Below the clouds are hydrogen and helium. The deeper you go, the higher the pressure, and the gas gradually becomes like a liquid. There is no sharp border, nothing like the surface of a sea.",
+    "ru": "Под облаками находятся водород и гелий. Чем глубже, тем выше давление, и газ постепенно становится похож на жидкость. Чёткой границы, как у поверхности моря, там нет."
+   }
+  },
+  {
+   "id": "Metallic_Hydrogen",
+   "nodes": {
+    "Metallic_Hydrogen_A": [
+     -0.487,
+     0,
+     0
+    ],
+    "Metallic_Hydrogen_B": [
+     0.487,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Metalik hidrojen",
+    "en": "Metallic hydrogen",
+    "ru": "Металлический водород"
+   },
+   "desc": {
+    "tr": "Burada basınç Dünya'dakinin milyonlarca katıdır. Hidrojen bu yüzden sıvı metal gibi davranır ve elektriği iletir. Akıntıları, Güneş Sistemi'ndeki gezegenlerin en güçlü manyetik alanını üretir.",
+    "en": "Here the pressure is millions of times higher than on Earth. It makes hydrogen behave like a liquid metal that conducts electricity. Its currents create the strongest magnetic field of any planet in the Solar System.",
+    "ru": "Давление здесь в миллионы раз выше земного. Поэтому водород ведёт себя как жидкий металл и проводит электричество. Его потоки создают самое сильное магнитное поле среди планет Солнечной системы."
+   }
+  },
+  {
+   "id": "Dilute_Core",
+   "nodes": {
+    "Dilute_Core": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Bulanık çekirdek",
+    "en": "Fuzzy core",
+    "ru": "Размытое ядро"
+   },
+   "desc": {
+    "tr": "Eskiden Jüpiter'in ortasında sert bir kaya top olduğu sanılıyordu. Juno uydusu şaşırtıcı bir şey gösterdi: çekirdek bulanık. Kaya ve buz hidrojenle karışmış ve gezegenin yarıçapının neredeyse yarısına yayılmış.",
+    "en": "People used to think there was a hard ball of rock in the middle of Jupiter. The Juno spacecraft showed something surprising: the core is fuzzy. Rock and ice are mixed with hydrogen and spread out over nearly half the planet's radius.",
+    "ru": "Раньше думали, что в центре Юпитера твёрдый каменный шар. Зонд «Юнона» показал неожиданное: ядро размытое. Камень и лёд перемешаны с водородом и занимают почти половину радиуса планеты."
+   }
+  }
+ ]
+}

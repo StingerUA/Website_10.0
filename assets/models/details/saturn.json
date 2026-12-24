@@ -1,0 +1,130 @@
+{
+ "title": {
+  "tr": "Satürn — katmanlar",
+  "en": "Saturn — layers",
+  "ru": "Сатурн — слои"
+ },
+ "orbit": "38deg 72deg 100%",
+ "parts": [
+  {
+   "id": "Rings",
+   "nodes": {
+    "RingsTop": [
+     0,
+     775,
+     0
+    ],
+    "RingsBottom": [
+     0,
+     775,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Halkalar",
+    "en": "Rings",
+    "ru": "Кольца"
+   },
+   "desc": {
+    "tr": "Halkalar sayısız buz ve kaya parçasından oluşur: kimi kum tanesi, kimi ev kadardır. Genişlikleri yüz binlerce kilometreyi bulur, ama çoğu yerde kalınlıkları yalnızca onlarca metredir. Her parça Satürn'ün çevresinde kendi yolunda döner.",
+    "en": "The rings are made of countless pieces of ice and rock, some like grains of sand and some as big as a house. They stretch over hundreds of thousands of kilometres, yet in most places they are only tens of metres thick. Every piece circles Saturn on its own path.",
+    "ru": "Кольца состоят из бесчисленных кусочков льда и камня: одни с песчинку, другие с дом. Они тянутся на сотни тысяч километров, но почти везде толщиной всего в десятки метров. Каждый кусочек летит вокруг Сатурна по своему пути."
+   }
+  },
+  {
+   "id": "Clouds",
+   "nodes": {
+    "Clouds_A": [
+     -924.2,
+     0,
+     0
+    ],
+    "Clouds_B": [
+     924.2,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Bulutlar",
+    "en": "Clouds",
+    "ru": "Облака"
+   },
+   "desc": {
+    "tr": "Satürn'ün sarımsı rengi, üstteki amonyak bulutlarından ve sisten gelir. Kuzey kutbunda altıgen biçimli dev bir fırtına döner; her kenarı Dünya'dan uzundur. Rüzgârlar saatte 1.800 kilometreye ulaşır.",
+    "en": "Saturn's yellowish colour comes from ammonia clouds and haze at the top. At its north pole spins a giant storm shaped like a hexagon, each side longer than Earth is wide. Winds reach 1,800 kilometres an hour.",
+    "ru": "Желтоватый цвет Сатурну придают облака аммиака и дымка наверху. На северном полюсе вращается гигантская буря в форме шестиугольника, каждая её сторона длиннее поперечника Земли. Ветры достигают 1800 километров в час."
+   }
+  },
+  {
+   "id": "Molecular_Hydrogen",
+   "nodes": {
+    "Molecular_Hydrogen_A": [
+     -562.4,
+     0,
+     0
+    ],
+    "Molecular_Hydrogen_B": [
+     562.4,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Moleküler hidrojen",
+    "en": "Molecular hydrogen",
+    "ru": "Молекулярный водород"
+   },
+   "desc": {
+    "tr": "Satürn de çoğunlukla hidrojen ve helyumdan oluşur. O kadar hafiftir ki yeterince büyük bir su havuzu bulunsaydı üzerinde yüzerdi. Derinlere indikçe gaz sıkışır ve sıvıya döner.",
+    "en": "Saturn is also mostly hydrogen and helium. It is so light for its size that it would float if you could find a big enough pool of water. Deeper down, the gas is squeezed until it becomes liquid.",
+    "ru": "Сатурн тоже состоит в основном из водорода и гелия. Он такой лёгкий для своего размера, что плавал бы в воде, найдись достаточно большой бассейн. В глубине газ сжимается и превращается в жидкость."
+   }
+  },
+  {
+   "id": "Metallic_Hydrogen",
+   "nodes": {
+    "Metallic_Hydrogen_A": [
+     -279.8,
+     0,
+     0
+    ],
+    "Metallic_Hydrogen_B": [
+     279.8,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Metalik hidrojen",
+    "en": "Metallic hydrogen",
+    "ru": "Металлический водород"
+   },
+   "desc": {
+    "tr": "Derinlerde hidrojen, elektriği ileten sıvı bir metale dönüşür. Burada helyum, damlalar hâlinde aşağı yağıyor olabilir. Bu helyum yağmuru, Satürn'ün neden beklenenden sıcak olduğunu açıklayabilir.",
+    "en": "Deep down, hydrogen turns into a liquid metal that conducts electricity. Helium may be falling through it as drops of rain. That helium rain could explain why Saturn is warmer than expected.",
+    "ru": "В глубине водород превращается в жидкий металл, проводящий электричество. Возможно, гелий здесь падает вниз каплями. Такой гелиевый дождь мог бы объяснить, почему Сатурн теплее, чем ожидалось."
+   }
+  },
+  {
+   "id": "Dilute_Core",
+   "nodes": {
+    "Dilute_Core": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Bulanık çekirdek",
+    "en": "Fuzzy core",
+    "ru": "Размытое ядро"
+   },
+   "desc": {
+    "tr": "Bilim insanları Satürn'ün içini, halkalarındaki minik dalgalanmalara bakarak inceledi; gezegen titreştikçe halkalar da kıpırdar. Sonuç: çekirdek buz, kaya ve hidrojenden oluşan bulanık bir karışım. Gezegenin yarıçapının yaklaşık yüzde 60'ına uzanıyor.",
+    "en": "Scientists studied Saturn's interior by watching tiny ripples in its rings, because when the planet quivers, the rings move too. The result: the core is a fuzzy mixture of ice, rock and hydrogen. It reaches out to about 60 percent of the planet's radius.",
+    "ru": "Учёные изучили недра Сатурна по крошечной ряби в его кольцах: когда планета дрожит, кольца тоже колышутся. Оказалось, что ядро — размытая смесь льда, камня и водорода. Оно тянется примерно на 60 процентов радиуса планеты."
+   }
+  }
+ ]
+}

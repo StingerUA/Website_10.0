@@ -1,0 +1,105 @@
+{
+ "title": {
+  "tr": "Uranüs — katmanlar",
+  "en": "Uranus — layers",
+  "ru": "Уран — слои"
+ },
+ "orbit": "38deg 72deg 100%",
+ "parts": [
+  {
+   "id": "Clouds",
+   "nodes": {
+    "Clouds_A": [
+     -830.15,
+     0,
+     0
+    ],
+    "Clouds_B": [
+     830.15,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Bulutlar",
+    "en": "Clouds",
+    "ru": "Облака"
+   },
+   "desc": {
+    "tr": "Uranüs'ün mavi-yeşil rengi metan gazından gelir; metan kırmızı ışığı yutar, maviyi geri yansıtır. Gezegen yan yatmış hâlde döner, bir top gibi yuvarlanır. Bu yüzden her kutbu 42 yıl gündüz, 42 yıl gece yaşar.",
+    "en": "Uranus gets its blue-green colour from methane, which absorbs red light and reflects blue. The planet spins lying on its side, rolling like a ball. So each pole has 42 years of day and then 42 years of night.",
+    "ru": "Сине-зелёный цвет Урану придаёт метан: он поглощает красный свет и отражает голубой. Планета вращается лёжа на боку, словно катится. Поэтому на каждом полюсе 42 года длится день и 42 года ночь."
+   }
+  },
+  {
+   "id": "Gas_Envelope",
+   "nodes": {
+    "Gas_Envelope_A": [
+     -470,
+     0,
+     0
+    ],
+    "Gas_Envelope_B": [
+     470,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Gaz katmanı",
+    "en": "Gas envelope",
+    "ru": "Газовая оболочка"
+   },
+   "desc": {
+    "tr": "Bulutların altında hidrojen, helyum ve metandan bir gaz katmanı vardır. Üst bölümünde sıcaklık eksi 224 dereceye kadar iner. Bu, Güneş Sistemi'ndeki gezegen atmosferlerinde ölçülen en düşük sıcaklıktır.",
+    "en": "Below the clouds is a layer of hydrogen, helium and methane gas. In its upper part the temperature falls to minus 224 degrees Celsius. That is the lowest ever measured in the atmosphere of any planet in the Solar System.",
+    "ru": "Под облаками лежит слой водорода, гелия и метана. В верхней его части температура падает до минус 224 градусов. Это самая низкая температура, измеренная в атмосферах планет Солнечной системы."
+   }
+  },
+  {
+   "id": "Ice_Mantle",
+   "nodes": {
+    "Ice_Mantle_A": [
+     -174.2,
+     0,
+     0
+    ],
+    "Ice_Mantle_B": [
+     174.2,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Buzlu manto",
+    "en": "Icy mantle",
+    "ru": "Ледяная мантия"
+   },
+   "desc": {
+    "tr": "Adı buzlu ama soğuk değil! Burada su, amonyak ve metan binlerce derecede sıcak ve yoğun bir sıvı oluşturur. Basınç o kadar yüksek ki karbon elmasa dönüşüp yağmur gibi yağıyor olabilir.",
+    "en": "It is called icy, but it is not cold! Here water, ammonia and methane form a hot, dense fluid at thousands of degrees. The pressure is so high that carbon may turn into diamonds and fall like rain.",
+    "ru": "Её называют ледяной, но она совсем не холодная! Вода, аммиак и метан образуют здесь горячую плотную жидкость с температурой в тысячи градусов. Давление так велико, что углерод, возможно, превращается в алмазы и падает дождём."
+   }
+  },
+  {
+   "id": "Rocky_Core",
+   "nodes": {
+    "Rocky_Core": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Kayalık çekirdek",
+    "en": "Rocky core",
+    "ru": "Каменное ядро"
+   },
+   "desc": {
+    "tr": "Ortada kaya ve metalden, küçük bir çekirdek olduğu düşünülüyor. Kesin bilmiyoruz, çünkü Uranüs'e bugüne kadar yalnızca bir araç gitti: Voyager 2, 1986'da yanından geçti. Yeni bir görev bu sırrı çözebilir.",
+    "en": "There is probably a small core of rock and metal in the middle. We are not sure, because only one spacecraft has ever visited Uranus: Voyager 2 flew past in 1986. A new mission could solve the mystery.",
+    "ru": "В середине, вероятно, небольшое ядро из камня и металла. Точно мы не знаем: к Урану прилетал только один аппарат, «Вояджер-2» в 1986 году. Разгадать тайну поможет новая миссия."
+   }
+  }
+ ]
+}

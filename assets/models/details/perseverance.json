@@ -1,0 +1,660 @@
+{
+ "title": {
+  "tr": "Perseverance — parçalar",
+  "en": "Perseverance — parts",
+  "ru": "Perseverance — детали"
+ },
+ "orbit": "40deg 68deg 88%",
+ "parts": [
+  {
+   "id": "Rover_Body",
+   "nodes": {
+    "Body": [
+     0,
+     1.15,
+     0
+    ],
+    "Body_Parts": [
+     0,
+     1.15,
+     0
+    ],
+    "Name_Chips": [
+     0,
+     1.35,
+     0
+    ],
+    "part_01": [
+     0,
+     1.15,
+     0
+    ],
+    "Body002": [
+     0,
+     1.15,
+     0
+    ],
+    "Body003": [
+     0,
+     1.15,
+     0
+    ],
+    "calibration_target": [
+     -0.2,
+     1.0,
+     0.5
+    ],
+    "calibration_target_bracket": [
+     -0.2,
+     1.0,
+     0.5
+    ],
+    "pan_end_cover": [
+     0,
+     1.15,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Gövde",
+    "en": "Body",
+    "ru": "Корпус"
+   },
+   "desc": {
+    "tr": "Perseverance 18 Şubat 2021'de Jezero Krateri'ne indi. Burası milyarlarca yıl önce bir göl ve ırmak deltasıydı. Bir ton ağırlığındaki gezginin üzerinde, adını Mars'a göndermek isteyen yaklaşık 11 milyon insanın adını taşıyan çipler var.",
+    "en": "Perseverance landed in Jezero Crater on 18 February 2021. Billions of years ago there was a lake and a river delta here. The one-tonne rover carries chips with the names of almost 11 million people who wanted to send their names to Mars.",
+    "ru": "Perseverance сел в кратер Езеро 18 февраля 2021 года. Миллиарды лет назад здесь были озеро и дельта реки. Марсоход весом в тонну несёт чипы с именами почти 11 миллионов людей, которые захотели отправить своё имя на Марс."
+   }
+  },
+  {
+   "id": "Mast",
+   "nodes": {
+    "bottom": [
+     0,
+     1.75,
+     0.2
+    ],
+    "bottom002": [
+     0,
+     1.75,
+     0.2
+    ],
+    "bottom003": [
+     0,
+     1.75,
+     0.2
+    ],
+    "bottom001": [
+     0,
+     1.75,
+     0.2
+    ],
+    "base": [
+     0,
+     1.75,
+     0.2
+    ],
+    "top": [
+     0,
+     1.75,
+     0.2
+    ]
+   },
+   "name": {
+    "tr": "Kamera direği",
+    "en": "Camera mast",
+    "ru": "Мачта с камерами"
+   },
+   "desc": {
+    "tr": "Direk, gezginin boynudur. Başını iki metrenin üstüne kaldırır ve her yöne çevirir. Aletlerin kabloları içinden geçer.",
+    "en": "The mast is the rover's neck. It lifts the head more than two metres high and turns it in every direction. The cables of the instruments run through it.",
+    "ru": "Мачта — это шея марсохода. Она поднимает голову выше двух метров и поворачивает её во все стороны. Внутри проходят кабели приборов."
+   }
+  },
+  {
+   "id": "SuperCam",
+   "nodes": {
+    "head": [
+     0,
+     2.35,
+     0.3
+    ],
+    "microphones": [
+     0,
+     2.35,
+     0.5
+    ],
+    "microphones001": [
+     0,
+     2.35,
+     0.5
+    ]
+   },
+   "name": {
+    "tr": "SuperCam ve mikrofon",
+    "en": "SuperCam and microphone",
+    "ru": "SuperCam и микрофон"
+   },
+   "desc": {
+    "tr": "SuperCam yedi metre uzaktaki kayalara lazer atar ve çıkan parıltıdan nelerden oluştuklarını anlar. Mikrofonu sayesinde Mars'ı ilk kez duyduk: rüzgârı, lazerin tıkırtısını, hatta Ingenuity'nin pervanelerini.",
+    "en": "SuperCam fires a laser at rocks up to seven metres away and reads from the flash what they are made of. Thanks to its microphone we heard Mars for the first time: the wind, the clicking of the laser and even Ingenuity's blades.",
+    "ru": "SuperCam стреляет лазером в камни на расстоянии до семи метров и по вспышке узнаёт их состав. Благодаря её микрофону мы впервые услышали Марс: ветер, щелчки лазера и даже винты «Индженьюити»."
+   }
+  },
+  {
+   "id": "Mast_Cameras",
+   "nodes": {
+    "NavCams": [
+     0,
+     2.0,
+     0.75
+    ],
+    "Mastcam_Z_cams": [
+     0,
+     2.1,
+     0.95
+    ],
+    "lens": [
+     0,
+     2.35,
+     0.75
+    ]
+   },
+   "name": {
+    "tr": "Mastcam-Z ve Navcam",
+    "en": "Mastcam-Z and Navcam",
+    "ru": "Mastcam-Z и Navcam"
+   },
+   "desc": {
+    "tr": "Mastcam-Z yakınlaştırabilen iki gözdür: bir futbol sahası uzaklığındaki bir ev sineğini görebilir. Navcam ise sürüş içindir. Gezgin yürürken düşünebilir; yani ilerlerken bir yandan da yolunu hesaplar.",
+    "en": "Mastcam-Z is a pair of eyes that can zoom: it could spot a housefly from the length of a football field away. Navcam is for driving. The rover can think while moving, working out its path as it rolls along.",
+    "ru": "Mastcam-Z — пара глаз с увеличением: она разглядела бы муху на другом конце футбольного поля. Navcam нужна для езды. Марсоход умеет думать на ходу: едет и одновременно рассчитывает путь."
+   }
+  },
+  {
+   "id": "MEDA",
+   "nodes": {
+    "probe001": [
+     -0.6,
+     1.6,
+     0.1
+    ],
+    "box": [
+     -0.5,
+     1.7,
+     -0.1
+    ],
+    "Up_Look_Camera": [
+     -0.5,
+     1.95,
+     -0.1
+    ]
+   },
+   "name": {
+    "tr": "MEDA hava istasyonu",
+    "en": "MEDA weather station",
+    "ru": "Метеостанция MEDA"
+   },
+   "desc": {
+    "tr": "İspanya'nın yaptığı MEDA, Mars'ın meteoroloji istasyonudur. Rüzgârı, sıcaklığı, nemi ve tozu ölçer. Yukarı bakan küçük kamera bulutları izler.",
+    "en": "MEDA, built by Spain, is a weather station on Mars. It measures wind, temperature, humidity and dust. A small camera looking up watches the clouds.",
+    "ru": "MEDA, созданная в Испании, — метеостанция на Марсе. Она измеряет ветер, температуру, влажность и пыль. Маленькая камера смотрит вверх и следит за облаками."
+   }
+  },
+  {
+   "id": "Robotic_Arm",
+   "nodes": {
+    "arm": [
+     0,
+     0.2,
+     1.0
+    ],
+    "arm001": [
+     0,
+     0.2,
+     1.0
+    ],
+    "arm004": [
+     0,
+     0.2,
+     1.0
+    ],
+    "arm002": [
+     0,
+     0.2,
+     1.0
+    ],
+    "arm003": [
+     0,
+     0.2,
+     1.0
+    ],
+    "arm_cable_etc": [
+     0.2,
+     0.7,
+     0.7
+    ]
+   },
+   "name": {
+    "tr": "Robot kol",
+    "en": "Robotic arm",
+    "ru": "Манипулятор"
+   },
+   "desc": {
+    "tr": "Kol yaklaşık iki metre uzanır ve beş ekleminden bükülür. Ucunda 45 kilogramlık bir alet başlığı taşır. Aletleri kayaya bir milimetreden daha hassas yaklaştırabilir.",
+    "en": "The arm reaches about two metres and bends at five joints. It carries a 45-kilogram tool turret at its tip. It can bring the tools to a rock with great precision.",
+    "ru": "Рука вытягивается примерно на два метра и сгибается в пяти суставах. На конце она держит головку с инструментами весом 45 килограммов. Она подводит инструменты к камню с огромной точностью."
+   }
+  },
+  {
+   "id": "Coring_Drill",
+   "nodes": {
+    "turret_obj002": [
+     0,
+     0.75,
+     1.6
+    ],
+    "turret_obj004": [
+     0,
+     0.75,
+     1.6
+    ],
+    "turret_obj006": [
+     0,
+     0.75,
+     1.6
+    ],
+    "turret_obj": [
+     0,
+     0.75,
+     1.6
+    ],
+    "turret_parts": [
+     0,
+     0.75,
+     1.6
+    ],
+    "corring_drill": [
+     0,
+     0.75,
+     2.0
+    ]
+   },
+   "name": {
+    "tr": "Karot matkabı",
+    "en": "Coring drill",
+    "ru": "Колонковый бур"
+   },
+   "desc": {
+    "tr": "Bu matkap kayayı toz etmez, tebeşir boyunda bir çubuk kesip çıkarır. Çubuk, matkabın içindeki tüpe düşer. Böylece kayanın katmanları bozulmadan saklanır.",
+    "en": "This drill does not grind rock into powder; it cuts out a rod about the size of a piece of chalk. The rod drops into a tube inside the drill. That way the layers of the rock are kept intact.",
+    "ru": "Этот бур не размалывает камень в порошок, а вырезает стержень размером с кусочек мела. Стержень попадает в пробирку внутри бура. Так слои породы сохраняются нетронутыми."
+   }
+  },
+  {
+   "id": "SHERLOC_WATSON",
+   "nodes": {
+    "WATSON": [
+     0.55,
+     0.75,
+     1.6
+    ],
+    "cover_02": [
+     0.7,
+     0.75,
+     1.6
+    ],
+    "cover_03": [
+     0.7,
+     0.75,
+     1.6
+    ]
+   },
+   "name": {
+    "tr": "SHERLOC ve WATSON",
+    "en": "SHERLOC and WATSON",
+    "ru": "SHERLOC и WATSON"
+   },
+   "desc": {
+    "tr": "Adları ünlü dedektif ve yardımcısından gelir. SHERLOC morötesi lazerle organik madde izleri arar, WATSON ise yakın plan fotoğraf çeker. Birlikte, eski yaşamın ipuçlarının peşine düşerler.",
+    "en": "They are named after the famous detective and his assistant. SHERLOC searches for traces of organic matter with an ultraviolet laser, and WATSON takes close-up photos. Together they follow the clues of ancient life.",
+    "ru": "Они названы в честь знаменитого сыщика и его помощника. SHERLOC ищет следы органики ультрафиолетовым лазером, а WATSON снимает крупным планом. Вместе они идут по следам древней жизни."
+   }
+  },
+  {
+   "id": "PIXL",
+   "nodes": {
+    "PIXL": [
+     -0.6,
+     0.75,
+     1.6
+    ],
+    "PIXL_cover_01": [
+     -0.7,
+     0.75,
+     1.6
+    ],
+    "hinge": [
+     -0.6,
+     0.75,
+     1.6
+    ]
+   },
+   "name": {
+    "tr": "PIXL X-ışını aleti",
+    "en": "PIXL X-ray instrument",
+    "ru": "Рентгеновский прибор PIXL"
+   },
+   "desc": {
+    "tr": "PIXL kayaya saç teli kadar ince bir X-ışını demeti tutar. Kum tanesi büyüklüğündeki noktaların hangi elementleri içerdiğini tek tek haritalar. Milyarlarca yıl önce orada yaşam olsaydı, böyle küçük desenler bırakmış olabilirdi.",
+    "en": "PIXL aims an X-ray beam as thin as a hair at the rock. Point by point it maps which elements are in spots the size of a grain of sand. If there was life there billions of years ago, it could have left tiny patterns like these.",
+    "ru": "PIXL направляет на камень рентгеновский луч тонкий, как волос. Точка за точкой он составляет карту элементов на участках с песчинку. Если миллиарды лет назад там была жизнь, она могла оставить именно такие крошечные узоры."
+   }
+  },
+  {
+   "id": "MOXIE",
+   "nodes": {
+    "MOXIE": [
+     0.45,
+     0.3,
+     0
+    ],
+    "Body_Parts001": [
+     0.3,
+     1.4,
+     0.1
+    ]
+   },
+   "name": {
+    "tr": "MOXIE oksijen makinesi",
+    "en": "MOXIE oxygen maker",
+    "ru": "Кислородная установка MOXIE"
+   },
+   "desc": {
+    "tr": "Mars'ın havası neredeyse tamamen karbondioksittir. MOXIE bu gazdan oksijen üretti: 2021-2023 arasında on altı kez çalıştı ve toplam 122 gram elde etti. Gelecekte astronotlar soluyacakları havayı ve roket yakıtının oksijenini böyle yapabilir.",
+    "en": "The air of Mars is almost all carbon dioxide. MOXIE made oxygen from it: it ran sixteen times between 2021 and 2023 and produced 122 grams in total. One day astronauts could make air to breathe and oxygen for rocket fuel this way.",
+    "ru": "Воздух Марса почти целиком состоит из углекислого газа. MOXIE делала из него кислород: с 2021 по 2023 год она включалась шестнадцать раз и получила 122 грамма. Когда-нибудь космонавты смогут так добывать воздух для дыхания и кислород для ракетного топлива."
+   }
+  },
+  {
+   "id": "Sample_System",
+   "nodes": {
+    "Sample_Tubes": [
+     -0.35,
+     0.3,
+     0.1
+    ],
+    "lab": [
+     0,
+     0.75,
+     0.45
+    ],
+    "arm_01": [
+     0,
+     -0.15,
+     0.25
+    ],
+    "arm_01_pivot": [
+     0,
+     -0.15,
+     0.25
+    ],
+    "arm_01_joint": [
+     0,
+     -0.15,
+     0.25
+    ],
+    "arm_02": [
+     0,
+     -0.15,
+     0.25
+    ],
+    "arm_02001": [
+     0,
+     -0.15,
+     0.25
+    ],
+    "arm_02_pivot": [
+     0,
+     -0.15,
+     0.25
+    ],
+    "arm_02_joint": [
+     0,
+     -0.15,
+     0.25
+    ]
+   },
+   "name": {
+    "tr": "Örnek tüpleri ve karusel",
+    "en": "Sample tubes and carousel",
+    "ru": "Пробирки и карусель"
+   },
+   "desc": {
+    "tr": "Gezgin 43 tüp taşıyor. Doldurulan tüpü küçük bir iç kol alır, fotoğraflar, ağzını kapatır ve depoya koyar. Bilim insanları bu taşları bir gün Dünya'ya getirip laboratuvarda incelemek istiyor.",
+    "en": "The rover carries 43 tubes. A small inner arm takes each filled tube, photographs it, seals it and puts it into storage. Scientists hope to bring these rocks to Earth one day and study them in a laboratory.",
+    "ru": "Марсоход везёт 43 пробирки. Маленькая внутренняя рука берёт заполненную пробирку, фотографирует, запечатывает и убирает в хранилище. Учёные надеются однажды доставить эти камни на Землю и изучить в лаборатории."
+   }
+  },
+  {
+   "id": "Rover_Computers",
+   "nodes": {
+    "Rover_Computers": [
+     0,
+     0.5,
+     -0.1
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayarlar",
+    "en": "Computers",
+    "ru": "Компьютеры"
+   },
+   "desc": {
+    "tr": "Gezginin birbirinin aynı iki ana bilgisayarı var; biri yedek. Üçüncü bir bilgisayar yalnızca görüntüleri işler. İnişte yeri haritayla karşılaştırıp güvenli noktayı seçti, şimdi de sürüşe yardım ediyor.",
+    "en": "The rover has two identical main computers, one of them a spare. A third computer only processes images. During landing it compared the ground with a map and picked a safe spot; now it helps with driving.",
+    "ru": "У марсохода два одинаковых главных компьютера, один из них запасной. Третий занимается только изображениями. При посадке он сравнивал местность с картой и выбирал безопасное место, а теперь помогает ехать."
+   }
+  },
+  {
+   "id": "Batteries",
+   "nodes": {
+    "Batteries": [
+     0,
+     0.25,
+     -0.35
+    ]
+   },
+   "name": {
+    "tr": "Bataryalar",
+    "en": "Batteries",
+    "ru": "Батареи"
+   },
+   "desc": {
+    "tr": "İki lityum iyon batarya, nükleer kaynaktan gelen elektriği biriktirir. Matkap çalışırken ya da gezgin tırmanırken gereken ek gücü onlar verir. Şarj ancak sıcakken iyi çalıştığı için gövdenin ısıtılan bölümünde dururlar.",
+    "en": "Two lithium-ion batteries save up electricity from the nuclear source. They supply the extra power needed for drilling or climbing. Batteries work well only when warm, so they sit in the heated part of the body.",
+    "ru": "Две литий-ионные батареи копят электричество от ядерного источника. Они дают дополнительную мощность, когда марсоход бурит или едет в гору. Батареи хорошо работают только в тепле, поэтому стоят в обогреваемой части корпуса."
+   }
+  },
+  {
+   "id": "Heat_Loop",
+   "nodes": {
+    "Heat_Loop": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Isıtma borusu",
+    "en": "Heating loop",
+    "ru": "Контур обогрева"
+   },
+   "desc": {
+    "tr": "Borulardaki sıvı, arkadaki nükleer kaynaktan ısı alır ve gövdenin içinde dolaştırır. Hava çok ısınırsa aynı sistem fazla ısıyı dışarı atar. Gezginin hem kaloriferi hem kliması budur.",
+    "en": "Liquid in these pipes takes heat from the nuclear source at the back and carries it around inside the body. If things get too warm, the same system throws the extra heat out. It is both the rover's heating and its air conditioning.",
+    "ru": "Жидкость в трубах забирает тепло у ядерного источника сзади и разносит его по корпусу. Если становится слишком жарко, та же система выбрасывает лишнее тепло наружу. Это и отопление, и кондиционер марсохода."
+   }
+  },
+  {
+   "id": "Nuclear_Generator",
+   "nodes": {
+    "rtg": [
+     0,
+     0.2,
+     -1.2
+    ]
+   },
+   "name": {
+    "tr": "Nükleer güç kaynağı",
+    "en": "Nuclear power source",
+    "ru": "Ядерный источник питания"
+   },
+   "desc": {
+    "tr": "Üretecin içinde yaklaşık 4,8 kilogram plütonyum dioksit var. Kendiliğinden ısınır ve bu ısı elektriğe çevrilir. Yaklaşık 110 vat üretir; bu, birkaç ampulü yakmaya yeter ama yıllarca hiç kesilmez.",
+    "en": "Inside the generator are about 4.8 kilograms of plutonium dioxide. It stays hot by itself, and the heat is turned into electricity. It gives about 110 watts, enough for a few light bulbs, but without a break for years.",
+    "ru": "Внутри генератора около 4,8 килограмма диоксида плутония. Он сам остаётся горячим, и это тепло превращается в электричество. Мощность всего около 110 ватт, на несколько лампочек, зато годами без перерыва."
+   }
+  },
+  {
+   "id": "RIMFAX",
+   "nodes": {
+    "RIMFAX": [
+     0,
+     -0.4,
+     -0.75
+    ]
+   },
+   "name": {
+    "tr": "RIMFAX yer radarı",
+    "en": "RIMFAX ground radar",
+    "ru": "Подземный радар RIMFAX"
+   },
+   "desc": {
+    "tr": "Norveç'in yaptığı RIMFAX, yere radyo dalgaları gönderir ve yankılarını dinler. Böylece on metre derinliğe kadar olan kaya ve kum katmanlarını kazmadan görür. Gömülü eski göl tabanlarını bu radar ortaya çıkardı.",
+    "en": "RIMFAX, built by Norway, sends radio waves into the ground and listens for echoes. That lets it see layers of rock and sand as deep as ten metres without digging. It has revealed buried beds of the ancient lake.",
+    "ru": "RIMFAX, созданный в Норвегии, посылает в грунт радиоволны и слушает эхо. Так он, не копая, видит слои камня и песка на глубине до десяти метров. Он обнаружил погребённое дно древнего озера."
+   }
+  },
+  {
+   "id": "Antennas",
+   "nodes": {
+    "antenna_hg": [
+     0.35,
+     1.7,
+     -0.2
+    ],
+    "antenna_uhf": [
+     -0.3,
+     1.7,
+     -0.4
+    ],
+    "antenna_lg": [
+     0.2,
+     1.7,
+     -0.4
+    ]
+   },
+   "name": {
+    "tr": "Antenler",
+    "en": "Antennas",
+    "ru": "Антенны"
+   },
+   "desc": {
+    "tr": "Üç anten üç ayrı iş yapar. UHF anteni verileri Mars uydularına yollar, dönebilen anten doğrudan Dünya'yla konuşur, küçük olan ise acil durumlar içindir. Uydular sayesinde veri çok daha hızlı gelir.",
+    "en": "Three antennas do three different jobs. The UHF antenna sends data to satellites around Mars, the steerable one talks straight to Earth, and the small one is for emergencies. The satellites make the data arrive much faster.",
+    "ru": "Три антенны делают три разных дела. УКВ-антенна передаёт данные спутникам Марса, поворотная говорит прямо с Землёй, а маленькая нужна на крайний случай. Благодаря спутникам данные приходят намного быстрее."
+   }
+  },
+  {
+   "id": "Hazard_Cameras",
+   "nodes": {
+    "hazcams_front": [
+     0,
+     -0.25,
+     0.8
+    ],
+    "hazcams_front_cover": [
+     0,
+     -0.25,
+     0.8
+    ],
+    "hazcams_rear": [
+     0,
+     -0.3,
+     -0.5
+    ],
+    "hazcams_rear_cover_l": [
+     0,
+     -0.3,
+     -0.5
+    ],
+    "hazcams_rear_cover_r": [
+     0,
+     -0.3,
+     -0.5
+    ],
+    "hazcams_rear_wiring": [
+     0,
+     -0.3,
+     -0.5
+    ],
+    "Down_Look_Camera": [
+     0.45,
+     -0.3,
+     0.3
+    ]
+   },
+   "name": {
+    "tr": "Tehlike ve iniş kameraları",
+    "en": "Hazard and landing cameras",
+    "ru": "Камеры препятствий и посадки"
+   },
+   "desc": {
+    "tr": "Tehlike kameraları tekerleklerin önündeki ve arkasındaki taşları görür. Aşağı bakan kamera ise inişi filme aldı. Bu sayede bir gezginin başka bir gezegene inişini ilk kez video olarak izledik.",
+    "en": "The hazard cameras see rocks in front of and behind the wheels. The camera looking down filmed the landing. That is how we watched a rover land on another planet on video for the first time.",
+    "ru": "Камеры препятствий видят камни перед колёсами и за ними. А камера, смотрящая вниз, сняла посадку. Так мы впервые увидели на видео, как марсоход садится на другую планету."
+   }
+  },
+  {
+   "id": "Suspension",
+   "nodes": {
+    "suspension": [
+     0,
+     -0.4,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Süspansiyon",
+    "en": "Suspension",
+    "ru": "Подвеска"
+   },
+   "desc": {
+    "tr": "Titanyum kollar altı tekerleği birbirine bağlar. Gövdenin iki yanı ortadaki çubukla dengelenir; bir yan yükselince öteki alçalır. Gezgin 45 derece eğilse bile devrilmeyecek biçimde tasarlandı.",
+    "en": "Titanium arms link the six wheels together. A bar in the middle balances the two sides of the body: when one rises, the other goes down. The rover was designed not to tip over even at a tilt of 45 degrees.",
+    "ru": "Титановые рычаги соединяют шесть колёс. Штанга посередине уравновешивает две стороны: одна поднимается, другая опускается. Марсоход спроектирован так, что не опрокинется даже при наклоне 45 градусов."
+   }
+  },
+  {
+   "id": "Wheels",
+   "nodes": {
+    "Wheels_objs": [
+     0,
+     -0.85,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Tekerlekler",
+    "en": "Wheels",
+    "ru": "Колёса"
+   },
+   "desc": {
+    "tr": "Curiosity'nin tekerlekleri keskin taşlarda yırtılınca mühendisler Perseverance'ınkileri daha kalın yaptı. Üzerlerindeki 48 ince çıkıntı kumda ve kayada iyi tutunur. Tekerleklerin her birini ayrı motor döndürür.",
+    "en": "After Curiosity's wheels were torn by sharp rocks, engineers made Perseverance's thicker. Their 48 fine treads grip well on both sand and rock. Each wheel is turned by its own motor.",
+    "ru": "Когда острые камни порвали колёса Curiosity, инженеры сделали колёса Perseverance толще. 48 тонких грунтозацепов хорошо держат и на песке, и на камне. Каждое колесо крутит свой мотор."
+   }
+  }
+ ]
+}
