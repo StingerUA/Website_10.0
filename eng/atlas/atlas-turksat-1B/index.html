@@ -74,7 +74,7 @@ Lara and I love to watch how technology helps people share songs, emergency aler
 Keep exploring the model, ask questions, and imagine the engineers who made it. Curiosity leads to discoveries and to helping others.<br><br>
 
 Vael-khrun — may the light of knowledge guide children to the stars. 🌟📡</p>
-<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="turksat-1b" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
+<model-viewer id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="turksat-1b" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
 </div>
 
   <!-- ADD TO CART — 50 TL -->
@@ -103,7 +103,7 @@ Vael-khrun — may the light of knowledge guide children to the stars. 🌟📡<
       if (v) {
         var src = v.getAttribute('src') || '';
         var m = src.match(/\/assets\/models\/([^.]+)\.glb/);
-        if (m) return '/assets/models-pictures/' + m[1] + '.png';
+        if (m && m[1] !== 'zaglushka') return '/assets/models-pictures/' + m[1] + '.png';
       }
       return '/assets/icons/alien.webp';
     }

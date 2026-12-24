@@ -78,7 +78,7 @@
 Давайте вместе помечтаем о полётах в облаках и руководствующих экспериментах, которые помогут нам понять больше. ✨<br><br>
 
 Vael-khrun — пусть свет знаний ведет детей к звездам.</p>
-<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="venus" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
+<model-viewer id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="venus" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
 </div>
 
   <!-- ═══════════════════════════════════════
@@ -110,7 +110,7 @@ Vael-khrun — пусть свет знаний ведет детей к зве�
       if (v) {
         var src = v.getAttribute('src') || '';
         var m = src.match(/\/assets\/models\/([^.]+)\.glb/);
-        if (m) return '/assets/models-pictures/' + m[1] + '.png';
+        if (m && m[1] !== 'zaglushka') return '/assets/models-pictures/' + m[1] + '.png';
       }
       return '/assets/icons/alien.webp';
     }
@@ -187,7 +187,7 @@ Vael-khrun — пусть свет знаний ведет детей к зве�
         async function load() {
           try {
             var r = await fetch("https://albaspace-api.nncdecdgc.workers.dev/product-access?slug="+slug,{credentials:"include"});
-            if(r.ok){var d=await r.json();if(d.access==="premium"){var mr=await fetch("https://albaspace-api.nncdecdgc.workers.dev/model?slug="+slug,{credentials:"include"});viewer.setAttribute("src",URL.createObjectURL(await mr.blob()));}}
+            if(r.ok){var d=await r.json();if(d.access==="premium"){var mr=await fetch("https://albaspace-api.nncdecdgc.workers.dev/model?slug="+slug,{credentials:"include"});if(mr.ok)viewer.setAttribute("src",URL.createObjectURL(await mr.blob()));}}
           } catch(e){}
         }
         document.readyState==="loading"?document.addEventListener("DOMContentLoaded",load):load();

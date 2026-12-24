@@ -84,7 +84,7 @@ Compared to my Albaris abilities, which glide by thought, Ingenuity uses rotors 
 Keep asking questions, test patiently, and follow the evidence — exploration is a team of many patient steps.<br><br>
 
 Vael-khrun — may the light of knowledge guide children to the stars.</p>
-<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="ingenuity" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
+<model-viewer id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="ingenuity" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
 </div>
 
   <!-- ═══════════════════════════════════════
@@ -116,7 +116,7 @@ Vael-khrun — may the light of knowledge guide children to the stars.</p>
       if (v) {
         var src = v.getAttribute('src') || '';
         var m = src.match(/\/assets\/models\/([^.]+)\.glb/);
-        if (m) return '/assets/models-pictures/' + m[1] + '.png';
+        if (m && m[1] !== 'zaglushka') return '/assets/models-pictures/' + m[1] + '.png';
       }
       return '/assets/icons/alien.webp';
     }
@@ -193,7 +193,7 @@ Vael-khrun — may the light of knowledge guide children to the stars.</p>
         async function load() {
           try {
             var r = await fetch("https://albaspace-api.nncdecdgc.workers.dev/product-access?slug="+slug,{credentials:"include"});
-            if(r.ok){var d=await r.json();if(d.access==="premium"){var mr=await fetch("https://albaspace-api.nncdecdgc.workers.dev/model?slug="+slug,{credentials:"include"});viewer.setAttribute("src",URL.createObjectURL(await mr.blob()));}}
+            if(r.ok){var d=await r.json();if(d.access==="premium"){var mr=await fetch("https://albaspace-api.nncdecdgc.workers.dev/model?slug="+slug,{credentials:"include"});if(mr.ok)viewer.setAttribute("src",URL.createObjectURL(await mr.blob()));}}
           } catch(e){}
         }
         document.readyState==="loading"?document.addEventListener("DOMContentLoaded",load):load();

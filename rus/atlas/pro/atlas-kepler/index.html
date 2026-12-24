@@ -63,7 +63,7 @@
 Смотрите на звёзды с терпением и радостью — именно так открываются новые миры. 🔭🌟<br><br>
 
 Vael-khrun — Да свет знаний ведет детей к звёздам.</p>
-<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="kepler" data-track="model_view" loading="eager" reveal="auto" src="/assets/models/zaglushka.glb"></model-viewer>
+<model-viewer id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="kepler" data-track="model_view" loading="eager" reveal="auto" src="/assets/models/zaglushka.glb"></model-viewer>
 </div>
 
   <!-- ═══════════════════════════════════════
@@ -95,7 +95,7 @@ Vael-khrun — Да свет знаний ведет детей к звёзда�
       if (v) {
         var src = v.getAttribute('src') || '';
         var m = src.match(/\/assets\/models\/([^.]+)\.glb/);
-        if (m) return '/assets/models-pictures/' + m[1] + '.png';
+        if (m && m[1] !== 'zaglushka') return '/assets/models-pictures/' + m[1] + '.png';
       }
       return '/assets/icons/alien.webp';
     }

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Earth – Alba Space</title>
+<meta name="description" content="Earth is the only planet known to support life, with water covering about 71% of its surface. Turn the 3D model around and see it in your room in AR.">
+<link href="/favicon.png" rel="icon" type="image/png"/>
+<script type="module" src="/assets/js/alba-viewer.js?v=20261224b"></script>
+<!-- styles via site.css -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const params = new URLSearchParams(window.location.search);
+      const lang = params.get('lang') || document.documentElement.lang || 'tr';
+      document.documentElement.lang = lang;
+      const trBtn = document.getElementById('lang-tr');
+      const enBtn = document.getElementById('lang-en');
+      if (trBtn && enBtn) {
+        if (lang === 'tr') {
+          trBtn.classList.add('active');
+        } else {
+          enBtn.classList.add('active');
+        }
+        function setLang(code) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('lang', code);
+          window.location.href = url.toString();
+        }
+        trBtn.onclick = () => setLang('tr');
+        enBtn.onclick = () => setLang('en');
+      }
+    });
+  </script>
+<link href="/assets/css/site.css" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/fix-layout.css">
+<script defer="" src="/assets/js/include.js"></script>
+<script defer="" src="/assets/js/menu-toggle.js"></script>
+<script defer="" src="/assets/js/model-viewer-debug.js"></script>
+<style>
+    html, body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      position: relative !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    * {
+      box-sizing: border-box !important;
+    }
+    </style></head>
+<body>
+<div data-include="/header-en.html"></div>
+<h1 style="margin-top: 20px;">Earth</h1>
+<div class="container">
+<p>Hello Spacemates, I am Albaman from Albaris, traveling with my curious daughter Lara — welcome! 🌎✨<br><br>
+
+Today I want to tell you about Earth, the only planet we know so far that hosts life.<br><br>
+
+Earth is a living world of oceans, air, rocks, and millions of different creatures all sharing a home.<br><br>
+
+It orbits the Sun and spins on its axis; that spinning gives us day and night and, together with the tilt, the seasons.<br><br>
+
+Beneath the surface, giant plates move slowly and shape mountains and seas, while the inner heat keeps the planet active.<br><br>
+
+The atmosphere is a thin but vital blanket that holds air to breathe and shields us from harmful rays.<br><br>
+
+Water cycles from sea to sky to land, and plants use sunlight to make food through photosynthesis — tiny factories that power ecosystems.<br><br>
+
+A magnetic field acts like an invisible shield for charged particles from space; humans build satellites and instruments, yet Earth’s own systems are far grander.<br><br>
+
+Why does Earth matter? Because it sustains life, connects many ecosystems, and shows how a planet can balance energy, water, and life.<br><br>
+
+From space it looks like a bright blue jewel; up close it behaves like a giant recycling machine, turning sunlight and rain into forests and oceans.<br><br>
+
+When Lara and I look at the lit cities and satellites you have sent, we see your clever tools glowing against a living background — your technology is impressive, but Earth is the hero that makes life possible.<br><br>
+
+Ask questions, observe, and protect this planet; learning about Earth prepares you to explore other worlds with care and curiosity. 🚀<br><br>
+
+Come with me to notice small wonders: a leaf, a cloud, a star — each tells part of Earth's story.<br><br>
+
+Vael-khrun — May the light of knowledge guide children to the stars.</p>
+<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="earth" data-track="model_view" src="/assets/models/earth.glb"></model-viewer>
+</div>
+<div data-include="/footer-en.html"></div>
+<!-- Model Viewer Fix Script - Direct initialization -->
+<script>
+    (function() {
+      console.log('[Model-Viewer Init] Checking model-viewer status...');
+      
+      // Wait for model-viewer to be loaded
+      const checkModelViewer = () => {
+        const viewer = document.querySelector('model-viewer');
+        if (!viewer) {
+          console.log('[Model-Viewer Init] No model-viewer element found');
+          return;
+        }
+        
+        // Check if custom element is registered
+        if (window.customElements && window.customElements.get('model-viewer')) {
+          console.log('[Model-Viewer Init] model-viewer element is registered ✓');
+          return;
+        }
+        
+        // If not registered yet, check again in 500ms
+        setTimeout(checkModelViewer, 500);
+      };
+      
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkModelViewer);
+      } else {
+        setTimeout(checkModelViewer, 100);
+      }
+    })();
+  </script>
+  <script src="/assets/js/particles.js"></script>
+</body>
+</html>

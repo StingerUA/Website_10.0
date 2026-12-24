@@ -76,7 +76,7 @@ If you wonder how I compare, I use light of reason and friendly words to guide o
 Spin the 3D model, point at the dishes, imagine the invisible beams humming between Earth and space. Ask questions with Lara, draw what you imagine, and share your ideas with friends. 🚀👩‍👧<br><br>
 
 Stay curious, Spacemates, and remember that teamwork and learning steer us farther than any single force. Vael-khrun — may the light of knowledge guide children to the stars.</p>
-<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="turksat-3a" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
+<model-viewer id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="turksat-3a" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
 </div>
 
   <!-- ═══════════════════════════════════════
@@ -108,7 +108,7 @@ Stay curious, Spacemates, and remember that teamwork and learning steer us farth
       if (v) {
         var src = v.getAttribute('src') || '';
         var m = src.match(/\/assets\/models\/([^.]+)\.glb/);
-        if (m) return '/assets/models-pictures/' + m[1] + '.png';
+        if (m && m[1] !== 'zaglushka') return '/assets/models-pictures/' + m[1] + '.png';
       }
       return '/assets/icons/alien.webp';
     }
@@ -185,7 +185,7 @@ Stay curious, Spacemates, and remember that teamwork and learning steer us farth
         async function load() {
           try {
             var r = await fetch("https://albaspace-api.nncdecdgc.workers.dev/product-access?slug="+slug,{credentials:"include"});
-            if(r.ok){var d=await r.json();if(d.access==="premium"){var mr=await fetch("https://albaspace-api.nncdecdgc.workers.dev/model?slug="+slug,{credentials:"include"});viewer.setAttribute("src",URL.createObjectURL(await mr.blob()));}}
+            if(r.ok){var d=await r.json();if(d.access==="premium"){var mr=await fetch("https://albaspace-api.nncdecdgc.workers.dev/model?slug="+slug,{credentials:"include"});if(mr.ok)viewer.setAttribute("src",URL.createObjectURL(await mr.blob()));}}
           } catch(e){}
         }
         document.readyState==="loading"?document.addEventListener("DOMContentLoaded",load):load();

@@ -76,7 +76,7 @@
 Лара и я радуемся каждому новому кадру. Смотрите изображения, рисуйте и пусть ваше любопытство ведёт к новым открытиям.<br><br>
 
 Vael-khrun — Пусть свет знаний ведёт детей к звёздам.</p>
-<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" auto-rotate="" camera-controls="" loading="eager" reveal="auto" src="/assets/models/zaglushka.glb">
+<model-viewer id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" auto-rotate="" camera-controls="" loading="eager" reveal="auto" src="/assets/models/zaglushka.glb">
 </model-viewer>
 </div>
 </main>
@@ -108,7 +108,7 @@ Vael-khrun — Пусть свет знаний ведёт детей к звё�
       if (v) {
         var src = v.getAttribute('src') || '';
         var m = src.match(/\/assets\/models\/([^.]+)\.glb/);
-        if (m) return '/assets/models-pictures/' + m[1] + '.png';
+        if (m && m[1] !== 'zaglushka') return '/assets/models-pictures/' + m[1] + '.png';
       }
       return '/assets/icons/alien.webp';
     }
