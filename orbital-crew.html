@@ -3,24 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#020617">
+  <meta name="theme-color" content="#071033">
   <meta name="description" content="Кто сейчас находится в космосе: экипажи, миссии, портреты и живые счётчики времени на орбите.">
   <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="stylesheet" href="/orbital-atlas-pages.css?v=unified-atlas-20260828">
-  <link rel="stylesheet" href="/orbital-who-in-space.css?v=20260829-1">
+  <link rel="stylesheet" href="/assets/css/orbital.css?v=20261224">
   <title>Кто в космосе? — Orbital Atlas</title>
 </head>
-<body class="oa-body">
+<body class="oa-body" data-section="crew">
   <div data-include="/header-ru.html"></div>
-  <nav class="oa-contextnav" aria-label="Orbital Atlas">
-    <div class="oa-shell oa-contextnav__inner"><div class="oa-contextnav__links">
-      <a href="/orbital-atlas.html">Обзор</a>
-      <a href="/orbital-launches.html">Запуски</a>
-      <a href="/orbital-iss.html">Камеры МКС</a>
-      <a class="is-active wis-context-label" href="/orbital-crew.html">Кто в космосе?</a>
-      <a href="/orbital-solar-system.html">Солнечная система</a>
-    </div></div>
-  </nav>
+  <nav class="oa-contextnav" aria-label="Разделы Orbital Atlas" data-reveal-skip="true"><div class="oa-contextnav__links"><a href="/orbital-atlas.html" data-nav="home"><i class="oa-ico oa-ico--home" aria-hidden="true"></i>Обзор</a><a href="/orbital-launches.html" data-nav="launches" data-oc-nav="launches"><i class="oa-ico oa-ico--launches" aria-hidden="true"></i>Запуски</a><a href="/orbital-locations.html" data-nav="map" data-oc-nav="locations"><i class="oa-ico oa-ico--map" aria-hidden="true"></i>Карта</a><a href="/orbital-rockets.html" data-nav="rockets" data-oc-nav="rockets"><i class="oa-ico oa-ico--rockets" aria-hidden="true"></i>Ракеты</a><a href="/orbital-iss.html" data-nav="iss"><i class="oa-ico oa-ico--iss" aria-hidden="true"></i>Камеры МКС</a><a class="is-active" aria-current="page" href="/orbital-crew.html" data-nav="crew"><i class="oa-ico oa-ico--crew" aria-hidden="true"></i>Экипаж</a><a href="/orbital-solar-system.html" data-nav="solar"><i class="oa-ico oa-ico--solar" aria-hidden="true"></i>Солнечная система</a><a href="/orbital-places.html" data-nav="places"><i class="oa-ico oa-ico--places" aria-hidden="true"></i>Космические места</a><a href="/orbital-research.html" data-nav="research"><i class="oa-ico oa-ico--research" aria-hidden="true"></i>Исследования</a></div></nav>
   <main class="oa-main wis-main">
     <section class="wis-hero"><div class="oa-shell wis-hero__inner">
       <div><p class="wis-kicker" data-wis-section>Кто в космосе?</p><h1 class="wis-title" data-wis-title>Кто сейчас находится в космосе?</h1><p class="wis-lead" data-wis-lead>Смотрите, какие люди сейчас находятся на орбите Земли, в каких миссиях они участвуют и сколько времени проводят в космосе.</p></div>
@@ -34,6 +25,7 @@
   </main>
   <div data-include="/footer-ru.html"></div>
   <script defer src="/assets/js/include.js"></script>
-  <script defer src="/orbital-who-in-space.js?v=20260829-1"></script>
-</body>
+  <script defer src="/assets/js/orbital-crew-data.js?v=20261224"></script>
+  <script defer src="/orbital-who-in-space.js?v=20261224"></script>
+<script defer src="/assets/js/orbital-shell.js?v=20261224"></script></body>
 </html>

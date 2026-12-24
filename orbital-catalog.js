@@ -7,7 +7,7 @@
   if (existing) return;
 
   const script = document.createElement("script");
-  script.src = "/orbital-catalog-core.js?v=20260830-worker-cache-1";
+  script.src = "/orbital-catalog-core.js?v=20261224";
   script.async = false;
   script.dataset.orbitalCatalogCore = "1";
   script.onerror = () => console.error("[Orbital Atlas] Failed to load catalogue core");

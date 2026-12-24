@@ -3,73 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#020617">
+  <meta name="theme-color" content="#071033">
   <meta name="description" content="Orbital Atlas من Alba Space لمتابعة الإطلاقات ومحطة الفضاء الدولية والصواريخ والمواقع الفضائية والنظام الشمسي.">
   
   
   <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="stylesheet" href="/orbital-atlas-pages.css?v=unified-atlas-20260828">
+  <link rel="stylesheet" href="/assets/css/orbital.css?v=20261224">
   <link rel="stylesheet" href="/assets/css/rtl.css">
   <link rel="icon" type="image/png" href="/assets/icons/AlbaLogo.png">
-  <title>Orbital Atlas — Alba Space</title>
+  <title>Orbital Atlas — الفضاء الآن | Alba Space</title>
 </head>
-<body class="oa-body">
+<body class="oa-body" data-section="home">
   <div data-include="/header-ar.html"></div>
 
-  <nav class="oa-contextnav" aria-label="Orbital Atlas">
-    <div class="oa-shell oa-contextnav__inner">
-      <a class="oa-contextnav__brand" href="/ar/orbital-atlas.html">Orbital Atlas</a>
-      <div class="oa-contextnav__links">
-        <a class="is-active" href="/ar/orbital-atlas.html">نظرة عامة</a>
-        <a href="/eng/orbital-launches.html">الإطلاقات</a>
-        <a href="/eng/orbital-locations.html">الخريطة</a>
-        <a href="/eng/orbital-rockets.html">الصواريخ</a>
-        <a href="/eng/orbital-iss.html">كاميرات ISS</a>
-        <a href="/ar/orbital-crew.html">من في الفضاء؟</a>
-        <a href="/eng/orbital-solar-system.html">النظام الشمسي</a>
-      </div>
-    </div>
-  </nav>
+  <nav class="oa-contextnav" aria-label="أقسام Orbital Atlas" data-reveal-skip="true"><div class="oa-contextnav__links"><a class="is-active" aria-current="page" href="/ar/orbital-atlas.html" data-nav="home"><i class="oa-ico oa-ico--home" aria-hidden="true"></i>نظرة عامة</a><a href="/eng/orbital-launches.html" data-nav="launches" data-oc-nav="launches"><i class="oa-ico oa-ico--launches" aria-hidden="true"></i>الإطلاقات</a><a href="/eng/orbital-locations.html" data-nav="map" data-oc-nav="locations"><i class="oa-ico oa-ico--map" aria-hidden="true"></i>الخريطة</a><a href="/eng/orbital-rockets.html" data-nav="rockets" data-oc-nav="rockets"><i class="oa-ico oa-ico--rockets" aria-hidden="true"></i>الصواريخ</a><a href="/eng/orbital-iss.html" data-nav="iss"><i class="oa-ico oa-ico--iss" aria-hidden="true"></i>كاميرات ISS</a><a href="/ar/orbital-crew.html" data-nav="crew"><i class="oa-ico oa-ico--crew" aria-hidden="true"></i>الطاقم</a><a href="/eng/orbital-solar-system.html" data-nav="solar"><i class="oa-ico oa-ico--solar" aria-hidden="true"></i>المجموعة الشمسية</a><a href="/eng/orbital-places.html" data-nav="places"><i class="oa-ico oa-ico--places" aria-hidden="true"></i>أماكن الفضاء</a><a href="/eng/orbital-research.html" data-nav="research"><i class="oa-ico oa-ico--research" aria-hidden="true"></i>الأبحاث</a></div></nav>
 
   <main class="oa-main">
-    <section class="oa-hero">
-      <div class="oa-shell oa-hero__grid">
-        <div>
-          <p class="oa-eyebrow">ALBA SPACE / LIVE SECTION</p>
-          <h1 class="oa-title">الفضاء في حركة.</h1>
-          <p class="oa-lead">Orbital Atlas هو مساحة Alba Space لاستكشاف الإطلاقات ومحطة الفضاء الدولية والصواريخ ومواقع الإطلاق والنظام الشمسي.</p>
-          <div class="oa-actions">
-            <a class="oa-button oa-button--primary" href="#routes">افتح القسم</a>
-            <a class="oa-button" href="/ar/orbital-crew.html">من في الفضاء؟</a>
-          </div>
-        </div>
-        <article class="oa-card oa-status-card">
-          <div class="oa-status-top"><span>Orbital Atlas</span><span class="oa-status-live">ALBA SPACE</span></div>
-          <h2>استكشف الفضاء الآن</h2>
-          <p>تتوفر صفحة الطاقم باللغة العربية. بقية أدوات Orbital Atlas تفتح حاليًا بالنسخة الإنجليزية إلى أن تكتمل ترجمتها العربية.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="oa-section" id="routes">
-      <div class="oa-shell">
-        <div class="oa-section-head">
-          <div><p class="oa-eyebrow">01 / NAVIGATE</p><h2 class="oa-section-title">اختر مسارًا للاستكشاف.</h2></div>
-          <p class="oa-section-note">يتم تحديث البيانات من مصادر مفتوحة قابلة للتحقق.</p>
-        </div>
-        <div class="oa-route-grid">
-          <a class="oa-route-card" href="/eng/orbital-launches.html"><span class="oa-route-card__number">01</span><h3>الإطلاقات</h3><p>المهام القادمة والأرشيف وصفحات الإطلاق التفصيلية. النسخة الحالية بالإنجليزية.</p><span class="oa-route-card__go">افتح القسم</span></a>
-          <a class="oa-route-card" href="/eng/orbital-locations.html"><span class="oa-route-card__number">02</span><h3>خريطة مواقع الإطلاق</h3><p>خريطة تفاعلية لمنصات الإطلاق ومواقع المهام. النسخة الحالية بالإنجليزية.</p><span class="oa-route-card__go">افتح القسم</span></a>
-          <a class="oa-route-card" href="/eng/orbital-rockets.html"><span class="oa-route-card__number">03</span><h3>الصواريخ</h3><p>دليل الصواريخ وخصائصها وتاريخ إطلاقها. النسخة الحالية بالإنجليزية.</p><span class="oa-route-card__go">افتح القسم</span></a>
-          <a class="oa-route-card" href="/eng/orbital-iss.html"><span class="oa-route-card__number">04</span><h3>كاميرات ISS</h3><p>البث المباشر والقياسات والخريطة ومرور المحطة. النسخة الحالية بالإنجليزية.</p><span class="oa-route-card__go">افتح القسم</span></a>
-          <a class="oa-route-card" href="/ar/orbital-crew.html"><span class="oa-route-card__number">05</span><h3>من في الفضاء؟</h3><p>طاقم المحطة والصور والملفات الرسمية باللغة العربية.</p><span class="oa-route-card__go">افتح القسم</span></a>
-          <a class="oa-route-card" href="/eng/orbital-solar-system.html"><span class="oa-route-card__number">06</span><h3>النظام الشمسي</h3><p>نموذج Alba Space التفاعلي ثنائي وثلاثي الأبعاد. النسخة الحالية بالإنجليزية.</p><span class="oa-route-card__go">افتح القسم</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
+<section class="oa-live"><div class="oa-shell">
+<div class="oa-live__head"><h1>الفضاء الآن</h1><p>شاهد أين تحلّق محطة الفضاء الدولية ومتى ينطلق الصاروخ التالي وكم شخصًا في المدار.</p></div>
+<figure class="oa-globe" id="liveMap" role="img" aria-label="خريطة حية للأرض: جانب الليل ومسار المحطة وموقع الإطلاق التالي" dir="ltr"><span class="oa-pinned oa-pinned--pad" id="pinPad"><i><i class="oa-ico oa-ico--launches"></i></i><b>إطلاق</b></span><span class="oa-pinned oa-pinned--iss" id="pinIss"><i><i class="oa-ico oa-ico--iss"></i></i><b>ISS</b></span></figure>
+<div class="oa-globe__key"><span><i class="k-night"></i>الليل</span><span><i class="k-track"></i>إلى أين تتجه المحطة</span><span><i class="k-past"></i>من أين مرّت</span></div>
+<div class="oa-readouts">
+<a class="oa-readout" style="--c:var(--sun)" href="/eng/orbital-iss.html"><small>سرعة المحطة</small><strong id="issSpeedNow">…</strong><span id="issLine">جارٍ تحديد موقع المحطة</span></a>
+<a class="oa-readout" style="--c:var(--coral)" href="/eng/orbital-launches.html"><small>الإطلاق التالي</small><span id="nextName">جارٍ تحميل الجدول</span><div class="oa-count" id="nextCount"></div><span id="nextMeta"></span></a>
+<a class="oa-readout" style="--c:var(--mint)" href="/ar/orbital-crew.html"><small>بشر في الفضاء</small><strong id="crewCount">10</strong><span>أشخاص في المدار الآن</span></a>
+</div>
+</div></section>
+<section class="oa-section" id="routes"><div class="oa-shell"><div class="oa-section-head"><h2>إلى أين بعد ذلك؟</h2></div><div class="oa-tiles"><a class="oa-tile oa-tile--wide" style="--c:var(--coral)" href="/eng/orbital-launches.html"><div class="oa-tile__art"><svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="#fff" opacity=".75"><circle cx="26" cy="22" r="1.6"/><circle cx="160" cy="18" r="1.2"/><circle cx="176" cy="66" r="1.8"/><circle cx="48" cy="60" r="1"/></g><path d="M88 96c-9 14-30 16-40 40h104c-10-24-31-26-40-40z" fill="#eef3ff" opacity=".22"/><path d="M93 96q7 34 14 0z" fill="#ffc94a"/><path d="M100 14c13 12 17 30 15 56l-3 26H88l-3-26c-2-26 2-44 15-56z" fill="#eef3ff"/><path d="m85 70-13 22v12l18-10zM115 70l13 22v12l-18-10z" fill="#ff8262"/><circle cx="100" cy="47" r="8" fill="#2b4bb3" stroke="#ff8262" stroke-width="3"/></svg></div><div class="oa-tile__text"><i class="oa-ico oa-ico--launches" aria-hidden="true"></i><b>الإطلاقات</b><span>الإطلاقات القادمة مع العد التنازلي</span></div></a><a class="oa-tile oa-tile--wide" style="--c:var(--sun)" href="/eng/orbital-iss.html"><div class="oa-tile__art"><svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="100" cy="300" r="205" fill="#2f57c4"/><path d="M20 112c30-16 52 2 78-8s40-4 62 6" stroke="#7ee0a8" stroke-width="9" fill="none" stroke-linecap="round" opacity=".8"/><g transform="translate(100 56) rotate(-8)"><g fill="#d99a3d"><path d="M-78-34h16v30h-16zM-56-34h16v30h-16zM-78 4h16v30h-16zM-56 4h16v30h-16zM40-34h16v30H40zM62-34h16v30H62zM40 4h16v30H40zM62 4h16v30H62z"/></g><path d="M-80 0h160" stroke="#eef3ff" stroke-width="4"/><rect x="-24" y="-9" width="48" height="18" rx="9" fill="#eef3ff"/><rect x="-7" y="-24" width="14" height="48" rx="7" fill="#cfd8f5"/><circle r="4" fill="#ff8262"/></g></svg></div><div class="oa-tile__text"><i class="oa-ico oa-ico--iss" aria-hidden="true"></i><b>كاميرات ISS</b><span>الأرض من الفضاء مباشرة</span></div></a><a class="oa-tile" style="--c:var(--sky)" href="/eng/orbital-locations.html"><div class="oa-tile__art"><svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="/assets/images/orbital-atlas/world-map.svg" x="-20" y="4" width="244" height="122" opacity=".95"/><g fill="#ffc94a" stroke="#fff" stroke-width="2"><circle cx="47" cy="44" r="5"/><circle cx="72" cy="68" r="5"/><circle cx="131" cy="35" r="5"/><circle cx="160" cy="51" r="5"/></g></svg></div><div class="oa-tile__text"><i class="oa-ico oa-ico--map" aria-hidden="true"></i><b>مواقع الإطلاق</b><span>من أين تنطلق الصواريخ</span></div></a><a class="oa-tile" style="--c:var(--lilac)" href="/eng/orbital-solar-system.html"><div class="oa-tile__art"><div class="oa-tile__planets"><img src="/assets/images/orbital-planets/sun.webp" alt="" loading="lazy" style="--s:96px"><img src="/assets/images/orbital-planets/earth.webp" alt="" loading="lazy" style="--s:34px"><img src="/assets/images/orbital-planets/mars.webp" alt="" loading="lazy" style="--s:27px"><img src="/assets/images/orbital-planets/jupiter.webp" alt="" loading="lazy" style="--s:68px"><img src="/assets/images/orbital-planets/saturn.webp" alt="" loading="lazy" style="--s:56px"></div></div><div class="oa-tile__text"><i class="oa-ico oa-ico--solar" aria-hidden="true"></i><b>المجموعة الشمسية</b><span>الكواكب وخرائط المريخ والقمر</span></div></a><a class="oa-tile" style="--c:var(--mint)" href="/ar/orbital-crew.html"><div class="oa-tile__art"><div class="oa-tile__faces" id="crewFaces"></div></div><div class="oa-tile__text"><i class="oa-ico oa-ico--crew" aria-hidden="true"></i><b>الطاقم</b><span>من في المحطات الآن</span></div></a><a class="oa-tile" style="--c:var(--rose)" href="/eng/orbital-rockets.html"><div class="oa-tile__art"><svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M0 122h200" stroke="#eef3ff" stroke-opacity=".35" stroke-width="2"/><g fill="#eef3ff"><path d="M38 122V74l8-14 8 14v48z"/><path d="M76 122V44l9-20 9 20v78z"/><path d="M118 122V58l11-18 11 18v64z"/><path d="M164 122V88l6-10 6 10v34z"/></g><g fill="#ff97c6"><path d="M38 122l-7 0 7-18zM54 122h7l-7-18zM76 122h-8l8-22zM94 122h8l-8-22zM108 122V78l5-9 5 9v44zM140 122V78l5-9 5 9v44z"/><path d="M76 66h18v7H76zM118 76h22v7h-22z"/></g></svg></div><div class="oa-tile__text"><i class="oa-ico oa-ico--rockets" aria-hidden="true"></i><b>الصواريخ</b><span>أنواعها ومن يصنعها</span></div></a><a class="oa-tile" style="--c:var(--sky)" href="/eng/orbital-places.html"><div class="oa-tile__art"><svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="#fff" opacity=".8"><circle cx="30" cy="24" r="1.6"/><circle cx="62" cy="14" r="1"/><circle cx="170" cy="40" r="1.8"/><circle cx="146" cy="16" r="1.2"/></g><path d="M0 130c40-30 150-30 200 0z" fill="#1c3a8f"/><path d="M58 108V82a42 42 0 0 1 84 0v26z" fill="#eef3ff"/><path d="M58 82h84" stroke="#62d2ff" stroke-width="6"/><path d="M92 40h18v42H92z" fill="#0d2266"/><path d="m101 70 42-46" stroke="#62d2ff" stroke-width="10" stroke-linecap="round"/><path d="M91 108V96a9 9 0 0 1 18 0v12z" fill="#0d2266"/></svg></div><div class="oa-tile__text"><i class="oa-ico oa-ico--places" aria-hidden="true"></i><b>أماكن الفضاء</b><span>قباب فلكية ومراصد قريبة منك</span></div></a><a class="oa-tile" style="--c:var(--lime)" href="/eng/orbital-research.html"><div class="oa-tile__art"><svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M0 112q50-14 100-4t100-6v28H0z" fill="#c4643f"/><g stroke="#eef3ff" stroke-width="5" fill="none" stroke-linecap="round"><path d="M62 88h78M78 88l-14 14M124 88l16 14M101 88v14M120 70V40"/></g><rect x="68" y="66" width="66" height="22" rx="5" fill="#eef3ff"/><path d="M72 66l8-12h38l8 12z" fill="#2b4bb3"/><rect x="108" y="28" width="26" height="17" rx="5" fill="#eef3ff"/><circle cx="127" cy="37" r="5" fill="#0d2266"/><g fill="#27305c" stroke="#bfea6c" stroke-width="4"><circle cx="64" cy="103" r="11"/><circle cx="101" cy="103" r="11"/><circle cx="140" cy="103" r="11"/></g></svg></div><div class="oa-tile__text"><i class="oa-ico oa-ico--research" aria-hidden="true"></i><b>الأبحاث</b><span>المركبات والمسابر والأجهزة</span></div></a></div></div></section>
+<section class="oa-section" id="orbitalLearning"><div class="oa-shell"><div class="oa-section-head"><h2>مهمات المستكشف</h2><p class="oa-section-note">اختر عالمًا وابحث عن الإجابات في الأطلس واحصل على شارة.</p></div><div id="missionHost"></div></div></section>
+</main>
 
   <div data-include="/footer-ar.html"></div>
-  <script defer src="/assets/js/include.js"></script>
+  <script defer src="/assets/js/include.js"></script><script defer src="/assets/js/orbital-crew-data.js?v=20261224"></script><script defer src="/assets/js/orbital-home.js?v=20261224"></script><script defer src="/assets/js/orbital-shell.js?v=20261224"></script>
 </body>
 </html>

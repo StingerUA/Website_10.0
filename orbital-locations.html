@@ -1,20 +1,19 @@
 <!doctype html><html lang="ru">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#020617">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#071033">
   <meta name="description" content="Исследуйте действующие стартовые площадки по всему миру. Зелёные маркеры показывают ракеты ближайших миссий.">
   
   <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="stylesheet" href="/orbital-atlas-pages.css?v=unified-atlas-20260828">
-  <link rel="stylesheet" href="/orbital-catalog.css?v=20260830-1">
+  <link rel="stylesheet" href="/assets/css/orbital.css?v=20261224">
   <link rel="icon" type="image/png" href="/assets/icons/AlbaLogo.png">
   <title>Карта — Orbital Atlas</title>
 </head>
-<body class="oa-body" data-orbital-page="locations">
-<div data-include="/header-ru.html"></div><nav class="oa-contextnav" aria-label="Orbital Atlas"><div class="oa-shell oa-contextnav__inner"><a class="oa-contextnav__brand" href="/orbital-atlas.html">Orbital Atlas</a><div class="oa-contextnav__links"><a href="/orbital-atlas.html">Обзор</a><a href="/orbital-launches.html" data-oc-nav="launches">Запуски</a><a class="is-active oc-nav-new" href="/orbital-locations.html" data-oc-nav="locations">Карта</a><a class="oc-nav-new" href="/orbital-rockets.html" data-oc-nav="rockets">Ракеты</a><a href="/orbital-iss.html">Камеры МКС</a><a href="/orbital-crew.html">Экипаж</a><a href="/orbital-solar-system.html">Солнечная система</a></div></div></nav>
+<body class="oa-body" data-orbital-page="locations" data-section="map">
+<div data-include="/header-ru.html"></div><nav class="oa-contextnav" aria-label="Разделы Orbital Atlas" data-reveal-skip="true"><div class="oa-contextnav__links"><a href="/orbital-atlas.html" data-nav="home"><i class="oa-ico oa-ico--home" aria-hidden="true"></i>Обзор</a><a href="/orbital-launches.html" data-nav="launches" data-oc-nav="launches"><i class="oa-ico oa-ico--launches" aria-hidden="true"></i>Запуски</a><a class="is-active" aria-current="page" href="/orbital-locations.html" data-nav="map" data-oc-nav="locations"><i class="oa-ico oa-ico--map" aria-hidden="true"></i>Карта</a><a href="/orbital-rockets.html" data-nav="rockets" data-oc-nav="rockets"><i class="oa-ico oa-ico--rockets" aria-hidden="true"></i>Ракеты</a><a href="/orbital-iss.html" data-nav="iss"><i class="oa-ico oa-ico--iss" aria-hidden="true"></i>Камеры МКС</a><a href="/orbital-crew.html" data-nav="crew"><i class="oa-ico oa-ico--crew" aria-hidden="true"></i>Экипаж</a><a href="/orbital-solar-system.html" data-nav="solar"><i class="oa-ico oa-ico--solar" aria-hidden="true"></i>Солнечная система</a><a href="/orbital-places.html" data-nav="places"><i class="oa-ico oa-ico--places" aria-hidden="true"></i>Космические места</a><a href="/orbital-research.html" data-nav="research"><i class="oa-ico oa-ico--research" aria-hidden="true"></i>Исследования</a></div></nav>
 <main class="oa-main">
-<section class="oa-hero"><div class="oa-shell oa-hero__grid"><div><p class="oa-eyebrow">GLOBAL LAUNCH NETWORK</p><h1 class="oa-title">Карта космодромов и ракет</h1><p class="oa-lead">Исследуйте действующие стартовые площадки по всему миру. Зелёные маркеры показывают ракеты ближайших миссий.</p><div class="oa-actions"><a class="oa-button oa-button--primary" href="#world-map">Карта</a><a class="oa-button" href="/orbital-rockets.html">Ракеты</a></div></div><article class="oa-card oa-status-card"><div class="oa-status-top"><span>LIVE MAP</span><span class="oa-status-live">LL2</span></div><h2>🌍</h2><p data-oc-text="mapLead">Исследуйте действующие стартовые площадки по всему миру. Зелёные маркеры показывают ракеты ближайших миссий.</p><div class="oa-countdown"><strong id="ocMapStats">—</strong></div></article></div></section>
+<div class="oa-head"><div class="oa-shell oa-head__row"><span class="oa-head__badge" aria-hidden="true"><i class="oa-ico oa-ico--map"></i></span><div><h1>Карта космодромов и ракет</h1><p class="oa-lead">Отсюда ракеты отправляются в космос. Нажмите на точку, чтобы узнать про площадку и ближайший старт.</p></div></div></div>
 <section class="oc-section" id="world-map"><div class="oc-shell"><div class="oc-map-layout"><div id="ocWorldMap" class="oc-map"></div><aside class="oc-map-sidebar"><div class="oc-map-filters"><input id="ocLocationSearch" type="search" data-oc-placeholder="filterMap" placeholder="Поиск…"><select id="ocCountryFilter"><option value="">—</option></select></div><p class="oc-map-stats" id="ocMapStatsSide"></p><div id="ocLocationList" class="oc-location-list"></div></aside></div></div></section>
 </main>
 <div data-include="/footer-ru.html"></div><script defer src="/assets/js/include.js"></script>
-<script defer src="/orbital-catalog.js?v=20260830-1"></script>
-</body></html>
+<script defer src="/orbital-catalog.js?v=20261224"></script>
+<script defer src="/assets/js/orbital-shell.js?v=20261224"></script></body></html>

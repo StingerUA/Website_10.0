@@ -8,24 +8,16 @@
   };
   const t = i18n[locale] || i18n.en;
 
-  const missions = [
-    {id:'crew12',station:'ISS',name:'SpaceX Crew-12',launch:'2026-02-13T10:15:56Z',members:[
-      {name:'Jessica Meir',agency:'NASA',country:'USA',image:'/assets/images/orbital-crew/jessica-meir.webp',profile:'https://www.nasa.gov/humans-in-space/astronauts/jessica-u-meir/',prior:17680770},
-      {name:'Jack Hathaway',agency:'NASA',country:'USA',image:'/assets/images/orbital-crew/jack-hathaway.webp',profile:'https://www.nasa.gov/humans-in-space/astronauts/',prior:0},
-      {name:'Sophie Adenot',agency:'ESA',country:'France',image:'/assets/images/orbital-crew/sophie-adenot.webp',profile:'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Astronauts/Sophie_Adenot',prior:0},
-      {name:'Andrey Fedyaev',agency:'Roscosmos',country:'Russia',image:'/assets/images/orbital-crew/andrey-fedyaev.webp',profile:'https://www.gctc.ru/main.php?id=1716',prior:16083604}
-    ]},
-    {id:'soyuz29',station:'ISS',name:'Soyuz MS-29',launch:'2026-07-14T14:47:43Z',members:[
-      {name:'Pyotr Dubrov',agency:'Roscosmos',country:'Russia',image:'/assets/images/orbital-crew/pyotr-dubrov.webp',profile:'https://www.gctc.ru/main.php?id=1704',prior:30696928},
-      {name:'Anna Kikina',agency:'Roscosmos',country:'Russia',image:'/assets/images/orbital-crew/anna-kikina.webp',profile:'https://www.gctc.ru/main.php?id=1710',prior:13600891},
-      {name:'Anil Menon',agency:'NASA',country:'USA',image:'/assets/images/orbital-crew/anil-menon.webp',profile:'https://www.nasa.gov/people/nasa-astronaut-anil-menon/',prior:0}
-    ]},
-    {id:'shenzhou23',station:'Tiangong',name:'Shenzhou 23',launch:'2026-05-24T15:08:39Z',members:[
-      {name:'Zhu Yangzhu',aliases:['Zhu Yang-zhu'],agency:'CMSA',country:'China',image:'',profile:'https://www.cmse.gov.cn/',prior:13303866},
-      {name:'Zhang Zhiyuan',agency:'CMSA',country:'China',image:'',profile:'https://www.cmse.gov.cn/',prior:0},
-      {name:'Lai Ka-ying',agency:'CMSA',country:'China',image:'',profile:'https://www.cmse.gov.cn/',prior:0}
-    ]}
-  ];
+  const roster = window.ORBITAL_CREW || { missions: [], asOf: '' };
+  const missions = roster.missions;
+  const extra = {
+    tr: { orbits: n => `Dünya çevresinde yaklaşık ${n} tur`, checked: d => `Ekip listesi ${d} tarihinde kontrol edildi.` },
+    en: { orbits: n => `about ${n} trips around Earth`, checked: d => `Crew list checked on ${d}.` },
+    ru: { orbits: n => `примерно ${n} витков вокруг Земли`, checked: d => `Список экипажей проверен ${d}.` },
+    ar: { orbits: n => `نحو ${n} دورة حول الأرض`, checked: d => `تمت مراجعة قائمة الطاقم في ${d}.` }
+  }[locale] || null;
+  const numberLocale = { tr: 'tr-TR', ru: 'ru-RU', ar: 'ar', en: 'en-GB' }[locale] || 'en-GB';
+  const orbitText = mission => extra ? extra.orbits(new Intl.NumberFormat(numberLocale).format(Math.floor(missionSeconds(mission) / (mission.station === 'ISS' ? 5574 : 5520)))) : '';
 
   const allMembers = missions.flatMap(m => m.members.map(p => ({...p, mission:m})));
   const norm = value => String(value || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'');
@@ -44,6 +36,7 @@
   };
   const fmtLaunch = iso => new Intl.DateTimeFormat(t===i18n.tr?'tr-TR':t===i18n.ru?'ru-RU':t===i18n.ar?'ar':'en-GB',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC',timeZoneName:'short'}).format(new Date(iso));
   const missionSeconds = mission => Math.max(0,(Date.now()-Date.parse(mission.launch))/1000);
+  const personSeconds = (person, mission) => missionSeconds(person.launch ? person : mission);
   const initials = name => name.split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase();
 
   function render(){
@@ -54,47 +47,57 @@
     const number=document.querySelector('[data-wis-count]'); if(number) number.textContent=count;
     const countLabel=document.querySelector('[data-wis-count-label]'); if(countLabel) countLabel.textContent=`${t.people} ${count} ${t.humans}`;
     const updated=document.querySelector('[data-wis-updated]'); if(updated) updated.textContent=t.updated;
+    const source0=roster.asOf && extra ? extra.checked(new Intl.DateTimeFormat(numberLocale,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(roster.asOf))) : '';
     const missionTitle=document.querySelector('[data-wis-mission-title]'); if(missionTitle) missionTitle.textContent=t.stationCrew;
     const missionNote=document.querySelector('[data-wis-mission-note]'); if(missionNote) missionNote.textContent=t.stationNote;
     const root=document.getElementById('wisMissions'); if(!root) return;
-    root.innerHTML=missions.map(mission=>`<article class="wis-mission" id="${esc(mission.id)}"><header class="wis-mission__head"><div><span class="wis-mission__station">${esc(mission.station==='ISS'?t.iss:t.tiangong)}</span><h3>${esc(mission.name)}</h3><p class="wis-mission__launch">${esc(t.launched)}: ${esc(fmtLaunch(mission.launch))}</p></div><div class="wis-mission__clock"><span>${esc(t.missionTime)}</span><strong data-mission-clock="${esc(mission.id)}">${esc(fmtDuration(missionSeconds(mission)))}</strong></div></header><div class="wis-people">${mission.members.map(person=>`<article class="wis-person"><div class="wis-person__portrait">${person.image?`<img src="${esc(person.image)}" alt="${esc(person.name)}" loading="lazy">`:''}<span class="wis-person__fallback">${esc(initials(person.name))}</span></div><div class="wis-person__body"><div class="wis-person__meta"><span>${esc(person.agency)}</span><span>·</span><span>${esc(person.country)}</span></div><h4>${esc(person.name)}</h4><div class="wis-time"><div><span>${esc(t.missionTime)}</span><strong data-person-mission="${esc(norm(person.name))}">${esc(fmtDuration(missionSeconds(mission)))}</strong></div><div><span>${esc(t.totalTime)}</span><strong data-person-total="${esc(norm(person.name))}">${esc(fmtDuration(person.prior+missionSeconds(mission)))}</strong></div></div><a class="wis-profile" href="${esc(person.profile)}" target="_blank" rel="noreferrer">${esc(t.profile)}</a></div></article>`).join('')}</div></article>`).join('');
+    root.innerHTML=missions.map(mission=>`<article class="wis-mission" id="${esc(mission.id)}"><div class="wis-mission__head"><div><span class="wis-mission__station">${esc(mission.station==='ISS'?t.iss:t.tiangong)}</span><h3>${esc(mission.name)}</h3><p class="wis-mission__launch">${esc(t.launched)}: ${esc(fmtLaunch(mission.launch))}</p></div><div class="wis-mission__clock"><span>${esc(t.missionTime)}</span><strong data-mission-clock="${esc(mission.id)}">${esc(fmtDuration(missionSeconds(mission)))}</strong><em data-mission-orbits="${esc(mission.id)}">${esc(orbitText(mission))}</em></div></div><div class="wis-people">${mission.members.map(person=>`<article class="wis-person"><div class="wis-person__portrait">${person.image?`<img src="${esc(person.image)}" alt="${esc(person.name)}" loading="lazy">`:''}<span class="wis-person__fallback">${esc(initials(person.name))}</span></div><div class="wis-person__body"><div class="wis-person__meta"><span>${esc(person.agency)}</span><span>·</span><span>${esc(person.country)}</span></div><h4>${esc(person.name)}</h4><div class="wis-time"><div><span>${esc(t.missionTime)}</span><strong data-person-mission="${esc(norm(person.name))}">${esc(fmtDuration(personSeconds(person,mission)))}</strong></div><div><span>${esc(t.totalTime)}</span><strong data-person-total="${esc(norm(person.name))}">${esc(fmtDuration(person.prior+personSeconds(person,mission)))}</strong></div></div><a class="wis-profile" href="${esc(person.profile)}" target="_blank" rel="noreferrer">${esc(t.profile)}</a></div></article>`).join('')}</div></article>`).join('');
     root.querySelectorAll('.wis-person__portrait img').forEach(img=>img.addEventListener('error',()=>img.remove(),{once:true}));
     const ever=document.querySelector('[data-wis-ever]'); if(ever) ever.innerHTML=`${esc(t.ever)} <strong>781</strong> ${esc(t.everTail)}`;
-    const source=document.querySelector('[data-wis-source]'); if(source) source.textContent=t.source;
+    const source=document.querySelector('[data-wis-source]'); if(source) source.textContent=`${t.source} ${source0}`;
   }
 
   function tick(){
     missions.forEach(mission=>{
-      const seconds=missionSeconds(mission);
-      document.querySelectorAll(`[data-mission-clock="${mission.id}"]`).forEach(el=>el.textContent=fmtDuration(seconds));
+      document.querySelectorAll(`[data-mission-clock="${mission.id}"]`).forEach(el=>el.textContent=fmtDuration(missionSeconds(mission)));
+      document.querySelectorAll(`[data-mission-orbits="${mission.id}"]`).forEach(el=>el.textContent=orbitText(mission));
       mission.members.forEach(person=>{
-        const key=norm(person.name);
+        const key=norm(person.name), seconds=personSeconds(person,mission);
         document.querySelectorAll(`[data-person-mission="${key}"]`).forEach(el=>el.textContent=fmtDuration(seconds));
         document.querySelectorAll(`[data-person-total="${key}"]`).forEach(el=>el.textContent=fmtDuration(person.prior+seconds));
       });
     });
   }
 
+  function showPortrait(person, image){
+    person.image=image;
+    const card=[...document.querySelectorAll('.wis-person')].find(card=>norm(card.querySelector('h4')?.textContent)===norm(person.name));
+    const portrait=card?.querySelector('.wis-person__portrait');
+    if(portrait && !portrait.querySelector('img')){
+      const img=document.createElement('img'); img.src=image; img.alt=person.name; img.loading='lazy'; img.referrerPolicy='no-referrer'; img.addEventListener('error',()=>img.remove(),{once:true}); portrait.prepend(img);
+    }
+  }
+
   async function enrich(){
-    try{
-      const response=await fetch('https://ll.thespacedevs.com/2.3.0/astronauts/?in_space=true&limit=100&format=json',{headers:{Accept:'application/json'}});
-      if(!response.ok) return;
-      const data=await response.json();
-      for(const item of (data.results||[])){
-        const person=memberMap.get(norm(item.name)); if(!person) continue;
-        const image=item.image?.image_url || item.profile_image || item.profile_image_thumbnail;
-        if(image && !person.image){
-          person.image=image;
-          const card=[...document.querySelectorAll('.wis-person')].find(card=>norm(card.querySelector('h4')?.textContent)===norm(person.name));
-          const portrait=card?.querySelector('.wis-person__portrait');
-          if(portrait && !portrait.querySelector('img')){
-            const img=document.createElement('img'); img.src=image; img.alt=person.name; img.loading='lazy'; img.addEventListener('error',()=>img.remove(),{once:true}); portrait.prepend(img);
-          }
-        }
-        if(item.agency?.abbrev) person.agency=item.agency.abbrev;
-        if(item.url) person.profile=item.url;
+    const key='oa-crew-portraits-v1', query='astronauts/?in_space=true&limit=30&mode=normal';
+    let saved=null; try{ saved=JSON.parse(localStorage.getItem(key)); }catch(_){}
+    let list=saved && Date.now()-saved.time<6*3600e3 ? saved.list : null;
+    if(!list){
+      for(const base of ['https://albaspace-api.nncdecdgc.workers.dev/api/orbital/ll2/','https://ll.thespacedevs.com/2.3.0/']){
+        try{
+          const response=await fetch(base+query,{headers:{Accept:'application/json'}});
+          if(!response.ok) continue;
+          const data=await response.json();
+          list=(data.results||[]).map(item=>({name:item.name,image:item.image?.thumbnail_url||item.image?.image_url||item.profile_image_thumbnail||item.profile_image||''}));
+          try{ localStorage.setItem(key,JSON.stringify({time:Date.now(),list})); }catch(_){}
+          break;
+        }catch(_){/* try the next source; initials remain visible */}
       }
-    }catch(_){/* static Alba Space roster remains available */}
+    }
+    for(const item of (list||saved?.list||[])){
+      const person=memberMap.get(norm(item.name));
+      if(person && !person.image && item.image) showPortrait(person,item.image);
+    }
   }
 
   function renameContext(){document.querySelectorAll('[data-t="crew"],.wis-context-label').forEach(el=>el.textContent=t.section);}

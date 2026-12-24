@@ -216,6 +216,24 @@
     return launch?.pad?.location?.name || T.unknown;
   }
 
+  const statusWords = [
+    [/partial/i, { ru: "Частичный успех", tr: "Kısmen başarılı" }],
+    [/fail/i, { ru: "Неудача", tr: "Başarısız" }],
+    [/success/i, { ru: "Успешно", tr: "Başarılı" }],
+    [/go for|^go$/i, { ru: "Старт подтверждён", tr: "Kalkışa hazır" }],
+    [/to be confirmed|^tbc$/i, { ru: "Ждёт подтверждения", tr: "Onay bekliyor" }],
+    [/determined|^tbd$/i, { ru: "Время уточняется", tr: "Saat netleşmedi" }],
+    [/hold/i, { ru: "Отложен", tr: "Beklemede" }],
+    [/in flight/i, { ru: "В полёте", tr: "Uçuşta" }],
+    [/deployed/i, { ru: "Груз доставлен", tr: "Yük bırakıldı" }]
+  ];
+  function statusName(status) {
+    const value = status?.name || status?.abbrev || "";
+    const lang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
+    const found = statusWords.find(([pattern]) => pattern.test(value));
+    return (found && found[1][lang]) || value || T.unknown;
+  }
+
   function statusClass(status) {
     const s = String(status?.abbrev || status?.name || "").toLowerCase();
     if (/success|go/.test(s)) return "is-good";
@@ -263,7 +281,7 @@
   function launchCard(launch) {
     const image = launchImage(launch);
     const configId = launch?.rocket?.configuration?.id;
-    const badge = launch?.status?.name || launch?.status?.abbrev || T.unknown;
+    const badge = statusName(launch?.status);
     return `<article class="oc-card oc-launch-card">
       <a class="oc-card__media" href="${launchHref(launch.id)}" aria-label="${esc(launch.name)}">
         ${image ? `<img src="${esc(image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<div class="oc-card__placeholder">🚀</div>`}
@@ -286,21 +304,21 @@
   }
 
   function rocketCard(config) {
-    const image = rocketImage(config);
-    const manufacturer = configManufacturer(config)?.name || T.unknown;
+    const image = imageFrom(config?.image?.thumbnail_url) || rocketImage(config);
+    const manufacturer = configManufacturer(config)?.name || "";
+    const stats = [[config.total_launch_count, T.launchCount], [config.successful_launches, T.successfulLaunches], [config.pending_launches, T.pendingLaunches]]
+      .filter(([value]) => value !== undefined && value !== null);
+    const height = asNumber(config?.length);
     return `<article class="oc-card oc-rocket-card">
-      <a class="oc-card__media oc-card__media--rocket" href="${rocketHref(config.id)}">
-        ${image ? `<img src="${esc(image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<div class="oc-card__placeholder">🚀</div>`}
+      <a class="oc-card__media oc-card__media--rocket" href="${rocketHref(config.id)}" aria-label="${esc(config.full_name || config.name || "")}">
+        ${image ? `<img src="${esc(image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<div class="oc-card__placeholder"></div>`}
         ${config?.active ? `<span class="oc-badge is-good">${esc(T.active)}</span>` : ""}
       </a>
       <div class="oc-card__body">
-        <p class="oc-kicker">${esc(manufacturer)}</p>
+        ${manufacturer ? `<p class="oc-kicker">${esc(manufacturer)}</p>` : ""}
         <h3><a href="${rocketHref(config.id)}">${esc(config.full_name || config.name || T.unknown)}</a></h3>
-        <div class="oc-stat-row">
-          <span><strong>${esc(config.total_launch_count ?? "—")}</strong>${esc(T.launchCount)}</span>
-          <span><strong>${esc(config.successful_launches ?? "—")}</strong>${esc(T.successfulLaunches)}</span>
-          <span><strong>${esc(config.pending_launches ?? "—")}</strong>${esc(T.pendingLaunches)}</span>
-        </div>
+        ${height ? `<div class="oc-size"><span>${esc(T.height)}: ${esc(formatMetric(height, " m"))}</span><i style="width:${Math.min(100, Math.max(4, Math.round(height / 1.25))) * 0.45}%"></i></div>` : ""}
+        ${stats.length ? `<div class="oc-stat-row">${stats.map(([value, label]) => `<span><strong>${esc(value)}</strong>${esc(label)}</span>`).join("")}</div>` : ""}
         <a class="oc-btn oc-btn--primary" href="${rocketHref(config.id)}">${esc(T.openRocket)}</a>
       </div>
     </article>`;
@@ -437,7 +455,7 @@
         <section class="oc-detail-hero">
           <div class="oc-detail-media">${image ? `<img src="${esc(image)}" alt="" referrerpolicy="no-referrer">` : `<div class="oc-detail-placeholder">🚀</div>`}</div>
           <div class="oc-detail-copy">
-            <div class="oc-detail-badges"><span class="oc-badge ${statusClass(launch.status)}">${esc(launch?.status?.name || T.unknown)}</span><span class="oc-badge">${esc(formatDate(launch.net))}</span></div>
+            <div class="oc-detail-badges"><span class="oc-badge ${statusClass(launch.status)}">${esc(statusName(launch?.status))}</span><span class="oc-badge">${esc(formatDate(launch.net))}</span></div>
             <p class="oc-kicker">${esc(agencyName(launch))}</p>
             <h1>${esc(launch.name || T.unknown)}</h1>
             <p class="oc-detail-lead">${esc(desc || T.noDescription)}</p>
@@ -452,7 +470,7 @@
           <article class="oc-panel">
             <h2>${esc(T.launchDetails)}</h2>
             <div class="oc-info-grid">
-              ${infoItem(T.status, launch?.status?.name)}
+              ${infoItem(T.status, launch?.status ? statusName(launch.status) : "")}
               ${infoItem(T.launchWindow, windowText)}
               ${infoItem(T.provider, agencyName(launch))}
               ${infoItem(T.rocket, config?.id ? `<a href="${rocketHref(config.id)}">${esc(config.full_name || config.name || T.unknown)}</a>` : esc(rocketName(launch)), true)}
@@ -662,7 +680,8 @@
           search: search?.value?.trim() || "",
           active: state?.value === "active" ? "true" : ""
         };
-        payload = await cachedJson(apiUrl("launcher_configurations/", params), 30 * 60 * 1000);
+        payload = await cachedJson(apiUrl("launcher_configurations/", { ...params, mode: "detailed" }), 30 * 60 * 1000)
+          .catch(() => cachedJson(apiUrl("launcher_configurations/", params), 30 * 60 * 1000));
         const rows = Array.isArray(payload?.results) ? payload.results : [];
         grid.innerHTML = rows.length ? rows.map(rocketCard).join("") : `<div class="oc-state"><p>${esc(T.noResults)}</p></div>`;
         const total = Number(payload?.count || 0);

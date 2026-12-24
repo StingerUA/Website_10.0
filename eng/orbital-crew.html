@@ -3,24 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#020617">
+  <meta name="theme-color" content="#071033">
   <meta name="description" content="See who is in space right now, their missions, portraits and live mission-duration counters.">
   <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="stylesheet" href="/orbital-atlas-pages.css?v=unified-atlas-20260828">
-  <link rel="stylesheet" href="/orbital-who-in-space.css?v=20260829-1">
+  <link rel="stylesheet" href="/assets/css/orbital.css?v=20261224">
   <title>Who Is In Space? — Orbital Atlas</title>
 </head>
-<body class="oa-body">
+<body class="oa-body" data-section="crew">
   <div data-include="/header-en.html"></div>
-  <nav class="oa-contextnav" aria-label="Orbital Atlas">
-    <div class="oa-shell oa-contextnav__inner"><div class="oa-contextnav__links">
-      <a href="/eng/orbital-atlas.html">Overview</a>
-      <a href="/eng/orbital-launches.html">Launches</a>
-      <a href="/eng/orbital-iss.html">ISS cameras</a>
-      <a class="is-active wis-context-label" href="/eng/orbital-crew.html">Who is in space?</a>
-      <a href="/eng/orbital-solar-system.html">Solar system</a>
-    </div></div>
-  </nav>
+  <nav class="oa-contextnav" aria-label="Orbital Atlas sections" data-reveal-skip="true"><div class="oa-contextnav__links"><a href="/eng/orbital-atlas.html" data-nav="home"><i class="oa-ico oa-ico--home" aria-hidden="true"></i>Overview</a><a href="/eng/orbital-launches.html" data-nav="launches" data-oc-nav="launches"><i class="oa-ico oa-ico--launches" aria-hidden="true"></i>Launches</a><a href="/eng/orbital-locations.html" data-nav="map" data-oc-nav="locations"><i class="oa-ico oa-ico--map" aria-hidden="true"></i>Map</a><a href="/eng/orbital-rockets.html" data-nav="rockets" data-oc-nav="rockets"><i class="oa-ico oa-ico--rockets" aria-hidden="true"></i>Rockets</a><a href="/eng/orbital-iss.html" data-nav="iss"><i class="oa-ico oa-ico--iss" aria-hidden="true"></i>ISS cameras</a><a class="is-active" aria-current="page" href="/eng/orbital-crew.html" data-nav="crew"><i class="oa-ico oa-ico--crew" aria-hidden="true"></i>Crew</a><a href="/eng/orbital-solar-system.html" data-nav="solar"><i class="oa-ico oa-ico--solar" aria-hidden="true"></i>Solar System</a><a href="/eng/orbital-places.html" data-nav="places"><i class="oa-ico oa-ico--places" aria-hidden="true"></i>Space places</a><a href="/eng/orbital-research.html" data-nav="research"><i class="oa-ico oa-ico--research" aria-hidden="true"></i>Research</a></div></nav>
   <main class="oa-main wis-main">
     <section class="wis-hero"><div class="oa-shell wis-hero__inner">
       <div><p class="wis-kicker" data-wis-section>Who is in space?</p><h1 class="wis-title" data-wis-title>Who is in space right now?</h1><p class="wis-lead" data-wis-lead>See the humans currently in Earth orbit, their missions, and live counters for how long they have been in space.</p></div>
@@ -34,6 +25,7 @@
   </main>
   <div data-include="/footer-en.html"></div>
   <script defer src="/assets/js/include.js"></script>
-  <script defer src="/orbital-who-in-space.js?v=20260829-1"></script>
-</body>
+  <script defer src="/assets/js/orbital-crew-data.js?v=20261224"></script>
+  <script defer src="/orbital-who-in-space.js?v=20261224"></script>
+<script defer src="/assets/js/orbital-shell.js?v=20261224"></script></body>
 </html>

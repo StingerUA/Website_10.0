@@ -10,8 +10,8 @@
   const encoder = new TextEncoder();
 
   const labelsToTranslate = {
-    tr: new Set(["açıklama", "hava durumu kısıtları", "durum", "yörünge"]),
-    ru: new Set(["описание", "погодные ограничения", "статус", "орбита"]),
+    tr: new Set(["açıklama", "hava durumu kısıtları", "yörünge"]),
+    ru: new Set(["описание", "погодные ограничения", "орбита"]),
     ar: new Set(["الوصف", "الطقس", "الحالة", "المدار"])
   }[target] || new Set();
 
@@ -161,9 +161,6 @@
     const jobs = [];
 
     root.querySelectorAll(".oc-detail-lead").forEach(node => jobs.push(translateNode(node)));
-
-    const statusBadge = root.querySelector(".oc-detail-badges .oc-badge:first-child");
-    if (statusBadge) jobs.push(translateNode(statusBadge));
 
     root.querySelectorAll(".oc-info-item").forEach(item => {
       const label = (item.querySelector("span")?.textContent || "").trim().toLowerCase();

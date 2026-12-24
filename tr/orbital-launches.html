@@ -1,27 +1,21 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#020617">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#071033">
   <meta name="description" content="Launch Library 2 arşivi ve takvimi: görev, roket ve uzay üssü araması; şirketlere göre filtreleme ve her fırlatma için ayrı sayfa.">
   
   <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="stylesheet" href="/orbital-atlas-pages.css?v=unified-atlas-20260828">
-  <link rel="stylesheet" href="/orbital-catalog.css?v=20260830-1">
+  <link rel="stylesheet" href="/assets/css/orbital.css?v=20261224">
   <link rel="icon" type="image/png" href="/assets/icons/AlbaLogo.png">
   <title>Fırlatmalar — Orbital Atlas</title>
 </head>
-<body class="oa-body" data-orbital-page="launches">
+<body class="oa-body" data-orbital-page="launches" data-section="launches">
   <div data-include="/header-tr.html"></div>
-  <nav class="oa-contextnav" aria-label="Orbital Atlas"><div class="oa-shell oa-contextnav__inner"><a class="oa-contextnav__brand" href="/tr/orbital-atlas.html">Orbital Atlas</a><div class="oa-contextnav__links"><a href="/tr/orbital-atlas.html">Genel bakış</a><a class="is-active" href="/tr/orbital-launches.html" data-oc-nav="launches">Fırlatmalar</a><a class="oc-nav-new" href="/tr/orbital-locations.html" data-oc-nav="locations">Harita</a><a class="oc-nav-new" href="/tr/orbital-rockets.html" data-oc-nav="rockets">Roketler</a><a href="/tr/orbital-iss.html">ISS kameraları</a><a href="/tr/orbital-crew.html">Mürettebat</a><a href="/tr/orbital-solar-system.html">Güneş sistemi</a></div></div></nav>
+  <nav class="oa-contextnav" aria-label="Orbital Atlas bölümleri" data-reveal-skip="true"><div class="oa-contextnav__links"><a href="/tr/orbital-atlas.html" data-nav="home"><i class="oa-ico oa-ico--home" aria-hidden="true"></i>Genel bakış</a><a class="is-active" aria-current="page" href="/tr/orbital-launches.html" data-nav="launches" data-oc-nav="launches"><i class="oa-ico oa-ico--launches" aria-hidden="true"></i>Fırlatmalar</a><a href="/tr/orbital-locations.html" data-nav="map" data-oc-nav="locations"><i class="oa-ico oa-ico--map" aria-hidden="true"></i>Harita</a><a href="/tr/orbital-rockets.html" data-nav="rockets" data-oc-nav="rockets"><i class="oa-ico oa-ico--rockets" aria-hidden="true"></i>Roketler</a><a href="/tr/orbital-iss.html" data-nav="iss"><i class="oa-ico oa-ico--iss" aria-hidden="true"></i>ISS kameraları</a><a href="/tr/orbital-crew.html" data-nav="crew"><i class="oa-ico oa-ico--crew" aria-hidden="true"></i>Mürettebat</a><a href="/tr/orbital-solar-system.html" data-nav="solar"><i class="oa-ico oa-ico--solar" aria-hidden="true"></i>Güneş sistemi</a><a href="/tr/orbital-places.html" data-nav="places"><i class="oa-ico oa-ico--places" aria-hidden="true"></i>Uzay yerleri</a><a href="/tr/orbital-research.html" data-nav="research"><i class="oa-ico oa-ico--research" aria-hidden="true"></i>Araştırma</a></div></nav>
   <main class="oa-main">
-    <section class="oa-hero"><div class="oa-shell oa-hero__grid"><div>
-      <p class="oa-eyebrow">01 / LAUNCH CADENCE</p>
-      <h1 class="oa-title">Canlı geri sayımlı fırlatmalar.</h1>
-      <p class="oa-lead">Yaklaşan fırlatma pencerelerini izleyin ve operatör filtreleriyle tüm görev kütüphanesini keşfedin.</p>
-      <div class="oa-actions"><a class="oa-button oa-button--primary" href="#launches">Yaklaşan fırlatmalar</a><a class="oa-button" href="#library">Tüm fırlatmalar kütüphanesi</a></div>
-    </div><article class="oa-card oa-status-card"><div class="oa-status-top"><span>Sıradaki görev</span><span class="oa-status-live">canlı yayın</span></div><h2 id="landingMission">Takvim yükleniyor</h2><p id="landingMeta">Güncel veriler yükleniyor</p><div class="oa-countdown"><strong id="landingCountdown" data-countdown="">—</strong><span>fırlatma penceresine</span></div></article></div></section>
+    <div class="oa-head"><div class="oa-shell oa-head__row"><span class="oa-head__badge" aria-hidden="true"><i class="oa-ico oa-ico--launches"></i></span><div><h1>Canlı geri sayımlı fırlatmalar</h1><p class="oa-lead">Yaklaşan fırlatma pencerelerini izleyin ve operatör filtreleriyle tüm görev kütüphanesini keşfedin.</p></div></div></div><section class="oa-shell"><div class="oa-next"><div><small>Sıradaki görev</small><h2 id="landingMission">Takvim yükleniyor</h2><p id="landingMeta">Güncel veriler yükleniyor</p></div><div id="landingCountdown" class="oa-count oa-count--big" data-countdown></div></div></section>
 
-    <section class="oa-section" id="launches"><div class="oa-shell"><div class="oa-section-head"><div><p class="oa-eyebrow">LIVE CATALOGUE</p><h2 class="oa-section-title">Yaklaşan fırlatmalar</h2></div><p class="oa-section-note">Yaklaşan kartlar artık aşağıdaki Launch Library ile aynı görev görsellerini kullanır; böylece her görsel belirli fırlatmayla eşleşir.</p></div><div class="oa-data-grid" id="launchGrid" aria-live="polite"><article class="oa-card oa-fallback">Güncel veriler yükleniyor</article></div></div></section>
+    <section class="oa-section" id="launches"><div class="oa-shell"><div class="oa-section-head"><div><h2 class="oa-section-title">Yaklaşan fırlatmalar</h2></div><p class="oa-section-note">Sıradaki üç kalkış. Geri sayım şu an işliyor.</p></div><div class="oa-data-grid" id="launchGrid" aria-live="polite"><article class="oa-card oa-fallback">Güncel veriler yükleniyor</article></div></div></section>
 
     <section class="oc-section" id="library"><div class="oc-shell">
       <div class="oc-library-intro">
@@ -41,7 +35,7 @@
   </main>
   <div data-include="/footer-tr.html"></div>
   <script defer src="/assets/js/include.js"></script>
-<script src="/orbital-atlas-pages.js?v=unified-atlas-20260828b"></script>
-<script defer src="/orbital-launch-images.js?v=20260830-ll2-2"></script>
-<script defer src="/orbital-catalog.js?v=20260830-1"></script>
-</body></html>
+<script src="/orbital-atlas-pages.js?v=20261224"></script>
+<script defer src="/orbital-launch-images.js?v=20261224"></script>
+<script defer src="/orbital-catalog.js?v=20261224"></script>
+<script defer src="/assets/js/orbital-shell.js?v=20261224"></script></body></html>

@@ -3,21 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#020617">
+  <meta name="theme-color" content="#071033">
   <meta name="description" content="من يوجد في الفضاء الآن: رواد الفضاء والمهام والصور والعدادات الحية لمدة البقاء في المدار.">
   <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="stylesheet" href="/orbital-atlas-pages.css?v=unified-atlas-20260828">
-  <link rel="stylesheet" href="/orbital-who-in-space.css?v=20260829-1">
+  <link rel="stylesheet" href="/assets/css/orbital.css?v=20261224">
   <title>من في الفضاء؟ — Orbital Atlas</title>
 </head>
-<body class="oa-body">
+<body class="oa-body" data-section="crew">
   <div data-include="/header-ar.html"></div>
-  <nav class="oa-contextnav" aria-label="Orbital Atlas">
-    <div class="oa-shell oa-contextnav__inner"><div class="oa-contextnav__links">
-      <a href="/ar/index.html">الرئيسية</a>
-      <a class="is-active wis-context-label" href="/ar/orbital-crew.html">من في الفضاء؟</a>
-    </div></div>
-  </nav>
+  <nav class="oa-contextnav" aria-label="أقسام Orbital Atlas" data-reveal-skip="true"><div class="oa-contextnav__links"><a href="/ar/orbital-atlas.html" data-nav="home"><i class="oa-ico oa-ico--home" aria-hidden="true"></i>نظرة عامة</a><a href="/eng/orbital-launches.html" data-nav="launches" data-oc-nav="launches"><i class="oa-ico oa-ico--launches" aria-hidden="true"></i>الإطلاقات</a><a href="/eng/orbital-locations.html" data-nav="map" data-oc-nav="locations"><i class="oa-ico oa-ico--map" aria-hidden="true"></i>الخريطة</a><a href="/eng/orbital-rockets.html" data-nav="rockets" data-oc-nav="rockets"><i class="oa-ico oa-ico--rockets" aria-hidden="true"></i>الصواريخ</a><a href="/eng/orbital-iss.html" data-nav="iss"><i class="oa-ico oa-ico--iss" aria-hidden="true"></i>كاميرات ISS</a><a class="is-active" aria-current="page" href="/ar/orbital-crew.html" data-nav="crew"><i class="oa-ico oa-ico--crew" aria-hidden="true"></i>الطاقم</a><a href="/eng/orbital-solar-system.html" data-nav="solar"><i class="oa-ico oa-ico--solar" aria-hidden="true"></i>المجموعة الشمسية</a><a href="/eng/orbital-places.html" data-nav="places"><i class="oa-ico oa-ico--places" aria-hidden="true"></i>أماكن الفضاء</a><a href="/eng/orbital-research.html" data-nav="research"><i class="oa-ico oa-ico--research" aria-hidden="true"></i>الأبحاث</a></div></nav>
   <main class="oa-main wis-main">
     <section class="wis-hero"><div class="oa-shell wis-hero__inner">
       <div><p class="wis-kicker" data-wis-section>من في الفضاء؟</p><h1 class="wis-title" data-wis-title>من يوجد في الفضاء الآن؟</h1><p class="wis-lead" data-wis-lead>تعرّف على الأشخاص الموجودين حالياً في مدار الأرض، ومهامهم، والمدة التي قضوها في الفضاء عبر عدادات حية.</p></div>
@@ -31,6 +25,7 @@
   </main>
   <div data-include="/footer-ar.html"></div>
   <script defer src="/assets/js/include.js"></script>
-  <script defer src="/orbital-who-in-space.js?v=20260829-1"></script>
-</body>
+  <script defer src="/assets/js/orbital-crew-data.js?v=20261224"></script>
+  <script defer src="/orbital-who-in-space.js?v=20261224"></script>
+<script defer src="/assets/js/orbital-shell.js?v=20261224"></script></body>
 </html>

@@ -78,72 +78,6 @@
   document.querySelectorAll("[data-t]").forEach(node => { const value = t[node.dataset.t]; if (value) node.textContent = value; });
   document.querySelectorAll("[data-copy]").forEach(node => { const value = c[node.dataset.copy]; if (value) node.textContent = value; });
   document.querySelectorAll("[data-t-title]").forEach(node => { const value = t[node.dataset.tTitle]; if (value) node.setAttribute("title", value); });
-  const placeLabels = { ru: "Космические места", en: "Space places", tr: "Uzay yerleri" };
-  const placeNav = document.querySelector(".oa-contextnav__links");
-  if (placeNav && !placeNav.querySelector("[data-orbital-places]")) {
-    const link = document.createElement("a");
-    link.dataset.orbitalPlaces = "true";
-    link.href = locale === "ru" ? "/orbital-places.html" : `/${localePath}/orbital-places.html`;
-    link.textContent = placeLabels[locale] || placeLabels.ru;
-    if (location.pathname.endsWith("/orbital-places.html")) link.classList.add("is-active");
-    placeNav.append(link);
-  }
-  const placeRoutes = {
-    ru: { title: "Космические места", description: "Реальные планетарии, обсерватории и научные центры рядом с вами на открытой карте." },
-    en: { title: "Space places", description: "Real planetariums, observatories and science centres near you, on an open map." },
-    tr: { title: "Uzay yerleri", description: "Açık haritada yakınınızdaki gerçek gezegenevleri, gözlemevleri ve bilim merkezleri." }
-  };
-  const venusRoutes = {
-    ru: { title: "Планетарные атласы", description: "Венера, Марс и Луна: поиск, слои и первичные карточки USGS / IAU." },
-    en: { title: "Planetary atlases", description: "Venus, Mars and the Moon: USGS / IAU search, layers and primary records." },
-    tr: { title: "Gezegensel atlaslar", description: "Venüs, Mars ve Ay: USGS / IAU araması, katmanlar ve birincil kayıtlar." }
-  };
-  const routeGrid = document.querySelector(".oa-route-grid");
-  if (location.pathname.endsWith("/orbital-atlas.html") && routeGrid && !routeGrid.querySelector('a[href$="/orbital-places.html"]')) {
-    const route = placeRoutes[locale] || placeRoutes.ru;
-    const card = document.createElement("a");
-    card.className = "oa-route-card";
-    card.dataset.orbitalPlacesRoute = "true";
-    card.href = locale === "ru" ? "/orbital-places.html" : `/${localePath}/orbital-places.html`;
-    card.innerHTML = `<span class="oa-route-card__number">05</span><h3>${route.title}</h3><p>${route.description}</p><span class="oa-route-card__go">${t.browse}</span>`;
-    routeGrid.append(card);
-  }
-  if (location.pathname.endsWith("/orbital-atlas.html") && routeGrid && !routeGrid.querySelector('[data-orbital-venus-route]')) {
-    const route = venusRoutes[locale] || venusRoutes.ru;
-    const card = document.createElement("a");
-    card.className = "oa-route-card";
-    card.dataset.orbitalVenusRoute = "true";
-    card.href = locale === "ru" ? "/orbital-solar-system.html?body=venus#worldAtlas" : `/${localePath}/orbital-solar-system.html?body=venus#worldAtlas`;
-    card.innerHTML = `<span class="oa-route-card__number">06</span><h3>${route.title}</h3><p>${route.description}</p><span class="oa-route-card__go">${t.browse}</span>`;
-    routeGrid.append(card);
-  }
-
-
-  const researchLabels = {
-    ru: { title: "Исследовательский центр", description: "Аппараты, приборы, история миссий и открытый архив NASA в интерактивном атласе.", nav: "Исследования" },
-    en: { title: "Research centre", description: "Explore spacecraft, instruments, mission history and NASA's open image archive.", nav: "Research" },
-    tr: { title: "Araştırma merkezi", description: "Uzay araçlarını, cihazları, görev tarihini ve NASA'nın açık görsel arşivini keşfedin.", nav: "Araştırma" }
-  };
-  const research = researchLabels[locale] || researchLabels.ru;
-  const researchNav = document.querySelector(".oa-contextnav__links");
-  if (researchNav && !researchNav.querySelector("[data-orbital-research]")) {
-    const link = document.createElement("a");
-    link.dataset.orbitalResearch = "true";
-    link.href = locale === "ru" ? "/orbital-research.html" : `/${localePath}/orbital-research.html`;
-    link.textContent = research.nav;
-    if (location.pathname.endsWith("/orbital-research.html")) link.classList.add("is-active");
-    researchNav.append(link);
-  }
-  const researchGrid = document.querySelector(".oa-route-grid");
-  if (location.pathname.endsWith("/orbital-atlas.html") && researchGrid && !researchGrid.querySelector("[data-orbital-research-route]")) {
-    const card = document.createElement("a");
-    card.className = "oa-route-card";
-    card.dataset.orbitalResearchRoute = "true";
-    card.href = locale === "ru" ? "/orbital-research.html" : `/${localePath}/orbital-research.html`;
-    card.innerHTML = `<span class="oa-route-card__number">07</span><h3>${research.title}</h3><p>${research.description}</p><span class="oa-route-card__go">${t.browse}</span>`;
-    researchGrid.append(card);
-  }
-
   function unwrapOverview(payload) {
     const entry = Array.isArray(payload) ? payload[0] : payload;
     return entry?.result?.data?.json || entry?.result?.data || entry || {};
@@ -155,6 +89,24 @@
     const response = await fetch(requestUrl, { headers: { Accept: "application/json" } });
     if (!response.ok) throw new Error(`Overview request failed: ${response.status}`);
     return unwrapOverview(await response.json());
+  }
+
+  const statusWords = [
+    [/partial|частичн/i, { ru: "Частичный успех", tr: "Kısmen başarılı", en: "Partial success" }, ""],
+    [/fail|неудач/i, { ru: "Неудача", tr: "Başarısız", en: "Failure" }, ""],
+    [/success|успеш/i, { ru: "Успешно", tr: "Başarılı", en: "Success" }, "is-good"],
+    [/go for|^go$/i, { ru: "Старт подтверждён", tr: "Kalkışa hazır", en: "Go for launch" }, "is-good"],
+    [/to be confirmed|^tbc$/i, { ru: "Ждёт подтверждения", tr: "Onay bekliyor", en: "To be confirmed" }, ""],
+    [/determined|^tbd$|уточняется/i, { ru: "Время уточняется", tr: "Saat netleşmedi", en: "Time not fixed" }, ""],
+    [/hold|приостан/i, { ru: "Отложен", tr: "Beklemede", en: "On hold" }, ""],
+    [/in flight|в пол/i, { ru: "В полёте", tr: "Uçuşta", en: "In flight" }, "is-good"],
+    [/deployed/i, { ru: "Груз доставлен", tr: "Yük bırakıldı", en: "Payload deployed" }, "is-good"],
+    [/scheduled|запланирован/i, { ru: "Запланирован", tr: "Planlandı", en: "Scheduled" }, ""]
+  ];
+  function statusBadge(value) {
+    const found = statusWords.find(([pattern]) => pattern.test(String(value || "")));
+    const text = found ? found[1][locale] || found[1].en : value || "—";
+    return `<span class="oa-launch__status ${found ? found[2] : ""}">${escape(text)}</span>`;
   }
 
   function formatCountdown(value) {
@@ -169,8 +121,16 @@
     return `${days ? `${days}${t.day} ` : ""}${String(hours).padStart(2, "0")}${t.hour} ${String(minutes).padStart(2, "0")}${t.minute} ${String(seconds).padStart(2, "0")}${t.second}`;
   }
 
+  const countUnits = { ru: ["дн", "ч", "мин", "с"], tr: ["gün", "saat", "dk", "sn"], en: ["days", "hrs", "min", "sec"] };
   function updateCountdowns() {
-    document.querySelectorAll("[data-countdown]").forEach(node => { node.textContent = formatCountdown(node.dataset.countdown); });
+    document.querySelectorAll("[data-countdown]").forEach(node => {
+      const target = Date.parse(node.dataset.countdown || "");
+      const left = Math.floor((target - Date.now()) / 1000);
+      if (!node.classList.contains("oa-count") || !(left > 0)) { node.textContent = formatCountdown(node.dataset.countdown); return; }
+      const units = countUnits[locale] || countUnits.en;
+      node.innerHTML = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60]
+        .map((value, index) => `<span><b>${String(value).padStart(2, "0")}</b><em>${units[index]}</em></span>`).join("");
+    });
   }
 
   function launchStream(launch) {
@@ -215,7 +175,7 @@
       const visual = launchVehicleProfile(launch);
       const watch = stream ? `<a class="oa-launch__watch" href="${escape(stream)}" target="_blank" rel="noreferrer">${escape(t.watching)}</a>` : `<span class="oa-launch__stream-pending">${escape(t.streamPending)}</span>`;
       const source = typeof launch.source === "string" && launch.source.trim() ? `<p class="oa-launch__source">${escape(launch.source)}</p>` : "";
-      return `<article class="oa-card oa-launch">${visual}<div class="oa-launch__top"><span>${when ? `${escape(shortDate.format(new Date(when)))} UTC` : "—"}</span><span class="oa-launch__status">${escape(launch.status || "—")}</span></div><h3>${escape(launch.name || t.mission)}</h3><p>${escape(launch.provider || t.provider)}</p><p class="oa-launch__place">${escape(launch.location || t.location)}</p><strong class="oa-launch__clock" data-countdown="${escape(when)}">—</strong>${watch}${source}</article>`;
+      return `<article class="oa-card oa-launch">${visual}<div class="oa-launch__top"><span>${when ? `${escape(shortDate.format(new Date(when)))} UTC` : "—"}</span>${statusBadge(launch.status)}</div><h3>${escape(launch.name || t.mission)}</h3><p>${escape(launch.provider || t.provider)}</p><p class="oa-launch__place">${escape(launch.location || t.location)}</p><div class="oa-launch__clock oa-count" data-countdown="${escape(when)}">—</div>${watch}${source}</article>`;
     }).join("");
   }
 
@@ -281,22 +241,32 @@
   }
 
   const cameras = [
-    { id: "awQzjn72bI0", key: "camera1", description: { ru: "Внешний вид на Землю", en: "External view of Earth", tr: "Dünya dış görünümü" } },
-    { id: "M3HKLzjvKPc", key: "camera2", description: { ru: "Камера модуля МКС", en: "ISS module camera", tr: "ISS modül kamerası" } },
-    { id: "fO9e9jnhYK8", key: "camera3", description: { ru: "Орбитальный видеопоток", en: "Orbital video stream", tr: "Yörünge video akışı" } },
-    { id: "fO9e9jnhYK8", key: "camera4", description: { ru: "Резервный эфир", en: "Backup stream", tr: "Yedek yayın" } }
+    { id: "-7rurBIgjgw", name: { ru: "NASA: прямой эфир", en: "NASA: live video", tr: "NASA: canlı yayın", ar: "NASA: بث مباشر" }, description: { ru: "Станция и Земля из официального эфира", en: "The station and Earth, official stream", tr: "İstasyon ve Dünya, resmî yayın", ar: "المحطة والأرض، البث الرسمي" } },
+    { id: "1NnJYU17ulc", name: { ru: "NASA: Земля в HD", en: "NASA: Earth in HD", tr: "NASA: HD Dünya", ar: "NASA: الأرض بدقة عالية" }, description: { ru: "Виды планеты с внешних камер", en: "Views from the outside cameras", tr: "Dış kameralardan görüntüler", ar: "مشاهد من الكاميرات الخارجية" } },
+    { id: "fO9e9jnhYK8", name: { ru: "Sen: Земля в 4K", en: "Sen: Earth in 4K", tr: "Sen: 4K Dünya", ar: "Sen: الأرض بدقة 4K" }, description: { ru: "Камера компании Sen на МКС", en: "Sen's camera on the ISS", tr: "ISS'teki Sen kamerası", ar: "كاميرا Sen على المحطة" } }
   ];
+  const cameraHelp = {
+    ru: { dark: "Чёрный экран? Скорее всего, станция летит над ночной стороной Земли.", all: "Все эфиры NASA на YouTube" },
+    en: { dark: "Black screen? The station is probably over the night side of Earth.", all: "All NASA streams on YouTube" },
+    tr: { dark: "Ekran karanlık mı? İstasyon büyük olasılıkla Dünya'nın gece tarafında.", all: "NASA'nın tüm yayınları (YouTube)" },
+    ar: { dark: "الشاشة سوداء؟ المحطة غالبًا فوق الجانب الليلي من الأرض.", all: "كل بثوث NASA على يوتيوب" }
+  };
 
   function initCameras() {
     const player = byId("cameraPlayer");
     const list = byId("cameraList");
     if (!player || !list) return;
+    const pick = value => value[locale] || value.en;
+    const help = pick(cameraHelp);
     const render = index => {
       const camera = cameras[index];
-      player.innerHTML = `<iframe title="${escape(t[camera.key])}" src="https://www.youtube-nocookie.com/embed/${camera.id}?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><div class="oa-player-note">${escape(t.cameraUnavailable)} <a href="https://www.youtube.com/watch?v=${camera.id}" target="_blank" rel="noreferrer">${escape(t.linkLabel)}</a></div>`;
-      list.querySelectorAll("button").forEach((button, buttonIndex) => button.classList.toggle("is-active", buttonIndex === index));
+      player.innerHTML = `<iframe title="${escape(pick(camera.name))}" src="https://www.youtube-nocookie.com/embed/${camera.id}?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><p class="oa-player-note">${escape(help.dark)} <a href="https://www.youtube.com/watch?v=${camera.id}" target="_blank" rel="noreferrer">${escape(t.linkLabel)}</a> · <a href="https://www.youtube.com/@NASA/streams" target="_blank" rel="noreferrer">${escape(help.all)}</a></p>`;
+      list.querySelectorAll("button").forEach((button, buttonIndex) => {
+        button.classList.toggle("is-active", buttonIndex === index);
+        button.setAttribute("aria-pressed", String(buttonIndex === index));
+      });
     };
-    list.innerHTML = cameras.map((camera, index) => `<button type="button" class="oa-camera-choice${index === 0 ? " is-active" : ""}" data-camera-index="${index}"><small>${escape(t.live)}</small><strong>${escape(t[camera.key])}</strong><span>${escape(camera.description[locale] || camera.description.ru)}</span></button>`).join("");
+    list.innerHTML = cameras.map((camera, index) => `<button type="button" class="oa-camera-choice" data-camera-index="${index}"><small>${escape(t.live)}</small><strong>${escape(pick(camera.name))}</strong><span>${escape(pick(camera.description))}</span></button>`).join("");
     list.addEventListener("click", event => { const button = event.target.closest("[data-camera-index]"); if (button) render(Number(button.dataset.cameraIndex)); });
     render(0);
   }
@@ -538,38 +508,14 @@
     updateCountdowns();
   }
 
-  function alignContextNavigation() {
-    const navigation = document.querySelector(".oa-contextnav");
-    if (!navigation) return;
-    const align = () => {
-      if (window.innerWidth <= 1080) {
-        navigation.style.removeProperty("--oa-context-start");
-        return true;
-      }
-      const logo = document.querySelector(".site-header .main-center-logo");
-      if (!logo) return false;
-      const left = Math.max(20, Math.round(logo.getBoundingClientRect().left));
-      navigation.style.setProperty("--oa-context-start", `${left}px`);
-      return true;
-    };
-    let attempts = 0;
-    const retry = window.setInterval(() => {
-      attempts += 1;
-      if (align() || attempts >= 24) window.clearInterval(retry);
-    }, 120);
-    align();
-    window.addEventListener("resize", align, { passive: true });
-  }
-
   initCameras();
   initPass();
   initSolar();
   initIssReference();
-  alignContextNavigation();
   hydrate();
   setInterval(updateCountdowns, 1000);
   const expansion = document.createElement("script");
-  expansion.src = "/orbital-expansion.js?v=atlas-unified-worlds-20260828";
+  expansion.src = "/orbital-expansion.js?v=20261224";
   expansion.defer = true;
   document.head.append(expansion);
 })();
