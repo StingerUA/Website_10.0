@@ -1,4 +1,4 @@
-/* Uzay Atlası: search, free-model filter, section tabs, "explored" stars, add to cart. */
+/* Space Atlas in all languages (texts come from the page): search, free-model filter, section tabs, "explored" stars, add to cart. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -7,7 +7,10 @@
   if (!root || !items.length) return;
 
   /* ── search and filter ── */
-  const fold = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9]+/g, ' ').trim();
+  // letters of any alphabet; accents, hamza and the Arabic article do not matter
+  const locale = document.documentElement.lang === 'tr' ? 'tr' : 'en';
+  const fold = s => s.toLocaleLowerCase(locale).normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/(^| )ال(?=\p{L}{2})/gu, '$1').trim();
   const index = new Map(items.map(el => {
     const world = el.closest('.aw-world'), group = el.closest('.aw-group').querySelector('h3');
     const text = fold([el.dataset.search, $('h2', world).textContent, group ? group.textContent : ''].join(' '));
@@ -27,7 +30,7 @@
     worlds.forEach(w => { w.hidden = !w.querySelector('.aw-item:not([hidden])'); });
     root.classList.toggle('is-filtered', active);
     empty.hidden = !active;
-    if (active) empty.textContent = shown ? `${shown} sonuç bulundu.` : 'Bu isimde bir şey bulamadık. Daha kısa yazmayı dene, örneğin “mars”.';
+    if (active) empty.textContent = shown ? root.dataset.found.replace('{n}', shown) : root.dataset.none;
   };
   input.addEventListener('input', apply);
   freeBtn.addEventListener('click', () => {
@@ -46,7 +49,7 @@
     const on = t.hash === '#' + id;
     if (on === t.classList.contains('is-on')) return;
     t.classList.toggle('is-on', on);
-    if (on) { t.setAttribute('aria-current', 'true'); const p = t.parentElement; p.scrollTo({ left: t.offsetLeft - (p.clientWidth - t.offsetWidth) / 2 }); }
+    if (on) { t.setAttribute('aria-current', 'true'); const p = t.parentElement, a = t.getBoundingClientRect(), b = p.getBoundingClientRect(); p.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2 }); }
     else t.removeAttribute('aria-current');
   });
   if ('IntersectionObserver' in window) {
@@ -78,12 +81,12 @@
   const toast = name => {
     let t = $('#albaCartToast');
     if (!t) { t = document.createElement('div'); t.id = 'albaCartToast'; t.className = 'alba-cart-toast'; t.setAttribute('role', 'status'); document.body.append(t); }
-    t.textContent = '🛒 ' + name + ' sepete eklendi!'; t.classList.add('show');
+    t.textContent = '🛒 ' + root.dataset.added.replace('{name}', name); t.classList.add('show');
     clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 2500);
   };
   root.addEventListener('click', e => {
     const b = e.target.closest('.aw-cart'); if (!b) return;
-    const it = { id: b.dataset.id, name: b.dataset.name, price: parseFloat(b.dataset.price) || 50, image: b.dataset.img, url: location.origin + '/atlas/' + b.dataset.id + '/', qty: 1 };
+    const it = { id: b.dataset.id, name: b.dataset.name, price: parseFloat(b.dataset.price) || 50, image: b.dataset.img, url: location.origin + root.dataset.base + '/atlas/' + b.dataset.id + '/', qty: 1 };
     if (window.cartManager && window.cartManager.addItem) window.cartManager.addItem(it);
     else try {
       const cart = JSON.parse(localStorage.getItem('alba_space_cart_v1') || '[]'), same = cart.find(x => x.id === it.id);

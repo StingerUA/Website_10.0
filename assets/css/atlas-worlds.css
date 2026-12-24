@@ -1,9 +1,11 @@
-/* Uzay Atlası: one trip from Earth outwards. Every section is its own place with its own sky and ground.
+/* Space Atlas in all languages: one trip from Earth outwards. Every section is its own place with its own sky and ground.
    Works together with site.css / fix-layout.css, so page-level resets below carry !important where those files do. */
 @font-face { font-family: "Unbounded Alba"; src: url("/assets/fonts/unbounded-tr-base.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
 @font-face { font-family: "Unbounded Alba"; src: url("/assets/fonts/unbounded-tr-ext.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+011E-011F, U+0130, U+015E-015F; }
+@font-face { font-family: "Unbounded Alba"; src: url("/assets/fonts/unbounded-cyrillic.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+2116; }
 @font-face { font-family: "Onest Alba"; src: url("/assets/fonts/onest-tr-base.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Onest Alba"; src: url("/assets/fonts/onest-tr-ext.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+011E-011F, U+0130, U+015E-015F; }
+@font-face { font-family: "Onest Alba"; src: url("/assets/fonts/onest-cyrillic.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+2116; }
 
 /* sticky tabs need the page itself, not <body>, to be the scroller */
 html { overflow-x: clip !important; scroll-behavior: smooth; }
@@ -27,11 +29,11 @@ body.atlas-page .aw .aw-bubble, body.atlas-page .aw .aw-live a:not(.x):not(.y):n
   --body: "Onest Alba", "Segoe UI", system-ui, sans-serif;
   --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='32' cy='71' r='1.1' opacity='.8'/%3E%3Ccircle cx='121' cy='202' r='.8' opacity='.5'/%3E%3Ccircle cx='198' cy='38' r='.9' opacity='.6'/%3E%3Ccircle cx='251' cy='301' r='1.4' opacity='.85'/%3E%3Ccircle cx='330' cy='121' r='.8' opacity='.5'/%3E%3Ccircle cx='401' cy='233' r='1' opacity='.7'/%3E%3Ccircle cx='466' cy='52' r='1.3' opacity='.75'/%3E%3Ccircle cx='488' cy='402' r='.9' opacity='.55'/%3E%3Ccircle cx='72' cy='388' r='1' opacity='.6'/%3E%3Ccircle cx='171' cy='466' r='1.2' opacity='.8'/%3E%3Ccircle cx='359' cy='441' r='.8' opacity='.5'/%3E%3Ccircle cx='288' cy='192' r='.7' opacity='.45'/%3E%3C/g%3E%3C/svg%3E");
   position: relative; overflow: clip; background: var(--night); color: var(--ice);
-  font-family: var(--body); font-size: 16px; line-height: 1.45; text-align: left;
+  font-family: var(--body); font-size: 16px; line-height: 1.45; text-align: start;
 }
 .aw *, .aw *::before, .aw *::after { box-sizing: border-box; }
 .aw h1, .aw h2, .aw h3, .aw p, .aw ul, .aw li { margin: 0; padding: 0; list-style: none; }
-.aw h1, .aw h2, .aw h3 { font-family: var(--display); color: var(--ice); letter-spacing: -.02em; text-wrap: balance; text-align: left; }
+.aw h1, .aw h2, .aw h3 { font-family: var(--display); color: var(--ice); letter-spacing: -.02em; text-wrap: balance; text-align: start; }
 .aw a { color: inherit; text-decoration: none; }
 .aw img { display: block; }
 .aw [hidden] { display: none !important; }
@@ -45,8 +47,8 @@ body.atlas-page .aw .aw-bubble, body.atlas-page .aw .aw-live a:not(.x):not(.y):n
 .aw h1 { font-size: clamp(30px, 4.6vw, 58px); font-weight: 700; line-height: 1.08; text-align: center; }
 .aw-hero-top p { margin-top: 14px; font-size: clamp(16px, 1.5vw, 19px); text-wrap: balance; }
 .aw-search { position: relative; display: flex; gap: 10px; width: min(560px, 100%); margin: 22px auto 0; }
-.aw-search svg { position: absolute; left: 18px; top: 15px; width: 22px; height: 22px; fill: none; stroke: #33457f; stroke-width: 2.4; stroke-linecap: round; pointer-events: none; }
-.aw-search input { flex: 1; min-width: 0; height: 52px; padding: 0 16px 0 50px; border: 0; border-radius: 26px; background: var(--ice); color: #0b1640; font: 500 17px var(--body); -webkit-appearance: none; appearance: none; }
+.aw-search svg { position: absolute; inset-inline-start: 18px; top: 15px; width: 22px; height: 22px; fill: none; stroke: #33457f; stroke-width: 2.4; stroke-linecap: round; pointer-events: none; }
+.aw-search input { flex: 1; min-width: 0; height: 52px; padding-block: 0; padding-inline: 50px 16px; border: 0; border-radius: 26px; background: var(--ice); color: #0b1640; font: 500 17px var(--body); -webkit-appearance: none; appearance: none; }
 .aw-search input::placeholder { color: #55649a; opacity: 1; }
 .aw-free-toggle { flex: none; height: 52px; padding: 0 20px; border: 2px solid var(--sun); border-radius: 26px; background: transparent; color: var(--sun); font: 600 15px var(--body); cursor: pointer; }
 .aw-free-toggle[aria-pressed="true"] { background: var(--sun); color: #2b1a00; }
@@ -79,12 +81,12 @@ body.atlas-page .aw .aw-bubble, body.atlas-page .aw .aw-live a:not(.x):not(.y):n
 .aw-bar { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; gap: 14px; padding: 8px max(20px, (100% - 1240px) / 2); background: rgba(4, 10, 36, .94); }
 .aw-tabs { display: flex; flex: 1; gap: 4px; min-width: 0; overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: none; touch-action: pan-x pan-y; }
 .aw-tabs::-webkit-scrollbar { display: none; }
-.aw-tab { display: flex; flex: none; align-items: center; gap: 9px; height: 50px; padding: 0 17px 0 9px; border-radius: 25px; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.aw-tab { display: flex; flex: none; align-items: center; gap: 9px; height: 50px; padding-block: 0; padding-inline: 9px 17px; border-radius: 25px; font-weight: 600; font-size: 15px; white-space: nowrap; }
 .aw-tab img { width: 38px !important; height: 36px !important; object-fit: contain; }
 .aw-tab:hover { background: rgba(255, 255, 255, .1); }
 .aw-tab.is-on { background: var(--ice); }
 .aw .aw-passport { flex: none; display: flex; align-items: center; gap: 3px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.aw-passport svg { width: 24px; height: 24px; margin-right: 4px; fill: var(--sun); }
+.aw-passport svg { width: 24px; height: 24px; margin-inline-end: 4px; fill: var(--sun); }
 .aw .aw-empty { padding: 24px 20px; text-align: center; font-size: 17px; font-weight: 600; }
 
 /* ───────── Sections ───────── */
@@ -110,10 +112,10 @@ body.atlas-page .aw .aw-bubble, body.atlas-page .aw .aw-live a:not(.x):not(.y):n
 .aw-fact { font-size: 15px; line-height: 1.42; text-wrap: pretty; }
 .aw-free { margin-top: 5px; padding: 3px 11px 4px; border-radius: 20px; background: var(--sun); font-size: 13.5px; font-weight: 700; }
 
-.aw-cart { position: absolute; z-index: 2; top: 0; right: 0; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: radial-gradient(circle, rgba(4, 10, 36, .5) 0 17px, transparent 17.5px); color: var(--ice); opacity: .72; cursor: pointer; transition: opacity .2s, background-color .2s, color .2s; }
+.aw-cart { position: absolute; z-index: 2; top: 0; inset-inline-end: 0; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: radial-gradient(circle, rgba(4, 10, 36, .5) 0 17px, transparent 17.5px); color: var(--ice); opacity: .72; cursor: pointer; transition: opacity .2s, background-color .2s, color .2s; }
 .aw-cart svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .aw-cart:hover, .aw-cart:focus-visible { opacity: 1; background: var(--ice); color: #0b1640; }
-.aw-item.is-seen .aw-pic::after { content: ""; position: absolute; top: 9px; left: 4px; width: 25px; height: 25px; background: var(--sun); clip-path: polygon(50% 3%, 63% 35%, 98% 38%, 71% 60%, 80% 95%, 50% 76%, 20% 95%, 29% 60%, 2% 38%, 37% 35%); }
+.aw-item.is-seen .aw-pic::after { content: ""; position: absolute; top: 9px; inset-inline-start: 4px; width: 25px; height: 25px; background: var(--sun); clip-path: polygon(50% 3%, 63% 35%, 98% 38%, 71% 60%, 80% 95%, 50% 76%, 20% 95%, 29% 60%, 2% 38%, 37% 35%); }
 
 /* Ground: every row of the grid stands on its own ridge, the next ridge rises in front of the previous one */
 .aw-group--moon .aw-list, .aw-group--mars .aw-list { isolation: isolate; gap: 0 22px; --ridge: 26px; }
@@ -141,8 +143,8 @@ body.atlas-page .aw .aw-bubble, body.atlas-page .aw .aw-live a:not(.x):not(.y):n
 /* 3 · Planets: a line that starts at the Sun */
 .aw-world--gezegenler { background: radial-gradient(circle 620px at -330px 62%, #fff6d8 0 46%, #ffc845 50%, rgba(255, 140, 40, .5) 58%, rgba(190, 70, 60, .22) 76%, transparent 100%), var(--stars), #100c3a; }
 .aw-world--gezegenler .aw-wrap { position: relative; z-index: 1; }
-.aw-group--planets .aw-list { --pic: 210px; position: relative; grid-template-columns: .86fr 1fr 1fr .92fr 1.28fr 1.5fr 1.06fr 1.1fr; gap: 0 16px; width: min(1320px, 100% - 40px); padding-left: 64px; }
-.aw-group--planets .aw-list::before { content: ""; position: absolute; left: 0; right: -100vw; top: 105px; border-top: 2.5px dotted rgba(255, 214, 140, .5); }
+.aw-group--planets .aw-list { --pic: 210px; position: relative; grid-template-columns: .86fr 1fr 1fr .92fr 1.28fr 1.5fr 1.06fr 1.1fr; gap: 0 16px; width: min(1320px, 100% - 40px); padding-inline-start: 64px; }
+.aw-group--planets .aw-list::before { content: ""; position: absolute; inset-inline: 0 -100vw; top: 105px; border-top: 2.5px dotted rgba(255, 214, 140, .5); }
 .aw-group--planets .aw-pic img { width: calc(var(--size) * 1.55px); max-width: 100% !important; }
 .aw-group--planets .aw-text { justify-items: center; text-align: center; }
 .aw-group--planets .aw-fact { font-size: 14.5px; }
@@ -188,8 +190,8 @@ body.atlas-page .aw .aw-bubble, body.atlas-page .aw .aw-live a:not(.x):not(.y):n
   .aw-world--turk-uydulari .aw-list { gap: 36px 16px; } .aw-world--kahramanlar { --cols: 3; } .aw-world--teleskoplar { --cols: 3; }
   .aw-group--planets .aw-scroll { overflow-x: auto !important; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; touch-action: pan-x pan-y; }
   .aw-group--planets .aw-scroll::-webkit-scrollbar { display: none; }
-  .aw-group--planets .aw-list { width: max-content; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: auto; gap: 0 26px; padding: 0 28px 0 96px; }
-  .aw-group--planets .aw-list::before { right: 0; }
+  .aw-group--planets .aw-list { width: max-content; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: auto; gap: 0 26px; padding-block: 0; padding-inline: 96px 28px; }
+  .aw-group--planets .aw-list::before { inset-inline-end: 0; }
   .aw-group--planets .aw-item { width: max(152px, calc(var(--size) * 1.6px)); scroll-snap-align: center; }
 }
 
@@ -223,11 +225,11 @@ body.atlas-page .aw .aw-bubble, body.atlas-page .aw .aw-live a:not(.x):not(.y):n
   /* an odd list starts with one wide object instead of ending with a hole */
   .aw-list[data-count="3"] > :first-child, .aw-list[data-count="5"] > :first-child, .aw-list[data-count="7"] > :first-child { grid-column: 1 / -1; }
   .aw-group--float .aw-list[data-count="3"] > :first-child .aw-pic, .aw-group--float .aw-list[data-count="5"] > :first-child .aw-pic { height: 178px; }
-  .aw-group--planets .aw-list { width: max-content; padding-left: 74px; }
+  .aw-group--planets .aw-list { width: max-content; padding-inline-start: 74px; }
   .aw-world--gezegenler { background: radial-gradient(circle 420px at -236px 62%, #fff6d8 0 46%, #ffc845 50%, rgba(255, 140, 40, .5) 58%, rgba(190, 70, 60, .22) 76%, transparent 100%), var(--stars), #100c3a; }
   .aw-spectrum { font-size: 13px; }
   .aw-bar { padding: 7px 12px; gap: 10px; }
-  .aw-tab { height: 48px; padding: 0 14px 0 8px; }
+  .aw-tab { height: 48px; padding-inline: 8px 14px; }
 }
 @media (max-width: 560px) {
   .aw-hero-top { padding-top: 30px; }
@@ -240,4 +242,27 @@ body.atlas-page .aw .aw-bubble, body.atlas-page .aw .aw-live a:not(.x):not(.y):n
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .aw-stop img, .aw-pic img { transition: none; }
+}
+
+/* longer planet names of the Russian page stay in one piece */
+[lang="ru"] .aw-group--planets .aw-name { font-size: 15.5px; letter-spacing: -.04em; overflow-wrap: normal; }
+@media (max-width: 767px) { [lang="ru"] .aw-spectrum { font-size: 11.5px; column-gap: 5px; } }
+
+/* ───────── Arabic: the same trip from right to left ───────── */
+[dir="rtl"] .aw { --display: "Cairo", "Segoe UI", sans-serif; --body: "Cairo", "Segoe UI", sans-serif; line-height: 1.6; }
+/* negative letter spacing would tear joined letters apart */
+[dir="rtl"] .aw :is(h1, h2, h3, b, .aw-name) { letter-spacing: 0; line-height: 1.4; }
+[dir="rtl"] .aw .aw-bubble { line-height: 1.5; }
+[dir="rtl"] body.atlas-page .aw :is(.aw-hero-top, .aw-live) :is(h1, h2, p) { text-align: center !important; }
+[dir="rtl"] body.atlas-page .aw .aw-passport { direction: ltr; }
+[dir="rtl"] .aw-stop--1 { --x: 92%; } [dir="rtl"] .aw-stop--2 { --x: 72%; } [dir="rtl"] .aw-stop--4 { --x: 28%; } [dir="rtl"] .aw-stop--5 { --x: 8%; }
+[dir="rtl"] .aw-orbit--tall, [dir="rtl"] .aw-spectrum i { transform: scaleX(-1); }
+[dir="rtl"] .aw-world--gezegenler { background: radial-gradient(circle 620px at calc(100% + 330px) 62%, #fff6d8 0 46%, #ffc845 50%, rgba(255, 140, 40, .5) 58%, rgba(190, 70, 60, .22) 76%, transparent 100%), var(--stars), #100c3a; }
+@media (max-width: 899px) {
+  [dir="rtl"] .aw-stop--1, [dir="rtl"] .aw-stop--3 { --x: 74%; } [dir="rtl"] .aw-stop--2, [dir="rtl"] .aw-stop--4 { --x: 26%; } [dir="rtl"] .aw-stop--5 { --x: 72%; }
+  [dir="rtl"] .aw-guide { left: 34%; }
+  [dir="rtl"] .aw .aw-bubble { right: auto; left: calc(34% + 14px); border-radius: 18px 18px 18px 4px; }
+}
+@media (max-width: 767px) {
+  [dir="rtl"] .aw-world--gezegenler { background: radial-gradient(circle 420px at calc(100% + 236px) 62%, #fff6d8 0 46%, #ffc845 50%, rgba(255, 140, 40, .5) 58%, rgba(190, 70, 60, .22) 76%, transparent 100%), var(--stars), #100c3a; }
 }

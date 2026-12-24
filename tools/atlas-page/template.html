@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="{{LANG}}"{{DIR}}>
 <head>
-  <!-- Bu sayfa tools/atlas-page/build.py ile üretilir. Kartları data.json içinde değiştirin. -->
+  <!-- {{t.note}} -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alba Space – Uzay Atlası</title>
-  <meta name="description" content="Etkileşimli Uzay Atlası: Türk uyduları, gezegenler, Mars robotları, uzay teleskopları ve kahramanlar. {{TOTAL}} 3D model ve hikâyeleri.">
+  <title>{{t.title}}</title>
+  <meta name="description" content="{{t.desc}}">
+{{ALTERNATE}}
   <link rel="icon" type="image/png" href="/assets/icons/AlbaLogo.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/icons/AlbaLogo.png" sizes="180x180">
   <link rel="manifest" href="/manifest.json">
@@ -13,47 +14,47 @@
   <meta name="msapplication-TileColor" content="#020617">
   <meta name="msapplication-TileImage" content="/favicon.png">
 
-  <link rel="preload" href="/assets/fonts/unbounded-tr-base.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/{{FONT}}.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css" />
   <link rel="stylesheet" href="/assets/css/fix-layout.css">
-  <link rel="stylesheet" href="/assets/css/atlas-worlds.css?v={{V}}">
+{{EXTRA_CSS}}  <link rel="stylesheet" href="/assets/css/atlas-worlds.css?v={{V}}">
   <script src="/assets/js/include.js" defer></script>
   <script src="/assets/js/menu-toggle.js" defer></script>
   <script src="/assets/js/atlas-worlds.js?v={{V}}" defer></script>
 </head>
 
 <body class="atlas-page">
-  <div data-include="/header-tr.html" data-reveal-skip="true"></div>
+  <div data-include="/header-{{LANG}}.html" data-reveal-skip="true"></div>
 
-  <div class="aw" data-reveal-skip="true">
+  <div class="aw" data-reveal-skip="true" data-base="{{BASE}}" data-found="{{t.found}}" data-none="{{t.none}}" data-added="{{t.cartDone}}">
     <div class="aw-hero" id="atlas-harita">
       <div class="aw-hero-top">
-        <h1>Etkileşimli Uzay Atlası</h1>
-        <p>{{TOTAL}} keşif seni bekliyor. Bir durak seç, modeline dokun ve hikâyesini öğren.</p>
+        <h1>{{t.h1}}</h1>
+        <p>{{t.lead}}</p>
         <form class="aw-search" role="search">
-          <label class="aw-sr" for="aw-q">Atlasta ara</label>
+          <label class="aw-sr" for="aw-q">{{t.search}}</label>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-          <input id="aw-q" type="search" placeholder="Satürn, Türksat, Hubble…" autocomplete="off" enterkeyhint="search">
-          <button type="button" class="aw-free-toggle" aria-pressed="false">Ücretsiz modeller</button>
+          <input id="aw-q" type="search" placeholder="{{t.placeholder}}" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="aw-free-toggle" aria-pressed="false">{{t.freeOnly}}</button>
         </form>
       </div>
-      <nav class="aw-map" aria-label="Atlas durakları">
+      <nav class="aw-map" aria-label="{{t.stops}}">
         <svg class="aw-orbit aw-orbit--wide" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 330 Q600 -150 1240 330"/></svg>
         <svg class="aw-orbit aw-orbit--tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M26 6 C70 6 74 14 74 27 S26 36 26 49 S74 58 74 71 S50 86 28 92"/></svg>
 {{STOPS}}
       </nav>
       <div class="aw-horizon">
-        <p class="aw-bubble">Shae uzaydaşlar!<br>Bugün nereye uçuyoruz?</p>
+        <p class="aw-bubble">{{t.hello}}<br>{{t.where}}</p>
         {{ALBAMEN}}
         <img class="aw-earth" src="/assets/images/atlas/earth-horizon.webp?v={{V}}" alt="" width="2000" height="720" decoding="async">
       </div>
     </div>
 
     <div class="aw-bar" id="aw-bar">
-      <nav class="aw-tabs" aria-label="Kategoriler">
+      <nav class="aw-tabs" aria-label="{{t.tabs}}">
 {{TABS}}
       </nav>
-      <p class="aw-passport" title="Açtığın modeller burada sayılır">{{STAR}}<span class="aw-sr">Keşfettiğin: </span><b id="aw-seen">0</b>/{{TOTAL}}</p>
+      <p class="aw-passport" title="{{t.passport}}">{{STAR}}<span class="aw-sr">{{t.explored}}</span><b id="aw-seen">0</b>/{{TOTAL}}</p>
     </div>
 
     <p class="aw-empty" id="aw-empty" role="status" hidden></p>
@@ -62,13 +63,13 @@
 
     <aside class="aw-live" data-reveal-skip="true">
       <div class="aw-wrap">
-        <h2>Şu an uzayda neler oluyor?</h2>
-        <p>Canlı fırlatmaları, ISS'in yerini ve gezegen haritalarını Yörünge Atlas'ta izle.</p>
-        <a href="/orbital-atlas.html">Yörünge Atlas'ı aç</a>
+        <h2>{{t.liveTitle}}</h2>
+        <p>{{t.liveText}}</p>
+        <a href="{{ORBITAL}}">{{t.liveLink}}</a>
       </div>
     </aside>
   </div>
 
-  <div data-include="/footer-tr.html" data-reveal-skip="true"></div>
+  <div data-include="/footer-{{LANG}}.html" data-reveal-skip="true"></div>
 </body>
 </html>

@@ -39,8 +39,9 @@ async function extractFromFile(filePath, prefix = ''){
     // Resolve relative hrefs against prefix
     let combined = href;
     // If href starts with '/', it's already absolute in site root
-    if (combined.startsWith('/')) combined = combined.slice(1);
-    if (prefix) combined = path.posix.join(prefix, combined);
+    const absolute = combined.startsWith('/');
+    if (absolute) combined = combined.slice(1);
+    if (prefix && !absolute) combined = path.posix.join(prefix, combined);
     let norm = normalizeHref(combined);
     // Remove duplicate
     if (seen.has(norm)) continue;

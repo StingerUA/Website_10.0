@@ -1,0 +1,27 @@
+{
+ "ui": {
+  "note": "Bu sayfa tools/atlas-page/build.py ile üretilir. Kartları data.json içinde değiştirin.",
+  "title": "Alba Space – Uzay Atlası",
+  "desc": "Etkileşimli Uzay Atlası: Türk uyduları, gezegenler, Mars robotları, uzay teleskopları ve kahramanlar. {n} 3D model ve hikâyeleri.",
+  "h1": "Etkileşimli Uzay Atlası",
+  "lead": "{n} keşif seni bekliyor. Bir durak seç, modeline dokun ve hikâyesini öğren.",
+  "search": "Atlasta ara",
+  "placeholder": "Satürn, Türksat, Hubble…",
+  "freeOnly": "Ücretsiz modeller",
+  "free": "Ücretsiz",
+  "stops": "Atlas durakları",
+  "tabs": "Kategoriler",
+  "hello": "Shae uzaydaşlar!",
+  "where": "Bugün nereye uçuyoruz?",
+  "passport": "Açtığın modeller burada sayılır",
+  "explored": "Keşfettiğin: ",
+  "liveTitle": "Şu an uzayda neler oluyor?",
+  "liveText": "Canlı fırlatmaları, ISS'in yerini ve gezegen haritalarını Yörünge Atlas'ta izle.",
+  "liveLink": "Yörünge Atlas'ı aç",
+  "cartTitle": "Sepete ekle",
+  "cartLabel": "{name}: sepete ekle",
+  "cartDone": "{name} sepete eklendi!",
+  "found": "{n} sonuç bulundu.",
+  "none": "Bu isimde bir şey bulamadık. Daha kısa yazmayı dene, örneğin “mars”."
+ }
+}

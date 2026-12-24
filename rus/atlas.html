@@ -1,314 +1,305 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <!-- Универсальный favicon-блок -->
-  <link rel="icon" type="image/png" href="/assets/icons/AlbaLogo.png" sizes="32x32">
+  <!-- Страница собирается скриптом tools/atlas-page/build.py. Тексты: tools/atlas-page/i18n/ru.json. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alba Space – Космический атлас</title>
+  <meta name="description" content="Интерактивный космический атлас: турецкие спутники, планеты, марсианские роботы, телескопы и герои. 3D-модели и рассказы о них: 51.">
+  <link rel="alternate" hreflang="tr" href="https://albaspace.com.tr/atlas.html">
+  <link rel="alternate" hreflang="en" href="https://albaspace.com.tr/eng/atlas.html">
+  <link rel="alternate" hreflang="ru" href="https://albaspace.com.tr/rus/atlas.html">
+  <link rel="alternate" hreflang="ar" href="https://albaspace.com.tr/ar/atlas.html">
   <link rel="icon" type="image/png" href="/assets/icons/AlbaLogo.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/icons/AlbaLogo.png" sizes="180x180">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#020617">
   <meta name="msapplication-TileColor" content="#020617">
   <meta name="msapplication-TileImage" content="/favicon.png">
-  <meta charset="UTF-8">
-  <title>Alba Space – Космический атлас</title>
-<meta name="description" content="Интерактивный космический атлас: 3D-модели и рассказы о планетах, турецких спутниках, марсоходах и телескопах.">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <link rel="preload" href="/assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css" />
   <link rel="stylesheet" href="/assets/css/fix-layout.css">
+  <link rel="stylesheet" href="/assets/css/atlas-worlds.css?v=20261225">
   <script src="/assets/js/include.js" defer></script>
   <script src="/assets/js/menu-toggle.js" defer></script>
-
-  <style> :root { --header-bg:#020617; --accent:#00c2ff; --page-bg:#020617; --text-main:#f9fafb; --text-muted:#9ca3af; } * { margin:0; padding:0; box-sizing:border-box; } body { font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--text-main); } .atlas-shell { max-width:1100px; margin:40px auto 70px; padding:0 16px; } .atlas-inner { padding:0; border-radius:0; box-shadow:none; } .atlas-inner-core { border-radius:0; padding:22px 20px 30px; border:none; backdrop-filter:none; } .atlas-hero { padding:22px 20px 30px; border-radius:26px; background: rgba(13, 42, 87, 0.85); box-shadow:0 28px 90px rgba(0,0,0,0.85); border:1px solid rgba(148,163,184,0.4); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); } .atlas-hero-label { font-size:11px; text-transform:uppercase; letter-spacing:0.16em; color:#a5b4fc; display:inline-flex; align-items:center; gap:6px; margin-bottom:4px; } .atlas-hero-label::before { content:"●"; font-size:10px; color:#22c55e; } .atlas-hero-title { font-size:22px; margin-bottom:4px; } .atlas-hero-sub { font-size:13px; color:#cbd5f5; margin-bottom:16px; } .atlas-intro { font-size:13px; color:#d1d5db; margin-bottom:18px; line-height:1.5; } .filters { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:16px; font-size:12px; } .filters span.label { color:#9ca3af; } .chip { padding:4px 10px; border-radius:999px; border:1px solid rgba(148,163,184,0.5); color:#e5e7eb; cursor:pointer; transition:background .15s,border-color .15s,transform .1s; user-select:none; } .chip:hover { border-color:rgba(96,165,250,0.9); transform:translateY(-1px); } .chip.active { border-color:transparent; background:#00c2ff; color:#020617; font-weight:600; } section.grid { margin-top:10px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; } @media (max-width:900px){ section.grid { grid-template-columns:repeat(2,minmax(0,1fr)); } } @media (max-width:600px){ section.grid { grid-template-columns:repeat(1,minmax(0,1fr)); } } .card { position:relative; border-radius:18px; padding:14px 12px 12px; background: rgba(13, 42, 87, 0.85); border:1px solid rgba(148,163,184,0.4); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85); text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:6px; transition:transform .15s,box-shadow .15s,border-color .15s; } .card:hover { transform:translateY(-4px); box-shadow:0 18px 50px rgba(15,23,42,0.9); border-color:rgba(129,140,248,0.9); } .card .tag { font-size:11px; text-transform:uppercase; letter-spacing:0.16em; color:#a5b4fc; } .card h2 { font-size:15px; font-weight:600; color:#e5e7eb; } .card p { font-size:12px; color:#cbd5f5; line-height:1.5; } /* Быстрая анимация для первого блока */ .atlas-hero { --reveal-delay: 0s !important; transition-duration: 0.3s !important; padding:22px 20px 30px; border-radius:26px; background: rgba(13, 42, 87, 0.85); box-shadow:0 28px 90px rgba(0,0,0,0.85); border:1px solid rgba(148,163,184,0.4); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); } 
-    /* ── Card preview image ── */
-    .card-img-wrap {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      height: auto;
-      border-radius: 10px;
-      overflow: hidden;
-      background: rgba(0,0,0,0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 6px;
-    }
-    .card-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      transition: transform .35s ease;
-      display: block;
-    }
-    /* Keep the entire image visible, including on hover. */
-    .card:hover .card-img-wrap img {
-      transform: none;
-    }
-</style>
+  <script src="/assets/js/atlas-worlds.js?v=20261225" defer></script>
 </head>
 
-<body>
-  <style>
-    /* Отключаем анимации на странице, НО исключаем #star-bg — иначе particles.js не работает */
-    *:not(#star-bg) { animation: none !important; transition: none !important; }
-    *:not(#star-bg)::before, *:not(#star-bg)::after { animation: none !important; transition: none !important; }
-    body { scroll-behavior: auto !important; }
-    .voice-bar { animation: none !important; }
-    .voice-stop-btn { animation: none !important; }
-    [style*="animation"]:not(#star-bg) { animation: none !important; }
-    [style*="transition"]:not(#star-bg) { transition: none !important; }
-    .reveal { opacity: 1 !important; transform: translateY(0) !important; filter: none !important; }
-    .reveal[data-direction="left"] { transform: translateX(0) !important; }
-    .reveal[data-direction="right"] { transform: translateX(0) !important; }
-    /* Отступ между hero-блоком и кнопками категорий */
-    .atlas-hero { margin-bottom: 28px !important; }
-  </style>
-  <div data-include="/header-ru.html"></div>
+<body class="atlas-page">
+  <div data-include="/header-ru.html" data-reveal-skip="true"></div>
 
-  <div class="atlas-shell">
-    <div class="atlas-inner">
-      <div class="atlas-inner-core">
-
-        <section class="atlas-hero">
-          <div class="atlas-hero-label"></div>
-          <h1 class="atlas-hero-title">Интерактивный космический атлас</h1>
-          <p class="atlas-hero-sub">Это 3D-галерея турецких спутников, планет и марсианских миссий. Откройте для себя турецкие спутники, планеты и марсоходы из коллекции Alba Space.
-          Каждая карточка открывает специальную 3D-страницу соответствующего объекта.</p>
-        </section>
-
-
-
-        <div class="filters" aria-label="Категории">
-          <span class="label">Категории:</span>
-          <div class="chip active" data-filter="all" role="button" tabindex="0">Все</div>
-          <div class="chip" data-filter="diğer" role="button" tabindex="0">Другое</div>
-          <div class="chip" data-filter="3dmodelleronizlemesi" role="button" tabindex="0">Предпросмотр 3D-моделей</div>
-          <div class="chip" data-filter="peoples" role="button" tabindex="0">Люди</div>
-          <div class="chip" data-filter="turk" role="button" tabindex="0">Турецкие спутники</div>
-          <div class="chip" data-filter="gezegen" role="button" tabindex="0">Планеты</div>
-          <div class="chip" data-filter="mars" role="button" tabindex="0">Марсианские аппараты</div>
-          <div class="chip" data-filter="teleskop" role="button" tabindex="0">Телескопы и зонды</div>
-        </div>
-
-        <section class="grid">
-          <a class="card" data-category="peoples" href="/rus/atlas/atlas-neil-armstrong/"><div class="card-img-wrap"><img src="/assets/images/neil-armstrong-atlas-new.webp" alt="Нил Армстронг" loading="lazy"></div><div class="tag">Астронавт · Люди</div><h2>НИЛ АРМСТРОНГ</h2><p>Первый шаг на Луне. 3D, AR, фото и видео.</p></a>
-          <a class="card" data-category="peoples" href="/rus/atlas/atlas-albamen/"><div class="card-img-wrap"><img src="/assets/images/albamen-atlas-20261031.jpg" alt="Альбамэн" loading="lazy"></div><div class="tag">Герой · Люди</div><h2>АЛЬБАМЭН</h2><p>Знакомьтесь: герой с Альбариса. 3D, AR, фото и видео.</p></a>
-<a class="card" data-category="3dmodelleronizlemesi" href="/rus/iss/"><div class="card-img-wrap"><img src="/assets/models-pictures/iss.webp" alt="iss" loading="lazy"></div><div class="tag">Станция</div><h2>МКС Международная космическая станция</h2><p>Нажмите для просмотра в 3D.</p></a>
-          <a class="card" data-category="3dmodelleronizlemesi" href="/rus/gokturk-1/"><div class="card-img-wrap"><img src="/assets/models-pictures/gokturk-1.webp" alt="gokturk-1" loading="lazy"></div><div class="tag">Спутник</div><h2>ГЁКТУРК-1</h2><p>Нажмите для подробной информации.</p></a>
-          <a class="card" data-category="turk" href="/rus/atlas/atlas-gokturk-2/"><div class="card-img-wrap"><img src="/assets/models-pictures/gokturk-2.webp" alt="gokturk-2" loading="lazy"></div><div class="tag">Спутник</div><h2>ГЁКТУРК-2</h2><p>Нажмите для подробной информации.</p><button class="card-add-cart" data-id="atlas-gokturk-2" data-name="Atlas Gokturk 2" data-img="/assets/models-pictures/gokturk-2.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="3dmodelleronizlemesi" href="/rus/rasat/"><div class="card-img-wrap"><img src="/assets/models-pictures/rasat.webp" alt="rasat" loading="lazy"></div><div class="tag">Спутник</div><h2>РАСАТ</h2><p>Нажмите для подробной информации.</p></a>
-          <a class="card" data-category="turk" href="/rus/atlas/atlas-imece/"><div class="card-img-wrap"><img src="/assets/models-pictures/Imece2.webp" alt="Imece2" loading="lazy"></div><div class="tag">Спутник</div><h2>ИМЕЧЕ</h2><p>Нажмите для подробной информации.</p><button class="card-add-cart" data-id="atlas-imece" data-name="Atlas Imece" data-img="/assets/models-pictures/Imece2.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="turk" href="/rus/atlas/atlas-turksat-1A/"><div class="card-img-wrap"><img src="/assets/models-pictures/turksat-1A.webp" alt="turksat-1A" loading="lazy"></div><div class="tag">Спутник</div><h2>ТУРКСАТ 1А</h2><p>Нажмите для подробной информации.</p><button class="card-add-cart" data-id="atlas-turksat-1A" data-name="Atlas Turksat 1A" data-img="/assets/models-pictures/turksat-1A.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="turk" href="/rus/atlas/atlas-turksat-1B/"><div class="card-img-wrap"><img src="/assets/models-pictures/turksat-1B.webp" alt="turksat-1B" loading="lazy"></div><div class="tag">Спутник</div><h2>ТУРКСАТ 1Б</h2><p>Нажмите для подробной информации.</p><button class="card-add-cart" data-id="atlas-turksat-1B" data-name="Atlas Turksat 1B" data-img="/assets/models-pictures/turksat-1B.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="turk" href="/rus/atlas/atlas-turksat-1C/"><div class="card-img-wrap"><img src="/assets/models-pictures/turksat-1C.webp" alt="turksat-1C" loading="lazy"></div><div class="tag">Спутник</div><h2>ТУРКСАТ 1С</h2><p>Нажмите для подробной информации.</p><button class="card-add-cart" data-id="atlas-turksat-1C" data-name="Atlas Turksat 1C" data-img="/assets/models-pictures/turksat-1C.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="turk" href="/rus/atlas/atlas-turksat-2A/"><div class="card-img-wrap"><img src="/assets/models-pictures/turksat-2A.webp" alt="turksat-2A" loading="lazy"></div><div class="tag">Спутник</div><h2>ТУРКСАТ 2А</h2><p>Нажмите для подробной информации.</p><button class="card-add-cart" data-id="atlas-turksat-2A" data-name="Atlas Turksat 2A" data-img="/assets/models-pictures/turksat-2A.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="turk" href="/rus/atlas/atlas-turksat-3A/"><div class="card-img-wrap"><img src="/assets/models-pictures/turksat-3A.webp" alt="turksat-3A" loading="lazy"></div><div class="tag">Спутник</div><h2>ТУРКСАТ 3А</h2><p>Нажмите для подробной информации.</p><button class="card-add-cart" data-id="atlas-turksat-3A" data-name="Atlas Turksat 3A" data-img="/assets/models-pictures/turksat-3A.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="turk" href="/rus/atlas/atlas-turksat-3B/"><div class="card-img-wrap"><img src="/assets/models-pictures/turksat-3B.webp" alt="turksat-3B" loading="lazy"></div><div class="tag">Спутник</div><h2>ТУРКСАТ 3Б</h2><p>Нажмите для подробной информации.</p><button class="card-add-cart" data-id="atlas-turksat-3B" data-name="Atlas Turksat 3B" data-img="/assets/models-pictures/turksat-3B.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="turk" href="/rus/atlas/atlas-turksat-4A/"><div class="card-img-wrap"><img src="/assets/models-pictures/turksat-4A.webp" alt="turksat-4A" loading="lazy"></div><div class="tag">Спутник</div><h2>ТУРКСАТ 4А</h2><p>Нажмите для подробной информации.</p><button class="card-add-cart" data-id="atlas-turksat-4A" data-name="Atlas Turksat 4A" data-img="/assets/models-pictures/turksat-4A.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="turk" href="/rus/atlas/atlas-turksat-5A/"><div class="card-img-wrap"><img src="/assets/models-pictures/turksat-5A.webp" alt="turksat-5A" loading="lazy"></div><div class="tag">Спутник</div><h2>ТУРКСАТ 5А</h2><p>Нажмите для подробной информации.</p><button class="card-add-cart" data-id="atlas-turksat-5A" data-name="Atlas Turksat 5A" data-img="/assets/models-pictures/turksat-5A.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="turk" href="/rus/atlas/atlas-turksat-5B/"><div class="card-img-wrap"><img src="/assets/models-pictures/turksat-5B.webp" alt="turksat-5B" loading="lazy"></div><div class="tag">Спутник</div><h2>ТУРКСАТ 5Б</h2><p>Нажмите для подробной информации.</p><button class="card-add-cart" data-id="atlas-turksat-5B" data-name="Atlas Turksat 5B" data-img="/assets/models-pictures/turksat-5B.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="turk" href="/rus/atlas/atlas-turksat-6A/"><div class="card-img-wrap"><img src="/assets/models-pictures/turksat-6A.webp" alt="turksat-6A" loading="lazy"></div><div class="tag">Спутник</div><h2>ТУРКСАТ 6А</h2><p>Нажмите для подробной информации.</p><button class="card-add-cart" data-id="atlas-turksat-6A" data-name="Atlas Turksat 6A" data-img="/assets/models-pictures/turksat-6A.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="turk" href="/rus/atlas/atlas-lagari/"><div class="card-img-wrap"><img src="/assets/models-pictures/lagari.webp" alt="lagari" loading="lazy"></div><div class="tag">Спутник</div><h2>Лагари</h2><p>Нажмите для подробной информации.</p><button class="card-add-cart" data-id="atlas-lagari" data-name="Atlas Lagari" data-img="/assets/models-pictures/lagari.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="Diğermodeller" href="/rus/atlas/atlas-iss/"><div class="card-img-wrap"><img src="/assets/models-pictures/iss.webp" alt="iss" loading="lazy"></div><div class="tag">Станция</div><h2>МКС Международная космическая станция</h2><p>Нажмите для просмотра в 3D.</p></a>
-
-          <a class="card" data-category="gezegen" href="/rus/atlas/atlas-mercury/"><div class="card-img-wrap"><img src="/assets/models-pictures/mercury.webp" alt="mercury" loading="lazy"></div><div class="tag">Планета</div><h2>Меркурий</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-mercury" data-name="Atlas Mercury" data-img="/assets/models-pictures/mercury.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="gezegen" href="/rus/atlas/atlas-venus/"><div class="card-img-wrap"><img src="/assets/models-pictures/venus.webp" alt="venus" loading="lazy"></div><div class="tag">Планета</div><h2>Венера</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-venus" data-name="Atlas Venus" data-img="/assets/models-pictures/venus.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="gezegen" href="/rus/atlas/atlas-earth/"><div class="card-img-wrap"><img src="/assets/models-pictures/earth.webp" alt="earth" loading="lazy"></div><div class="tag">Планета</div><h2>Земля</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-earth" data-name="Atlas Earth" data-img="/assets/models-pictures/earth.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="gezegen" href="/rus/atlas/atlas-mars/"><div class="card-img-wrap"><img src="/assets/models-pictures/mars.webp" alt="mars" loading="lazy"></div><div class="tag">Планета</div><h2>Марс</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-mars" data-name="Atlas Mars" data-img="/assets/models-pictures/mars.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="gezegen" href="/rus/atlas/atlas-jupiter/"><div class="card-img-wrap"><img src="/assets/models-pictures/jupiter.webp" alt="jupiter" loading="lazy"></div><div class="tag">Планета</div><h2>Юпитер</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-jupiter" data-name="Atlas Jupiter" data-img="/assets/models-pictures/jupiter.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="gezegen" href="/rus/atlas/atlas-saturn/"><div class="card-img-wrap"><img src="/assets/models-pictures/saturn.webp" alt="saturn" loading="lazy"></div><div class="tag">Планета</div><h2>Сатурн</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-saturn" data-name="Atlas Saturn" data-img="/assets/models-pictures/saturn.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="gezegen" href="/rus/atlas/atlas-uranus/"><div class="card-img-wrap"><img src="/assets/models-pictures/uranus.webp" alt="uranus" loading="lazy"></div><div class="tag">Планета</div><h2>Уран</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-uranus" data-name="Atlas Uranus" data-img="/assets/models-pictures/uranus.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="gezegen" href="/rus/atlas/atlas-neptune/"><div class="card-img-wrap"><img src="/assets/models-pictures/neptune.webp" alt="neptune" loading="lazy"></div><div class="tag">Планета</div><h2>Нептун</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-neptune" data-name="Atlas Neptune" data-img="/assets/models-pictures/neptune.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-
-          <a class="card" data-category="diğer" href="/rus/atlas/atlas-voyager1/"><div class="card-img-wrap"><img src="/assets/models-pictures/voyager1.webp" alt="voyager1" loading="lazy"></div><div class="tag">Зонд</div><h2>Вояджер-1</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-voyager1" data-name="Atlas Voyager1" data-img="/assets/models-pictures/voyager1.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="diğer" href="/rus/atlas/atlas-voyager2/"><div class="card-img-wrap"><img src="/assets/models-pictures/voyager2.webp" alt="voyager2" loading="lazy"></div><div class="tag">Зонд</div><h2>Вояджер-2</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-voyager2" data-name="Atlas Voyager2" data-img="/assets/models-pictures/voyager2.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="teleskop" href="/rus/atlas/atlas-hubble/"><div class="card-img-wrap"><img src="/assets/models-pictures/hubble1.webp" alt="hubble1" loading="lazy"></div><div class="tag">Телескоп</div><h2>Космический телескоп Хабл</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-hubble" data-name="Atlas Hubble" data-img="/assets/models-pictures/hubble1.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="teleskop" href="/rus/atlas/atlas-jameswebb/"><div class="card-img-wrap"><img src="/assets/models-pictures/jameswebb.webp" alt="jameswebb" loading="lazy"></div><div class="tag">Телескоп</div><h2>Космический телескоп Джеймс Вэб</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-jameswebb" data-name="Atlas Jameswebb" data-img="/assets/models-pictures/jameswebb.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="teleskop" href="/rus/atlas/atlas-kepler/"><div class="card-img-wrap"><img src="/assets/models-pictures/kepler.webp" alt="kepler" loading="lazy"></div><div class="tag">Телескоп</div><h2>Космический телескоп Кеплер</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-kepler" data-name="Atlas Kepler" data-img="/assets/models-pictures/kepler.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="teleskop" href="/rus/atlas/atlas-chandra/"><div class="card-img-wrap"><img src="/assets/models-pictures/chandra.webp" alt="chandra" loading="lazy"></div><div class="tag">Телескоп</div><h2>Рентгеновская обсерватория «Чандра»</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-chandra" data-name="Atlas Chandra" data-img="/assets/models-pictures/chandra.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="teleskop" href="/rus/atlas/atlas-spitzer/"><div class="card-img-wrap"><img src="/assets/models-pictures/spitzer.webp" alt="spitzer" loading="lazy"></div><div class="tag">Телескоп</div><h2>Космический телескоп «Спитцер»</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-spitzer" data-name="Atlas Spitzer" data-img="/assets/models-pictures/spitzer.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="teleskop" href="/rus/atlas/atlas-tess/"><div class="card-img-wrap"><img src="/assets/models-pictures/tess.webp" alt="tess" loading="lazy"></div><div class="tag">Телескоп</div><h2>Охотник за планетами TESS</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-tess" data-name="Atlas Tess" data-img="/assets/models-pictures/tess.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="teleskop" href="/rus/atlas/atlas-euclid/"><div class="card-img-wrap"><img src="/assets/models-pictures/euclid.webp" alt="euclid" loading="lazy"></div><div class="tag">Телескоп</div><h2>Космический телескоп Euclid</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-euclid" data-name="Atlas Euclid" data-img="/assets/models-pictures/euclid.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="teleskop" href="/rus/atlas/atlas-gaia/"><div class="card-img-wrap"><img src="/assets/models-pictures/gaia.webp" alt="gaia" loading="lazy"></div><div class="tag">Телескоп</div><h2>Космическая обсерватория «Гайя»</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-gaia" data-name="Atlas Gaia" data-img="/assets/models-pictures/gaia.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="teleskop" href="/rus/atlas/atlas-roman/"><div class="card-img-wrap"><img src="/assets/models-pictures/roman.webp" alt="roman" loading="lazy"></div><div class="tag">Телескоп</div><h2>Космический телескоп «Нэнси Грейс Роман»</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-roman" data-name="Atlas Roman" data-img="/assets/models-pictures/roman.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="teleskop" href="/rus/atlas/atlas-herschel/"><div class="card-img-wrap"><img src="/assets/models-pictures/herschel.webp" alt="herschel" loading="lazy"></div><div class="tag">Телескоп</div><h2>Космическая обсерватория «Гершель»</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-herschel" data-name="Atlas Herschel" data-img="/assets/models-pictures/herschel.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="teleskop" href="/rus/atlas/atlas-cgro/"><div class="card-img-wrap"><img src="/assets/models-pictures/cgro.webp" alt="cgro" loading="lazy"></div><div class="tag">Телескоп</div><h2>Гамма-обсерватория «Комптон»</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-cgro" data-name="Atlas Cgro" data-img="/assets/models-pictures/cgro.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="teleskop" href="/rus/atlas/atlas-fermi/"><div class="card-img-wrap"><img src="/assets/models-pictures/fermi.webp" alt="fermi" loading="lazy"></div><div class="tag">Телескоп</div><h2>Гамма-телескоп «Ферми»</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-fermi" data-name="Atlas Fermi" data-img="/assets/models-pictures/fermi.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="mars" href="/rus/atlas/atlas-exomars/"><div class="card-img-wrap"><img src="/assets/models-pictures/exomars.webp" alt="exomars" loading="lazy"></div><div class="tag">Миссия</div><h2>Экзо-Марс</h2><p>Нажмите для подробностей о миссии.</p><button class="card-add-cart" data-id="atlas-exomars" data-name="Atlas Exomars" data-img="/assets/models-pictures/exomars.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="mars" href="/rus/atlas/atlas-marsodyssey/"><div class="card-img-wrap"><img src="/assets/models-pictures/marsodyssey.webp" alt="marsodyssey" loading="lazy"></div><div class="tag">Миссия</div><h2>Марс-Одиссея</h2><p>Нажмите для подробностей о миссии.</p><button class="card-add-cart" data-id="atlas-marsodyssey" data-name="Atlas Marsodyssey" data-img="/assets/models-pictures/marsodyssey.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="mars" href="/rus/atlas/atlas-marsreconnaissance/"><div class="card-img-wrap"><img src="/assets/models-pictures/marsreconnaissance.webp" alt="marsreconnaissance" loading="lazy"></div><div class="tag">Миссия</div><h2>Марсианский разведывательный орбитальный аппарат</h2><p>Нажмите для подробностей о миссии.</p><button class="card-add-cart" data-id="atlas-marsreconnaissance" data-name="Atlas Marsreconnaissance" data-img="/assets/models-pictures/marsreconnaissance.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-
-          <a class="card" data-category="3dmodelleronizlemesi" href="/rus/opportunity/"><div class="card-img-wrap"><img src="/assets/models-pictures/opportunity.webp" alt="opportunity" loading="lazy"></div><div class="tag">Ровер</div><h2>Опортьюнити</h2><p>Нажмите для подробностей о миссии.</p></a>
-          <a class="card" data-category="3dmodelleronizlemesi" href="/rus/sojourner/"><div class="card-img-wrap"><img src="/assets/models-pictures/sojourner.webp" alt="sojourner" loading="lazy"></div><div class="tag">Ровер</div><h2>Соджорнэр</h2><p>Нажмите для подробностей о миссии.</p></a>
-          <a class="card" data-category="3dmodelleronizlemesi" href="/rus/sputnik/"><div class="card-img-wrap"><img src="/assets/models-pictures/sputnik.webp" alt="sputnik" loading="lazy"></div><div class="tag">Спутник</div><h2>Спутник-1</h2><p>Нажмите для просмотра в 3D.</p></a>
-
-  
-          <a class="card" data-category="mars" href="/rus/atlas/atlas-perseverance/"><div class="card-img-wrap"><img src="/assets/models-pictures/perseverance.webp" alt="perseverance" loading="lazy"></div><div class="tag">Ровер</div><h2>Персивирэнс</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-perseverance" data-name="Atlas Perseverance" data-img="/assets/models-pictures/perseverance.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="mars" href="/rus/atlas/atlas-curiosity/"><div class="card-img-wrap"><img src="/assets/models-pictures/curiosity.webp" alt="curiosity" loading="lazy"></div><div class="tag">Ровер</div><h2>Кюриосити</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-curiosity" data-name="Atlas Curiosity" data-img="/assets/models-pictures/curiosity.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="mars" href="/rus/atlas/atlas-ingenuity/"><div class="card-img-wrap"><img src="/assets/models-pictures/ingenuity.webp" alt="ingenuity" loading="lazy"></div><div class="tag">Вертолёт</div><h2>Индженьюити</h2><p>Нажмите для подробностей о миссии.</p><button class="card-add-cart" data-id="atlas-ingenuity" data-name="Atlas Ingenuity" data-img="/assets/models-pictures/ingenuity.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-          <a class="card" data-category="mars" href="/rus/sojourner/"><div class="card-img-wrap"><img src="/assets/models-pictures/sojourner.webp" alt="sojourner" loading="lazy"></div><div class="tag">Ровер</div><h2>Соджорнер</h2><p>Нажмите для подробностей о миссии.</p></a>
-          <a class="card" data-category="mars" href="/rus/atlas/atlas-spirit/"><div class="card-img-wrap"><img src="/assets/models-pictures/spirit.webp" alt="spirit" loading="lazy"></div><div class="tag">Ровер</div><h2>Спирит</h2><p>Нажмите для подробностей о миссии.</p></a>
-          <a class="card" data-category="mars" href="/rus/atlas/atlas-zhurong/"><div class="card-img-wrap"><img src="/assets/models-pictures/zhurong.webp" alt="zhurong" loading="lazy"></div><div class="tag">Ровер</div><h2>Журонг</h2><p>Нажмите для просмотра в 3D.</p><button class="card-add-cart" data-id="atlas-zhurong" data-name="Atlas Zhurong" data-img="/assets/models-pictures/zhurong.webp" data-price="50" title="В корзину" aria-label="В корзину"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button></a>
-        </section>
-
+  <div class="aw" data-reveal-skip="true" data-base="/rus" data-found="Найдено: {n}" data-none="Ничего не нашлось. Попробуй написать короче, например «марс»." data-added="{name} — в корзине!">
+    <div class="aw-hero" id="atlas-harita">
+      <div class="aw-hero-top">
+        <h1>Интерактивный космический атлас</h1>
+        <p>Тебя ждёт 51 открытие. Выбери остановку, нажми на модель и узнай её историю.</p>
+        <form class="aw-search" role="search">
+          <label class="aw-sr" for="aw-q">Поиск по атласу</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input id="aw-q" type="search" placeholder="Сатурн, Тюрксат, Хаббл…" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="aw-free-toggle" aria-pressed="false">Бесплатные модели</button>
+        </form>
+      </div>
+      <nav class="aw-map" aria-label="Остановки атласа">
+        <svg class="aw-orbit aw-orbit--wide" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 330 Q600 -150 1240 330"/></svg>
+        <svg class="aw-orbit aw-orbit--tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M26 6 C70 6 74 14 74 27 S26 36 26 49 S74 58 74 71 S50 86 28 92"/></svg>
+          <a class="aw-stop aw-stop--1" href="#heroes"><img src="/assets/images/atlas/neil-armstrong.webp?v=20261225" alt="" width="224" height="560" decoding="async"><span class="aw-stop-text"><b>Герои</b><small>6 открытий</small></span></a>
+          <a class="aw-stop aw-stop--2" href="#turkish-satellites"><img src="/assets/images/atlas/gokturk-2.webp?v=20261225" alt="" width="560" height="366" decoding="async"><span class="aw-stop-text"><b>Спутники Турции</b><small>15 спутников</small></span></a>
+          <a class="aw-stop aw-stop--3" href="#planets"><img src="/assets/images/atlas/saturn.webp?v=20261225" alt="" width="560" height="221" decoding="async"><span class="aw-stop-text"><b>Планеты</b><small>8 планет</small></span></a>
+          <a class="aw-stop aw-stop--4" href="#mars"><img src="/assets/images/atlas/perseverance.webp?v=20261225" alt="" width="560" height="444" decoding="async"><span class="aw-stop-text"><b>Марс</b><small>10 миссий</small></span></a>
+          <a class="aw-stop aw-stop--5" href="#telescopes"><img src="/assets/images/atlas/hubble.webp?v=20261225" alt="" width="560" height="431" decoding="async"><span class="aw-stop-text"><b>Телескопы</b><small>12 телескопов</small></span></a>
+      </nav>
+      <div class="aw-horizon">
+        <p class="aw-bubble">Shae, космодрузья!<br>Куда летим сегодня?</p>
+        <img class="aw-guide" src="/assets/images/atlas/albamen.webp?v=20261225" alt="Альбамен" width="487" height="620" decoding="async">
+        <img class="aw-earth" src="/assets/images/atlas/earth-horizon.webp?v=20261225" alt="" width="2000" height="720" decoding="async">
       </div>
     </div>
+
+    <div class="aw-bar" id="aw-bar">
+      <nav class="aw-tabs" aria-label="Категории">
+        <a class="aw-tab" href="#heroes"><img src="/assets/images/atlas/neil-armstrong.webp?v=20261225" alt="" width="224" height="560" decoding="async"><span>Герои</span></a>
+        <a class="aw-tab" href="#turkish-satellites"><img src="/assets/images/atlas/gokturk-2.webp?v=20261225" alt="" width="560" height="366" decoding="async"><span>Спутники Турции</span></a>
+        <a class="aw-tab" href="#planets"><img src="/assets/images/atlas/saturn.webp?v=20261225" alt="" width="560" height="221" decoding="async"><span>Планеты</span></a>
+        <a class="aw-tab" href="#mars"><img src="/assets/images/atlas/perseverance.webp?v=20261225" alt="" width="560" height="444" decoding="async"><span>Марс</span></a>
+        <a class="aw-tab" href="#telescopes"><img src="/assets/images/atlas/hubble.webp?v=20261225" alt="" width="560" height="431" decoding="async"><span>Телескопы</span></a>
+      </nav>
+      <p class="aw-passport" title="Здесь считаются модели, которые ты открыл"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg><span class="aw-sr">Изучено: </span><b id="aw-seen">0</b>/51</p>
+    </div>
+
+    <p class="aw-empty" id="aw-empty" role="status" hidden></p>
+
+    <section class="aw-world aw-world--kahramanlar" id="heroes" data-reveal-skip="true" aria-labelledby="heroes-h">
+      <div class="aw-wrap">
+        <h2 id="heroes-h">Герои и первые шаги</h2>
+        <p class="aw-intro">Познакомься с теми, кто сделал что-то в космосе самым первым.</p>
+      </div>
+      <div class="aw-group aw-group--moon">
+        <div class="aw-scroll"><ul class="aw-list" data-count="6">
+            <li class="aw-item" data-id="albamen" data-search="Альбамен Albaman Albamen альбамэн">
+              <a class="aw-link" href="/rus/atlas/atlas-albamen/"><span class="aw-pic"><img src="/assets/images/atlas/albamen.webp?v=20261225" alt="Альбамен в красном плаще" width="487" height="620" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Альбамен</span><span class="aw-fact">Твой проводник с планеты Альбарис. Папа Лары.</span></span></a>
+            </li>
+            <li class="aw-item" data-id="sputnik" data-free data-search="Спутник-1 Sputnik 1957">
+              <a class="aw-link" href="/rus/sputnik/"><span class="aw-pic"><img src="/assets/images/atlas/sputnik.webp?v=20261225" alt="Спутник-1" width="560" height="509" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Спутник-1<span class="aw-year">1957</span></span><span class="aw-fact">Первый спутник, который люди отправили в космос. Его «бип-бип» слышали по радио.</span><span class="aw-free">Бесплатно</span></span></a>
+            </li>
+            <li class="aw-item" data-id="neil-armstrong" data-search="Нил Армстронг Neil Armstrong 1969">
+              <a class="aw-link" href="/rus/atlas/atlas-neil-armstrong/"><span class="aw-pic"><img src="/assets/images/atlas/neil-armstrong.webp?v=20261225" alt="Лунный скафандр Нила Армстронга" width="224" height="560" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Нил Армстронг<span class="aw-year">1969</span></span><span class="aw-fact">Первый человек, ступивший на Луну.</span></span></a>
+            </li>
+            <li class="aw-item" data-id="voyager2" data-search="Вояджер-2 Voyager 2 1977">
+              <a class="aw-link" href="/rus/atlas/atlas-voyager2/"><span class="aw-pic"><img src="/assets/images/atlas/voyager2.webp?v=20261225" alt="Вояджер-2" width="560" height="477" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Вояджер-2<span class="aw-year">1977</span></span><span class="aw-fact">Единственный аппарат, увидевший вблизи Уран и Нептун.</span></span></a><button type="button" class="aw-cart" data-id="atlas-voyager2" data-name="Atlas Voyager2" data-img="/assets/models-pictures/voyager2.webp" data-price="50" title="В корзину" aria-label="Вояджер-2: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="voyager1" data-search="Вояджер-1 Voyager 1 1977">
+              <a class="aw-link" href="/rus/atlas/atlas-voyager1/"><span class="aw-pic"><img src="/assets/images/atlas/voyager1.webp?v=20261225" alt="Вояджер-1" width="530" height="465" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Вояджер-1<span class="aw-year">1977</span></span><span class="aw-fact">Дальше всех улетел от Земли из всего, что создали люди.</span></span></a><button type="button" class="aw-cart" data-id="atlas-voyager1" data-name="Atlas Voyager1" data-img="/assets/models-pictures/voyager1.webp" data-price="50" title="В корзину" aria-label="Вояджер-1: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="iss" data-free data-search="МКС Международная космическая станция ISS 1998">
+              <a class="aw-link" href="/rus/iss/"><span class="aw-pic"><img src="/assets/images/atlas/iss.webp?v=20261225" alt="Международная космическая станция" width="560" height="469" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">МКС<span class="aw-year">1998</span></span><span class="aw-full">Международная космическая станция</span><span class="aw-fact">Космический дом, который облетает Землю за 90 минут.</span><span class="aw-free">Бесплатно</span></span></a>
+            </li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="aw-world aw-world--turk-uydulari" id="turkish-satellites" data-reveal-skip="true" aria-labelledby="turkish-satellites-h">
+      <div class="aw-wrap">
+        <h2 id="turkish-satellites-h">Турецкие спутники</h2>
+        <p class="aw-intro">Спутники Турции, которые смотрят на Землю сверху и передают телевидение и интернет.</p>
+      </div>
+      <div class="aw-group aw-group--float">
+        <h3 class="aw-wrap">Наблюдают за Землёй</h3>
+        <div class="aw-scroll"><ul class="aw-list" data-count="5">
+            <li class="aw-item" data-id="gokturk-1" data-free data-search="Гёктюрк-1 Göktürk-1 2016">
+              <a class="aw-link" href="/rus/gokturk-1/"><span class="aw-pic"><img src="/assets/images/atlas/gokturk-1.webp?v=20261225" alt="Гёктюрк-1" width="560" height="379" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Гёктюрк-1<span class="aw-year">2016</span></span><span class="aw-fact">Делает очень чёткие снимки Земли с высоты около 700 км.</span><span class="aw-free">Бесплатно</span></span></a>
+            </li>
+            <li class="aw-item" data-id="gokturk-2" data-search="Гёктюрк-2 Göktürk-2 2012">
+              <a class="aw-link" href="/rus/atlas/atlas-gokturk-2/"><span class="aw-pic"><img src="/assets/images/atlas/gokturk-2.webp?v=20261225" alt="Гёктюрк-2" width="560" height="366" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Гёктюрк-2<span class="aw-year">2012</span></span><span class="aw-fact">Спутник наблюдения, созданный инженерами TÜBİTAK UZAY и TUSAŞ.</span></span></a><button type="button" class="aw-cart" data-id="atlas-gokturk-2" data-name="Atlas Gokturk 2" data-img="/assets/models-pictures/gokturk-2.webp" data-price="50" title="В корзину" aria-label="Гёктюрк-2: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="rasat" data-free data-search="РАСАТ RASAT 2011">
+              <a class="aw-link" href="/rus/rasat/"><span class="aw-pic"><img src="/assets/images/atlas/rasat.webp?v=20261225" alt="РАСАТ" width="421" height="560" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">РАСАТ<span class="aw-year">2011</span></span><span class="aw-fact">Первый спутник наблюдения, созданный в Турции.</span><span class="aw-free">Бесплатно</span></span></a>
+            </li>
+            <li class="aw-item" data-id="imece" data-search="İMECE имедже имесе имече 2023">
+              <a class="aw-link" href="/rus/atlas/atlas-imece/"><span class="aw-pic"><img src="/assets/images/atlas/imece.webp?v=20261225" alt="İMECE" width="560" height="560" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">İMECE<span class="aw-year">2023</span></span><span class="aw-fact">Турецкий спутник, который видит детали меньше метра.</span></span></a><button type="button" class="aw-cart" data-id="atlas-imece" data-name="Atlas Imece" data-img="/assets/models-pictures/Imece2.webp" data-price="50" title="В корзину" aria-label="İMECE: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="lagari" data-search="Лагари Lagari">
+              <a class="aw-link" href="/rus/atlas/atlas-lagari/"><span class="aw-pic"><img src="/assets/images/atlas/lagari.webp?v=20261225" alt="Лагари" width="560" height="547" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Лагари</span><span class="aw-fact">Назван в честь Лагари Хасана Челеби: по легенде, он летал на ракете.</span></span></a><button type="button" class="aw-cart" data-id="atlas-lagari" data-name="Atlas Lagari" data-img="/assets/models-pictures/lagari.webp" data-price="50" title="В корзину" aria-label="Лагари: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+        </ul></div>
+      </div>
+      <div class="aw-group aw-group--float">
+        <h3 class="aw-wrap">Семья Тюрксат: спутники связи</h3>
+        <div class="aw-scroll"><ul class="aw-list" data-count="10">
+            <li class="aw-item" data-id="turksat-1A" data-search="Тюрксат 1A Türksat 1A 1994">
+              <a class="aw-link" href="/rus/atlas/atlas-turksat-1A/"><span class="aw-pic"><img src="/assets/images/atlas/turksat-1a.webp?v=20261225" alt="Тюрксат 1A" width="560" height="132" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Тюрксат 1A<span class="aw-year">1994</span></span><span class="aw-fact">Первая попытка. Ракета сломалась, и спутник не вышел на орбиту.</span></span></a><button type="button" class="aw-cart" data-id="atlas-turksat-1A" data-name="Atlas Turksat 1A" data-img="/assets/models-pictures/turksat-1A.webp" data-price="50" title="В корзину" aria-label="Тюрксат 1A: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="turksat-1B" data-search="Тюрксат 1B Türksat 1B 1994">
+              <a class="aw-link" href="/rus/atlas/atlas-turksat-1B/"><span class="aw-pic"><img src="/assets/images/atlas/turksat-1b.webp?v=20261225" alt="Тюрксат 1B" width="560" height="453" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Тюрксат 1B<span class="aw-year">1994</span></span><span class="aw-fact">Первый турецкий спутник, который вышел на орбиту.</span></span></a><button type="button" class="aw-cart" data-id="atlas-turksat-1B" data-name="Atlas Turksat 1B" data-img="/assets/models-pictures/turksat-1B.webp" data-price="50" title="В корзину" aria-label="Тюрксат 1B: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="turksat-1C" data-search="Тюрксат 1C Türksat 1C 1996">
+              <a class="aw-link" href="/rus/atlas/atlas-turksat-1C/"><span class="aw-pic"><img src="/assets/images/atlas/turksat-1b.webp?v=20261225" alt="Тюрксат 1C" width="560" height="453" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Тюрксат 1C<span class="aw-year">1996</span></span><span class="aw-fact">В 2008 году передал свою работу Тюрксату 3A.</span></span></a><button type="button" class="aw-cart" data-id="atlas-turksat-1C" data-name="Atlas Turksat 1C" data-img="/assets/models-pictures/turksat-1C.webp" data-price="50" title="В корзину" aria-label="Тюрксат 1C: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="turksat-2A" data-search="Тюрксат 2A Türksat 2A 2001">
+              <a class="aw-link" href="/rus/atlas/atlas-turksat-2A/"><span class="aw-pic"><img src="/assets/images/atlas/turksat-1b.webp?v=20261225" alt="Тюрксат 2A" width="560" height="453" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Тюрксат 2A<span class="aw-year">2001</span></span><span class="aw-fact">В 2014 году передал вещание Тюрксату 4A.</span></span></a><button type="button" class="aw-cart" data-id="atlas-turksat-2A" data-name="Atlas Turksat 2A" data-img="/assets/models-pictures/turksat-2A.webp" data-price="50" title="В корзину" aria-label="Тюрксат 2A: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="turksat-3A" data-search="Тюрксат 3A Türksat 3A 2008">
+              <a class="aw-link" href="/rus/atlas/atlas-turksat-3A/"><span class="aw-pic"><img src="/assets/images/atlas/turksat-3a.webp?v=20261225" alt="Тюрксат 3A" width="560" height="427" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Тюрксат 3A<span class="aw-year">2008</span></span><span class="aw-fact">Движется вровень с Землёй, поэтому всегда висит в одной точке неба.</span></span></a><button type="button" class="aw-cart" data-id="atlas-turksat-3A" data-name="Atlas Turksat 3A" data-img="/assets/models-pictures/turksat-3A.webp" data-price="50" title="В корзину" aria-label="Тюрксат 3A: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="turksat-3B" data-search="Тюрксат 3B Türksat 3B">
+              <a class="aw-link" href="/rus/atlas/atlas-turksat-3B/"><span class="aw-pic"><img src="/assets/images/atlas/turksat-3a.webp?v=20261225" alt="Тюрксат 3B" width="560" height="427" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Тюрксат 3B</span><span class="aw-fact">Спутник, задуманный для быстрого интернета и передачи данных.</span></span></a><button type="button" class="aw-cart" data-id="atlas-turksat-3B" data-name="Atlas Turksat 3B" data-img="/assets/models-pictures/turksat-3B.webp" data-price="50" title="В корзину" aria-label="Тюрксат 3B: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="turksat-4A" data-search="Тюрксат 4A Türksat 4A 2014">
+              <a class="aw-link" href="/rus/atlas/atlas-turksat-4A/"><span class="aw-pic"><img src="/assets/images/atlas/turksat-4a.webp?v=20261225" alt="Тюрксат 4A" width="458" height="346" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Тюрксат 4A<span class="aw-year">2014</span></span><span class="aw-fact">Передаёт телевидение от Африки до Центральной Азии.</span></span></a><button type="button" class="aw-cart" data-id="atlas-turksat-4A" data-name="Atlas Turksat 4A" data-img="/assets/models-pictures/turksat-4A.webp" data-price="50" title="В корзину" aria-label="Тюрксат 4A: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="turksat-5A" data-search="Тюрксат 5A Türksat 5A 2021">
+              <a class="aw-link" href="/rus/atlas/atlas-turksat-5A/"><span class="aw-pic"><img src="/assets/images/atlas/turksat-5a.webp?v=20261225" alt="Тюрксат 5A" width="560" height="135" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Тюрксат 5A<span class="aw-year">2021</span></span><span class="aw-fact">Запущен ракетой Falcon 9. Приносит телеканалы в дома.</span></span></a><button type="button" class="aw-cart" data-id="atlas-turksat-5A" data-name="Atlas Turksat 5A" data-img="/assets/models-pictures/turksat-5A.webp" data-price="50" title="В корзину" aria-label="Тюрксат 5A: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="turksat-5B" data-search="Тюрксат 5B Türksat 5B 2021">
+              <a class="aw-link" href="/rus/atlas/atlas-turksat-5B/"><span class="aw-pic"><img src="/assets/images/atlas/turksat-5a.webp?v=20261225" alt="Тюрксат 5B" width="560" height="135" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Тюрксат 5B<span class="aw-year">2021</span></span><span class="aw-fact">Работает минимум в 20 раз эффективнее Тюрксата 4A.</span></span></a><button type="button" class="aw-cart" data-id="atlas-turksat-5B" data-name="Atlas Turksat 5B" data-img="/assets/models-pictures/turksat-5B.webp" data-price="50" title="В корзину" aria-label="Тюрксат 5B: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="turksat-6A" data-search="Тюрксат 6A Türksat 6A 2024">
+              <a class="aw-link" href="/rus/atlas/atlas-turksat-6A/"><span class="aw-pic"><img src="/assets/images/atlas/turksat-1b.webp?v=20261225" alt="Тюрксат 6A" width="560" height="453" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Тюрксат 6A<span class="aw-year">2024</span></span><span class="aw-fact">Первый спутник связи, который Турция построила сама.</span></span></a><button type="button" class="aw-cart" data-id="atlas-turksat-6A" data-name="Atlas Turksat 6A" data-img="/assets/models-pictures/turksat-6A.webp" data-price="50" title="В корзину" aria-label="Тюрксат 6A: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="aw-world aw-world--gezegenler" id="planets" data-reveal-skip="true" aria-labelledby="planets-h">
+      <div class="aw-wrap">
+        <h2 id="planets-h">Планеты</h2>
+        <p class="aw-intro">Отправляйся от Солнца и долети до самого Нептуна.</p>
+      </div>
+      <div class="aw-group aw-group--planets">
+        <div class="aw-scroll"><ul class="aw-list" data-count="8">
+            <li class="aw-item" data-id="mercury" data-search="Меркурий Mercury Merkür" style="--size:44">
+              <a class="aw-link" href="/rus/atlas/atlas-mercury/"><span class="aw-pic"><img src="/assets/images/atlas/mercury.webp?v=20261225" alt="Меркурий" width="560" height="559" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Меркурий</span><span class="aw-fact">Самая маленькая планета и самая близкая к Солнцу.</span></span></a><button type="button" class="aw-cart" data-id="atlas-mercury" data-name="Atlas Mercury" data-img="/assets/models-pictures/mercury.webp" data-price="50" title="В корзину" aria-label="Меркурий: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="venus" data-search="Венера Venus Venüs" style="--size:62">
+              <a class="aw-link" href="/rus/atlas/atlas-venus/"><span class="aw-pic"><img src="/assets/images/atlas/venus.webp?v=20261225" alt="Венера" width="560" height="558" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Венера</span><span class="aw-fact">Самая горячая планета: около 465 °C.</span></span></a><button type="button" class="aw-cart" data-id="atlas-venus" data-name="Atlas Venus" data-img="/assets/models-pictures/venus.webp" data-price="50" title="В корзину" aria-label="Венера: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="earth" data-search="Земля Earth Dünya" style="--size:66">
+              <a class="aw-link" href="/rus/atlas/atlas-earth/"><span class="aw-pic"><img src="/assets/images/atlas/earth.webp?v=20261225" alt="Земля" width="560" height="559" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Земля</span><span class="aw-fact">Единственная планета, где точно есть жизнь.</span></span></a><button type="button" class="aw-cart" data-id="atlas-earth" data-name="Atlas Earth" data-img="/assets/models-pictures/earth.webp" data-price="50" title="В корзину" aria-label="Земля: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="mars" data-search="Марс Mars" style="--size:52">
+              <a class="aw-link" href="/rus/atlas/atlas-mars/"><span class="aw-pic"><img src="/assets/images/atlas/mars.webp?v=20261225" alt="Марс" width="560" height="557" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Марс</span><span class="aw-fact">Здесь самый высокий из известных вулканов — Олимп.</span></span></a><button type="button" class="aw-cart" data-id="atlas-mars" data-name="Atlas Mars" data-img="/assets/models-pictures/mars.webp" data-price="50" title="В корзину" aria-label="Марс: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="jupiter" data-search="Юпитер Jupiter Jüpiter" style="--size:100">
+              <a class="aw-link" href="/rus/atlas/atlas-jupiter/"><span class="aw-pic"><img src="/assets/images/atlas/jupiter.webp?v=20261225" alt="Юпитер" width="560" height="560" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Юпитер</span><span class="aw-fact">Самая большая планета. Внутри поместились бы 1300 Земель.</span></span></a><button type="button" class="aw-cart" data-id="atlas-jupiter" data-name="Atlas Jupiter" data-img="/assets/models-pictures/jupiter.webp" data-price="50" title="В корзину" aria-label="Юпитер: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="saturn" data-search="Сатурн Saturn Satürn" style="--size:118">
+              <a class="aw-link" href="/rus/atlas/atlas-saturn/"><span class="aw-pic"><img src="/assets/images/atlas/saturn.webp?v=20261225" alt="Сатурн" width="560" height="221" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Сатурн</span><span class="aw-fact">Его кольца состоят из кусочков льда и камня.</span></span></a><button type="button" class="aw-cart" data-id="atlas-saturn" data-name="Atlas Saturn" data-img="/assets/models-pictures/saturn.webp" data-price="50" title="В корзину" aria-label="Сатурн: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="uranus" data-search="Уран Uranus Uranüs" style="--size:80">
+              <a class="aw-link" href="/rus/atlas/atlas-uranus/"><span class="aw-pic"><img src="/assets/images/atlas/uranus.webp?v=20261225" alt="Уран" width="560" height="548" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Уран</span><span class="aw-fact">Вращается лёжа на боку.</span></span></a><button type="button" class="aw-cart" data-id="atlas-uranus" data-name="Atlas Uranus" data-img="/assets/models-pictures/uranus.webp" data-price="50" title="В корзину" aria-label="Уран: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="neptune" data-search="Нептун Neptune Neptün" style="--size:78">
+              <a class="aw-link" href="/rus/atlas/atlas-neptune/"><span class="aw-pic"><img src="/assets/images/atlas/neptune.webp?v=20261225" alt="Нептун" width="560" height="551" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Нептун</span><span class="aw-fact">Ветер здесь разгоняется до 2000 км/ч.</span></span></a><button type="button" class="aw-cart" data-id="atlas-neptune" data-name="Atlas Neptune" data-img="/assets/models-pictures/neptune.webp" data-price="50" title="В корзину" aria-label="Нептун: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="aw-world aw-world--mars" id="mars" data-reveal-skip="true" aria-labelledby="mars-h">
+      <div class="aw-wrap">
+        <h2 id="mars-h">Миссии на Марс</h2>
+        <p class="aw-intro">Роботы, которые ездят и летают на Красной планете и наблюдают за ней сверху.</p>
+      </div>
+      <div class="aw-group aw-group--float">
+        <h3 class="aw-wrap">Летают вокруг Марса</h3>
+        <div class="aw-scroll"><ul class="aw-list" data-count="3">
+            <li class="aw-item" data-id="marsodyssey" data-search="Mars Odyssey марс одиссей одиссея 2001">
+              <a class="aw-link" href="/rus/atlas/atlas-marsodyssey/"><span class="aw-pic"><img src="/assets/images/atlas/marsodyssey.webp?v=20261225" alt="Mars Odyssey" width="542" height="560" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Mars Odyssey<span class="aw-year">2001</span></span><span class="aw-fact">Дольше всех аппаратов работает у Марса.</span></span></a><button type="button" class="aw-cart" data-id="atlas-marsodyssey" data-name="Atlas Marsodyssey" data-img="/assets/models-pictures/marsodyssey.webp" data-price="50" title="В корзину" aria-label="Mars Odyssey: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="marsreconnaissance" data-search="MRO Mars Reconnaissance Orbiter мро марсианский разведчик 2006">
+              <a class="aw-link" href="/rus/atlas/atlas-marsreconnaissance/"><span class="aw-pic"><img src="/assets/images/atlas/marsreconnaissance.webp?v=20261225" alt="Mars Reconnaissance Orbiter" width="560" height="305" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">MRO<span class="aw-year">2006</span></span><span class="aw-full">Mars Reconnaissance Orbiter</span><span class="aw-fact">С орбиты видит предметы размером со стол.</span></span></a><button type="button" class="aw-cart" data-id="atlas-marsreconnaissance" data-name="Atlas Marsreconnaissance" data-img="/assets/models-pictures/marsreconnaissance.webp" data-price="50" title="В корзину" aria-label="MRO: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="exomars" data-search="ExoMars экзомарс 2016">
+              <a class="aw-link" href="/rus/atlas/atlas-exomars/"><span class="aw-pic"><img src="/assets/images/atlas/exomars.webp?v=20261225" alt="ExoMars" width="560" height="169" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">ExoMars<span class="aw-year">2016</span></span><span class="aw-fact">Аппарат, который «нюхает» газы в воздухе Марса.</span></span></a><button type="button" class="aw-cart" data-id="atlas-exomars" data-name="Atlas Exomars" data-img="/assets/models-pictures/exomars.webp" data-price="50" title="В корзину" aria-label="ExoMars: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+        </ul></div>
+      </div>
+      <div class="aw-group aw-group--mars">
+        <h3 class="aw-wrap">Исследуют поверхность</h3>
+        <div class="aw-scroll"><ul class="aw-list" data-count="7">
+            <li class="aw-item" data-id="sojourner" data-free data-search="Sojourner соджорнер 1997">
+              <a class="aw-link" href="/rus/sojourner/"><span class="aw-pic"><img src="/assets/images/atlas/sojourner.webp?v=20261225" alt="Sojourner" width="560" height="549" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Sojourner<span class="aw-year">1997</span></span><span class="aw-fact">Первый марсоход. Он был размером с микроволновку.</span><span class="aw-free">Бесплатно</span></span></a>
+            </li>
+            <li class="aw-item" data-id="spirit" data-free data-search="Spirit спирит 2004">
+              <a class="aw-link" href="/rus/spirit/"><span class="aw-pic"><img src="/assets/images/atlas/opportunity.webp?v=20261225" alt="Spirit" width="560" height="498" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Spirit<span class="aw-year">2004</span></span><span class="aw-fact">Его отправили на 90 дней, а он работал 6 лет.</span><span class="aw-free">Бесплатно</span></span></a>
+            </li>
+            <li class="aw-item" data-id="opportunity" data-free data-search="Opportunity оппортьюнити оппортунити 2004">
+              <a class="aw-link" href="/rus/opportunity/"><span class="aw-pic"><img src="/assets/images/atlas/opportunity.webp?v=20261225" alt="Opportunity" width="560" height="498" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Opportunity<span class="aw-year">2004</span></span><span class="aw-fact">Проехал по Марсу 45 км. Это длиннее марафона!</span><span class="aw-free">Бесплатно</span></span></a>
+            </li>
+            <li class="aw-item" data-id="curiosity" data-search="Curiosity кьюриосити любопытство 2012">
+              <a class="aw-link" href="/rus/atlas/atlas-curiosity/"><span class="aw-pic"><img src="/assets/images/atlas/curiosity.webp?v=20261225" alt="Curiosity" width="539" height="553" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Curiosity<span class="aw-year">2012</span></span><span class="aw-fact">Исследователь размером с автомобиль. Изучает камни лазером.</span></span></a><button type="button" class="aw-cart" data-id="atlas-curiosity" data-name="Atlas Curiosity" data-img="/assets/models-pictures/curiosity.webp" data-price="50" title="В корзину" aria-label="Curiosity: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="perseverance" data-search="Perseverance персеверанс персевиренс упорство 2021">
+              <a class="aw-link" href="/rus/atlas/atlas-perseverance/"><span class="aw-pic"><img src="/assets/images/atlas/perseverance.webp?v=20261225" alt="Perseverance" width="560" height="444" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Perseverance<span class="aw-year">2021</span></span><span class="aw-fact">Ищет следы жизни на дне древнего озера.</span></span></a><button type="button" class="aw-cart" data-id="atlas-perseverance" data-name="Atlas Perseverance" data-img="/assets/models-pictures/perseverance.webp" data-price="50" title="В корзину" aria-label="Perseverance: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="ingenuity" data-search="Ingenuity индженьюити изобретательность вертолёт 2021">
+              <a class="aw-link" href="/rus/atlas/atlas-ingenuity/"><span class="aw-pic"><img src="/assets/images/atlas/ingenuity.webp?v=20261225" alt="Ingenuity" width="560" height="324" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Ingenuity<span class="aw-year">2021</span></span><span class="aw-fact">Первый вертолёт, полетевший на другой планете.</span></span></a><button type="button" class="aw-cart" data-id="atlas-ingenuity" data-name="Atlas Ingenuity" data-img="/assets/models-pictures/ingenuity.webp" data-price="50" title="В корзину" aria-label="Ingenuity: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="zhurong" data-search="Чжужун Zhurong журонг 2021">
+              <a class="aw-link" href="/rus/atlas/atlas-zhurong/"><span class="aw-pic"><img src="/assets/images/atlas/zhurong.webp?v=20261225" alt="Чжужун" width="560" height="330" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-name">Чжужун<span class="aw-year">2021</span></span><span class="aw-fact">Первый марсоход, который посадил Китай.</span></span></a><button type="button" class="aw-cart" data-id="atlas-zhurong" data-name="Atlas Zhurong" data-img="/assets/models-pictures/zhurong.webp" data-price="50" title="В корзину" aria-label="Чжужун: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="aw-world aw-world--teleskoplar" id="telescopes" data-reveal-skip="true" aria-labelledby="telescopes-h">
+      <div class="aw-wrap">
+        <h2 id="telescopes-h">Космические телескопы</h2>
+        <p class="aw-intro">Каждый телескоп видит Вселенную в своём свете. Большую часть этого света глаза не замечают.</p>
+        <div class="aw-spectrum" aria-hidden="true"><i></i><span>Гамма-лучи</span><span>Рентген</span><span>Видимый свет</span><span>Инфракрасный</span></div>
+      </div>
+      <div class="aw-group aw-group--scopes">
+        <div class="aw-scroll"><ul class="aw-list" data-count="12">
+            <li class="aw-item" data-id="cgro" data-search="Комптон Гамма-обсерватория «Комптон» Compton 1991 Гамма-лучи">
+              <a class="aw-link" href="/rus/atlas/atlas-cgro/"><span class="aw-pic"><img src="/assets/images/atlas/cgro.webp?v=20261225" alt="Гамма-обсерватория «Комптон»" width="560" height="209" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-band aw-band--gama">Гамма-лучи</span><span class="aw-name">Комптон<span class="aw-year">1991</span></span><span class="aw-fact">Следил за самыми мощными взрывами во Вселенной.</span></span></a><button type="button" class="aw-cart" data-id="atlas-cgro" data-name="Atlas Cgro" data-img="/assets/models-pictures/cgro.webp" data-price="50" title="В корзину" aria-label="Комптон: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="fermi" data-search="Ферми Гамма-телескоп «Ферми» Fermi 2008 Гамма-лучи">
+              <a class="aw-link" href="/rus/atlas/atlas-fermi/"><span class="aw-pic"><img src="/assets/images/atlas/fermi.webp?v=20261225" alt="Гамма-телескоп «Ферми»" width="560" height="234" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-band aw-band--gama">Гамма-лучи</span><span class="aw-name">Ферми<span class="aw-year">2008</span></span><span class="aw-fact">Осматривает всё небо примерно за три часа.</span></span></a><button type="button" class="aw-cart" data-id="atlas-fermi" data-name="Atlas Fermi" data-img="/assets/models-pictures/fermi.webp" data-price="50" title="В корзину" aria-label="Ферми: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="chandra" data-search="Чандра Рентгеновская обсерватория «Чандра» Chandra 1999 Рентген">
+              <a class="aw-link" href="/rus/atlas/atlas-chandra/"><span class="aw-pic"><img src="/assets/images/atlas/chandra.webp?v=20261225" alt="Рентгеновская обсерватория «Чандра»" width="560" height="515" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-band aw-band--xray">Рентген</span><span class="aw-name">Чандра<span class="aw-year">1999</span></span><span class="aw-fact">Видит горячий газ вокруг чёрных дыр.</span></span></a><button type="button" class="aw-cart" data-id="atlas-chandra" data-name="Atlas Chandra" data-img="/assets/models-pictures/chandra.webp" data-price="50" title="В корзину" aria-label="Чандра: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="hubble" data-search="Хаббл Космический телескоп «Хаббл» Hubble 1990 Видимый свет">
+              <a class="aw-link" href="/rus/atlas/atlas-hubble/"><span class="aw-pic"><img src="/assets/images/atlas/hubble.webp?v=20261225" alt="Космический телескоп «Хаббл»" width="560" height="431" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-band aw-band--gorunur">Видимый свет</span><span class="aw-name">Хаббл<span class="aw-year">1990</span></span><span class="aw-fact">Уже больше 30 лет фотографирует Вселенную.</span></span></a><button type="button" class="aw-cart" data-id="atlas-hubble" data-name="Atlas Hubble" data-img="/assets/models-pictures/hubble1.webp" data-price="50" title="В корзину" aria-label="Хаббл: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="kepler" data-search="Кеплер Космический телескоп «Кеплер» Kepler 2009 Видимый свет">
+              <a class="aw-link" href="/rus/atlas/atlas-kepler/"><span class="aw-pic"><img src="/assets/images/atlas/kepler.webp?v=20261225" alt="Космический телескоп «Кеплер»" width="560" height="294" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-band aw-band--gorunur">Видимый свет</span><span class="aw-name">Кеплер<span class="aw-year">2009</span></span><span class="aw-fact">Нашёл больше 2600 новых планет.</span></span></a><button type="button" class="aw-cart" data-id="atlas-kepler" data-name="Atlas Kepler" data-img="/assets/models-pictures/kepler.webp" data-price="50" title="В корзину" aria-label="Кеплер: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="gaia" data-search="Гайя Космическая обсерватория «Гайя» Gaia 2013 Видимый свет">
+              <a class="aw-link" href="/rus/atlas/atlas-gaia/"><span class="aw-pic"><img src="/assets/images/atlas/gaia.webp?v=20261225" alt="Космическая обсерватория «Гайя»" width="560" height="283" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-band aw-band--gorunur">Видимый свет</span><span class="aw-name">Гайя<span class="aw-year">2013</span></span><span class="aw-fact">Составила карту почти двух миллиардов звёзд.</span></span></a><button type="button" class="aw-cart" data-id="atlas-gaia" data-name="Atlas Gaia" data-img="/assets/models-pictures/gaia.webp" data-price="50" title="В корзину" aria-label="Гайя: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="tess" data-search="TESS Охотник за планетами TESS тесс 2018 Видимый свет">
+              <a class="aw-link" href="/rus/atlas/atlas-tess/"><span class="aw-pic"><img src="/assets/images/atlas/tess.webp?v=20261225" alt="Охотник за планетами TESS" width="560" height="267" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-band aw-band--gorunur">Видимый свет</span><span class="aw-name">TESS<span class="aw-year">2018</span></span><span class="aw-fact">Ищет планеты у соседних звёзд.</span></span></a><button type="button" class="aw-cart" data-id="atlas-tess" data-name="Atlas Tess" data-img="/assets/models-pictures/tess.webp" data-price="50" title="В корзину" aria-label="TESS: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="euclid" data-search="Евклид Космический телескоп «Евклид» Euclid 2023 Видимый свет">
+              <a class="aw-link" href="/rus/atlas/atlas-euclid/"><span class="aw-pic"><img src="/assets/images/atlas/euclid.webp?v=20261225" alt="Космический телескоп «Евклид»" width="444" height="560" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-band aw-band--gorunur">Видимый свет</span><span class="aw-name">Евклид<span class="aw-year">2023</span></span><span class="aw-fact">Наносит на карту галактики, чтобы понять тёмную материю.</span></span></a><button type="button" class="aw-cart" data-id="atlas-euclid" data-name="Atlas Euclid" data-img="/assets/models-pictures/euclid.webp" data-price="50" title="В корзину" aria-label="Евклид: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="spitzer" data-search="Спитцер Космический телескоп «Спитцер» Spitzer 2003 Инфракрасный">
+              <a class="aw-link" href="/rus/atlas/atlas-spitzer/"><span class="aw-pic"><img src="/assets/images/atlas/spitzer.webp?v=20261225" alt="Космический телескоп «Спитцер»" width="309" height="560" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-band aw-band--kizil">Инфракрасный</span><span class="aw-name">Спитцер<span class="aw-year">2003</span></span><span class="aw-fact">Раскрыл систему TRAPPIST-1 с семью планетами.</span></span></a><button type="button" class="aw-cart" data-id="atlas-spitzer" data-name="Atlas Spitzer" data-img="/assets/models-pictures/spitzer.webp" data-price="50" title="В корзину" aria-label="Спитцер: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="herschel" data-search="Гершель Космическая обсерватория «Гершель» Herschel 2009 Инфракрасный">
+              <a class="aw-link" href="/rus/atlas/atlas-herschel/"><span class="aw-pic"><img src="/assets/images/atlas/herschel.webp?v=20261225" alt="Космическая обсерватория «Гершель»" width="338" height="560" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-band aw-band--kizil">Инфракрасный</span><span class="aw-name">Гершель<span class="aw-year">2009</span></span><span class="aw-fact">Наблюдал холодные облака газа, где рождаются звёзды.</span></span></a><button type="button" class="aw-cart" data-id="atlas-herschel" data-name="Atlas Herschel" data-img="/assets/models-pictures/herschel.webp" data-price="50" title="В корзину" aria-label="Гершель: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="jameswebb" data-search="Джеймс Уэбб Космический телескоп «Джеймс Уэбб» James Webb вебб 2021 Инфракрасный">
+              <a class="aw-link" href="/rus/atlas/atlas-jameswebb/"><span class="aw-pic"><img src="/assets/images/atlas/jameswebb.webp?v=20261225" alt="Космический телескоп «Джеймс Уэбб»" width="560" height="359" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-band aw-band--kizil">Инфракрасный</span><span class="aw-name">Джеймс Уэбб<span class="aw-year">2021</span></span><span class="aw-fact">Ищет первые галактики с помощью золотого зеркала.</span></span></a><button type="button" class="aw-cart" data-id="atlas-jameswebb" data-name="Atlas Jameswebb" data-img="/assets/models-pictures/jameswebb.webp" data-price="50" title="В корзину" aria-label="Джеймс Уэбб: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+            <li class="aw-item" data-id="roman" data-search="Роман Космический телескоп «Нэнси Грейс Роман» Roman 2026 Инфракрасный">
+              <a class="aw-link" href="/rus/atlas/atlas-roman/"><span class="aw-pic"><img src="/assets/images/atlas/roman.webp?v=20261225" alt="Космический телескоп «Нэнси Грейс Роман»" width="366" height="560" loading="lazy" decoding="async"></span><span class="aw-text"><span class="aw-band aw-band--kizil">Инфракрасный</span><span class="aw-name">Роман<span class="aw-year">2026</span></span><span class="aw-fact">Видит участок неба минимум в 100 раз шире, чем «Хаббл».</span></span></a><button type="button" class="aw-cart" data-id="atlas-roman" data-name="Atlas Roman" data-img="/assets/models-pictures/roman.webp" data-price="50" title="В корзину" aria-label="Роман: добавить в корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
+            </li>
+        </ul></div>
+      </div>
+    </section>
+
+    <aside class="aw-live" data-reveal-skip="true">
+      <div class="aw-wrap">
+        <h2>Что происходит в космосе прямо сейчас?</h2>
+        <p>Следи за запусками, полётом МКС и картами планет в Орбитальном атласе.</p>
+        <a href="/orbital-atlas.html">Открыть Орбитальный атлас</a>
+      </div>
+    </aside>
   </div>
 
-  <div data-include="/footer-ru.html"></div>
-
-  <script src="/assets/js/particles.js"></script>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const chips = Array.from(document.querySelectorAll('.filters .chip[data-filter]'));
-      const cards = Array.from(document.querySelectorAll('.grid .card[data-category]'));
-      if (!chips.length || !cards.length) return;
-
-      const apply = (filter) => {
-        const f = String(filter || 'all').toLowerCase();
-        chips.forEach(c => c.classList.toggle('active', c.dataset.filter === f));
-        cards.forEach(card => {
-          const cat = String(card.dataset.category || '').toLowerCase();
-          card.style.display = (f === 'all' || cat === f) ? '' : 'none';
-        });
-
-        // Re-run global reveal scanner so newly-shown cards get observed
-        if (typeof initScrollReveal === 'function') {
-          try { initScrollReveal(); } catch (e) { /* ignore */ }
-        }
-      };
-
-      const onActivate = (chip) => apply(chip.dataset.filter);
-
-      chips.forEach(chip => {
-        chip.addEventListener('click', () => onActivate(chip));
-        chip.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onActivate(chip);
-          }
-        });
-      });
-
-      const active = chips.find(c => c.classList.contains('active')) || chips[0];
-      apply(active?.dataset.filter || 'all');
-    });
-  </script>
-
-  <script>
-    const revealItems = document.querySelectorAll('.reveal');
-
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.18,
-      rootMargin: '0px 0px -8% 0px'
-    });
-
-    revealItems.forEach((item, index) => {
-      const delay = item.dataset.direction === 'left' ? index * 0.025 : index * 0.03;
-      item.style.setProperty('--reveal-delay', `${delay}s`);
-      observer.observe(item);
-    });
-  </script>
-
-  <script>
-      // Sayfa Yüklendiğinde Popup Kontrolü
-      document.addEventListener("DOMContentLoaded", function() {
-          // localStorage kontrolü: Kullanıcı daha önce "kabul ettim" dedi mi?
-          if (!localStorage.getItem("albaCookieSeen")) {
-              document.getElementById("cookie-overlay").style.display = "flex";
-          }
-      });
-
-      const acceptBtn = document.getElementById("btnAccept");
-      const settingsBtn = document.getElementById("btnSettings");
-
-      // Üst buton: Animasyon ve Kapatma
-      if(acceptBtn) {
-          acceptBtn.addEventListener("click", function() {
-              // Butona basıldığını hissettirmek için ufak bir bekleme (opsiyonel)
-              setTimeout(() => {
-                  document.getElementById("cookie-overlay").style.display = "none";
-                  // Kullanıcının gördüğünü tarayıcıya kaydet
-                  localStorage.setItem("albaCookieSeen", "true");
-              }, 200);
-          });
-      }
-
-      // Alt buton: Çerez politikası sayfasına yönlendirir
-      if(settingsBtn) {
-          settingsBtn.addEventListener("click", function() {
-               window.location.href = "/rus/cerez-politikasi.html";
-          });
-      }
-  </script>
-
-<script>
-/* ── Atlas card: add-to-cart ── */
-(function(){
-  var PRICE = 50;
-  var CURRENCY = 'TL';
-
-  function showToast(name) {
-    var t = document.getElementById('albaCartToast');
-    if (!t) {
-      t = document.createElement('div');
-      t.id = 'albaCartToast';
-      t.className = 'alba-cart-toast';
-      document.body.appendChild(t);
-    }
-    t.textContent = '🛒 ' + name + ' добавлен в корзину!';
-    t.classList.add('show');
-    clearTimeout(t._timer);
-    t._timer = setTimeout(function(){ t.classList.remove('show'); }, 2500);
-  }
-
-  function addModelToCart(id, name, imageUrl, price) {
-    if (window.cartManager && window.cartManager.addItem) {
-      window.cartManager.addItem({
-        id:    id,
-        name:  name,
-        price: price || PRICE,
-        image: imageUrl || '/assets/icons/alien.webp',
-        url:   window.location.origin + '/atlas/' + id + '/',
-        qty:   1
-      });
-    } else {
-      // fallback: direct localStorage
-      try {
-        var cart = JSON.parse(localStorage.getItem('alba_space_cart_v1') || '[]');
-        var idx  = cart.findIndex(function(e){ return e.id === id; });
-        if (idx >= 0) { cart[idx].qty += 1; }
-        else { cart.push({ id:id, name:name, price:price||PRICE, image:imageUrl||'/assets/icons/alien.webp', url:window.location.origin+'/atlas/'+id+'/', qty:1 }); }
-        localStorage.setItem('alba_space_cart_v1', JSON.stringify(cart));
-        // update badge
-        var badges = document.querySelectorAll('[data-cart-count], .cart-count');
-        var total = cart.reduce(function(s,e){ return s + (Number(e.qty)||0); }, 0);
-        badges.forEach(function(b){ b.textContent = String(total); });
-      } catch(e){}
-    }
-    showToast(name);
-  }
-
-  document.addEventListener('click', function(e) {
-    var btn = e.target.closest('.card-add-cart');
-    if (!btn) return;
-    e.preventDefault(); e.stopPropagation();
-    var id    = btn.dataset.id;
-    var name  = btn.dataset.name;
-    var img   = btn.dataset.img;
-    var price = parseFloat(btn.dataset.price) || PRICE;
-    addModelToCart(id, name, img, price);
-  });
-}());
-</script>
-
+  <div data-include="/footer-ru.html" data-reveal-skip="true"></div>
 </body>
 </html>
