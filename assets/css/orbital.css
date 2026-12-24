@@ -618,3 +618,13 @@ html body.oa-body main .leaflet-popup-close-button { color: #101828 !important; 
   .oa-body .oa-contextnav__links a { min-width: 0; gap: 4px; padding-inline: 5px; font-size: 11.500px !important; overflow-wrap: anywhere; hyphens: auto; }
   .oa-contextnav__links a .oa-ico { width: 16px; height: 16px; }
 }
+
+/* site.css paints every link white with four-class specificity. These sit on light
+   backgrounds, so they need to outrank it (the :not(#_) adds that weight). */
+html:not(#_) body.oa-body .oa-contextnav__links a.is-active,
+html:not(#_) body.oa-body main :is(a.oa-button--primary, a.oc-btn--primary, a.or-tab.is-active),
+html:not(#_) body.oa-body main :is(.oa-button--primary, .oc-btn--primary) span,
+html:not(#_) body.oa-body main .oa-quest__badge :is(a, p, span, strong, h3) { color: var(--ink) !important; }
+html:not(#_) body.oa-body main .leaflet-bar :is(a, a span) { color: #071033 !important; }
+html:not(#_) body.oa-body main .leaflet-bar :is(a.leaflet-disabled, a.leaflet-disabled span) { color: #8a92ad !important; }
+html:not(#_) body.oa-body .leaflet-popup-content a { color: #1747b5 !important; }
