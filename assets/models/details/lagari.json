@@ -1,0 +1,215 @@
+{
+ "title": {
+  "tr": "Lagari — parçalar",
+  "en": "Lagari — parts",
+  "ru": "Lagari — детали"
+ },
+ "orbit": "48deg 64deg 86%",
+ "parts": [
+  {
+   "id": "Satellite_Body",
+   "nodes": {
+    "Satellite_Body": [
+     0,
+     -0.98,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Gövde",
+    "en": "Body",
+    "ru": "Корпус"
+   },
+   "desc": {
+    "tr": "LAGARİ, STM şirketinin tasarladığı bir mikro uydudur. Adını, efsaneye göre roketle uçan Lagari Hasan Çelebi'den alır. Yaklaşık 60 kilogramlık bu kutu bir çamaşır makinesinden küçüktür.",
+    "en": "LAGARİ is a microsatellite designed by the company STM. It is named after Lagari Hasan Çelebi, who, legend says, flew on a rocket. This box of about 60 kilograms is smaller than a washing machine.",
+    "ru": "LAGARİ — микроспутник, спроектированный компанией STM. Он назван в честь Лагари Хасана Челеби, который, по легенде, летал на ракете. Эта коробка весом около 60 килограммов меньше стиральной машины."
+   }
+  },
+  {
+   "id": "Telescope",
+   "nodes": {
+    "Telescope": [
+     0.52,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Teleskoplu kamera",
+    "en": "Telescope camera",
+    "ru": "Камера-телескоп"
+   },
+   "desc": {
+    "tr": "Mavi tüp uydunun gözüdür. İçindeki aynalar Dünya'dan gelen ışığı toplayıp algılayıcıya yansıtır. Hem siyah beyaz hem renkli görüntü çekmek için tasarlandı.",
+    "en": "The blue tube is the satellite's eye. Mirrors inside gather light from the Earth and reflect it to the sensor. It was designed to take both black-and-white and colour images.",
+    "ru": "Синяя труба — глаз спутника. Зеркала внутри собирают свет от Земли и направляют его на датчик. Камера рассчитана и на чёрно-белые, и на цветные снимки."
+   }
+  },
+  {
+   "id": "Detector",
+   "nodes": {
+    "Detector": [
+     0.24,
+     0.0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Görüntü algılayıcısı",
+    "en": "Image sensor",
+    "ru": "Датчик изображения"
+   },
+   "desc": {
+    "tr": "Teleskobun topladığı ışık bu ince çizgilerin üzerine düşer. Algılayıcı onu elektrik sinyaline, bilgisayar da fotoğrafa çevirir. Uydunun günde en az 50 görüntü göndermesi planlandı.",
+    "en": "Light gathered by the telescope falls on these thin strips. The sensor turns it into electrical signals, and the computer turns those into a photo. The satellite was planned to send at least 50 images a day.",
+    "ru": "Свет, собранный телескопом, падает на эти тонкие полоски. Датчик превращает его в электрические сигналы, а компьютер — в снимок. По плану спутник передаёт не меньше 50 изображений в день."
+   }
+  },
+  {
+   "id": "Solar_Panels",
+   "nodes": {
+    "Solar_Panel_Top": [
+     0,
+     0.55,
+     0
+    ],
+    "Solar_Panel_Side": [
+     0,
+     -0.2,
+     -0.55
+    ]
+   },
+   "name": {
+    "tr": "Güneş panelleri",
+    "en": "Solar panels",
+    "ru": "Солнечные панели"
+   },
+   "desc": {
+    "tr": "Küçük uydular bazen açılan kanat taşımaz, hücreler doğrudan gövdeye yapıştırılır. Böyle daha basit ve daha sağlamdır: açılmayacak bir parça bozulamaz. Uydu şarj olmak için bu yüzleri Güneş'e çevirir.",
+    "en": "Small satellites sometimes have no folding wings; the cells are fixed straight onto the body. That is simpler and sturdier: a part that never unfolds cannot jam. To charge, the satellite turns these sides to the Sun.",
+    "ru": "У маленьких спутников иногда нет раскрывающихся крыльев: элементы наклеены прямо на корпус. Так проще и надёжнее: то, что не раскрывается, не заест. Чтобы зарядиться, спутник поворачивает эти стороны к Солнцу."
+   }
+  },
+  {
+   "id": "Patch_Antennas",
+   "nodes": {
+    "Patch_Antennas": [
+     0.38,
+     0.22,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Yama antenler",
+    "en": "Patch antennas",
+    "ru": "Плоские антенны"
+   },
+   "desc": {
+    "tr": "Bu beyaz kareler antendir, çanak değil. İnce oldukları için rokette az yer tutarlar. Yer istasyonuyla konuşur, komutları alır ve uydunun durumunu bildirirler.",
+    "en": "These white squares are antennas, though they are not dishes. Being thin, they take little room on the rocket. They talk to the ground station, receive commands and report how the satellite is doing.",
+    "ru": "Эти белые квадраты — антенны, хоть и не тарелки. Они тонкие и занимают мало места на ракете. Через них спутник говорит с наземной станцией, принимает команды и сообщает о своём состоянии."
+   }
+  },
+  {
+   "id": "Position_Sensors",
+   "nodes": {
+    "Position_Sensors": [
+     0.4,
+     -0.16,
+     -0.1
+    ]
+   },
+   "name": {
+    "tr": "Yön algılayıcıları",
+    "en": "Direction sensors",
+    "ru": "Датчики направления"
+   },
+   "desc": {
+    "tr": "Bu küçük pencereler Güneş'i ve yıldızları arar. Uydu onlara bakarak nereye döndüğünü bulur. Fotoğraf çekmeden önce yönünü bilmek, kamerayı doğru yere tutmak demektir.",
+    "en": "These small windows look for the Sun and the stars. From them the satellite works out which way it is facing. Knowing that before taking a photo means pointing the camera at the right place.",
+    "ru": "Эти маленькие окошки ищут Солнце и звёзды. По ним спутник понимает, куда повёрнут. Знать это перед съёмкой — значит навести камеру точно в нужное место."
+   }
+  },
+  {
+   "id": "Whip_Antenna",
+   "nodes": {
+    "Whip_Antenna": [
+     0.3,
+     -0.1,
+     0.25
+    ]
+   },
+   "name": {
+    "tr": "Çubuk anten",
+    "en": "Rod antenna",
+    "ru": "Штыревая антенна"
+   },
+   "desc": {
+    "tr": "İnce anten acil durumlar içindir. Uydu ters dönmüş olsa bile onun sinyali yere ulaşır. Fırlatmada katlı durur, uzayda açılır.",
+    "en": "The thin antenna is for emergencies. Even if the satellite is upside down, its signal reaches the ground. It is folded for launch and opens in space.",
+    "ru": "Тонкая антенна нужна на крайний случай. Даже если спутник перевернулся, её сигнал дойдёт до Земли. При запуске она сложена и раскрывается в космосе."
+   }
+  },
+  {
+   "id": "Computers",
+   "nodes": {
+    "Computers": [
+     0,
+     0.02,
+     0.3
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayarlar",
+    "en": "Computers",
+    "ru": "Компьютеры"
+   },
+   "desc": {
+    "tr": "Uçuş bilgisayarı uydunun beynidir. Kameraya ne zaman çekeceğini söyler, tekerlere uyduyu çevirtir, bataryaları denetler. Fotoğrafları da sıkıştırıp sırası gelince yere yollar.",
+    "en": "The flight computer is the satellite's brain. It tells the camera when to shoot, has the wheels turn the satellite and checks the batteries. It also compresses the photos and sends them down when their turn comes.",
+    "ru": "Бортовой компьютер — мозг спутника. Он говорит камере, когда снимать, поворачивает спутник маховиками и следит за батареями. Ещё он сжимает снимки и отправляет их на Землю, когда подходит очередь."
+   }
+  },
+  {
+   "id": "Batteries",
+   "nodes": {
+    "Batteries": [
+     -0.05,
+     0.0,
+     -0.32
+    ]
+   },
+   "name": {
+    "tr": "Bataryalar",
+    "en": "Batteries",
+    "ru": "Батареи"
+   },
+   "desc": {
+    "tr": "Bataryalar Dünya'nın gölgesinde uyduyu çalıştırır. Alçak yörüngedeki bir uydu günde yaklaşık on beş kez gölgeye girer. Bu yüzden bataryalar yılda beş binden çok kez dolup boşalır.",
+    "en": "The batteries keep the satellite running in the Earth's shadow. A satellite in low orbit enters it about fifteen times a day. So the batteries are charged and drained more than five thousand times a year.",
+    "ru": "Батареи питают спутник в тени Земли. На низкой орбите он входит в неё около пятнадцати раз в день. Поэтому за год батареи заряжаются и разряжаются больше пяти тысяч раз."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheels": [
+     -0.26,
+     0.04,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Dört ağır teker uydunun içinde hızla döner. Biri hızlanınca uydu ters yöne yavaşça döner; döner sandalyede oturup kollarınızı çevirmek gibi. Böylece hiç yakıt harcamadan istediği yere bakar.",
+    "en": "Four heavy wheels spin fast inside the spacecraft. When one speeds up, the spacecraft slowly turns the other way, like swinging your arms on a swivel chair. It can look wherever it wants without using any fuel.",
+    "ru": "Четыре тяжёлых колеса быстро вращаются внутри аппарата. Когда одно ускоряется, аппарат медленно поворачивается в другую сторону, как вы на вертящемся стуле, если махнуть руками. Так он смотрит куда нужно, не тратя топлива."
+   }
+  }
+ ]
+}

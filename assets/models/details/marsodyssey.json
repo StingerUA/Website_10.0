@@ -1,0 +1,210 @@
+{
+ "title": {
+  "tr": "Mars Odyssey — parçalar",
+  "en": "Mars Odyssey — parts",
+  "ru": "Mars Odyssey — детали"
+ },
+ "orbit": "10deg 74deg 82%",
+ "parts": [
+  {
+   "id": "Spacecraft_Body",
+   "nodes": {
+    "Spacecraft_Body": [
+     -0.05,
+     -0.3,
+     -0.16
+    ]
+   },
+   "name": {
+    "tr": "Gövde",
+    "en": "Body",
+    "ru": "Корпус"
+   },
+   "desc": {
+    "tr": "Mars Odyssey 7 Nisan 2001'de fırlatıldı ve aynı yılın ekiminde Mars'a vardı. Gezegenin çevresini yüz binden fazla kez dolaştı; bu bir rekordur. Yakıtı bitince görevi 7 Aralık 2026'da, 25 yıl sonra sona erdi.",
+    "en": "Mars Odyssey was launched on 7 April 2001 and reached Mars that October. It circled the planet more than a hundred thousand times, which is a record. When its fuel ran out, the mission ended on 7 December 2026, after 25 years.",
+    "ru": "Mars Odyssey запустили 7 апреля 2001 года, в октябре он добрался до Марса. Он облетел планету больше ста тысяч раз, и это рекорд. Когда топливо кончилось, миссия завершилась 7 декабря 2026 года, спустя 25 лет."
+   }
+  },
+  {
+   "id": "Solar_Array",
+   "nodes": {
+    "Solar_Array": [
+     -0.22,
+     0.02,
+     0.12
+    ]
+   },
+   "name": {
+    "tr": "Güneş paneli",
+    "en": "Solar panel",
+    "ru": "Солнечная панель"
+   },
+   "desc": {
+    "tr": "Üç parçalı panel fırlatmada katlıydı, uzayda açıldı. Yaklaşık 750 vat elektrik üretti. Mars'a varınca bir paraşüt gibi de çalıştı: ince havaya sürtünüp aracı yavaşlattı.",
+    "en": "The three-section panel was folded for launch and opened in space. It made about 750 watts of electricity. At Mars it also worked like a parachute, rubbing against the thin air to slow the craft down.",
+    "ru": "Панель из трёх секций при запуске была сложена и раскрылась в космосе. Она давала около 750 ватт. А у Марса поработала и как парашют: тёрлась о разреженный воздух и тормозила аппарат."
+   }
+  },
+  {
+   "id": "High_Gain_Antenna",
+   "nodes": {
+    "High_Gain_Antenna": [
+     -0.02,
+     0.16,
+     -0.1
+    ]
+   },
+   "name": {
+    "tr": "Büyük çanak anten",
+    "en": "Big dish antenna",
+    "ru": "Большая антенна"
+   },
+   "desc": {
+    "tr": "Bu çanak Odyssey'nin sesiydi. Spirit ve Opportunity'nin verilerinin çoğu, sonra da Curiosity'nin ilk iniş haberi onun üzerinden Dünya'ya geldi. Yıllarca Mars'ın postacısı oldu.",
+    "en": "This dish was Odyssey's voice. Most of the data from Spirit and Opportunity came to Earth through it, and so did the first news of Curiosity's landing. For years it was the postman of Mars.",
+    "ru": "Эта тарелка была голосом Odyssey. Через неё на Землю пришла большая часть данных Spirit и Opportunity, а потом и первая весть о посадке Curiosity. Много лет он был почтальоном Марса."
+   }
+  },
+  {
+   "id": "Science_Boom",
+   "nodes": {
+    "Science_Boom": [
+     0.14,
+     0,
+     0.06
+    ]
+   },
+   "name": {
+    "tr": "Uzun kol",
+    "en": "Long boom",
+    "ru": "Длинная штанга"
+   },
+   "desc": {
+    "tr": "Kol 6,2 metre uzundur; bir zürafadan uzun! Ucundaki alet çok hassastır ve aracın kendi yaydığı ışınlardan bile etkilenir. Bu yüzden onu olabildiğince uzağa taşır.",
+    "en": "The boom is 6.2 metres long, longer than a giraffe is tall! The instrument at its tip is so sensitive that even the craft's own radiation disturbs it. So the boom carries it as far away as possible.",
+    "ru": "Длина штанги 6,2 метра, больше роста жирафа! Прибор на конце такой чувствительный, что ему мешает даже излучение самого аппарата. Поэтому штанга уносит его как можно дальше."
+   }
+  },
+  {
+   "id": "Gamma_Ray_Spectrometer",
+   "nodes": {
+    "Gamma_Ray_Spectrometer": [
+     0.3,
+     0.02,
+     0.12
+    ]
+   },
+   "name": {
+    "tr": "Gama ışını algılayıcısı",
+    "en": "Gamma-ray sensor",
+    "ru": "Гамма-датчик"
+   },
+   "desc": {
+    "tr": "Bu alet Mars toprağından gelen gama ışınlarını yakalar ve hangi elementlerin bulunduğunu söyler. 2002'de çok büyük bir keşif yaptı: kutupların yakınında, yüzeyin hemen altında dev su buzu yatakları var.",
+    "en": "This instrument catches gamma rays from the Martian soil and tells which elements are there. In 2002 it made a huge discovery: near the poles, just below the surface, lie vast deposits of water ice.",
+    "ru": "Этот прибор ловит гамма-лучи из марсианского грунта и узнаёт, какие там элементы. В 2002 году он сделал огромное открытие: у полюсов, совсем неглубоко, лежат громадные залежи водяного льда."
+   }
+  },
+  {
+   "id": "THEMIS_Camera",
+   "nodes": {
+    "THEMIS_Camera": [
+     0.05,
+     -0.42,
+     -0.12
+    ]
+   },
+   "name": {
+    "tr": "THEMIS ısı kamerası",
+    "en": "THEMIS heat camera",
+    "ru": "Тепловая камера THEMIS"
+   },
+   "desc": {
+    "tr": "THEMIS Mars'ı hem gözle görülen ışıkta hem ısı ışığında fotoğrafladı. Gece kayalar kumdan daha uzun süre sıcak kalır, kamera bu farkı görür. Gezginler için güvenli iniş yerleri onun haritalarıyla seçildi.",
+    "en": "THEMIS photographed Mars both in visible light and in heat. At night rocks stay warm longer than sand, and the camera sees the difference. Its maps helped to choose safe landing places for rovers.",
+    "ru": "THEMIS снимала Марс и в видимом свете, и в тепловом. Ночью камни остывают медленнее песка, и камера видит эту разницу. По её картам выбирали безопасные места посадки марсоходов."
+   }
+  },
+  {
+   "id": "Propellant_Tanks",
+   "nodes": {
+    "Propellant_Tanks": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Yakıt tankları",
+    "en": "Propellant tanks",
+    "ru": "Топливные баки"
+   },
+   "desc": {
+    "tr": "Tanklardaki yakıtla araç hem frenledi hem yönünü düzeltti. 25 yıl boyunca mühendisler her gramı saydı. Uzayda benzin istasyonu olmadığı için yakıt bitince görev de biter.",
+    "en": "With the fuel in these tanks the craft braked and corrected its direction. For 25 years engineers counted every gram. There are no petrol stations in space, so when the fuel is gone the mission is over.",
+    "ru": "На топливе из этих баков аппарат тормозил и поправлял курс. 25 лет инженеры считали каждый грамм. Заправок в космосе нет, поэтому с топливом заканчивается и миссия."
+   }
+  },
+  {
+   "id": "Computers",
+   "nodes": {
+    "Computers": [
+     0.02,
+     0.02,
+     0.13
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayarlar",
+    "en": "Computers",
+    "ru": "Компьютеры"
+   },
+   "desc": {
+    "tr": "Bilgisayar 1990'ların teknolojisidir ve telefonunuzdan yüzlerce kat yavaştır. Ama uzay ışınımına dayanacak biçimde yapılmıştır. Aynısından bir tane daha yedekte bekler.",
+    "en": "The computer is 1990s technology and hundreds of times slower than your phone. But it was built to stand up to space radiation. An identical spare waits beside it.",
+    "ru": "Компьютер создан по технологиям 1990-х и в сотни раз медленнее вашего телефона. Зато он выдерживает космическую радиацию. Рядом ждёт точно такой же запасной."
+   }
+  },
+  {
+   "id": "Batteries",
+   "nodes": {
+    "Batteries": [
+     -0.06,
+     -0.03,
+     -0.13
+    ]
+   },
+   "name": {
+    "tr": "Bataryalar",
+    "en": "Batteries",
+    "ru": "Батареи"
+   },
+   "desc": {
+    "tr": "Araç Mars'ın gölgesine girince panel elektrik üretemez. O zaman enerjiyi bataryalar verir. Odyssey 25 yılda on binlerce kez karanlıktan geçti ve bataryalar hep yetişti.",
+    "en": "When the craft enters the shadow of Mars, the panel makes no electricity. Then the batteries take over. In 25 years Odyssey passed through darkness tens of thousands of times, and the batteries always coped.",
+    "ru": "Когда аппарат входит в тень Марса, панель не даёт тока. Тогда работают батареи. За 25 лет Odyssey десятки тысяч раз проходил через темноту, и батареи всегда справлялись."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheels": [
+     0,
+     0.08,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Dönen tekerler aracı yakıt harcamadan çevirir. Biri yıllar önce, bir başkası Kasım 2026'da bozuldu. O zaman Odyssey yönünü ancak yakıtla koruyabildi ve son yakıtı da kısa sürede bitti.",
+    "en": "The spinning wheels turn the craft without using fuel. One failed years ago and another in November 2026. After that Odyssey could hold its direction only by burning fuel, and the last of it soon ran out.",
+    "ru": "Вращающиеся маховики поворачивают аппарат без топлива. Один отказал много лет назад, другой — в ноябре 2026 года. После этого Odyssey держал направление только на топливе, и его остатки быстро кончились."
+   }
+  }
+ ]
+}

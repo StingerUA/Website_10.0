@@ -1,0 +1,295 @@
+{
+ "title": {
+  "tr": "Toyota C-HR — parçalar",
+  "en": "Toyota C-HR — parts",
+  "ru": "Toyota C-HR — детали"
+ },
+ "orbit": "35deg 70deg 84%",
+ "parts": [
+  {
+   "id": "Car_Body",
+   "nodes": {
+    "Car_Body": [
+     0,
+     1.35,
+     0
+    ],
+    "Dashboard": [
+     0,
+     1.35,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Gövde",
+    "en": "Body",
+    "ru": "Кузов"
+   },
+   "desc": {
+    "tr": "Gövde çelikten bir kafestir ve kazada içindekileri korur. Önü ve arkası buruşup darbeyi yutar, orta bölümü ise sert kalır. Avrupa'da satılan Toyota C-HR'ler Türkiye'de, Sakarya'da üretiliyor.",
+    "en": "The body is a steel cage that protects the people inside in a crash. The front and back crumple and soak up the blow, while the middle stays stiff. The Toyota C-HRs sold in Europe are made in Türkiye, in Sakarya.",
+    "ru": "Кузов — стальная клетка, которая защищает людей при аварии. Перед и зад сминаются и гасят удар, а середина остаётся жёсткой. Toyota C-HR для Европы делают в Турции, в Сакарье."
+   }
+  },
+  {
+   "id": "Hood",
+   "nodes": {
+    "Hood": [
+     0,
+     1.9,
+     0.7
+    ]
+   },
+   "name": {
+    "tr": "Kaput",
+    "en": "Bonnet",
+    "ru": "Капот"
+   },
+   "desc": {
+    "tr": "Kaput motoru yağmurdan ve tozdan korur. Bir yayaya çarparsa bilerek esner ve darbeyi yumuşatır. Eğimli biçimi havanın arabanın üstünden kolayca kaymasını sağlar.",
+    "en": "The bonnet protects the engine from rain and dust. If it hits a pedestrian, it bends on purpose and softens the blow. Its sloping shape lets air slide easily over the car.",
+    "ru": "Капот защищает двигатель от дождя и пыли. При наезде на пешехода он специально прогибается и смягчает удар. Наклонная форма помогает воздуху скользить над машиной."
+   }
+  },
+  {
+   "id": "Hybrid_Engine",
+   "nodes": {
+    "Hybrid_Engine": [
+     0,
+     0,
+     0.55
+    ]
+   },
+   "name": {
+    "tr": "Hibrit motor",
+    "en": "Hybrid engine",
+    "ru": "Гибридный двигатель"
+   },
+   "desc": {
+    "tr": "Hibrit arabada iki motor birlikte çalışır: biri benzinli, biri elektrikli. Yavaş giderken araba çoğu zaman yalnızca elektrikle, sessizce ilerler. Hızlanırken ikisi birbirine yardım eder ve daha az benzin yanar.",
+    "en": "In a hybrid car two motors work together, one petrol and one electric. At low speed the car often runs quietly on electricity alone. When speeding up, the two help each other and less petrol is burned.",
+    "ru": "В гибриде вместе работают два двигателя: бензиновый и электрический. На малой скорости машина часто едет тихо, только на электричестве. При разгоне они помогают друг другу, и бензина сгорает меньше."
+   }
+  },
+  {
+   "id": "Hybrid_Battery",
+   "nodes": {
+    "Hybrid_Battery": [
+     0,
+     0.15,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Hibrit batarya",
+    "en": "Hybrid battery",
+    "ru": "Гибридная батарея"
+   },
+   "desc": {
+    "tr": "Araba frene basınca elektrik motoru üretece dönüşür ve hareketi elektriğe çevirir. Bu enerji bataryada saklanır, sonra yine yolda kullanılır. Yani frenlemek boşa gitmez; bu hibriti prize takmak da gerekmez.",
+    "en": "When the car brakes, the electric motor becomes a generator and turns movement into electricity. The battery stores it for the next stretch of road. So braking is not wasted, and this hybrid does not need to be plugged in.",
+    "ru": "При торможении электромотор становится генератором и превращает движение в электричество. Батарея хранит его до следующего разгона. Торможение не пропадает зря, и включать такой гибрид в розетку не нужно."
+   }
+  },
+  {
+   "id": "Fuel_and_Exhaust",
+   "nodes": {
+    "Fuel_and_Exhaust": [
+     0,
+     -0.55,
+     -0.35
+    ]
+   },
+   "name": {
+    "tr": "Yakıt deposu ve egzoz",
+    "en": "Fuel tank and exhaust",
+    "ru": "Бак и выхлоп"
+   },
+   "desc": {
+    "tr": "Depodan motora benzin gider, motordan egzoza sıcak gaz çıkar. Yoldaki katalizör zararlı gazların çoğunu temizler. Arkadaki susturucu da motorun gürültüsünü yutar.",
+    "en": "Petrol goes from the tank to the engine, and hot gas leaves through the exhaust. On its way a catalyst cleans up most of the harmful gases. The silencer at the back swallows the noise of the engine.",
+    "ru": "Из бака в двигатель идёт бензин, а горячие газы выходят через выхлопную трубу. По пути катализатор очищает большую часть вредных газов. Глушитель сзади поглощает шум мотора."
+   }
+  },
+  {
+   "id": "Seats",
+   "nodes": {
+    "Seats": [
+     0,
+     0.55,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Koltuklar",
+    "en": "Seats",
+    "ru": "Сиденья"
+   },
+   "desc": {
+    "tr": "Koltukların içinde çelik bir iskelet vardır. Başlıklar yalnızca rahatlık için değildir: arkadan çarpmada boynu korur. Emniyet kemeri ise en önemli güvenlik parçasıdır, her yolculukta takılır.",
+    "en": "Inside the seats is a steel frame. The headrests are not only for comfort: they protect the neck if the car is hit from behind. The seat belt is the most important safety part, to be worn on every trip.",
+    "ru": "Внутри сидений стальной каркас. Подголовники нужны не только для удобства: при ударе сзади они берегут шею. А ремень безопасности — самая важная деталь, его пристёгивают в каждой поездке."
+   }
+  },
+  {
+   "id": "Front_Door",
+   "nodes": {
+    "Front_Door": [
+     0.75,
+     0.55,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Ön kapı",
+    "en": "Front door",
+    "ru": "Передняя дверь"
+   },
+   "desc": {
+    "tr": "Kapının içinde yandan çarpmaya karşı çelik bir çubuk gizlidir. Cam motoru, hoparlör ve kilit de buradadır. Aynadaki küçük algılayıcılar kör noktadaki arabaları haber verebilir.",
+    "en": "Hidden inside the door is a steel bar against side impacts. The window motor, the loudspeaker and the lock are here too. Small sensors by the mirror can warn of cars in the blind spot.",
+    "ru": "Внутри двери спрятан стальной брус на случай бокового удара. Там же мотор стекла, динамик и замок. Датчики у зеркала могут предупредить о машине в слепой зоне."
+   }
+  },
+  {
+   "id": "Roof",
+   "nodes": {
+    "Roof": [
+     0,
+     2.1,
+     -0.1
+    ]
+   },
+   "name": {
+    "tr": "Tavan ve arka kanat",
+    "en": "Roof and rear wing",
+    "ru": "Крыша и спойлер"
+   },
+   "desc": {
+    "tr": "Tavandaki köpek balığı yüzgeci antendir: radyo ve uydu konumu sinyallerini alır. Arkadaki kanat havayı düzgün yönlendirir. Böylece araba hızlıyken yere daha iyi basar.",
+    "en": "The shark fin on the roof is an antenna that picks up radio and satellite navigation signals. The wing at the back guides the air smoothly. That helps the car grip the road better at speed.",
+    "ru": "«Акулий плавник» на крыше — антенна: она ловит радио и сигналы навигационных спутников. Спойлер сзади ровно направляет воздух. Так на скорости машина лучше держится за дорогу."
+   }
+  },
+  {
+   "id": "Tailgate",
+   "nodes": {
+    "Tailgate": [
+     0,
+     1.35,
+     -0.8
+    ]
+   },
+   "name": {
+    "tr": "Bagaj kapağı",
+    "en": "Tailgate",
+    "ru": "Дверь багажника"
+   },
+   "desc": {
+    "tr": "Bagaj kapağı yukarı açılır ve gazlı amortisörler onu havada tutar. Camı eğik olduğu için yağmur damlaları kolayca akar. Üstünde silecek ve geri görüş kamerası da bulunur.",
+    "en": "The tailgate opens upwards, and gas struts hold it in the air. Its glass is sloped, so raindrops run off easily. It also carries a wiper and a reversing camera.",
+    "ru": "Дверь багажника открывается вверх, и её держат газовые упоры. Стекло наклонное, поэтому капли легко стекают. На ней есть дворник и камера заднего вида."
+   }
+  },
+  {
+   "id": "Headlights",
+   "nodes": {
+    "Headlights": [
+     0,
+     0.75,
+     1.35
+    ]
+   },
+   "name": {
+    "tr": "Farlar",
+    "en": "Headlights",
+    "ru": "Фары"
+   },
+   "desc": {
+    "tr": "LED farlar az elektrikle çok ışık verir ve yıllarca dayanır. Gündüz yanan ince ışıklar arabanın uzaktan görülmesini sağlar. Işık karşıdan gelenlerin gözünü almasın diye aşağı doğru yönlendirilir.",
+    "en": "LED headlights give a lot of light for little power and last for years. The thin daytime lights help others see the car from far away. The beam is aimed downwards so as not to dazzle oncoming drivers.",
+    "ru": "Светодиодные фары дают много света, тратят мало энергии и служат годами. Тонкие дневные огни помогают заметить машину издалека. Луч направлен вниз, чтобы не слепить встречных."
+   }
+  },
+  {
+   "id": "Tail_Lights",
+   "nodes": {
+    "Tail_Lights": [
+     0,
+     0.75,
+     -1.35
+    ]
+   },
+   "name": {
+    "tr": "Stop lambaları",
+    "en": "Tail lights",
+    "ru": "Задние фонари"
+   },
+   "desc": {
+    "tr": "Arka lambalar başka sürücülerle konuşur: kırmızı parlayınca “duruyorum”, turuncu yanıp sönünce “dönüyorum” der. Kırmızı seçilmiştir, çünkü sis içinde bile uzaktan fark edilir.",
+    "en": "The rear lights talk to other drivers: bright red says “I'm stopping”, blinking orange says “I'm turning”. Red was chosen because it can be noticed from far away, even in fog.",
+    "ru": "Задние фонари разговаривают с другими водителями: яркий красный — «торможу», мигающий оранжевый — «поворачиваю». Красный выбрали потому, что он заметен издалека даже в тумане."
+   }
+  },
+  {
+   "id": "Bumpers",
+   "nodes": {
+    "Front_Bumper": [
+     0,
+     0,
+     1.25
+    ],
+    "Rear_Bumper": [
+     0,
+     0,
+     -1.25
+    ]
+   },
+   "name": {
+    "tr": "Tamponlar",
+    "en": "Bumpers",
+    "ru": "Бамперы"
+   },
+   "desc": {
+    "tr": "Plastik tamponun arkasında enerjiyi yutan köpük ve metal bir kiriş vardır. Küçük çarpmalarda bükülüp geri gelir. Öndeki ızgaradan giren hava motoru soğutur, radar da öndeki arabayı izler.",
+    "en": "Behind the plastic bumper are energy-absorbing foam and a metal beam. In small knocks it bends and springs back. Air entering the front grille cools the engine, and a radar watches the car ahead.",
+    "ru": "За пластиковым бампером — пена, поглощающая удар, и металлическая балка. При слабом ударе он прогибается и возвращается. Воздух через решётку охлаждает двигатель, а радар следит за машиной впереди."
+   }
+  },
+  {
+   "id": "Wheels",
+   "nodes": {
+    "Wheel_Front_Left": [
+     0.75,
+     -0.1,
+     0.35
+    ],
+    "Wheel_Front_Right": [
+     -0.75,
+     -0.1,
+     0.35
+    ],
+    "Wheel_Rear_Left": [
+     0.75,
+     -0.1,
+     -0.35
+    ],
+    "Wheel_Rear_Right": [
+     -0.75,
+     -0.1,
+     -0.35
+    ]
+   },
+   "name": {
+    "tr": "Tekerlekler ve frenler",
+    "en": "Wheels and brakes",
+    "ru": "Колёса и тормоза"
+   },
+   "desc": {
+    "tr": "Her lastik yere yalnızca avuç içi kadar bir yerden dokunur. Oluklar suyu dışarı atar, böylece araba yağmurda kaymaz. Jantın arkasındaki diski kaliper sıkınca araba durur.",
+    "en": "Each tyre touches the road over an area no bigger than your palm. The grooves push water out, so the car does not slide in the rain. When the caliper squeezes the disc behind the rim, the car stops.",
+    "ru": "Каждая шина касается дороги пятном размером с ладонь. Канавки отводят воду, поэтому в дождь машина не скользит. Когда суппорт сжимает диск за колесом, машина останавливается."
+   }
+  }
+ ]
+}

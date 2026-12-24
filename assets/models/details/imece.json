@@ -1,0 +1,235 @@
+{
+ "title": {
+  "tr": "İMECE — parçalar",
+  "en": "İMECE — parts",
+  "ru": "İMECE — детали"
+ },
+ "orbit": "38deg 70deg 88%",
+ "parts": [
+  {
+   "id": "Satellite_Body",
+   "nodes": {
+    "Satellite_Body": [
+     0,
+     -0.44,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Gövde",
+    "en": "Body",
+    "ru": "Корпус"
+   },
+   "desc": {
+    "tr": "İMECE'yi Ankara'da TÜBİTAK UZAY'ın mühendisleri tasarladı ve üretti. 15 Nisan 2023'te uzaya çıktı. Altı köşeli gövdesi, içindeki elektroniği hem sarsıntıdan hem de sıcakla soğuktan korur.",
+    "en": "Engineers of TÜBİTAK UZAY in Ankara designed and built İMECE. It went to space on 15 April 2023. Its six-sided body protects the electronics inside from shaking and from heat and cold.",
+    "ru": "«Имедже» спроектировали и построили в Анкаре инженеры TÜBİTAK UZAY. Спутник вышел в космос 15 апреля 2023 года. Шестигранный корпус защищает электронику от тряски, жары и холода."
+   }
+  },
+  {
+   "id": "Telescope",
+   "nodes": {
+    "Telescope": [
+     0,
+     0.3,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Yüksek çözünürlüklü kamera",
+    "en": "High-resolution camera",
+    "ru": "Камера высокого разрешения"
+   },
+   "desc": {
+    "tr": "Türkiye'de geliştirilen bu kamera 680 kilometre yukarıdan bir metreden küçük ayrıntıları seçer; bir arabayı kolayca görür. Tarlaları, ormanları ve afet bölgelerini izlemeye yarar.",
+    "en": "This camera, developed in Türkiye, makes out details smaller than a metre from 680 kilometres up; it can easily see a car. It helps to watch over fields, forests and disaster areas.",
+    "ru": "Эта разработанная в Турции камера с высоты 680 километров различает детали меньше метра и легко видит автомобиль. Она помогает следить за полями, лесами и районами бедствий."
+   }
+  },
+  {
+   "id": "Telescope_Frame",
+   "nodes": {
+    "Telescope_Frame": [
+     0,
+     0.15,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Kamera iskeleti",
+    "en": "Camera frame",
+    "ru": "Каркас камеры"
+   },
+   "desc": {
+    "tr": "Bu çubuklar kameranın aynalarını yerinde tutar. Aynalar saç telinden ince bir miktar kaysa bile fotoğraf bulanık olur. Bu yüzden iskelet, sıcakta ve soğukta boyu neredeyse değişmeyen malzemeden yapılır.",
+    "en": "These rods hold the camera's mirrors in place. If a mirror moved by less than the width of a hair, the photo would be blurred. So the frame is made of a material that hardly changes length in heat or cold.",
+    "ru": "Эти стержни держат зеркала камеры на месте. Сдвинься зеркало даже меньше чем на толщину волоса, снимок будет размытым. Поэтому каркас делают из материала, который почти не меняет длину от жары и холода."
+   }
+  },
+  {
+   "id": "Detector",
+   "nodes": {
+    "Detector": [
+     0,
+     0.14,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Görüntü algılayıcısı",
+    "en": "Image sensor",
+    "ru": "Датчик изображения"
+   },
+   "desc": {
+    "tr": "Bu parça kameranın gözünün arkasıdır. Işığı elektrik sinyaline çevirir. Uydu ilerlerken Dünya'yı bir tarayıcı gibi satır satır okur; uzun fotoğraflar böyle oluşur.",
+    "en": "This part is the back of the camera's eye. It turns light into electrical signals. As the satellite moves, it reads the Earth line by line like a scanner, and that makes the long photos.",
+    "ru": "Это «дно глаза» камеры. Датчик превращает свет в электрические сигналы. Пока спутник летит, он читает Землю строчка за строчкой, как сканер. Так получаются длинные снимки."
+   }
+  },
+  {
+   "id": "Solar_Wings",
+   "nodes": {
+    "Solar_Wing_Left": [
+     0,
+     -0.1,
+     0.22
+    ],
+    "Solar_Wing_Right": [
+     0,
+     -0.1,
+     -0.22
+    ]
+   },
+   "name": {
+    "tr": "Güneş panelleri",
+    "en": "Solar panels",
+    "ru": "Солнечные панели"
+   },
+   "desc": {
+    "tr": "Paneller fırlatmada gövdeye katlıydı, uzayda açıldı. Işığı elektriğe çevirir, fazlasını bataryalara yollar. İMECE her gün aynı saatlerde aydınlık bölgelerin üzerinden geçer, bu yüzden bol ışık alır.",
+    "en": "The panels were folded against the body for launch and opened in space. They turn light into electricity and send the extra to the batteries. İMECE passes over sunlit places at the same hours each day, so it gets plenty of light.",
+    "ru": "При запуске панели были прижаты к корпусу, а в космосе раскрылись. Они превращают свет в электричество, излишек идёт в батареи. «Имедже» каждый день проходит над освещёнными местами в одно и то же время, поэтому света ему хватает."
+   }
+  },
+  {
+   "id": "Antennas_and_Trackers",
+   "nodes": {
+    "Antennas_and_Trackers": [
+     0,
+     0.44,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Antenler ve yıldız izler",
+    "en": "Antennas and star trackers",
+    "ru": "Антенны и звёздные датчики"
+   },
+   "desc": {
+    "tr": "Huni biçimli antenler fotoğrafları yer istasyonuna yollar. Yanlarındaki yıldız izler gökyüzünü fotoğraflar ve yıldızları haritayla karşılaştırır. Uydu nereye baktığını böyle bilir; yıldız izler de yerlidir.",
+    "en": "The horn-shaped antennas send photos to the ground station. The star trackers beside them photograph the sky and compare the stars with a map. That is how the satellite knows where it is looking; the star trackers are Turkish-made too.",
+    "ru": "Антенны-рупоры отправляют снимки на наземную станцию. Звёздные датчики рядом фотографируют небо и сверяют звёзды с картой. Так спутник знает, куда смотрит; эти датчики тоже турецкие."
+   }
+  },
+  {
+   "id": "Electric_Propulsion",
+   "nodes": {
+    "Electric_Propulsion": [
+     0,
+     -0.08,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Elektrikli motor HALE",
+    "en": "Electric engine HALE",
+    "ru": "Электрический двигатель HALE"
+   },
+   "desc": {
+    "tr": "Türkiye'nin ilk yerli Hall etkili motoru HALE, ksenon gazını elektrikle hızlandırıp dışarı püskürtür. İtişi bir kâğıt yaprağının ağırlığı kadardır ama uzayda sürtünme olmadığı için yeter. Çok az yakıtla yıllarca çalışabilir.",
+    "en": "HALE, Türkiye's first home-made Hall-effect engine, speeds up xenon gas with electricity and shoots it out. Its push is about the weight of a sheet of paper, but with no friction in space that is enough. It can work for years on very little fuel.",
+    "ru": "HALE — первый турецкий двигатель Холла: он разгоняет газ ксенон электричеством и выбрасывает наружу. Его тяга примерно как вес листа бумаги, но в космосе нет трения, и этого хватает. На малом запасе газа он работает годами."
+   }
+  },
+  {
+   "id": "Computers",
+   "nodes": {
+    "Computers": [
+     0,
+     0.03,
+     0.2
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayarlar",
+    "en": "Computers",
+    "ru": "Компьютеры"
+   },
+   "desc": {
+    "tr": "Uçuş bilgisayarı komutları alır, kameranın ne zaman çekeceğini ayarlar ve fotoğrafları sıkıştırıp saklar. Uydu bir yer istasyonunun üzerinden geçerken hepsini hızla aşağı yollar.",
+    "en": "The flight computer receives commands, sets when the camera should shoot, and compresses and stores the photos. When the satellite passes over a ground station, it quickly sends them all down.",
+    "ru": "Бортовой компьютер принимает команды, решает, когда снимать, сжимает и хранит фотографии. Когда спутник проходит над наземной станцией, он быстро передаёт всё вниз."
+   }
+  },
+  {
+   "id": "Batteries",
+   "nodes": {
+    "Batteries": [
+     0,
+     0.0,
+     -0.21
+    ]
+   },
+   "name": {
+    "tr": "Bataryalar",
+    "en": "Batteries",
+    "ru": "Батареи"
+   },
+   "desc": {
+    "tr": "İMECE yaklaşık bir buçuk saatte Dünya'yı dolaşır ve her turda gölgeye girer. O dakikalarda elektriği bataryalar verir. Bunlar telefonunuzdaki gibi lityum iyon hücrelerdir.",
+    "en": "İMECE circles the Earth in about an hour and a half and enters the shadow on each lap. For those minutes the batteries supply the electricity. They are lithium-ion cells like the one in your phone.",
+    "ru": "«Имедже» облетает Землю примерно за полтора часа и на каждом витке входит в тень. В эти минуты ток дают батареи. Это литий-ионные ячейки, как в вашем телефоне."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheels": [
+     -0.18,
+     0.06,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Dört ağır teker uydunun içinde hızla döner. Biri hızlanınca uydu ters yöne yavaşça döner; döner sandalyede oturup kollarınızı çevirmek gibi. Böylece hiç yakıt harcamadan istediği yere bakar.",
+    "en": "Four heavy wheels spin fast inside the spacecraft. When one speeds up, the spacecraft slowly turns the other way, like swinging your arms on a swivel chair. It can look wherever it wants without using any fuel.",
+    "ru": "Четыре тяжёлых колеса быстро вращаются внутри аппарата. Когда одно ускоряется, аппарат медленно поворачивается в другую сторону, как вы на вертящемся стуле, если махнуть руками. Так он смотрит куда нужно, не тратя топлива."
+   }
+  },
+  {
+   "id": "Launch_Ring",
+   "nodes": {
+    "Launch_Ring": [
+     0,
+     -0.56,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Fırlatma halkası",
+    "en": "Launch ring",
+    "ru": "Кольцо крепления"
+   },
+   "desc": {
+    "tr": "Uydu fırlatma sırasında bu halkayla rokete sıkıca bağlıydı. Yörüngeye varınca kelepçe açıldı ve yaylar uyduyu yavaşça itti. O andan sonra İMECE tek başına uçmaya başladı.",
+    "en": "During launch this ring held the satellite tightly to the rocket. In orbit the clamp opened and springs gently pushed the satellite away. From that moment İMECE flew on its own.",
+    "ru": "При запуске это кольцо крепко держало спутник на ракете. На орбите зажим раскрылся, и пружины мягко оттолкнули спутник. С этой минуты «Имедже» полетел сам."
+   }
+  }
+ ]
+}

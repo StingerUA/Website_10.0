@@ -1,0 +1,220 @@
+{
+ "title": {
+  "tr": "Türksat 1C — parçalar",
+  "en": "Türksat 1C — parts",
+  "ru": "Türksat 1C — детали"
+ },
+ "orbit": "50deg 64deg 72%",
+ "parts": [
+  {
+   "id": "Satellite_Body",
+   "nodes": {
+    "Satellite_Body": [
+     0,
+     -0.27,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Gövde",
+    "en": "Body",
+    "ru": "Корпус"
+   },
+   "desc": {
+    "tr": "Türksat 1C Temmuz 1996'da fırlatıldı. Türkiye ile Avrupa'nın yanında Orta Asya'ya da yayın taşıdı. Böylece binlerce kilometre uzaktaki insanlar aynı programı aynı anda izleyebildi.",
+    "en": "Türksat 1C was launched in July 1996. Besides Türkiye and Europe it carried broadcasts to Central Asia. People thousands of kilometres apart could watch the same programme at the same moment.",
+    "ru": "Türksat 1C запустили в июле 1996 года. Кроме Турции и Европы, он передавал сигнал и в Центральную Азию. Люди за тысячи километров друг от друга могли смотреть одну и ту же передачу одновременно."
+   }
+  },
+  {
+   "id": "Solar_Wings",
+   "nodes": {
+    "Solar_Wing_Left": [
+     0,
+     0,
+     0.15
+    ],
+    "Solar_Wing_Right": [
+     0,
+     0,
+     -0.15
+    ]
+   },
+   "name": {
+    "tr": "Güneş panelleri",
+    "en": "Solar panels",
+    "ru": "Солнечные панели"
+   },
+   "desc": {
+    "tr": "Uydu ne kadar güçlü yayın yaparsa o kadar elektrik ister, bu yüzden kanatları uzundur. Paneller günde bir tur dönerek hep Güneş'e bakar. Uydu yılın çoğunda hiç gölgeye girmez.",
+    "en": "The stronger a satellite broadcasts, the more electricity it needs, so its wings are long. The panels make one turn a day and always face the Sun. For most of the year the satellite never enters the shadow.",
+    "ru": "Чем мощнее спутник вещает, тем больше ему нужно электричества, поэтому крылья длинные. Панели делают один оборот в сутки и всегда смотрят на Солнце. Большую часть года спутник вообще не попадает в тень."
+   }
+  },
+  {
+   "id": "Dish_Antennas",
+   "nodes": {
+    "Dish_Antenna_Left": [
+     0.13,
+     0.06,
+     0
+    ],
+    "Dish_Antenna_Right": [
+     -0.13,
+     0.06,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Çanak antenler",
+    "en": "Dish antennas",
+    "ru": "Антенны-тарелки"
+   },
+   "desc": {
+    "tr": "Çanaklar radyo dalgalarını aynanın ışığı topladığı gibi toplar ve belli bir bölgeye yöneltir. Biçimleri özel hesaplanır, böylece yayın denize değil ülkelerin üzerine düşer. Evinizin çatısındaki çanak da işte bu çanağa bakar.",
+    "en": "The dishes gather radio waves the way a mirror gathers light and aim them at a chosen region. Their shape is specially calculated so that the signal falls on countries and not on empty sea. The dish on your roof points at a dish like this.",
+    "ru": "Тарелки собирают радиоволны, как зеркало свет, и направляют их в нужный район. Их форму рассчитывают так, чтобы сигнал падал на страны, а не в море. Тарелка на крыше вашего дома смотрит как раз на такую."
+   }
+  },
+  {
+   "id": "Feed_Antennas",
+   "nodes": {
+    "Feed_Antennas": [
+     0,
+     -0.36,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Boynuz antenler",
+    "en": "Horn antennas",
+    "ru": "Рупорные антенны"
+   },
+   "desc": {
+    "tr": "Boynuz antenler radyo dalgalarını çanaklara üfler gibi yollar ve geri dönenleri toplar. Çok küçük bir ölçü hatası yayını yanlış ülkeye kaydırabilir. Bu yüzden parçalar milimetreden hassas yerleştirilir.",
+    "en": "The horn antennas blow radio waves towards the dishes, so to speak, and collect the ones that return. A tiny error in size could shift the signal to the wrong country. So the parts are placed with better than millimetre precision.",
+    "ru": "Рупорные антенны словно «дуют» радиоволнами на тарелки и собирают те, что возвращаются. Крошечная ошибка в размерах сместила бы сигнал на другую страну. Поэтому детали ставят точнее миллиметра."
+   }
+  },
+  {
+   "id": "Main_Engine",
+   "nodes": {
+    "Main_Engine": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Yörünge motoru",
+    "en": "Orbit engine",
+    "ru": "Орбитальный двигатель"
+   },
+   "desc": {
+    "tr": "Roket uyduyu son durağa kadar götürmez, oval bir yörüngede bırakır. Bu motor birkaç kez çalışır ve uyduyu yerine çıkarır. İşi bitince bir daha hiç kullanılmaz.",
+    "en": "The rocket does not take the satellite all the way; it leaves it in an oval orbit. This engine fires a few times and lifts the satellite to its place. Once that job is done, it is never used again.",
+    "ru": "Ракета не довозит спутник до места, а оставляет на вытянутой орбите. Этот двигатель включается несколько раз и поднимает спутник куда нужно. Сделав своё дело, он больше никогда не включается."
+   }
+  },
+  {
+   "id": "Transponders",
+   "nodes": {
+    "Transponders": [
+     0,
+     0,
+     -0.14
+    ]
+   },
+   "name": {
+    "tr": "Transponderler",
+    "en": "Transponders",
+    "ru": "Транспондеры"
+   },
+   "desc": {
+    "tr": "Transponder, uydunun kulağı ve ağzıdır. Dünya'dan gelen çok zayıf sinyali alır, milyarlarca kat güçlendirir ve başka bir frekansta geri yollar. Bir transponder birçok televizyon kanalını aynı anda taşıyabilir.",
+    "en": "A transponder is the satellite's ear and mouth. It takes in a very weak signal from Earth, makes it billions of times stronger and sends it back on another frequency. One transponder can carry many television channels at once.",
+    "ru": "Транспондер — ухо и рот спутника. Он ловит очень слабый сигнал с Земли, усиливает его в миллиарды раз и отправляет обратно на другой частоте. Один транспондер передаёт сразу много телеканалов."
+   }
+  },
+  {
+   "id": "Propellant_Tanks",
+   "nodes": {
+    "Propellant_Tanks": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Yakıt tankları",
+    "en": "Propellant tanks",
+    "ru": "Топливные баки"
+   },
+   "desc": {
+    "tr": "Yakıtla uydu 35.786 kilometre yükseklikteki yerine çıkar ve yıllarca orada kalmak için küçük düzeltmeler yapar. Ay ve Güneş onu hep biraz çeker. Yakıt bitmek üzereyken uydu daha yükseğe çıkarılır ve yeri boşaltılır.",
+    "en": "With this propellant the satellite climbs to its place 35,786 kilometres up and makes small corrections to stay there for years. The Moon and the Sun keep tugging at it. When the fuel is almost gone, the satellite is moved higher and its place is freed.",
+    "ru": "На этом топливе спутник поднимается на своё место, на высоту 35 786 километров, и годами понемногу поправляет орбиту: Луна и Солнце всё время его тянут. Когда топливо почти кончилось, спутник уводят выше и освобождают место."
+   }
+  },
+  {
+   "id": "Computers",
+   "nodes": {
+    "Computers": [
+     0,
+     0.03,
+     0.13
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayarlar",
+    "en": "Computers",
+    "ru": "Компьютеры"
+   },
+   "desc": {
+    "tr": "Bilgisayar her saniye yüzlerce ölçümü denetler: sıcaklık, elektrik, yön. Tamirci gönderilemeyeceği için her şeyin yedeği vardır. Ankara'daki mühendisler Türksat uydularını gece gündüz izler.",
+    "en": "The computer checks hundreds of measurements every second: temperature, power, direction. No repair crew can be sent, so everything has a spare. Engineers in Ankara watch over the Türksat satellites day and night.",
+    "ru": "Компьютер каждую секунду проверяет сотни показателей: температуру, питание, направление. Ремонтника туда не пришлёшь, поэтому у всего есть запасная копия. Инженеры в Анкаре следят за спутниками Türksat днём и ночью."
+   }
+  },
+  {
+   "id": "Batteries",
+   "nodes": {
+    "Batteries": [
+     0,
+     -0.05,
+     0.13
+    ]
+   },
+   "name": {
+    "tr": "Bataryalar",
+    "en": "Batteries",
+    "ru": "Батареи"
+   },
+   "desc": {
+    "tr": "Bu yükseklikte uydu yalnızca ilkbahar ve sonbaharda, geceleri en çok 72 dakika Dünya'nın gölgesine girer. O sırada yayın kesilmesin diye elektriği bataryalar verir. Siz maçı izlerken hiçbir şey fark etmezsiniz.",
+    "en": "At this height the satellite enters the Earth's shadow only in spring and autumn, for at most 72 minutes a night. Batteries take over so that broadcasts do not stop. Watching the match, you never notice a thing.",
+    "ru": "На такой высоте спутник входит в тень Земли только весной и осенью, не больше чем на 72 минуты за ночь. Чтобы вещание не прервалось, ток дают батареи. Вы смотрите матч и ничего не замечаете."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheels": [
+     0,
+     0.09,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Dört ağır teker uydunun içinde hızla döner. Biri hızlanınca uydu ters yöne yavaşça döner; döner sandalyede oturup kollarınızı çevirmek gibi. Böylece hiç yakıt harcamadan istediği yere bakar.",
+    "en": "Four heavy wheels spin fast inside the spacecraft. When one speeds up, the spacecraft slowly turns the other way, like swinging your arms on a swivel chair. It can look wherever it wants without using any fuel.",
+    "ru": "Четыре тяжёлых колеса быстро вращаются внутри аппарата. Когда одно ускоряется, аппарат медленно поворачивается в другую сторону, как вы на вертящемся стуле, если махнуть руками. Так он смотрит куда нужно, не тратя топлива."
+   }
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "title": {
+  "tr": "Türksat 5B — parçalar",
+  "en": "Türksat 5B — parts",
+  "ru": "Türksat 5B — детали"
+ },
+ "orbit": "28deg 66deg 72%",
+ "parts": [
+  {
+   "id": "Satellite_Body",
+   "nodes": {
+    "Satellite_Body": [
+     0,
+     -0.24,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Gövde",
+    "en": "Body",
+    "ru": "Корпус"
+   },
+   "desc": {
+    "tr": "Türksat 5B 19 Aralık 2021'de fırlatıldı. Asıl gücü hızlı internettir: gemilere, uçaklara ve kablo gitmeyen köylere bağlantı taşır. İkizi 5A gibi elektrikli motorlarla yörüngeye çıktı.",
+    "en": "Türksat 5B was launched on 19 December 2021. Its real strength is fast internet: it brings a connection to ships, aircraft and villages that no cable reaches. Like its twin 5A it climbed to orbit with electric engines.",
+    "ru": "Türksat 5B запустили 19 декабря 2021 года. Его главная сила — быстрый интернет: он даёт связь кораблям, самолётам и деревням, куда не дотянут кабель. Как и близнец 5A, он поднялся на орбиту на электрических двигателях."
+   }
+  },
+  {
+   "id": "Solar_Wings",
+   "nodes": {
+    "Solar_Wing_Left": [
+     0.14,
+     0,
+     0
+    ],
+    "Solar_Wing_Right": [
+     -0.14,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Güneş panelleri",
+    "en": "Solar panels",
+    "ru": "Солнечные панели"
+   },
+   "desc": {
+    "tr": "Uydu ne kadar güçlü yayın yaparsa o kadar elektrik ister, bu yüzden kanatları uzundur. Paneller günde bir tur dönerek hep Güneş'e bakar. Uydu yılın çoğunda hiç gölgeye girmez.",
+    "en": "The stronger a satellite broadcasts, the more electricity it needs, so its wings are long. The panels make one turn a day and always face the Sun. For most of the year the satellite never enters the shadow.",
+    "ru": "Чем мощнее спутник вещает, тем больше ему нужно электричества, поэтому крылья длинные. Панели делают один оборот в сутки и всегда смотрят на Солнце. Большую часть года спутник вообще не попадает в тень."
+   }
+  },
+  {
+   "id": "Dish_Antennas",
+   "nodes": {
+    "Dish_Antennas_Top": [
+     0,
+     0.13,
+     -0.06
+    ],
+    "Dish_Antennas_Bottom": [
+     0,
+     -0.36,
+     0
+    ],
+    "Dish_Antennas_Front": [
+     0,
+     0.05,
+     0.14
+    ]
+   },
+   "name": {
+    "tr": "Çanak antenler",
+    "en": "Dish antennas",
+    "ru": "Антенны-тарелки"
+   },
+   "desc": {
+    "tr": "Çanaklar radyo dalgalarını aynanın ışığı topladığı gibi toplar ve belli bir bölgeye yöneltir. Biçimleri özel hesaplanır, böylece yayın denize değil ülkelerin üzerine düşer. Evinizin çatısındaki çanak da işte bu çanağa bakar.",
+    "en": "The dishes gather radio waves the way a mirror gathers light and aim them at a chosen region. Their shape is specially calculated so that the signal falls on countries and not on empty sea. The dish on your roof points at a dish like this.",
+    "ru": "Тарелки собирают радиоволны, как зеркало свет, и направляют их в нужный район. Их форму рассчитывают так, чтобы сигнал падал на страны, а не в море. Тарелка на крыше вашего дома смотрит как раз на такую."
+   }
+  },
+  {
+   "id": "Rear_Boom",
+   "nodes": {
+    "Rear_Boom": [
+     0,
+     0,
+     -0.16
+    ]
+   },
+   "name": {
+    "tr": "Komut antenleri",
+    "en": "Command antennas",
+    "ru": "Командные антенны"
+   },
+   "desc": {
+    "tr": "Küçük antenler televizyon yayını için değildir. Komutları alır, uydunun sağlık bilgisini yere yollarlar. Çanaklar başka yöne baksa bile bağlantı kopmaz.",
+    "en": "The small antennas are not for television. They receive commands and send the satellite's health report to the ground. Even if the dishes point elsewhere, the link is not lost.",
+    "ru": "Малые антенны нужны не для телевидения. Они принимают команды и передают на Землю сведения о здоровье спутника. Даже если тарелки смотрят в сторону, связь не пропадёт."
+   }
+  },
+  {
+   "id": "Transponders",
+   "nodes": {
+    "Transponders": [
+     0,
+     0,
+     -0.11900000000000001
+    ]
+   },
+   "name": {
+    "tr": "Transponderler",
+    "en": "Transponders",
+    "ru": "Транспондеры"
+   },
+   "desc": {
+    "tr": "Transponder, uydunun kulağı ve ağzıdır. Dünya'dan gelen çok zayıf sinyali alır, milyarlarca kat güçlendirir ve başka bir frekansta geri yollar. Bir transponder birçok televizyon kanalını aynı anda taşıyabilir.",
+    "en": "A transponder is the satellite's ear and mouth. It takes in a very weak signal from Earth, makes it billions of times stronger and sends it back on another frequency. One transponder can carry many television channels at once.",
+    "ru": "Транспондер — ухо и рот спутника. Он ловит очень слабый сигнал с Земли, усиливает его в миллиарды раз и отправляет обратно на другой частоте. Один транспондер передаёт сразу много телеканалов."
+   }
+  },
+  {
+   "id": "Propellant_Tanks",
+   "nodes": {
+    "Propellant_Tanks": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Ksenon tankları",
+    "en": "Xenon tanks",
+    "ru": "Баки с ксеноном"
+   },
+   "desc": {
+    "tr": "Siyah tanklarda ksenon gazı var. Elektrikli motorlar onu püskürtür; çok hafif iter ama çok az yakıt harcar. Bu yüzden uydunun yörüngesine tırmanması günler değil, aylar sürdü, karşılığında yıllarca daha uzun çalışabilir.",
+    "en": "The black tanks hold xenon gas. Electric engines shoot it out; they push very gently but use very little of it. So the climb to orbit took months instead of days, and in return the satellite can work for many more years.",
+    "ru": "В чёрных баках газ ксенон. Его выбрасывают электрические двигатели: толкают совсем слабо, зато расходуют очень мало. Поэтому подъём на орбиту занял не дни, а месяцы, но взамен спутник проработает намного дольше."
+   }
+  },
+  {
+   "id": "Computers",
+   "nodes": {
+    "Computers": [
+     0,
+     0.0255,
+     0.1105
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayarlar",
+    "en": "Computers",
+    "ru": "Компьютеры"
+   },
+   "desc": {
+    "tr": "Bilgisayar her saniye yüzlerce ölçümü denetler: sıcaklık, elektrik, yön. Tamirci gönderilemeyeceği için her şeyin yedeği vardır. Ankara'daki mühendisler Türksat uydularını gece gündüz izler.",
+    "en": "The computer checks hundreds of measurements every second: temperature, power, direction. No repair crew can be sent, so everything has a spare. Engineers in Ankara watch over the Türksat satellites day and night.",
+    "ru": "Компьютер каждую секунду проверяет сотни показателей: температуру, питание, направление. Ремонтника туда не пришлёшь, поэтому у всего есть запасная копия. Инженеры в Анкаре следят за спутниками Türksat днём и ночью."
+   }
+  },
+  {
+   "id": "Batteries",
+   "nodes": {
+    "Batteries": [
+     0,
+     -0.0425,
+     0.1105
+    ]
+   },
+   "name": {
+    "tr": "Bataryalar",
+    "en": "Batteries",
+    "ru": "Батареи"
+   },
+   "desc": {
+    "tr": "Bu yükseklikte uydu yalnızca ilkbahar ve sonbaharda, geceleri en çok 72 dakika Dünya'nın gölgesine girer. O sırada yayın kesilmesin diye elektriği bataryalar verir. Siz maçı izlerken hiçbir şey fark etmezsiniz.",
+    "en": "At this height the satellite enters the Earth's shadow only in spring and autumn, for at most 72 minutes a night. Batteries take over so that broadcasts do not stop. Watching the match, you never notice a thing.",
+    "ru": "На такой высоте спутник входит в тень Земли только весной и осенью, не больше чем на 72 минуты за ночь. Чтобы вещание не прервалось, ток дают батареи. Вы смотрите матч и ничего не замечаете."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheels": [
+     0,
+     0.0765,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Dört ağır teker uydunun içinde hızla döner. Biri hızlanınca uydu ters yöne yavaşça döner; döner sandalyede oturup kollarınızı çevirmek gibi. Böylece hiç yakıt harcamadan istediği yere bakar.",
+    "en": "Four heavy wheels spin fast inside the spacecraft. When one speeds up, the spacecraft slowly turns the other way, like swinging your arms on a swivel chair. It can look wherever it wants without using any fuel.",
+    "ru": "Четыре тяжёлых колеса быстро вращаются внутри аппарата. Когда одно ускоряется, аппарат медленно поворачивается в другую сторону, как вы на вертящемся стуле, если махнуть руками. Так он смотрит куда нужно, не тратя топлива."
+   }
+  }
+ ]
+}

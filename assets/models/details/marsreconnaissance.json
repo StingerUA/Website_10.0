@@ -1,0 +1,255 @@
+{
+ "title": {
+  "tr": "Mars Reconnaissance Orbiter — parçalar",
+  "en": "Mars Reconnaissance Orbiter — parts",
+  "ru": "Mars Reconnaissance Orbiter — детали"
+ },
+ "orbit": "35deg 70deg 84%",
+ "parts": [
+  {
+   "id": "Spacecraft_Bus",
+   "nodes": {
+    "Spacecraft_Bus": [
+     0,
+     0,
+     -0.24
+    ]
+   },
+   "name": {
+    "tr": "Gövde",
+    "en": "Body",
+    "ru": "Корпус"
+   },
+   "desc": {
+    "tr": "Mars Reconnaissance Orbiter, kısaca MRO, 12 Ağustos 2005'te fırlatıldı ve Mart 2006'da Mars'a ulaştı. Altın renkli örtü onu sıcaktan ve soğuktan korur. Mars'tan, öteki bütün araçların toplamından çok veri gönderdi.",
+    "en": "The Mars Reconnaissance Orbiter, or MRO, was launched on 12 August 2005 and reached Mars in March 2006. Its golden blanket protects it from heat and cold. It has sent back more data than all other Mars missions together.",
+    "ru": "Mars Reconnaissance Orbiter, сокращённо MRO, запустили 12 августа 2005 года, а в марте 2006-го он прибыл к Марсу. Золотистое одеяло защищает его от жары и холода. Он передал больше данных, чем все остальные марсианские миссии вместе."
+   }
+  },
+  {
+   "id": "HiRISE",
+   "nodes": {
+    "HiRISE": [
+     -0.05,
+     -0.17,
+     0.03
+    ]
+   },
+   "name": {
+    "tr": "HiRISE dev kamerası",
+    "en": "HiRISE giant camera",
+    "ru": "Камера-гигант HiRISE"
+   },
+   "desc": {
+    "tr": "Bu, Dünya'dan başka bir gezegene gönderilen en güçlü kameradır. Yarım metrelik aynası 300 kilometre yukarıdan bir masayı seçebilir. Curiosity'nin paraşütle inişini bile fotoğrafladı.",
+    "en": "This is the most powerful camera ever sent to another planet. From 300 kilometres up, its half-metre mirror can make out a desk. It even photographed Curiosity coming down on its parachute.",
+    "ru": "Это самая мощная камера, отправленная к другой планете. С высоты 300 километров её полуметровое зеркало различает письменный стол. Она даже сняла, как Curiosity спускается на парашюте."
+   }
+  },
+  {
+   "id": "High_Gain_Antenna",
+   "nodes": {
+    "High_Gain_Antenna": [
+     0,
+     0.14,
+     0.04
+    ]
+   },
+   "name": {
+    "tr": "Büyük çanak anten",
+    "en": "Big dish antenna",
+    "ru": "Большая антенна"
+   },
+   "desc": {
+    "tr": "Üç metrelik çanak bir oda kadar geniştir. Fotoğrafları Dünya'ya yollar ve gezginlerin haberlerini iletir. Mars bize yakınken saniyede 6 megabite kadar gönderebilir.",
+    "en": "The three-metre dish is as wide as a room. It sends photos to Earth and passes on news from the rovers. When Mars is close, it can send up to 6 megabits every second.",
+    "ru": "Тарелка диаметром три метра шириной с комнату. Она отправляет снимки на Землю и передаёт новости марсоходов. Когда Марс близко, скорость доходит до 6 мегабит в секунду."
+   }
+  },
+  {
+   "id": "Solar_Wings",
+   "nodes": {
+    "Solar_Wing_Left": [
+     -0.12,
+     0.05,
+     0
+    ],
+    "Solar_Wing_Right": [
+     0.12,
+     0.05,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Güneş panelleri",
+    "en": "Solar panels",
+    "ru": "Солнечные панели"
+   },
+   "desc": {
+    "tr": "Her kanat beş metreden uzundur ve 3.700'den fazla güneş hücresi taşır. Mars'ta toplam 1.000 vat üretirler; Dünya'nın yakınında bunun üç katını verirlerdi. Araç hareket ettikçe Güneş'e dönerler.",
+    "en": "Each wing is more than five metres long and carries over 3,700 solar cells. At Mars they give 1,000 watts in all; near Earth it would be three times as much. They turn to face the Sun as the craft moves.",
+    "ru": "Каждое крыло длиннее пяти метров и несёт больше 3700 солнечных элементов. У Марса они дают в сумме 1000 ватт, а у Земли дали бы втрое больше. Пока аппарат летит, они поворачиваются к Солнцу."
+   }
+  },
+  {
+   "id": "Weather_and_Context_Cameras",
+   "nodes": {
+    "Weather_and_Context_Cameras": [
+     0.09,
+     -0.13,
+     0.07
+    ]
+   },
+   "name": {
+    "tr": "Hava durumu ve harita kameraları",
+    "en": "Weather and mapping cameras",
+    "ru": "Погодные и картографические камеры"
+   },
+   "desc": {
+    "tr": "Bir kamera geniş alanları çekip HiRISE'ın nereye baktığını gösterir. Balık gözlü küçük kamera her gün bütün Mars'ın hava durumunu fotoğraflar. Üçüncü alet havadaki tozu ve sıcaklığı ölçer.",
+    "en": "One camera shoots wide areas and shows where HiRISE is looking. The little fish-eye camera photographs the weather of all Mars every day. A third instrument measures dust and temperature in the air.",
+    "ru": "Одна камера снимает широкие участки и показывает, куда смотрит HiRISE. Маленькая камера «рыбий глаз» каждый день фотографирует погоду всего Марса. Третий прибор измеряет пыль и температуру воздуха."
+   }
+  },
+  {
+   "id": "CRISM",
+   "nodes": {
+    "CRISM": [
+     0.04,
+     -0.17,
+     -0.02
+    ]
+   },
+   "name": {
+    "tr": "CRISM mineral avcısı",
+    "en": "CRISM mineral hunter",
+    "ru": "Охотник за минералами CRISM"
+   },
+   "desc": {
+    "tr": "CRISM ışığı yüzlerce renge ayırıp yüzeydeki mineralleri tanıdı. Suyun olduğu yerlerde oluşan killeri buldu. Bilim insanları gezginleri nereye göndereceklerini seçerken onun haritalarına baktı; alet 2023'te emekli oldu.",
+    "en": "CRISM split light into hundreds of colours and recognised minerals on the surface. It found clays that form where there was water. Scientists used its maps to decide where to send rovers; the instrument retired in 2023.",
+    "ru": "CRISM раскладывал свет на сотни цветов и узнавал минералы на поверхности. Он нашёл глины, которые образуются там, где была вода. По его картам учёные выбирали, куда отправить марсоходы; в 2023 году прибор ушёл на пенсию."
+   }
+  },
+  {
+   "id": "SHARAD_Radar",
+   "nodes": {
+    "SHARAD_Radar": [
+     0,
+     -0.13,
+     -0.13
+    ]
+   },
+   "name": {
+    "tr": "SHARAD yer altı radarı",
+    "en": "SHARAD underground radar",
+    "ru": "Подземный радар SHARAD"
+   },
+   "desc": {
+    "tr": "İtalya'nın yaptığı bu radarın anteni 10 metredir. Radyo dalgaları toprağın altına girer ve buz katmanlarından yankılanır. Böylece kutuplardaki buzun içini, kesilmiş bir pasta gibi kat kat gördük.",
+    "en": "This radar, built by Italy, has a 10-metre antenna. Its radio waves go into the ground and echo off layers of ice. That is how we saw inside the polar ice, layer by layer like a sliced cake.",
+    "ru": "У этого радара, созданного в Италии, антенна длиной 10 метров. Радиоволны уходят под грунт и отражаются от слоёв льда. Так мы увидели полярный лёд изнутри, слой за слоем, как разрезанный торт."
+   }
+  },
+  {
+   "id": "Main_Engines",
+   "nodes": {
+    "Main_Engines": [
+     0,
+     0,
+     -0.38
+    ]
+   },
+   "name": {
+    "tr": "Ana motorlar",
+    "en": "Main engines",
+    "ru": "Главные двигатели"
+   },
+   "desc": {
+    "tr": "Altı motor Mars'a varınca 27 dakika boyunca birlikte çalıştı ve aracı frenledi. Yakıtın büyük bölümü yalnızca bu frende harcandı. Köşelerdeki küçük iticiler ise aracı hafifçe düzeltir.",
+    "en": "On arrival at Mars the six engines fired together for 27 minutes to brake the craft. Most of the fuel was spent on that one burn. The small thrusters at the corners make gentle corrections.",
+    "ru": "У Марса шесть двигателей вместе работали 27 минут и затормозили аппарат. На это одно торможение ушла большая часть топлива. А маленькие двигатели по углам слегка поправляют аппарат."
+   }
+  },
+  {
+   "id": "Propellant_Tanks",
+   "nodes": {
+    "Propellant_Tanks": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Yakıt tankları",
+    "en": "Propellant tanks",
+    "ru": "Топливные баки"
+   },
+   "desc": {
+    "tr": "Büyük tank fırlatmada bir tondan çok hidrazin taşıyordu. Yanındaki siyah tanklarda onu iten gaz vardır. Mühendisler yakıtı o kadar tutumlu kullandı ki MRO hâlâ çalışıyor.",
+    "en": "At launch the big tank held more than a tonne of hydrazine. The black tanks beside it hold gas that pushes it out. Engineers have used the fuel so sparingly that MRO is still working.",
+    "ru": "При запуске в большом баке было больше тонны гидразина. В чёрных баках рядом — газ, который его выталкивает. Инженеры расходуют топливо так бережно, что MRO работает до сих пор."
+   }
+  },
+  {
+   "id": "Computers",
+   "nodes": {
+    "Computers": [
+     0,
+     0,
+     0.1
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayarlar",
+    "en": "Computers",
+    "ru": "Компьютеры"
+   },
+   "desc": {
+    "tr": "Bilgisayar dev fotoğrafları önce saklar, sonra parça parça Dünya'ya yollar. Tek bir HiRISE görüntüsü telefonunuzdaki yüzlerce fotoğraf kadar yer tutar. İkinci bilgisayar yedektir.",
+    "en": "The computer first stores the giant photos and then sends them to Earth piece by piece. A single HiRISE image takes as much space as hundreds of photos on your phone. The second computer is a spare.",
+    "ru": "Компьютер сначала сохраняет гигантские снимки, а потом по частям отправляет на Землю. Один снимок HiRISE занимает столько же места, сколько сотни фотографий в телефоне. Второй компьютер запасной."
+   }
+  },
+  {
+   "id": "Batteries",
+   "nodes": {
+    "Batteries": [
+     0,
+     -0.02,
+     -0.12
+    ]
+   },
+   "name": {
+    "tr": "Bataryalar",
+    "en": "Batteries",
+    "ru": "Батареи"
+   },
+   "desc": {
+    "tr": "MRO günde on ikiden çok kez Mars'ın gölgesine girer. Her seferinde yaklaşık 40 dakika bataryalarla çalışır. Güneş'e çıkınca bataryalar yeniden dolar.",
+    "en": "MRO enters the shadow of Mars more than twelve times a day. Each time it runs on batteries for about 40 minutes. Back in sunlight, they charge again.",
+    "ru": "MRO больше двенадцати раз в день входит в тень Марса. Каждый раз он около 40 минут работает на батареях. На солнце они снова заряжаются."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheels": [
+     0,
+     0.06,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Dört ağır teker uydunun içinde hızla döner. Biri hızlanınca uydu ters yöne yavaşça döner; döner sandalyede oturup kollarınızı çevirmek gibi. Böylece hiç yakıt harcamadan istediği yere bakar.",
+    "en": "Four heavy wheels spin fast inside the spacecraft. When one speeds up, the spacecraft slowly turns the other way, like swinging your arms on a swivel chair. It can look wherever it wants without using any fuel.",
+    "ru": "Четыре тяжёлых колеса быстро вращаются внутри аппарата. Когда одно ускоряется, аппарат медленно поворачивается в другую сторону, как вы на вертящемся стуле, если махнуть руками. Так он смотрит куда нужно, не тратя топлива."
+   }
+  }
+ ]
+}

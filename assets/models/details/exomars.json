@@ -1,0 +1,215 @@
+{
+ "title": {
+  "tr": "ExoMars TGO — parçalar",
+  "en": "ExoMars TGO — parts",
+  "ru": "ExoMars TGO — детали"
+ },
+ "orbit": "35deg 64deg 80%",
+ "parts": [
+  {
+   "id": "Spacecraft_Body",
+   "nodes": {
+    "Spacecraft_Body": [
+     0,
+     -0.19,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Gövde",
+    "en": "Body",
+    "ru": "Корпус"
+   },
+   "desc": {
+    "tr": "Burada ExoMars'ın yörünge aracını, yani Gaz İzleme Aracı TGO'yu görüyorsunuz. Mart 2016'da fırlatıldı, Ekim 2016'da Mars'a ulaştı. Gövdesi bir minibüs kadardır ve bugün 400 kilometre yükseklikte dönüyor.",
+    "en": "This is the ExoMars orbiter, called the Trace Gas Orbiter or TGO. It was launched in March 2016 and reached Mars in October 2016. Its body is as big as a minibus, and it now circles at a height of 400 kilometres.",
+    "ru": "Перед вами орбитальный аппарат ExoMars, который называется TGO. Его запустили в марте 2016 года, а в октябре он добрался до Марса. Его корпус размером с микроавтобус, и он летает на высоте 400 километров."
+   }
+  },
+  {
+   "id": "Solar_Wings",
+   "nodes": {
+    "Solar_Wing_Left": [
+     0.14,
+     0,
+     0
+    ],
+    "Solar_Wing_Right": [
+     -0.14,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Güneş panelleri",
+    "en": "Solar panels",
+    "ru": "Солнечные панели"
+   },
+   "desc": {
+    "tr": "Uçtan uca 17,5 metre uzanan kanatlar bir tenis kortunun yarısından uzundur. Mars'ta güneş ışığı zayıf olduğu için bu kadar büyüktürler. Güneş'i izlemek için kendi eksenlerinde dönerler.",
+    "en": "From tip to tip the wings measure 17.5 metres, more than half the length of a tennis court. They are so big because sunlight is weak at Mars. They turn on their axis to follow the Sun.",
+    "ru": "Размах крыльев 17,5 метра, больше половины теннисного корта. Они такие большие, потому что солнечный свет у Марса слабый. Крылья поворачиваются вокруг своей оси вслед за Солнцем."
+   }
+  },
+  {
+   "id": "High_Gain_Antenna",
+   "nodes": {
+    "High_Gain_Antenna": [
+     0,
+     0.16,
+     -0.02
+    ]
+   },
+   "name": {
+    "tr": "Büyük çanak anten",
+    "en": "Big dish antenna",
+    "ru": "Большая антенна"
+   },
+   "desc": {
+    "tr": "2,2 metrelik çanak bilgileri Dünya'ya yollar. TGO aynı zamanda postacıdır: Curiosity ve Perseverance'ın fotoğraflarının büyük bölümü onun üzerinden gelir.",
+    "en": "The 2.2-metre dish sends data to Earth. TGO is a postman as well: a large share of the pictures from Curiosity and Perseverance come home through it.",
+    "ru": "Тарелка диаметром 2,2 метра передаёт данные на Землю. TGO ещё и почтальон: большая часть снимков Curiosity и Perseverance приходит к нам через него."
+   }
+  },
+  {
+   "id": "Low_Gain_Antennas",
+   "nodes": {
+    "Low_Gain_Antennas": [
+     0,
+     0.06,
+     -0.13
+    ]
+   },
+   "name": {
+    "tr": "Küçük antenler",
+    "en": "Small antennas",
+    "ru": "Малые антенны"
+   },
+   "desc": {
+    "tr": "Küçük antenler çanağın yedeğidir. Yavaş konuşurlar ama hemen her yöne seslenirler. Araç dönmüş ya da şaşırmış olsa bile Dünya onlarla bağlantı kurabilir.",
+    "en": "The small antennas are a backup for the dish. They speak slowly but in almost every direction. Even if the spacecraft is turned the wrong way, Earth can still reach it through them.",
+    "ru": "Малые антенны — запасные для тарелки. Они передают медленно, зато почти во все стороны. Даже если аппарат повёрнут не туда, Земля свяжется с ним через них."
+   }
+  },
+  {
+   "id": "Instruments",
+   "nodes": {
+    "Instruments": [
+     0,
+     0.07,
+     0.05
+    ]
+   },
+   "name": {
+    "tr": "Bilim aletleri",
+    "en": "Science instruments",
+    "ru": "Научные приборы"
+   },
+   "desc": {
+    "tr": "Dört alet var: ikisi havadaki en az bulunan gazları koklar, biri renkli ve üç boyutlu fotoğraf çeker, biri toprakta su arar. Metan gazı aradılar, çünkü onu canlılar da üretebilir. Şimdiye kadar bulamadılar ama Mars'ın büyük kanyonunda gizli su buldular.",
+    "en": "There are four instruments: two sniff out the rarest gases in the air, one takes colour 3D photos and one looks for water in the ground. They searched for methane, because living things can make it. They have not found it so far, but they did find hidden water in Mars's great canyon.",
+    "ru": "Приборов четыре: два «вынюхивают» самые редкие газы атмосферы, один делает цветные объёмные снимки, один ищет воду в грунте. Они искали метан, ведь его могут выделять живые существа. Метана пока нет, зато в огромном каньоне Марса нашлась скрытая вода."
+   }
+  },
+  {
+   "id": "Main_Engine",
+   "nodes": {
+    "Main_Engine": [
+     0,
+     -0.05,
+     0.15
+    ]
+   },
+   "name": {
+    "tr": "Ana motor",
+    "en": "Main engine",
+    "ru": "Главный двигатель"
+   },
+   "desc": {
+    "tr": "Mars'a varınca motor iki saatten uzun çalışıp aracı frenledi. Yavaşlamasaydı gezegenin yanından geçip giderdi. Sonra aylarca atmosferin üst katmanına sürtünerek yavaşladı; böylece çok yakıt korundu.",
+    "en": "On arrival at Mars the engine fired for more than two hours to brake. Without slowing down, the craft would have flown past the planet. Later it slowed further by brushing the top of the atmosphere for months, which saved a lot of fuel.",
+    "ru": "У Марса двигатель больше двух часов тормозил аппарат. Иначе тот пролетел бы мимо планеты. Потом аппарат месяцами притормаживал о верхние слои атмосферы и так сберёг много топлива."
+   }
+  },
+  {
+   "id": "Propellant_Tanks",
+   "nodes": {
+    "Propellant_Tanks": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Yakıt tankları",
+    "en": "Propellant tanks",
+    "ru": "Топливные баки"
+   },
+   "desc": {
+    "tr": "Yolculuğun başında aracın yarısından çoğu yakıttı. Büyük tankta motor yakıtı, siyah küçük tanklarda onu iten helyum gazı durur. Uzayda sıvı kendiliğinden aşağı akmaz, onu itmek gerekir.",
+    "en": "At the start of the journey more than half of the craft's weight was propellant. The big tank holds it, and the small black tanks hold helium gas that pushes it out. In space liquid does not flow down by itself, so it needs a push.",
+    "ru": "В начале пути больше половины веса аппарата составляло топливо. Оно в большом баке, а в чёрных маленьких — гелий, который его выталкивает. В космосе жидкость сама вниз не течёт, её нужно толкать."
+   }
+  },
+  {
+   "id": "Computers",
+   "nodes": {
+    "Computers": [
+     0,
+     0.015,
+     0.07
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayarlar",
+    "en": "Computers",
+    "ru": "Компьютеры"
+   },
+   "desc": {
+    "tr": "İki bilgisayar aracı yönetir; biri yedektir. Aletlerin ve yerdeki gezginlerin verilerini saklayıp sırayla Dünya'ya yollarlar. Sorun çıkarsa aracı güvenli duruma alıp yardım beklerler.",
+    "en": "Two computers run the craft, one of them a spare. They store data from the instruments and from rovers on the ground, then send it to Earth in turn. If something goes wrong, they put the craft in a safe state and wait for help.",
+    "ru": "Аппаратом управляют два компьютера, один запасной. Они хранят данные приборов и марсоходов и по очереди отправляют их на Землю. Если что-то случилось, они переводят аппарат в безопасный режим и ждут помощи."
+   }
+  },
+  {
+   "id": "Batteries",
+   "nodes": {
+    "Batteries": [
+     0,
+     -0.02,
+     -0.08
+    ]
+   },
+   "name": {
+    "tr": "Bataryalar",
+    "en": "Batteries",
+    "ru": "Батареи"
+   },
+   "desc": {
+    "tr": "TGO Mars'ın çevresini iki saatte bir dolaşır ve her turda gezegenin gölgesine girer. Karanlıkta elektriği bataryalar verir. Güneş görününce yeniden dolarlar.",
+    "en": "TGO goes around Mars once every two hours, and on each lap it enters the planet's shadow. In the dark the batteries supply the electricity. When the Sun appears they charge up again.",
+    "ru": "TGO облетает Марс каждые два часа и на каждом витке попадает в тень планеты. В темноте электричество дают батареи. Когда появляется Солнце, они снова заряжаются."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheels": [
+     0,
+     0.035,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Dört ağır teker uydunun içinde hızla döner. Biri hızlanınca uydu ters yöne yavaşça döner; döner sandalyede oturup kollarınızı çevirmek gibi. Böylece hiç yakıt harcamadan istediği yere bakar.",
+    "en": "Four heavy wheels spin fast inside the spacecraft. When one speeds up, the spacecraft slowly turns the other way, like swinging your arms on a swivel chair. It can look wherever it wants without using any fuel.",
+    "ru": "Четыре тяжёлых колеса быстро вращаются внутри аппарата. Когда одно ускоряется, аппарат медленно поворачивается в другую сторону, как вы на вертящемся стуле, если махнуть руками. Так он смотрит куда нужно, не тратя топлива."
+   }
+  }
+ ]
+}
