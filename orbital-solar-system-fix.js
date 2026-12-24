@@ -1,4 +1,5 @@
 (() => {
+  const requestedUrl = new URL(location.href);
   // Solar System has its own model/audio UX. Prevent the site-wide helpers
   // from adding the generic text toggle, AR scanner button and generic player.
   if (document.body) document.body.dataset.disableModelExtras = "true";
@@ -115,8 +116,9 @@
     });
   });
 
+  // The atlas writes ?body=venus into the address as it loads, so judge by what the visitor asked for.
   const scrollToRequestedAtlas = () => {
-    const url = new URL(location.href);
+    const url = requestedUrl;
     const body = String(url.searchParams.get("body") || "").toLowerCase();
     if (!atlasBodies.has(body)) return false;
     if (url.hash && url.hash !== "#worldAtlas") return false;
