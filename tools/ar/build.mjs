@@ -4,7 +4,7 @@
 // real-world size (as in alba-ar-anchor.js: 0.4-5 m kept, everything else 0.8 m), standing on the floor.
 import {NodeIO, getBounds} from '@gltf-transform/core';
 import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
-import {weld, simplify, flatten, join, prune, dedup, metalRough, unpartition, dequantize} from '@gltf-transform/functions';
+import {weld, simplify, flatten, join, prune, dedup, unpartition, dequantize} from '@gltf-transform/functions';
 import {MeshoptDecoder, MeshoptSimplifier} from 'meshoptimizer';
 import draco from 'draco3dgltf'; import sharp from 'sharp'; import fs from 'fs'; import crypto from 'crypto';
 const [src, out, only] = process.argv.slice(2);
@@ -22,7 +22,9 @@ for (const f of fs.readdirSync(src).filter(f => f.endsWith('.glb')).sort()) {
   if (seen.has(h)) { map[name] = seen.get(h); console.log(name, '=', seen.get(h)); continue; }
   const doc = await io.readBinary(raw), root = doc.getRoot(); doc.setLogger(quiet);
   root.listAnimations().forEach(a => a.dispose()); root.listSkins().forEach(s => s.dispose());
-  await doc.transform(metalRough(), dequantize());
+  // old specular-glossiness materials: keep the colour, plain matt surface (the automatic conversion came out black)
+  for (const m of root.listMaterials()) { const sg = m.getExtension('KHR_materials_pbrSpecularGlossiness'); if (sg) { if (!m.getBaseColorTexture()) m.setBaseColorTexture(sg.getDiffuseTexture()).setBaseColorFactor(sg.getDiffuseFactor()); m.setMetallicRoughnessTexture(null).setMetallicFactor(.1).setRoughnessFactor(.6).setExtension('KHR_materials_pbrSpecularGlossiness', null); } }
+  await doc.transform(dequantize());
   for (const m of root.listMaterials()) for (const e of m.listExtensions()) if (!OK_EXT.has(e.extensionName)) m.setExtension(e.extensionName, null);
   root.listMeshes().flatMap(m => m.listPrimitives()).forEach(p => p.listSemantics().filter(s => !/^(POSITION|NORMAL|TEXCOORD_0|COLOR_0)$/.test(s)).forEach(s => p.setAttribute(s, null)));
   await doc.transform(flatten(), join({keepNamed: false}), weld());
