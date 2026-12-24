@@ -1,0 +1,330 @@
+{
+ "title": {
+  "tr": "Gaia — parçalar",
+  "en": "Gaia — parts",
+  "ru": "Gaia — детали"
+ },
+ "orbit": "35deg 66deg 88%",
+ "parts": [
+  {
+   "id": "Sunshield",
+   "nodes": {
+    "Sunshield_Deployable_Petal_1": [
+     1.3962,
+     0,
+     0.7814
+    ],
+    "Sunshield_Deployable_Petal_2": [
+     0.7814,
+     0,
+     1.3962
+    ],
+    "Sunshield_Deployable_Petal_3": [
+     -0.7814,
+     0,
+     1.3962
+    ],
+    "Sunshield_Deployable_Petal_4": [
+     -1.3962,
+     0,
+     0.7814
+    ],
+    "Sunshield_Deployable_Petal_5": [
+     -1.3962,
+     0,
+     -0.7814
+    ],
+    "Sunshield_Deployable_Petal_6": [
+     -0.7814,
+     0,
+     -1.3962
+    ],
+    "Sunshield_Deployable_Petal_7": [
+     0.7814,
+     0,
+     -1.3962
+    ],
+    "Sunshield_Deployable_Petal_8": [
+     1.3962,
+     0,
+     -0.7814
+    ]
+   },
+   "name": {
+    "tr": "10 metrelik güneş kalkanı",
+    "en": "10-metre sunshield",
+    "ru": "10-метровый солнцезащитный экран"
+   },
+   "desc": {
+    "tr": "Gaia'nın kalkanı fırlatılırken katlıydı ve uzayda bir şemsiye gibi açıldı. Çapı on metredir. Teleskobu hep gölgede ve aynı sıcaklıkta tutar; çünkü saç teli kadar bir esneme bile yıldızların ölçülen yerini kaydırırdı.",
+    "en": "Gaia's shield was folded for launch and opened in space like an umbrella. It is ten metres across. It kept the telescope always in shade and at the same temperature, because even the slightest flexing would have shifted the measured positions of the stars.",
+    "ru": "При запуске экран «Гайи» был сложен, а в космосе раскрылся, как зонт. Его диаметр десять метров. Он держал телескоп всегда в тени и при одной температуре: даже малейший изгиб сдвинул бы измеренные положения звёзд."
+   }
+  },
+  {
+   "id": "Solar_Array",
+   "nodes": {
+    "Sunshield_Integrated_Solar_Array": [
+     0,
+     -1.1,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Güneş hücreleri",
+    "en": "Solar array",
+    "ru": "Солнечная батарея"
+   },
+   "desc": {
+    "tr": "Güneş hücreleri kalkanın Güneş'e bakan yüzünde yer alır. Kalkan hep aynı açıyla durduğu için panelleri döndürmeye gerek yoktu. Gaia'da titreşim yapabilecek hiçbir büyük hareketli parça bulunmuyordu.",
+    "en": "The solar cells sit on the side of the shield that faces the Sun. The shield always kept the same angle, so the panels never had to turn. Gaia had no large moving parts that could cause vibration.",
+    "ru": "Солнечные элементы стоят на той стороне экрана, что обращена к Солнцу. Экран всегда держался под одним углом, поэтому поворачивать панели не требовалось. У «Гайи» не было крупных подвижных частей, которые могли бы вызвать вибрацию."
+   }
+  },
+  {
+   "id": "Thermal_Tent",
+   "nodes": {
+    "Thermal_Tent_Shroud_Panel_PlusX_East": [
+     1.9,
+     1.5,
+     0.0
+    ],
+    "Thermal_Tent_Shroud_Panel_PlusZ_North": [
+     0.0,
+     1.5,
+     1.9
+    ],
+    "Thermal_Tent_Shroud_Panel_MinusX_West": [
+     -1.9,
+     1.5,
+     0.0
+    ],
+    "Thermal_Tent_Shroud_Panel_MinusZ_South": [
+     0.0,
+     1.5,
+     -1.9
+    ],
+    "Thermal_Tent_Shroud_Structural_Ring_Frames": [
+     0,
+     1.5,
+     0
+    ],
+    "Thermal_Tent_Top_Cap": [
+     0,
+     3.4,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Isı çadırı",
+    "en": "Thermal tent",
+    "ru": "Тепловой шатёр"
+   },
+   "desc": {
+    "tr": "Bu çadır teleskopları sarar ve küçük göktaşlarına, ışınıma ve sıcaklık değişimine karşı korur. İçeride sıcaklık neredeyse hiç oynamazdı. İki açıklıktan iki teleskop gökyüzüne bakardı.",
+    "en": "This tent wraps around the telescopes and protects them from tiny meteoroids, radiation and temperature changes. Inside, the temperature hardly moved at all. The two telescopes looked out through two openings.",
+    "ru": "Этот шатёр укрывает телескопы и защищает их от крошечных метеоритов, излучения и перепадов температуры. Внутри она почти не менялась. Через два отверстия два телескопа смотрели на небо."
+   }
+  },
+  {
+   "id": "Optical_Bench",
+   "nodes": {
+    "Toroidal_SiC_Optical_Bench": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Halka biçimli optik tezgâh",
+    "en": "Ring-shaped optical bench",
+    "ru": "Кольцевая оптическая скамья"
+   },
+   "desc": {
+    "tr": "Bütün aynalar ve kamera, yaklaşık üç metre çapındaki bu halkaya bağlıdır. Halka silisyum karbür parçaların birbirine kaynatılmasıyla yapıldı. Bu malzeme sıcaklıkla neredeyse hiç genleşmediği için aynalar yerinden oynamaz.",
+    "en": "All the mirrors and the camera are attached to this ring, about three metres across. It was made by joining pieces of silicon carbide. This material hardly expands with temperature, so the mirrors stay exactly in place.",
+    "ru": "Все зеркала и камера закреплены на этом кольце диаметром около трёх метров. Его собрали из соединённых частей из карбида кремния. Этот материал почти не расширяется при нагреве, поэтому зеркала не сдвигаются."
+   }
+  },
+  {
+   "id": "Twin_Mirrors",
+   "nodes": {
+    "Astro_1_Primary_Mirror_SiC": [
+     0.7,
+     1.9,
+     0
+    ],
+    "Astro_2_Primary_Mirror_SiC": [
+     -0.2,
+     1.9,
+     0.7
+    ]
+   },
+   "name": {
+    "tr": "İki teleskobun aynaları",
+    "en": "Mirrors of the two telescopes",
+    "ru": "Зеркала двух телескопов"
+   },
+   "desc": {
+    "tr": "Gaia'da gökyüzünün iki ayrı yönüne bakan iki teleskop vardı. Aralarındaki açı 106,5 derecedir ve hiç değişmez. İki yöndeki yıldızlar aynı kamerada karşılaştırılınca, aralarındaki uzaklık olağanüstü bir doğrulukla ölçülür.",
+    "en": "Gaia had two telescopes looking at two different parts of the sky. The angle between them is 106.5 degrees and never changes. By comparing stars from both directions on the same camera, it measured the distances between them with extraordinary accuracy.",
+    "ru": "У «Гайи» было два телескопа, смотревших в разные стороны неба. Угол между ними 106,5 градуса, и он не меняется. Сравнивая на одной камере звёзды с двух направлений, она измеряла расстояния между ними с необычайной точностью."
+   }
+  },
+  {
+   "id": "Billion_Pixel_Camera",
+   "nodes": {
+    "Billion_Pixel_106_CCD_Focal_Plane_Array": [
+     -0.5,
+     1.9,
+     -1.0
+    ]
+   },
+   "name": {
+    "tr": "Milyar piksellik kamera",
+    "en": "Billion-pixel camera",
+    "ru": "Камера на миллиард пикселей"
+   },
+   "desc": {
+    "tr": "106 dedektörden oluşan bu kamera yaklaşık bir milyar pikseldir. Gaia bununla neredeyse iki milyar yıldızın yerini ve hareketini ölçtü. Keskinliği, bin kilometre ötedeki bir saç telinin kalınlığını görmeye benzer.",
+    "en": "Made of 106 detectors, this camera has nearly a billion pixels. With it Gaia measured the positions and motions of almost two billion stars. Its precision is like seeing the width of a human hair from a thousand kilometres away.",
+    "ru": "Эта камера состоит из 106 детекторов, почти миллиард пикселей. С её помощью «Гайя» измерила положение и движение почти двух миллиардов звёзд. Это как разглядеть толщину волоса с расстояния в тысячу километров."
+   }
+  },
+  {
+   "id": "RVS",
+   "nodes": {
+    "Radial_Velocity_Spectrometer_RVS": [
+     0.6,
+     1.9,
+     -1.0
+    ]
+   },
+   "name": {
+    "tr": "RVS hız tayfölçeri",
+    "en": "RVS velocity spectrometer",
+    "ru": "Спектрометр скоростей RVS"
+   },
+   "desc": {
+    "tr": "RVS, yıldızların bize doğru mu geldiğini yoksa uzaklaştığını mı ölçerdi. Yaklaşan yıldızın ışığı maviye, uzaklaşanınki kırmızıya hafifçe kayar. Öteki ölçümlerle birleşince Samanyolu'nun üç boyutlu hareketi ortaya çıkar.",
+    "en": "RVS measured whether stars are coming toward us or moving away. The light of an approaching star shifts slightly toward blue, and of a receding one toward red. Combined with the other data, it reveals how the Milky Way moves in three dimensions.",
+    "ru": "RVS измерял, приближаются к нам звёзды или удаляются. Свет приближающейся звезды чуть сдвигается к синему, а удаляющейся — к красному. Вместе с другими данными это показывает движение Млечного Пути в трёх измерениях."
+   }
+  },
+  {
+   "id": "Service_Module",
+   "nodes": {
+    "Service_Module_Hull_Panel_PlusX_East": [
+     1.7,
+     -2.6,
+     0.0
+    ],
+    "Service_Module_Hull_Panel_PlusZ_North": [
+     0.0,
+     -2.6,
+     1.7
+    ],
+    "Service_Module_Hull_Panel_MinusX_West": [
+     -1.7,
+     -2.6,
+     0.0
+    ],
+    "Service_Module_Hull_Panel_MinusZ_South": [
+     0.0,
+     -2.6,
+     -1.7
+    ],
+    "Service_Module_Hull_Structural_Ring_Frames": [
+     0,
+     -2.6,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Servis modülü",
+    "en": "Service module",
+    "ru": "Служебный модуль"
+   },
+   "desc": {
+    "tr": "Bu modül enerjiyi, haberleşmeyi ve itki sistemini taşır. Gaia'da tepki tekerleği yoktu, çünkü dönen tekerlek ölçümleri titretirdi. Yönünü, çok hafif azot üfleyen minik püskürtücülerle ayarlardı.",
+    "en": "This module carries power, communications and propulsion. Gaia had no reaction wheels, because spinning wheels would have shaken the measurements. Instead it steered with tiny jets that gave off very faint puffs of nitrogen.",
+    "ru": "Этот модуль несёт питание, связь и двигатели. Маховиков у «Гайи» не было: их вращение вносило бы дрожь в измерения. Вместо них она управляла собой крошечными соплами, которые едва заметно выпускали азот."
+   }
+  },
+  {
+   "id": "Computer_and_Power",
+   "nodes": {
+    "On_Board_Flight_Computer_OBC": [
+     0.4,
+     -2.6,
+     0.0
+    ],
+    "Power_Control_and_Distribution_Unit_PCDU": [
+     -0.4,
+     -2.6,
+     0.0
+    ],
+    "Lithium_Ion_Battery_Pack": [
+     0.0,
+     -2.6,
+     0.4
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayar, güç ve batarya",
+    "en": "Computer, power and battery",
+    "ru": "Компьютер, питание и батарея"
+   },
+   "desc": {
+    "tr": "Uçuş bilgisayarı komutları yürütür ve bütün sistemleri izler. Güç ünitesi elektriği cihazlara dağıtır, batarya ise panellerin yetmediği anlarda devreye girer. Gaia'nın bilgisayarları geçen yıldızları anında tanır ve görüntünün yalnızca onları içeren küçük parçalarını saklardı.",
+    "en": "The flight computer carries out commands and watches over every system. The power unit shares out electricity, and the battery steps in whenever the solar panels are not enough. Gaia's computers recognised passing stars on the spot and kept only the small pieces of the image that contained them.",
+    "ru": "Бортовой компьютер выполняет команды и следит за всеми системами. Блок питания распределяет электричество, а батарея помогает, когда солнечных панелей не хватает. Компьютеры «Гайи» сразу узнавали проходящие звёзды и сохраняли только маленькие кусочки снимка с ними."
+   }
+  },
+  {
+   "id": "Star_Trackers",
+   "nodes": {
+    "Star_Tracker_Optical_Head_1": [
+     0.6804,
+     -2.6,
+     -0.4208
+    ],
+    "Star_Tracker_Optical_Head_2": [
+     -0.6804,
+     -2.6,
+     -0.4208
+    ]
+   },
+   "name": {
+    "tr": "Yıldız izleyiciler",
+    "en": "Star trackers",
+    "ru": "Звёздные датчики"
+   },
+   "desc": {
+    "tr": "Bu küçük kameralar yıldızların fotoğrafını çekip bir yıldız haritasıyla karşılaştırır. Teleskop böylece uzayda tam olarak nereye baktığını bilir. Gaia kendi ekseninde altı saatte bir tur atarak bütün gökyüzünü taradı.",
+    "en": "These small cameras photograph the stars and compare them with a star map. That tells the telescope exactly where it is pointing. Gaia scanned the whole sky by turning once on its axis every six hours.",
+    "ru": "Эти небольшие камеры снимают звёзды и сравнивают их со звёздной картой. Так телескоп точно знает, куда он смотрит. Делая оборот вокруг своей оси за шесть часов, «Гайя» просматривала всё небо."
+   }
+  },
+  {
+   "id": "Phased_Array_Antenna",
+   "nodes": {
+    "Phased_Array_High_Gain_Antenna": [
+     0,
+     -4.0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Faz dizili anten",
+    "en": "Phased-array antenna",
+    "ru": "Фазированная антенная решётка"
+   },
+   "desc": {
+    "tr": "Sıradan bir çanak Dünya'yı izlemek için döner, bu da uyduyu titretir. Gaia'nın anteni ise hiç kıpırdamaz; radyo demetini elektronik olarak çevirir. Teleskop 2013'te fırlatıldı ve on yılı aşan görevin ardından Mart 2025'te kapatıldı.",
+    "en": "An ordinary dish turns to follow Earth, and that shakes the spacecraft. Gaia's antenna never moves; it steers the radio beam electronically. The telescope was launched in 2013 and was switched off in March 2025 after more than ten years of work.",
+    "ru": "Обычная тарелка поворачивается вслед за Землёй, и от этого аппарат дрожит. Антенна «Гайи» неподвижна: она направляет радиолуч электронно. Телескоп запустили в 2013 году и выключили в марте 2025-го, после более чем десяти лет работы."
+   }
+  }
+ ]
+}

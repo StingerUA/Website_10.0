@@ -1,0 +1,305 @@
+{
+ "title": {
+  "tr": "Fermi — parçalar",
+  "en": "Fermi — parts",
+  "ru": "Fermi — детали"
+ },
+ "orbit": "40deg 66deg 66%",
+ "parts": [
+  {
+   "id": "Anticoincidence_Shield",
+   "nodes": {
+    "LAT_ACD_Shell_PlusX": [
+     1.5,
+     2.2,
+     0
+    ],
+    "LAT_ACD_Shell_MinusX": [
+     -1.5,
+     2.2,
+     0
+    ],
+    "LAT_ACD_Shell_PlusZ": [
+     0,
+     2.2,
+     1.5
+    ],
+    "LAT_ACD_Shell_MinusZ": [
+     0,
+     2.2,
+     -1.5
+    ],
+    "LAT_ACD_Top_Shield": [
+     0,
+     3.5,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Koruyucu kalkan (ACD)",
+    "en": "Anti-coincidence shield (ACD)",
+    "ru": "Защитный щит ACD"
+   },
+   "desc": {
+    "tr": "Her bir gama ışınına karşılık teleskoba yüz binlerce kozmik parçacık çarpar. Bu özel plastik karolar, elektrik yüklü parçacık geçince parlar ve alarm verir. Gama ışını ise iz bırakmadan geçer; teleskop böylece doğru olanı ayırt eder.",
+    "en": "For every gamma ray, hundreds of thousands of cosmic particles hit the telescope. These special plastic tiles flash and raise the alarm when a charged particle passes through. A gamma ray slips through without a flash, so the telescope can tell which is which.",
+    "ru": "На каждый гамма-луч в телескоп попадают сотни тысяч космических частиц. Эти особые пластиковые плитки вспыхивают, когда через них пролетает заряженная частица. Гамма-луч проходит без вспышки, и так телескоп отличает нужное."
+   }
+  },
+  {
+   "id": "Tracker",
+   "nodes": {
+    "LAT_4x4_Silicon_Strip_Tracker_Towers": [
+     0,
+     2.2,
+     0
+    ]
+   },
+   "name": {
+    "tr": "16 kuleli iz sürücü",
+    "en": "16-tower tracker",
+    "ru": "Трекер из 16 башен"
+   },
+   "desc": {
+    "tr": "Gama ışını aynayla odaklanamaz, çünkü aynadan geçip gider. Bunun yerine Fermi'nin on altı kulesindeki tungsten levhalarda iki parçacığa dönüşür. Silisyum şeritler parçacıkların yolunu izler ve ışının geldiği yönü bulur.",
+    "en": "Gamma rays cannot be focused with a mirror, because they pass straight through. Instead, tungsten sheets in Fermi's sixteen towers turn them into pairs of particles. Silicon strips follow the particles and reveal which direction the ray came from.",
+    "ru": "Гамма-лучи нельзя собрать зеркалом: они пролетают сквозь него. Вместо этого в шестнадцати башнях «Ферми» вольфрамовые пластины превращают луч в пару частиц. Кремниевые полоски следят за их путём и показывают, откуда пришёл луч."
+   }
+  },
+  {
+   "id": "Calorimeter",
+   "nodes": {
+    "LAT_CsI_Calorimeter_Array": [
+     0,
+     1.3,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Kalorimetre",
+    "en": "Calorimeter",
+    "ru": "Калориметр"
+   },
+   "desc": {
+    "tr": "Kulelerin altında 1.536 sezyum iyodür kristali vardır. Parçacıklar kristallerin içinde durur ve bir ışık parlaması bırakır. Parlama ne kadar güçlüyse gama ışınının enerjisi o kadar yüksektir.",
+    "en": "Below the towers are 1,536 crystals of caesium iodide. The particles stop inside the crystals and leave a flash of light. The brighter the flash, the more energetic the gamma ray was.",
+    "ru": "Под башнями лежат 1536 кристаллов йодида цезия. Частицы останавливаются в кристаллах и дают вспышку света. Чем ярче вспышка, тем больше была энергия гамма-луча."
+   }
+  },
+  {
+   "id": "GBM_NaI",
+   "nodes": {
+    "GBM_12_NaI_Scintillation_Detectors": [
+     0,
+     1.05,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Patlama dedektörleri (NaI)",
+    "en": "Burst detectors (NaI)",
+    "ru": "Детекторы вспышек (NaI)"
+   },
+   "desc": {
+    "tr": "On iki küçük dedektör farklı yönlere bakar ve gama ışını patlamalarını bekler. Patlamayı hangilerinin daha parlak gördüğüne bakılarak yeri bulunur. Saniyeler içinde Dünya'daki öteki teleskoplara haber verilir.",
+    "en": "Twelve small detectors look in different directions and wait for gamma-ray bursts. Which of them see the burst brightest shows where it is. Within seconds, other telescopes on Earth are alerted.",
+    "ru": "Двенадцать маленьких детекторов смотрят в разные стороны и ждут гамма-всплесков. По тому, какие из них видят вспышку ярче, определяют её место. Через несколько секунд об этом узнают другие телескопы на Земле."
+   }
+  },
+  {
+   "id": "GBM_BGO",
+   "nodes": {
+    "GBM_2_BGO_High_Energy_Detectors": [
+     0,
+     -1.5,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Yüksek enerji dedektörleri (BGO)",
+    "en": "High-energy detectors (BGO)",
+    "ru": "Детекторы высоких энергий (BGO)"
+   },
+   "desc": {
+    "tr": "Gövdenin iki yanındaki bu dedektörler daha enerjik ışınları ölçer. Küçük dedektörlerle büyük teleskop arasındaki boşluğu doldururlar. Patlama ölçerler 2017'de, çarpışan iki nötron yıldızının ışığını kütleçekim dalgasından 1,7 saniye sonra yakaladı.",
+    "en": "These detectors on two sides of the body measure more energetic rays. They fill the gap between the small detectors and the big telescope. In 2017 the burst monitor caught light from two colliding neutron stars 1.7 seconds after their gravitational wave.",
+    "ru": "Эти детекторы по бокам корпуса измеряют более энергичные лучи. Они закрывают промежуток между маленькими детекторами и большим телескопом. В 2017 году монитор вспышек поймал свет столкнувшихся нейтронных звёзд через 1,7 секунды после гравитационной волны."
+   }
+  },
+  {
+   "id": "Spacecraft_Bus",
+   "nodes": {
+    "Hexagonal_Bus_Hull_Panel_PlusX_East": [
+     1.5,
+     0,
+     0.0
+    ],
+    "Hexagonal_Bus_Hull_Panel_PlusZ_North": [
+     0.0,
+     0,
+     1.5
+    ],
+    "Hexagonal_Bus_Hull_Panel_MinusX_West": [
+     -1.5,
+     0,
+     0.0
+    ],
+    "Hexagonal_Bus_Hull_Panel_MinusZ_South": [
+     0.0,
+     0,
+     -1.5
+    ],
+    "Hexagonal_Bus_Hull_Structural_Ring_Frames": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Uydu gövdesi",
+    "en": "Spacecraft bus",
+    "ru": "Корпус аппарата"
+   },
+   "desc": {
+    "tr": "Gövde teleskoba enerji, veri bağlantısı ve yön sağlar. Fermi 11 Haziran 2008'de fırlatıldı. Dünya'yı yaklaşık 95 dakikada bir dolaşır ve her üç saatte gökyüzünün tamamını tarar.",
+    "en": "The body gives the telescope power, a data link and pointing. Fermi was launched on 11 June 2008. It circles Earth about every 95 minutes and scans the whole sky every three hours.",
+    "ru": "Корпус даёт телескопу питание, связь и ориентацию. «Ферми» запустили 11 июня 2008 года. Он облетает Землю примерно за 95 минут и каждые три часа просматривает всё небо."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheel_Assembly_1": [
+     0.45,
+     0,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_2": [
+     0.0,
+     0,
+     0.45
+    ],
+    "Reaction_Wheel_Assembly_3": [
+     -0.45,
+     0,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_4": [
+     0.0,
+     0,
+     -0.45
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerlekleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Bu ağır tekerlekler hızlanınca teleskop ters yöne döner, yavaşlayınca durur. Böylece yakıt harcamadan istenen yöne bakılır. Fermi her turda bir yana, sonraki turda öbür yana eğilir; bütün gökyüzünü böyle görür.",
+    "en": "When these heavy wheels speed up, the telescope turns the other way; when they slow down, it stops. That is how it points without using fuel. Fermi leans to one side on one orbit and to the other side on the next, and that is how it sees the whole sky.",
+    "ru": "Когда эти тяжёлые колёса разгоняются, телескоп поворачивается в другую сторону, а когда тормозят — останавливается. Так он наводится на цель без расхода топлива. На одном витке «Ферми» наклоняется в одну сторону, на следующем — в другую, и так видит всё небо."
+   }
+  },
+  {
+   "id": "Computer_and_Power",
+   "nodes": {
+    "On_Board_Flight_Computer_OBC": [
+     0.45,
+     0,
+     0.0
+    ],
+    "Power_Control_and_Distribution_Unit_PCDU": [
+     -0.45,
+     0,
+     0.0
+    ],
+    "Lithium_Ion_Battery_Pack": [
+     0.0,
+     0,
+     0.45
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayar, güç ve batarya",
+    "en": "Computer, power and battery",
+    "ru": "Компьютер, питание и батарея"
+   },
+   "desc": {
+    "tr": "Uçuş bilgisayarı komutları yürütür ve bütün sistemleri izler. Güç ünitesi elektriği cihazlara dağıtır, batarya ise panellerin yetmediği anlarda devreye girer. Fermi'nin bilgisayarları saniyede binlerce olayı eler ve yalnızca gama ışını olabilecekleri saklar.",
+    "en": "The flight computer carries out commands and watches over every system. The power unit shares out electricity, and the battery steps in whenever the solar panels are not enough. Fermi's computers sift thousands of events every second and keep only those that could be gamma rays.",
+    "ru": "Бортовой компьютер выполняет команды и следит за всеми системами. Блок питания распределяет электричество, а батарея помогает, когда солнечных панелей не хватает. Компьютеры «Ферми» каждую секунду отсеивают тысячи событий и оставляют только те, что могут быть гамма-лучами."
+   }
+  },
+  {
+   "id": "Star_Trackers",
+   "nodes": {
+    "Star_Tracker_Optical_Head_1": [
+     0.6813,
+     0,
+     -0.4193
+    ],
+    "Star_Tracker_Optical_Head_2": [
+     -0.6813,
+     0,
+     -0.4193
+    ]
+   },
+   "name": {
+    "tr": "Yıldız izleyiciler",
+    "en": "Star trackers",
+    "ru": "Звёздные датчики"
+   },
+   "desc": {
+    "tr": "Bu küçük kameralar yıldızların fotoğrafını çekip bir yıldız haritasıyla karşılaştırır. Teleskop böylece uzayda tam olarak nereye baktığını bilir. Bu bilgi, yakalanan her gama ışınının gökyüzündeki yerini bulmak için şarttır.",
+    "en": "These small cameras photograph the stars and compare them with a star map. That tells the telescope exactly where it is pointing. This is essential for finding where in the sky each gamma ray came from.",
+    "ru": "Эти небольшие камеры снимают звёзды и сравнивают их со звёздной картой. Так телескоп точно знает, куда он смотрит. Без этого не узнать, из какой точки неба пришёл каждый гамма-луч."
+   }
+  },
+  {
+   "id": "Solar_Arrays",
+   "nodes": {
+    "Solar_Array_Wing_North": [
+     0,
+     0,
+     2.6
+    ],
+    "Solar_Array_Wing_South": [
+     0,
+     0,
+     -2.6
+    ]
+   },
+   "name": {
+    "tr": "Güneş panelleri",
+    "en": "Solar arrays",
+    "ru": "Солнечные панели"
+   },
+   "desc": {
+    "tr": "Kanatlar Güneş'i izlemek için kendi ekseninde döner. 2013'te eski bir uydu Fermi'ye tehlikeli biçimde yaklaşınca mühendisler panelleri katladı ve iticileri bir saniye çalıştırdı. Teleskop böylece çarpışmadan kurtuldu.",
+    "en": "The wings rotate to follow the Sun. In 2013 an old satellite came dangerously close to Fermi, so engineers tucked in the panels and fired the thrusters for one second. That saved the telescope from a collision.",
+    "ru": "Крылья поворачиваются вслед за Солнцем. В 2013 году к «Ферми» опасно приблизился старый спутник, и инженеры убрали панели и на секунду включили двигатели. Так телескоп избежал столкновения."
+   }
+  },
+  {
+   "id": "High_Gain_Antenna",
+   "nodes": {
+    "Ku_Band_High_Gain_Antenna": [
+     0,
+     -2.6,
+     0.4
+    ]
+   },
+   "name": {
+    "tr": "Ku-bant anteni",
+    "en": "Ku-band antenna",
+    "ru": "Антенна Ku-диапазона"
+   },
+   "desc": {
+    "tr": "Bu çanak verileri daha yüksekteki aktarma uydularına yollar, onlar da yere iletir. Fermi günde birkaç kez kısa ve hızlı bağlantılar kurar. Topladığı veriler herkese açıktır.",
+    "en": "This dish sends data to relay satellites higher up, which pass it to the ground. Fermi makes short, fast connections several times a day. The data it collects is open to everyone.",
+    "ru": "Эта тарелка передаёт данные на спутники-ретрансляторы, которые летают выше, а те — на Землю. Несколько раз в день «Ферми» выходит на короткую и быструю связь. Собранные им данные открыты для всех."
+   }
+  }
+ ]
+}

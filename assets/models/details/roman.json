@@ -1,0 +1,330 @@
+{
+ "title": {
+  "tr": "Nancy Grace Roman — parçalar",
+  "en": "Nancy Grace Roman — parts",
+  "ru": "Nancy Grace Roman — детали"
+ },
+ "orbit": "40deg 74deg 95%",
+ "parts": [
+  {
+   "id": "Outer_Barrel",
+   "nodes": {
+    "Outer_Barrel_Assembly_Panel_PlusX_East": [
+     2.2,
+     1.8,
+     0.0
+    ],
+    "Outer_Barrel_Assembly_Panel_PlusZ_North": [
+     0.0,
+     1.8,
+     2.2
+    ],
+    "Outer_Barrel_Assembly_Panel_MinusX_West": [
+     -2.2,
+     1.8,
+     0.0
+    ],
+    "Outer_Barrel_Assembly_Panel_MinusZ_South": [
+     0.0,
+     1.8,
+     -2.2
+    ],
+    "Outer_Barrel_Assembly_Structural_Ring_Frames": [
+     0,
+     1.8,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Dış gövde tüpü",
+    "en": "Outer barrel",
+    "ru": "Внешняя труба"
+   },
+   "desc": {
+    "tr": "Bu geniş tüp aynayı yan ışıktan ve sıcaklık değişiminden korur. Teleskobu bir ev gibi sarar ama ona değmez; böylece tüp ısınıp soğusa bile aynalar yerinden oynamaz.",
+    "en": "This wide tube protects the mirror from stray light and temperature changes. It surrounds the telescope like a house without touching it, so the mirrors stay put even when the tube warms or cools.",
+    "ru": "Эта широкая труба защищает зеркало от постороннего света и перепадов температуры. Она окружает телескоп, как дом, но не касается его, поэтому зеркала не сдвигаются, даже когда труба нагревается или остывает."
+   }
+  },
+  {
+   "id": "Aperture_Cover",
+   "nodes": {
+    "Deployable_Aperture_Cover": [
+     1.6,
+     4.4,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Açılır güneşlik",
+    "en": "Deployable aperture cover",
+    "ru": "Раскрывающийся козырёк"
+   },
+   "desc": {
+    "tr": "Fırlatma sırasında bu örtü teleskobun ağzını kapatıyordu. Uzayda açılarak dev bir şapka siperine dönüştü. Sert bir kapak değil, ışık geçirmeyen özel bir kumaştır.",
+    "en": "During launch this cover closed the mouth of the telescope. In space it opened and became a giant sun visor. It is not a hard lid but a special fabric that lets no light through.",
+    "ru": "При запуске этот козырёк закрывал вход в телескоп. В космосе он раскрылся и стал огромным солнечным козырьком. Это не жёсткая крышка, а особая ткань, не пропускающая свет."
+   }
+  },
+  {
+   "id": "Primary_Mirror",
+   "nodes": {
+    "Primary_Mirror_2_4m": [
+     0,
+     1.2,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Ana ayna (2,4 m)",
+    "en": "Primary mirror (2.4 m)",
+    "ru": "Главное зеркало (2,4 м)"
+   },
+   "desc": {
+    "tr": "Ayna, Hubble'ınkiyle aynı boydadır ama dörtte birinden daha hafiftir. Aslında başka bir proje için yapılmıştı; NASA'ya armağan edildi ve yeniden biçimlendirildi. Üzerindeki gümüş kaplama saç telinden yüzlerce kat incedir.",
+    "en": "The mirror is the same size as Hubble's but weighs less than a quarter as much. It was originally made for another project, given to NASA and reshaped. Its silver coating is hundreds of times thinner than a hair.",
+    "ru": "Зеркало такого же размера, как у «Хаббла», но весит меньше четверти от него. Его сделали для другого проекта, подарили НАСА и отшлифовали заново. Серебряное покрытие в сотни раз тоньше волоса."
+   }
+  },
+  {
+   "id": "Secondary_Mirror",
+   "nodes": {
+    "Secondary_Mirror_and_Tripod": [
+     0,
+     2.8,
+     0
+    ]
+   },
+   "name": {
+    "tr": "İkincil ayna ve ayakları",
+    "en": "Secondary mirror and tripod",
+    "ru": "Вторичное зеркало и тренога"
+   },
+   "desc": {
+    "tr": "Ayaklar küçük aynayı ana aynanın üstünde tutar. Ayna ışığı aşağıdaki iki alete gönderir. Altı küçük motor onu her yöne çok az oynatarak görüntünün net kalmasını sağlar.",
+    "en": "The legs hold the small mirror above the main one. It sends the light down to the two instruments. Six small motors can shift it very slightly in any direction to keep the image sharp.",
+    "ru": "Опоры держат малое зеркало над главным. Оно отправляет свет вниз, к двум приборам. Шесть маленьких моторов чуть сдвигают его в любую сторону, чтобы изображение оставалось чётким."
+   }
+  },
+  {
+   "id": "WFI",
+   "nodes": {
+    "Wide_Field_Instrument_WFI_18_Detectors": [
+     1.7,
+     0.35,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Geniş Alan Aleti (WFI)",
+    "en": "Wide Field Instrument (WFI)",
+    "ru": "Широкоугольный прибор WFI"
+   },
+   "desc": {
+    "tr": "Roman'ın ana kamerası on sekiz dedektörden oluşur ve yaklaşık 300 megapikseldir. Hubble kadar keskin görür ama tek karede en az yüz kat geniş bir alanı yakalar. Hubble'ın yıllarını alacak bir haritayı aylar içinde çıkarabilir.",
+    "en": "Roman's main camera has eighteen detectors and about 300 megapixels. It sees as sharply as Hubble but captures an area at least a hundred times larger in a single shot. It can map in months what would take Hubble years.",
+    "ru": "Главная камера «Роман» состоит из восемнадцати детекторов, около 300 мегапикселей. Она видит так же чётко, как «Хаббл», но за один кадр захватывает площадь как минимум в сто раз больше. За месяцы она снимет то, на что «Хабблу» нужны годы."
+   }
+  },
+  {
+   "id": "CGI",
+   "nodes": {
+    "Coronagraph_Instrument_CGI": [
+     -1.7,
+     0.35,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Koronagraf (CGI)",
+    "en": "Coronagraph (CGI)",
+    "ru": "Коронограф CGI"
+   },
+   "desc": {
+    "tr": "Bir yıldızın yanındaki gezegeni görmek, projektörün yanındaki ateş böceğini görmeye benzer. Koronagraf yıldızın ışığını maskelerle ve biçim değiştiren aynalarla örter. Böylece çevresindeki gezegenler doğrudan fotoğraflanabilir.",
+    "en": "Seeing a planet next to its star is like seeing a firefly beside a searchlight. The coronagraph blocks the starlight with masks and mirrors that change shape. That way planets around the star can be photographed directly.",
+    "ru": "Увидеть планету рядом со звездой — всё равно что заметить светлячка возле прожектора. Коронограф закрывает свет звезды масками и зеркалами, которые меняют форму. Так можно напрямую сфотографировать планеты вокруг неё."
+   }
+  },
+  {
+   "id": "Spacecraft_Bus",
+   "nodes": {
+    "Hexagonal_Bus_Hull_Panel_PlusX_East": [
+     1.9,
+     -1.9,
+     0.0
+    ],
+    "Hexagonal_Bus_Hull_Panel_PlusZ_North": [
+     0.0,
+     -1.9,
+     1.9
+    ],
+    "Hexagonal_Bus_Hull_Panel_MinusX_West": [
+     -1.9,
+     -1.9,
+     0.0
+    ],
+    "Hexagonal_Bus_Hull_Panel_MinusZ_South": [
+     0.0,
+     -1.9,
+     -1.9
+    ],
+    "Hexagonal_Bus_Hull_Structural_Ring_Frames": [
+     0,
+     -1.9,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Uydu gövdesi",
+    "en": "Spacecraft bus",
+    "ru": "Корпус аппарата"
+   },
+   "desc": {
+    "tr": "Altı köşeli gövde teleskobu taşır ve enerjisini, haberleşmesini, yönünü sağlar. Roman 30 Ağustos 2026'da Falcon Heavy roketiyle fırlatıldı. Aralık 2026'da Dünya'dan yaklaşık 1,5 milyon kilometre uzaktaki çalışma yörüngesine ulaştı.",
+    "en": "The six-sided body carries the telescope and gives it power, communications and pointing. Roman was launched on 30 August 2026 on a Falcon Heavy rocket. In December 2026 it reached its working orbit about 1.5 million kilometres from Earth.",
+    "ru": "Шестигранный корпус несёт телескоп и обеспечивает питание, связь и ориентацию. «Роман» запустили 30 августа 2026 года на ракете Falcon Heavy. В декабре 2026 года он вышел на рабочую орбиту примерно в 1,5 миллиона километров от Земли."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheel_Assembly_1": [
+     0.5,
+     -1.9,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_2": [
+     0.0,
+     -1.9,
+     0.5
+    ],
+    "Reaction_Wheel_Assembly_3": [
+     -0.5,
+     -1.9,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_4": [
+     0.0,
+     -1.9,
+     -0.5
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerlekleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Bu ağır tekerlekler hızlanınca teleskop ters yöne döner, yavaşlayınca durur. Böylece yakıt harcamadan istenen yöne bakılır. Roman'ın görevi geniş alanları taramak olduğu için hızlı dönüp hemen durabilmesi gerekir.",
+    "en": "When these heavy wheels speed up, the telescope turns the other way; when they slow down, it stops. That is how it points without using fuel. Roman's job is to survey large areas, so it has to turn quickly and settle at once.",
+    "ru": "Когда эти тяжёлые колёса разгоняются, телескоп поворачивается в другую сторону, а когда тормозят — останавливается. Так он наводится на цель без расхода топлива. Задача «Роман» — снимать большие площади, поэтому он должен быстро поворачиваться и сразу замирать."
+   }
+  },
+  {
+   "id": "Computer_and_Power",
+   "nodes": {
+    "On_Board_Flight_Computer_OBC": [
+     0.5,
+     -1.9,
+     0.0
+    ],
+    "Power_Control_and_Distribution_Unit_PCDU": [
+     -0.5,
+     -1.9,
+     0.0
+    ],
+    "Lithium_Ion_Battery_Pack": [
+     0.0,
+     -1.9,
+     0.5
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayar, güç ve batarya",
+    "en": "Computer, power and battery",
+    "ru": "Компьютер, питание и батарея"
+   },
+   "desc": {
+    "tr": "Uçuş bilgisayarı komutları yürütür ve bütün sistemleri izler. Güç ünitesi elektriği cihazlara dağıtır, batarya ise panellerin yetmediği anlarda devreye girer. Roman her gün bir terabayttan fazla veri gönderecek şekilde tasarlandı.",
+    "en": "The flight computer carries out commands and watches over every system. The power unit shares out electricity, and the battery steps in whenever the solar panels are not enough. Roman was designed to send more than a terabyte of data every day.",
+    "ru": "Бортовой компьютер выполняет команды и следит за всеми системами. Блок питания распределяет электричество, а батарея помогает, когда солнечных панелей не хватает. «Роман» рассчитан на передачу больше терабайта данных каждый день."
+   }
+  },
+  {
+   "id": "Star_Trackers",
+   "nodes": {
+    "Star_Tracker_Optical_Head_1": [
+     0.7658,
+     -1.9,
+     -0.4728
+    ],
+    "Star_Tracker_Optical_Head_2": [
+     -0.7658,
+     -1.9,
+     -0.4728
+    ]
+   },
+   "name": {
+    "tr": "Yıldız izleyiciler",
+    "en": "Star trackers",
+    "ru": "Звёздные датчики"
+   },
+   "desc": {
+    "tr": "Bu küçük kameralar yıldızların fotoğrafını çekip bir yıldız haritasıyla karşılaştırır. Teleskop böylece uzayda tam olarak nereye baktığını bilir. En hassas yönlendirmeyi ise ana kamera kendi gördüğü yıldızlarla yapar.",
+    "en": "These small cameras photograph the stars and compare them with a star map. That tells the telescope exactly where it is pointing. The finest guiding is done by the main camera, using stars it sees itself.",
+    "ru": "Эти небольшие камеры снимают звёзды и сравнивают их со звёздной картой. Так телескоп точно знает, куда он смотрит. Самое точное наведение делает главная камера по звёздам, которые видит сама."
+   }
+  },
+  {
+   "id": "Solar_Sunshield",
+   "nodes": {
+    "Solar_Array_Sunshield_Panel_1": [
+     3.4,
+     0.3,
+     -0.6
+    ],
+    "Solar_Array_Sunshield_Panel_2": [
+     3.4,
+     0.3,
+     0
+    ],
+    "Solar_Array_Sunshield_Panel_3": [
+     3.4,
+     0.3,
+     0.6
+    ]
+   },
+   "name": {
+    "tr": "Güneş panelleri ve kalkan",
+    "en": "Solar panels and sunshield",
+    "ru": "Солнечные панели и щит"
+   },
+   "desc": {
+    "tr": "Paneller elektrik üretirken teleskobu da gölgede bırakır. Yandaki paneller fırlatma sırasında katlıydı ve uzayda açıldı. Roman, Güneş'i hep bu tarafında tutar.",
+    "en": "The panels make electricity and keep the telescope in shade at the same time. The side panels were folded for launch and opened in space. Roman always keeps the Sun on this side.",
+    "ru": "Панели вырабатывают электричество и одновременно держат телескоп в тени. Боковые панели при запуске были сложены и раскрылись в космосе. Солнце у «Роман» всегда с этой стороны."
+   }
+  },
+  {
+   "id": "High_Gain_Antenna",
+   "nodes": {
+    "Ka_Band_High_Gain_Antenna": [
+     -2.6,
+     -1.9,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Ka-bant anteni",
+    "en": "Ka-band antenna",
+    "ru": "Антенна Ka-диапазона"
+   },
+   "desc": {
+    "tr": "Bu büyük çanak, geniş alan görüntülerini Dünya'ya indirir. Roman, Hubble'dan yüzlerce kat fazla veri topladığı için çok hızlı bir bağlantıya ihtiyaç duyar. İlk görüntüleri 7 Aralık 2026'da yayımlandı.",
+    "en": "This large dish sends the wide-field images down to Earth. Roman gathers hundreds of times more data than Hubble, so it needs a very fast link. Its first images were released on 7 December 2026.",
+    "ru": "Эта большая тарелка передаёт широкоугольные снимки на Землю. «Роман» собирает в сотни раз больше данных, чем «Хаббл», поэтому ему нужна очень быстрая связь. Первые снимки опубликовали 7 декабря 2026 года."
+   }
+  }
+ ]
+}

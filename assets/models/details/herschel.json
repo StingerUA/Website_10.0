@@ -1,0 +1,320 @@
+{
+ "title": {
+  "tr": "Herschel — parçalar",
+  "en": "Herschel — parts",
+  "ru": "Herschel — детали"
+ },
+ "orbit": "38deg 72deg 100%",
+ "parts": [
+  {
+   "id": "Primary_Mirror",
+   "nodes": {
+    "Primary_Mirror_3_5m_Silicon_Carbide": [
+     0,
+     2.6,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Ana ayna (3,5 m)",
+    "en": "Primary mirror (3.5 m)",
+    "ru": "Главное зеркало (3,5 м)"
+   },
+   "desc": {
+    "tr": "3,5 metrelik bu ayna, James Webb açılana kadar uzaydaki en büyük teleskop aynasıydı. On iki silisyum karbür parçanın birleştirilmesiyle yapıldı. Boyuna göre çok hafiftir: yaklaşık 300 kilogram.",
+    "en": "At 3.5 metres, this was the largest telescope mirror in space until James Webb opened. It was made by joining twelve pieces of silicon carbide. For its size it is very light, about 300 kilograms.",
+    "ru": "Это зеркало диаметром 3,5 метра было самым большим в космосе, пока не раскрылся «Джеймс Уэбб». Его соединили из двенадцати частей из карбида кремния. Для своего размера оно очень лёгкое — около 300 килограммов."
+   }
+  },
+  {
+   "id": "Secondary_Mirror",
+   "nodes": {
+    "Secondary_Mirror_and_Hexapod_Tripod": [
+     0,
+     4.0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "İkincil ayna ve ayakları",
+    "en": "Secondary mirror and tripod",
+    "ru": "Вторичное зеркало и тренога"
+   },
+   "desc": {
+    "tr": "Üç ayak küçük aynayı ana aynanın üstünde tutar. Ayna, toplanan ışığı ana aynanın ortasındaki delikten aşağıdaki aletlere yollar. Herschel uzak kızılötesini gördüğü için bu ayna da çok soğuktu.",
+    "en": "Three legs hold the small mirror above the main one. It sends the gathered light through the hole in the main mirror to the instruments below. Herschel saw far-infrared light, so this mirror was very cold too.",
+    "ru": "Три опоры держат малое зеркало над главным. Оно отправляет собранный свет через отверстие в главном зеркале вниз, к приборам. «Гершель» видел дальний инфракрасный свет, поэтому и это зеркало было очень холодным."
+   }
+  },
+  {
+   "id": "Cryostat_Vessel",
+   "nodes": {
+    "Cryostat_Vacuum_Vessel_Panel_PlusX_East": [
+     2.0,
+     0,
+     0.0
+    ],
+    "Cryostat_Vacuum_Vessel_Panel_PlusZ_North": [
+     0.0,
+     0,
+     2.0
+    ],
+    "Cryostat_Vacuum_Vessel_Panel_MinusX_West": [
+     -2.0,
+     0,
+     0.0
+    ],
+    "Cryostat_Vacuum_Vessel_Panel_MinusZ_South": [
+     0.0,
+     0,
+     -2.0
+    ],
+    "Cryostat_Vacuum_Vessel_Structural_Ring_Frames": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Kriyostat gövdesi",
+    "en": "Cryostat vessel",
+    "ru": "Корпус криостата"
+   },
+   "desc": {
+    "tr": "Kriyostat dev bir termostur. Duvarlarının arasında boşluk vardır ve bu boşluk ısının içeri girmesini engeller. İçindeki sıvı helyum böylece yıllarca dayandı.",
+    "en": "The cryostat is a giant thermos flask. There is a vacuum between its walls, and it stops heat from getting in. That is how the liquid helium inside lasted for years.",
+    "ru": "Криостат — это гигантский термос. Между его стенками вакуум, который не пропускает тепло внутрь. Поэтому жидкого гелия внутри хватило на годы."
+   }
+  },
+  {
+   "id": "Helium_Tank",
+   "nodes": {
+    "Superfluid_Liquid_Helium_Tank_2367L": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Sıvı helyum tankı",
+    "en": "Liquid helium tank",
+    "ru": "Бак с жидким гелием"
+   },
+   "desc": {
+    "tr": "Tankta 2.300 litreden fazla süper akışkan helyum vardı. Helyum yavaşça buharlaşarak aletleri mutlak sıfırın iki derece kadar üstünde tuttu. 29 Nisan 2013'te bitince Herschel'in gözlemleri de sona erdi.",
+    "en": "The tank held more than 2,300 litres of superfluid helium. As it slowly evaporated, it kept the instruments about two degrees above absolute zero. When it ran out on 29 April 2013, Herschel's observations ended.",
+    "ru": "В баке было больше 2300 литров сверхтекучего гелия. Медленно испаряясь, он держал приборы примерно на два градуса выше абсолютного нуля. 29 апреля 2013 года гелий закончился, а с ним и наблюдения «Гершеля»."
+   }
+  },
+  {
+   "id": "PACS",
+   "nodes": {
+    "PACS_Photodetector_Array_Camera": [
+     0.9,
+     1.7,
+     0.7
+    ]
+   },
+   "name": {
+    "tr": "PACS kamerası",
+    "en": "PACS camera",
+    "ru": "Камера PACS"
+   },
+   "desc": {
+    "tr": "PACS hem kamera hem tayfölçerdi. Yıldızların doğduğu soğuk gaz ve toz bulutlarını görüntüledi. Bu bulutların uzun iplikler hâlinde uzandığını ve yıldızların bu ipliklerde oluştuğunu gösterdi.",
+    "en": "PACS was both a camera and a spectrometer. It imaged the cold clouds of gas and dust where stars are born. It showed that the clouds stretch out in long threads, and that stars form along them.",
+    "ru": "PACS был и камерой, и спектрометром. Он снимал холодные облака газа и пыли, где рождаются звёзды. Он показал, что эти облака вытянуты длинными нитями и что звёзды возникают именно в них."
+   }
+  },
+  {
+   "id": "SPIRE",
+   "nodes": {
+    "SPIRE_Spectral_Photometric_Receiver": [
+     -0.9,
+     1.7,
+     0.7
+    ]
+   },
+   "name": {
+    "tr": "SPIRE aleti",
+    "en": "SPIRE instrument",
+    "ru": "Прибор SPIRE"
+   },
+   "desc": {
+    "tr": "SPIRE daha da uzun dalga boylarına, yani daha soğuk cisimlere bakardı. Dedektörleri mutlak sıfırın yalnızca üçte bir derece üstünde çalışırdı. Milyarlarca yıl önce hızla yıldız üreten binlerce tozlu galaksi buldu.",
+    "en": "SPIRE looked at even longer wavelengths, which means even colder objects. Its detectors worked just a third of a degree above absolute zero. It found thousands of dusty galaxies that were making stars rapidly billions of years ago.",
+    "ru": "SPIRE смотрел на ещё более длинные волны, то есть на ещё более холодные объекты. Его детекторы работали всего на треть градуса выше абсолютного нуля. Он нашёл тысячи пыльных галактик, которые миллиарды лет назад бурно рождали звёзды."
+   }
+  },
+  {
+   "id": "HIFI",
+   "nodes": {
+    "HIFI_Heterodyne_Instrument": [
+     0,
+     1.7,
+     -1.1
+    ]
+   },
+   "name": {
+    "tr": "HIFI tayfölçeri",
+    "en": "HIFI spectrometer",
+    "ru": "Спектрометр HIFI"
+   },
+   "desc": {
+    "tr": "HIFI ışığı bir radyo alıcısı gibi çok ince ayrıntısıyla dinlerdi. En çok su aradı ve onu yıldız doğan bulutlarda buldu. Bir kuyruklu yıldızdaki suyun, okyanuslarımızdaki suya çok benzediğini de bu alet gösterdi.",
+    "en": "HIFI listened to light in very fine detail, like a radio receiver. Above all it searched for water, and it found it in clouds where stars are born. It also showed that the water in one comet is very similar to the water in our oceans.",
+    "ru": "HIFI «слушал» свет в мельчайших подробностях, как радиоприёмник. Больше всего он искал воду и нашёл её в облаках, где рождаются звёзды. Он же показал, что вода в одной комете очень похожа на воду наших океанов."
+   }
+  },
+  {
+   "id": "Service_Module",
+   "nodes": {
+    "Octagonal_Service_Module_Panel_PlusX_East": [
+     1.9,
+     -1.9,
+     0.0
+    ],
+    "Octagonal_Service_Module_Panel_PlusZ_North": [
+     0.0,
+     -1.9,
+     1.9
+    ],
+    "Octagonal_Service_Module_Panel_MinusX_West": [
+     -1.9,
+     -1.9,
+     0.0
+    ],
+    "Octagonal_Service_Module_Panel_MinusZ_South": [
+     0.0,
+     -1.9,
+     -1.9
+    ],
+    "Octagonal_Service_Module_Structural_Ring_Frames": [
+     0,
+     -1.9,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Servis modülü",
+    "en": "Service module",
+    "ru": "Служебный модуль"
+   },
+   "desc": {
+    "tr": "Sekiz köşeli modül enerjiyi, bilgisayarı, haberleşmeyi ve aletlerin sıcak elektroniğini taşır. Herschel 14 Mayıs 2009'da Planck uydusuyla aynı roketle fırlatıldı. Dünya'dan 1,5 milyon kilometre uzakta çalıştı.",
+    "en": "The eight-sided module carries power, the computer, communications and the warm electronics of the instruments. Herschel was launched on 14 May 2009 on the same rocket as the Planck satellite. It worked 1.5 million kilometres from Earth.",
+    "ru": "Восьмигранный модуль несёт питание, компьютер, связь и тёплую электронику приборов. «Гершель» запустили 14 мая 2009 года одной ракетой со спутником «Планк». Он работал в 1,5 миллиона километров от Земли."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheel_Assembly_1": [
+     0.5,
+     -1.9,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_2": [
+     0.0,
+     -1.9,
+     0.5
+    ],
+    "Reaction_Wheel_Assembly_3": [
+     -0.5,
+     -1.9,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_4": [
+     0.0,
+     -1.9,
+     -0.5
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerlekleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Bu ağır tekerlekler hızlanınca teleskop ters yöne döner, yavaşlayınca durur. Böylece yakıt harcamadan istenen yöne bakılır. Herschel günde onlarca farklı hedefe bakabiliyordu.",
+    "en": "When these heavy wheels speed up, the telescope turns the other way; when they slow down, it stops. That is how it points without using fuel. Herschel could look at dozens of different targets a day.",
+    "ru": "Когда эти тяжёлые колёса разгоняются, телескоп поворачивается в другую сторону, а когда тормозят — останавливается. Так он наводится на цель без расхода топлива. За день «Гершель» мог посмотреть на десятки разных целей."
+   }
+  },
+  {
+   "id": "Computer_and_Power",
+   "nodes": {
+    "On_Board_Flight_Computer_OBC": [
+     0.5,
+     -1.9,
+     0.0
+    ],
+    "Power_Control_and_Distribution_Unit_PCDU": [
+     -0.5,
+     -1.9,
+     0.0
+    ],
+    "Lithium_Ion_Battery_Pack": [
+     0.0,
+     -1.9,
+     0.5
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayar, güç ve batarya",
+    "en": "Computer, power and battery",
+    "ru": "Компьютер, питание и батарея"
+   },
+   "desc": {
+    "tr": "Uçuş bilgisayarı komutları yürütür ve bütün sistemleri izler. Güç ünitesi elektriği cihazlara dağıtır, batarya ise panellerin yetmediği anlarda devreye girer. Herschel günün çoğunu tek başına, önceden yüklenen plana göre çalışarak geçirirdi.",
+    "en": "The flight computer carries out commands and watches over every system. The power unit shares out electricity, and the battery steps in whenever the solar panels are not enough. Herschel spent most of each day working on its own, following a plan loaded in advance.",
+    "ru": "Бортовой компьютер выполняет команды и следит за всеми системами. Блок питания распределяет электричество, а батарея помогает, когда солнечных панелей не хватает. Бо́льшую часть суток «Гершель» работал сам, по заранее загруженному плану."
+   }
+  },
+  {
+   "id": "Star_Trackers",
+   "nodes": {
+    "Star_Tracker_Optical_Head_1": [
+     0.7658,
+     -1.9,
+     -0.4728
+    ],
+    "Star_Tracker_Optical_Head_2": [
+     -0.7658,
+     -1.9,
+     -0.4728
+    ]
+   },
+   "name": {
+    "tr": "Yıldız izleyiciler",
+    "en": "Star trackers",
+    "ru": "Звёздные датчики"
+   },
+   "desc": {
+    "tr": "Bu küçük kameralar yıldızların fotoğrafını çekip bir yıldız haritasıyla karşılaştırır. Teleskop böylece uzayda tam olarak nereye baktığını bilir. İzleyicilerden biri yedekti.",
+    "en": "These small cameras photograph the stars and compare them with a star map. That tells the telescope exactly where it is pointing. One of the trackers was a spare.",
+    "ru": "Эти небольшие камеры снимают звёзды и сравнивают их со звёздной картой. Так телескоп точно знает, куда он смотрит. Один из датчиков был запасным."
+   }
+  },
+  {
+   "id": "Solar_Sunshield",
+   "nodes": {
+    "Tall_Solar_Array_Sunshield_Wall": [
+     3.4,
+     0.2,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Güneş kalkanı ve paneller",
+    "en": "Sunshield and solar array",
+    "ru": "Солнечный щит и панели"
+   },
+   "desc": {
+    "tr": "Bu yüksek duvar Güneş'i teleskoptan saklar ve üzerindeki güneş hücreleri elektrik üretir. Ayna duvarın gölgesinde kendiliğinden eksi 190 dereceye kadar soğudu. Herschel duvarı hep Güneş'e dönük tuttu.",
+    "en": "This tall wall hides the Sun from the telescope, and solar cells on it make electricity. In its shade the mirror cooled by itself to about minus 190 degrees Celsius. Herschel always kept the wall facing the Sun.",
+    "ru": "Эта высокая стена прячет телескоп от Солнца, а солнечные элементы на ней дают электричество. В её тени зеркало само остыло примерно до минус 190 градусов. «Гершель» всегда держал стену повёрнутой к Солнцу."
+   }
+  }
+ ]
+}

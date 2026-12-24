@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TESS Planet Hunter – Alba Space</title>
+<meta name="description" content="TESS is the NASA telescope that searches for planets around nearby stars. Take its 3D model apart and see its four cameras up close.">
+<link href="/favicon.png" rel="icon" type="image/png"/>
+<script type="module" src="/assets/js/alba-viewer.js?v=20261224"></script>
+<!-- styles via site.css -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const params = new URLSearchParams(window.location.search);
+      const lang = params.get('lang') || document.documentElement.lang || 'tr';
+      document.documentElement.lang = lang;
+      const trBtn = document.getElementById('lang-tr');
+      const enBtn = document.getElementById('lang-en');
+      if (trBtn && enBtn) {
+        if (lang === 'tr') {
+          trBtn.classList.add('active');
+        } else {
+          enBtn.classList.add('active');
+        }
+        function setLang(code) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('lang', code);
+          window.location.href = url.toString();
+        }
+        trBtn.onclick = () => setLang('tr');
+        enBtn.onclick = () => setLang('en');
+      }
+    });
+  </script>
+<link href="/assets/css/site.css" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/fix-layout.css">
+<script defer="" src="/assets/js/include.js"></script>
+<script defer="" src="/assets/js/menu-toggle.js"></script>
+<script defer="" src="/assets/js/model-viewer-debug.js"></script>
+<style>
+    html, body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      position: relative !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    * {
+      box-sizing: border-box !important;
+    }
+    </style></head>
+<body data-disable-model-player="true" data-disable-scanner="true">
+<div data-include="/header-en.html"></div>
+<h1 style="margin-top: 20px;">TESS Planet Hunter</h1>
+<div class="container">
+<p>Spacemates, hello! 👋✨<br><br>
+
+I am Albaman. Imagine a butterfly flying past a distant street lamp. For a moment the light gets just a little dimmer. That is exactly what TESS looks for in stars.<br><br>
+
+If a star dims at regular intervals, a planet may be passing in front of it. This method has helped TESS find hundreds of new planets.<br><br>
+
+Its older brother Kepler stared at one small corner of the sky for a very long time. TESS travels over almost the whole sky, slice by slice, and picks bright stars close to us.<br><br>
+
+TESS is only a little bigger than a refrigerator and has four cameras. Being small does not stop you from making big discoveries; I often remind Lara of that.<br><br>
+
+Take the model apart and see how the cameras sit side by side.<br><br>
+
+Vael-khrun — May the light of knowledge guide children to the stars.</p>
+<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="tess" data-track="model_view" src="/assets/models/tess.glb"></model-viewer>
+</div>
+<div data-include="/footer-en.html"></div>
+<!-- Model Viewer Fix Script - Direct initialization -->
+<script>
+    (function() {
+      console.log('[Model-Viewer Init] Checking model-viewer status...');
+      
+      // Wait for model-viewer to be loaded
+      const checkModelViewer = () => {
+        const viewer = document.querySelector('model-viewer');
+        if (!viewer) {
+          console.log('[Model-Viewer Init] No model-viewer element found');
+          return;
+        }
+        
+        // Check if custom element is registered
+        if (window.customElements && window.customElements.get('model-viewer')) {
+          console.log('[Model-Viewer Init] model-viewer element is registered ✓');
+          return;
+        }
+        
+        // If not registered yet, check again in 500ms
+        setTimeout(checkModelViewer, 500);
+      };
+      
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkModelViewer);
+      } else {
+        setTimeout(checkModelViewer, 100);
+      }
+    })();
+  </script>
+  <script src="/assets/js/particles.js"></script>
+</body>
+</html>

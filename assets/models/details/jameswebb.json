@@ -1,0 +1,585 @@
+{
+ "title": {
+  "tr": "James Webb — parçalar",
+  "en": "James Webb — parts",
+  "ru": "James Webb — детали"
+ },
+ "orbit": "58deg 70deg 70%",
+ "parts": [
+  {
+   "id": "Sunshield",
+   "nodes": {
+    "Sunshield_Kapton_Layer_5_Cold_Side": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Sunshield_Kapton_Layer_4_Mid": [
+     0.0,
+     -1.297,
+     0.0
+    ],
+    "Sunshield_Kapton_Layer_3_Mid": [
+     0.0,
+     -2.594,
+     0.0
+    ],
+    "Sunshield_Kapton_Layer_2_Mid": [
+     0.0,
+     -3.891,
+     0.0
+    ],
+    "Sunshield_Kapton_Layer_1_Sun_Facing": [
+     0.0,
+     -5.188,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Beş katlı güneş kalkanı",
+    "en": "Five-layer sunshield",
+    "ru": "Пятислойный солнцезащитный экран"
+   },
+   "desc": {
+    "tr": "Neredeyse bir tenis kortu büyüklüğündeki bu kalkan, saç teli kadar ince beş Kapton katmanından oluşur. Güneş'e bakan yüzü kaynar su kadar ısınırken teleskop tarafı eksi 230 derecenin altında kalır. Katmanların arasındaki boşluk, ısının uzaya kaçmasını sağlar.",
+    "en": "Almost the size of a tennis court, this shield is made of five Kapton layers, each about as thin as a hair. The side facing the Sun gets as hot as boiling water, while the telescope side stays below minus 230 degrees Celsius. The gaps between the layers let the heat escape into space.",
+    "ru": "Этот экран размером почти с теннисный корт состоит из пяти слоёв каптона толщиной с волос. Сторона, обращённая к Солнцу, нагревается как кипяток, а со стороны телескопа холоднее минус 230 градусов. Через промежутки между слоями тепло уходит в космос."
+   }
+  },
+  {
+   "id": "Booms_and_Trim_Flap",
+   "nodes": {
+    "Sunshield_Mid_Booms_and_Spreader_Bars": [
+     0.0,
+     -7.4937,
+     0.0
+    ],
+    "Aft_Momentum_Trim_Flap": [
+     -3.1704,
+     -5.188,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Kalkan kolları ve denge kanadı",
+    "en": "Booms and trim flap",
+    "ru": "Штанги экрана и балансировочный щиток"
+   },
+   "desc": {
+    "tr": "Teleskop rokete sığsın diye kalkan katlanmış olarak fırlatıldı; bu kollar onu uzayda açıp gerdi. Arkadaki küçük kanat ise bir yelken dümeni gibidir. Güneş ışığının kalkana yaptığı hafif itmeyi dengeler ve yakıttan tasarruf ettirir.",
+    "en": "The shield was launched folded so the telescope would fit in the rocket, and these booms opened and stretched it in space. The small flap at the back works like the rudder of a sailboat. It balances the gentle push of sunlight on the shield and saves fuel.",
+    "ru": "Чтобы телескоп поместился в ракету, экран сложили, а в космосе эти штанги раскрыли и натянули его. Небольшой щиток сзади работает как руль парусника. Он уравновешивает слабое давление солнечного света на экран и экономит топливо."
+   }
+  },
+  {
+   "id": "Primary_Mirror",
+   "nodes": {
+    "Primary_Mirror_Hex_Segment_01": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_02": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_03": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_04": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_05": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_06": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_07": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_08": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_09": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_10": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_11": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_12": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_13": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_14": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_15": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_16": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_17": [
+     3.7469,
+     2.8822,
+     0.0
+    ],
+    "Primary_Mirror_Hex_Segment_18": [
+     3.7469,
+     2.8822,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Altın ana ayna (18 parça)",
+    "en": "Golden primary mirror (18 segments)",
+    "ru": "Золотое главное зеркало (18 сегментов)"
+   },
+   "desc": {
+    "tr": "6,5 metrelik ana ayna, on sekiz altıgen parçadan oluşur. Parçalar hafif berilyumdan yapıldı ve kızılötesi ışığı çok iyi yansıttığı için incecik altınla kaplandı. Her biri arkasındaki küçük motorlarla ayarlanır; böylece hepsi tek bir dev ayna gibi çalışır.",
+    "en": "The 6.5-metre main mirror is made of eighteen hexagons. They are lightweight beryllium with an extremely thin coat of gold, because gold reflects infrared light very well. Tiny motors behind each one adjust it, so all of them work as a single giant mirror.",
+    "ru": "Главное зеркало диаметром 6,5 метра собрано из восемнадцати шестиугольников. Они сделаны из лёгкого бериллия и покрыты тончайшим слоем золота: оно отлично отражает инфракрасный свет. Крошечные моторы подстраивают каждый сегмент, и все вместе они работают как одно огромное зеркало."
+   }
+  },
+  {
+   "id": "Secondary_Mirror",
+   "nodes": {
+    "Secondary_Mirror_0_74m_Gold": [
+     8.9348,
+     2.8822,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "İkincil ayna",
+    "en": "Secondary mirror",
+    "ru": "Вторичное зеркало"
+   },
+   "desc": {
+    "tr": "Dev aynanın topladığı ışık, 74 santimetrelik bu yuvarlak aynada buluşur. Buradan geri dönüp ana aynanın ortasındaki siyah tüpe girer. Bu ayna fırlatmadan sonra yerine doğru açılmasaydı, teleskop hiçbir şey göremezdi.",
+    "en": "Light gathered by the giant mirror meets at this round mirror, 74 centimetres wide. From here it goes back into the black tube in the middle of the main mirror. If this mirror had not unfolded correctly after launch, the telescope would have seen nothing.",
+    "ru": "Свет, собранный огромным зеркалом, сходится на этом круглом зеркале шириной 74 сантиметра. Отсюда он возвращается в чёрную трубу в центре главного зеркала. Если бы это зеркало не раскрылось после запуска, телескоп ничего бы не увидел."
+   }
+  },
+  {
+   "id": "Mirror_Tripod",
+   "nodes": {
+    "Secondary_Mirror_Support_Tripod": [
+     6.6291,
+     2.8822,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Üç ayaklı destek",
+    "en": "Support tripod",
+    "ru": "Опорная тренога"
+   },
+   "desc": {
+    "tr": "Üç uzun kol, ikincil aynayı ana aynanın yaklaşık yedi metre önünde tutar. Kollar içi boş karbon elyaftan yapıldı: hem çok hafif hem de çok sert. Fırlatma sırasında katlıydı, uzayda açılarak kilitlendi.",
+    "en": "Three long arms hold the secondary mirror about seven metres in front of the main one. They are hollow carbon fibre, both very light and very stiff. They were folded for launch, then opened and locked in space.",
+    "ru": "Три длинные опоры держат вторичное зеркало примерно в семи метрах перед главным. Они сделаны из полого углепластика, поэтому очень лёгкие и очень жёсткие. При запуске они были сложены, а в космосе раскрылись и зафиксировались."
+   }
+  },
+  {
+   "id": "Aft_Optics",
+   "nodes": {
+    "Aft_Optics_Subsystem_AOS_Baffle": [
+     6.0526,
+     2.8822,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Arka optik sistem",
+    "en": "Aft optics",
+    "ru": "Узел задней оптики"
+   },
+   "desc": {
+    "tr": "Ana aynanın ortasından çıkan bu siyah tüp, içinde iki ayna daha saklar. Bunlardan biri çok hızlı ve çok küçük hareketlerle titreşimleri düzeltir. Siyah dış yüzey, yan ışığın içeri girmesini önler.",
+    "en": "This black tube in the centre of the main mirror hides two more mirrors. One of them makes very fast, tiny movements to cancel out jitter. The black surface keeps stray light from getting in.",
+    "ru": "В этой чёрной трубе в центре главного зеркала спрятаны ещё два зеркала. Одно из них очень быстрыми и крошечными движениями гасит дрожание. Чёрная поверхность не пускает внутрь посторонний свет."
+   }
+  },
+  {
+   "id": "Backplane",
+   "nodes": {
+    "Primary_Mirror_Backplane_and_Tower": [
+     0.0,
+     2.8822,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Taşıyıcı iskelet",
+    "en": "Backplane and tower",
+    "ru": "Несущий каркас"
+   },
+   "desc": {
+    "tr": "Bu karbon elyaf iskelet, on sekiz aynayı ve bilim aletlerini sırtında taşır. Eksi 230 derecenin altında bile şekli neredeyse hiç değişmez: izin verilen sapma, saç telinin binlerce kat altındadır. Alttaki kule ise teleskobu sıcak uydu gövdesinden uzak tutar.",
+    "en": "This carbon-fibre frame carries the eighteen mirrors and the science instruments on its back. Even below minus 230 degrees its shape hardly changes: the allowed error is thousands of times smaller than a hair. The tower below keeps the telescope away from the warm spacecraft body.",
+    "ru": "Этот углепластиковый каркас держит восемнадцать зеркал и научные приборы. Даже при минус 230 градусах его форма почти не меняется: допустимое отклонение в тысячи раз тоньше волоса. Башня снизу отодвигает телескоп от тёплого корпуса аппарата."
+   }
+  },
+  {
+   "id": "ISIM_Enclosure",
+   "nodes": {
+    "ISIM_Enclosure_Panel_North": [
+     -4.3233,
+     2.8822,
+     3.4586
+    ],
+    "ISIM_Enclosure_Panel_South": [
+     -4.3233,
+     2.8822,
+     -3.4586
+    ],
+    "ISIM_Enclosure_Panel_Aft": [
+     -8.9348,
+     2.8822,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Alet bölmesi",
+    "en": "Instrument enclosure",
+    "ru": "Отсек научных приборов"
+   },
+   "desc": {
+    "tr": "Aynanın arkasındaki bu bölme, Webb'in dört bilim aletini korur. İçerisi karanlık ve çok soğuktur. Kızılötesi, sıcaklık demektir; aletler ılık olsaydı kendi ısıları uzak galaksilerin sönük ışığını örterdi.",
+    "en": "This compartment behind the mirror protects Webb's four science instruments. Inside it is dark and extremely cold. Infrared means heat: if the instruments were warm, their own glow would hide the faint light of distant galaxies.",
+    "ru": "Этот отсек за зеркалом защищает четыре научных прибора «Уэбба». Внутри темно и очень холодно. Инфракрасный свет — это тепло: будь приборы тёплыми, их собственное свечение заслонило бы слабый свет далёких галактик."
+   }
+  },
+  {
+   "id": "NIRCam",
+   "nodes": {
+    "NIRCam_Near_Infrared_Camera": [
+     -4.3233,
+     4.0351,
+     1.297
+    ]
+   },
+   "name": {
+    "tr": "NIRCam kamerası",
+    "en": "NIRCam camera",
+    "ru": "Камера NIRCam"
+   },
+   "desc": {
+    "tr": "NIRCam, Webb'in ana kamerasıdır. Evrenin ilk yıldızlarından ve galaksilerinden gelen yakın kızılötesi ışığı görüntüler. On sekiz ayna parçasının birbirine göre hizalanması da bu kameranın yardımıyla yapıldı.",
+    "en": "NIRCam is Webb's main camera. It images near-infrared light from the first stars and galaxies in the universe. It also helped line up the eighteen mirror segments with each other.",
+    "ru": "NIRCam — главная камера «Уэбба». Она снимает ближний инфракрасный свет самых первых звёзд и галактик Вселенной. С её помощью выровняли друг относительно друга и восемнадцать сегментов зеркала."
+   }
+  },
+  {
+   "id": "NIRSpec",
+   "nodes": {
+    "NIRSpec_Near_Infrared_Spectrograph": [
+     -4.3233,
+     1.7293,
+     1.297
+    ]
+   },
+   "name": {
+    "tr": "NIRSpec tayfölçeri",
+    "en": "NIRSpec spectrograph",
+    "ru": "Спектрограф NIRSpec"
+   },
+   "desc": {
+    "tr": "NIRSpec ışığı renklerine ayırarak bir galaksinin ne kadar uzakta olduğunu ve nelerden oluştuğunu söyler. İçinde saç teli genişliğinde yaklaşık çeyrek milyon minik kapak vardır. Kapaklar sayesinde aynı anda yüzden fazla cisim incelenebilir.",
+    "en": "NIRSpec splits light into colours to tell how far away a galaxy is and what it is made of. Inside are about a quarter of a million tiny shutters, each around the width of a hair. Thanks to them, more than a hundred objects can be studied at once.",
+    "ru": "NIRSpec раскладывает свет на цвета и показывает, как далеко находится галактика и из чего она состоит. Внутри около четверти миллиона крошечных заслонок шириной примерно с волос. Благодаря им можно изучать больше ста объектов сразу."
+   }
+  },
+  {
+   "id": "MIRI",
+   "nodes": {
+    "MIRI_Mid_Infrared_Instrument": [
+     -4.3233,
+     4.0351,
+     -1.297
+    ]
+   },
+   "name": {
+    "tr": "MIRI orta kızılötesi aleti",
+    "en": "MIRI mid-infrared instrument",
+    "ru": "Прибор MIRI"
+   },
+   "desc": {
+    "tr": "MIRI daha uzun dalga boylu kızılötesi ışığı görür ve kalın toz bulutlarının içindeki doğan yıldızları ortaya çıkarır. En soğuk alettir: özel bir soğutucu onu mutlak sıfırın yalnızca yedi derece üstünde tutar.",
+    "en": "MIRI sees longer infrared wavelengths and reveals newborn stars inside thick clouds of dust. It is the coldest instrument: a special cooler keeps it only about seven degrees above absolute zero.",
+    "ru": "MIRI видит более длинные инфракрасные волны и показывает рождающиеся звёзды внутри плотных облаков пыли. Это самый холодный прибор: особый охладитель держит его всего на семь градусов выше абсолютного нуля."
+   }
+  },
+  {
+   "id": "FGS_NIRISS",
+   "nodes": {
+    "FGS_NIRISS_Fine_Guidance_Sensor": [
+     -4.3233,
+     1.7293,
+     -1.297
+    ]
+   },
+   "name": {
+    "tr": "FGS / NIRISS",
+    "en": "FGS / NIRISS",
+    "ru": "FGS / NIRISS"
+   },
+   "desc": {
+    "tr": "Kanada'nın yaptığı bu alet iki iş görür. Yönlendirme sensörü bir rehber yıldıza kilitlenir ve teleskobu kıpırdatmadan hedefte tutar. NIRISS ise uzak gezegenlerin atmosferini inceler.",
+    "en": "This instrument, built by Canada, does two jobs. The guidance sensor locks onto a guide star and keeps the telescope perfectly still on its target. NIRISS studies the atmospheres of distant planets.",
+    "ru": "Этот прибор построила Канада, и у него две задачи. Датчик наведения захватывает опорную звезду и удерживает телескоп неподвижно на цели. NIRISS изучает атмосферы далёких планет."
+   }
+  },
+  {
+   "id": "ISIM_Radiators",
+   "nodes": {
+    "ISIM_Cryogenic_Radiator_Assembly": [
+     -10.9524,
+     2.8822,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Soğutma radyatörleri",
+    "en": "Cooling radiators",
+    "ru": "Радиаторы охлаждения"
+   },
+   "desc": {
+    "tr": "Bu koyu paneller, aletlerin ürettiği az miktardaki ısıyı toplayıp soğuk uzaya yayar. Hareketli parçaları ve yakıtları yoktur. Kalkanın gölgesinde durdukları için durmadan soğutabilirler.",
+    "en": "These panels collect the little heat the instruments produce and send it out into cold space. They have no moving parts and need no fuel. Because they sit in the shadow of the sunshield, they can keep cooling all the time.",
+    "ru": "Эти панели собирают небольшое тепло приборов и отдают его холодному космосу. В них нет движущихся частей, и топливо им не нужно. Они стоят в тени экрана и поэтому охлаждают непрерывно."
+   }
+  },
+  {
+   "id": "Spacecraft_Bus",
+   "nodes": {
+    "Spacecraft_Bus_Hull_Panel_PlusX_East": [
+     2.7381,
+     -10.0877,
+     0.0
+    ],
+    "Spacecraft_Bus_Hull_Panel_PlusZ_North": [
+     0.0,
+     -10.0877,
+     2.7381
+    ],
+    "Spacecraft_Bus_Hull_Panel_MinusX_West": [
+     -2.7381,
+     -10.0877,
+     0.0
+    ],
+    "Spacecraft_Bus_Hull_Panel_MinusZ_South": [
+     0.0,
+     -10.0877,
+     -2.7381
+    ],
+    "Spacecraft_Bus_Hull_Structural_Ring_Frames": [
+     0.0,
+     -10.0877,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Uydu gövdesi",
+    "en": "Spacecraft bus",
+    "ru": "Корпус аппарата"
+   },
+   "desc": {
+    "tr": "Gövde, kalkanın sıcak ve güneşli tarafında durur. Bilgisayar, haberleşme, enerji ve motorlar buradadır; hepsi oda sıcaklığına yakın çalışır. Birkaç metre ötede, kalkanın öbür yanında ise teleskop buz gibidir.",
+    "en": "The bus sits on the hot, sunny side of the shield. The computer, communications, power and thrusters are here, all working at close to room temperature. Just a few metres away, on the other side of the shield, the telescope is freezing cold.",
+    "ru": "Корпус находится на горячей, солнечной стороне экрана. Здесь компьютер, связь, питание и двигатели, и все они работают почти при комнатной температуре. А в нескольких метрах, по другую сторону экрана, телескоп ледяной."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheel_Assembly_1": [
+     0.7926,
+     -10.0877,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_2": [
+     0.0,
+     -10.0877,
+     0.7926
+    ],
+    "Reaction_Wheel_Assembly_3": [
+     -0.7926,
+     -10.0877,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_4": [
+     0.0,
+     -10.0877,
+     -0.7926
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerlekleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Bu ağır tekerlekler hızlanınca teleskop ters yöne döner, yavaşlayınca durur. Böylece yakıt harcamadan istenen yöne bakılır. Webb aynı hedefe saatlerce, titremeden bakabilir.",
+    "en": "When these heavy wheels speed up, the telescope turns the other way; when they slow down, it stops. That is how it points without using fuel. Webb can stare at the same target for hours without trembling.",
+    "ru": "Когда эти тяжёлые колёса разгоняются, телескоп поворачивается в другую сторону, а когда тормозят — останавливается. Так он наводится на цель без расхода топлива. «Уэбб» может часами смотреть на одну цель, не дрожа."
+   }
+  },
+  {
+   "id": "Computer_and_Power",
+   "nodes": {
+    "On_Board_Flight_Computer_OBC": [
+     0.7926,
+     -10.0877,
+     0.0
+    ],
+    "Power_Control_and_Distribution_Unit_PCDU": [
+     -0.7926,
+     -10.0877,
+     0.0
+    ],
+    "Lithium_Ion_Battery_Pack": [
+     0.0,
+     -10.0877,
+     0.7926
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayar, güç ve batarya",
+    "en": "Computer, power and battery",
+    "ru": "Компьютер, питание и батарея"
+   },
+   "desc": {
+    "tr": "Uçuş bilgisayarı komutları yürütür ve bütün sistemleri izler. Güç ünitesi elektriği cihazlara dağıtır, batarya ise panellerin yetmediği anlarda devreye girer. Webb her gün onlarca gigabaytlık bilimsel veriyi Dünya'ya gönderir.",
+    "en": "The flight computer carries out commands and watches over every system. The power unit shares out electricity, and the battery steps in whenever the solar panels are not enough. Webb sends tens of gigabytes of science data to Earth every day.",
+    "ru": "Бортовой компьютер выполняет команды и следит за всеми системами. Блок питания распределяет электричество, а батарея помогает, когда солнечных панелей не хватает. Каждый день «Уэбб» отправляет на Землю десятки гигабайт научных данных."
+   }
+  },
+  {
+   "id": "Star_Trackers",
+   "nodes": {
+    "Star_Tracker_Optical_Head_1": [
+     1.3491,
+     -10.0877,
+     -0.8324
+    ],
+    "Star_Tracker_Optical_Head_2": [
+     -1.3491,
+     -10.0877,
+     -0.8324
+    ]
+   },
+   "name": {
+    "tr": "Yıldız izleyiciler",
+    "en": "Star trackers",
+    "ru": "Звёздные датчики"
+   },
+   "desc": {
+    "tr": "Bu küçük kameralar yıldızların fotoğrafını çekip bir yıldız haritasıyla karşılaştırır. Teleskop böylece uzayda tam olarak nereye baktığını bilir. Son hassas ayarı ise FGS sensörü yapar.",
+    "en": "These small cameras photograph the stars and compare them with a star map. That tells the telescope exactly where it is pointing. The final fine adjustment is made by the FGS sensor.",
+    "ru": "Эти небольшие камеры снимают звёзды и сравнивают их со звёздной картой. Так телескоп точно знает, куда он смотрит. Последнюю, самую точную поправку делает датчик FGS."
+   }
+  },
+  {
+   "id": "Propellant_Tanks",
+   "nodes": {
+    "Hydrazine_Propellant_Tank": [
+     0.8647,
+     -12.9699,
+     0.8647
+    ],
+    "Oxidizer_Tank_N2O4": [
+     -0.8647,
+     -12.9699,
+     -0.8647
+    ]
+   },
+   "name": {
+    "tr": "Yakıt tankları",
+    "en": "Propellant tanks",
+    "ru": "Топливные баки"
+   },
+   "desc": {
+    "tr": "Tanklardan birinde hidrazin yakıtı, diğerinde yakıtın yanmasını sağlayan oksitleyici vardır. Webb bunlarla Dünya'dan 1,5 milyon kilometre uzaktaki yörüngesinde kalır. Ariane 5 roketi onu o kadar isabetli fırlattı ki, kalan yakıt yirmi yıldan uzun süre yetebilir.",
+    "en": "One tank holds hydrazine fuel, the other an oxidiser that lets the fuel burn. Webb uses them to stay in its orbit 1.5 million kilometres from Earth. The Ariane 5 rocket launched it so precisely that the remaining fuel could last more than twenty years.",
+    "ru": "В одном баке гидразин, в другом окислитель, без которого топливо не горит. С их помощью «Уэбб» удерживается на орбите в 1,5 миллиона километров от Земли. Ракета «Ариан-5» вывела его так точно, что оставшегося топлива может хватить больше чем на двадцать лет."
+   }
+  },
+  {
+   "id": "Solar_Array",
+   "nodes": {
+    "Deployable_Solar_Array_Wing": [
+     0.0,
+     -10.0877,
+     -3.7469
+    ]
+   },
+   "name": {
+    "tr": "Güneş paneli",
+    "en": "Solar array",
+    "ru": "Солнечная батарея"
+   },
+   "desc": {
+    "tr": "Webb hiç gölgeye girmez, bu yüzden tek bir kanat yeterlidir. Panel yaklaşık iki kilovat üretir; bu, bir su ısıtıcısının harcadığı kadardır. Fırlatmadan yarım saat sonra açılan ilk büyük parça buydu.",
+    "en": "Webb never enters shadow, so a single wing is enough. It produces about two kilowatts, roughly what an electric kettle uses. It was the first big part to unfold, half an hour after launch.",
+    "ru": "«Уэбб» никогда не попадает в тень, поэтому ему хватает одного крыла. Оно даёт около двух киловатт — примерно столько потребляет электрический чайник. Эта большая часть раскрылась первой, через полчаса после запуска."
+   }
+  },
+  {
+   "id": "High_Gain_Antenna",
+   "nodes": {
+    "High_Gain_Gimbaled_Antenna": [
+     1.7293,
+     -12.3935,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Yüksek kazançlı anten",
+    "en": "High-gain antenna",
+    "ru": "Остронаправленная антенна"
+   },
+   "desc": {
+    "tr": "Bu çanak hep Dünya'ya bakar ve Webb'in fotoğraflarını gönderir. Sinyal, ışık hızıyla bile yaklaşık beş saniyede gelir. NASA'nın üç kıtadaki büyük antenleri onu sırayla dinler.",
+    "en": "This dish always faces Earth and sends down Webb's pictures. Even at the speed of light, the signal takes about five seconds to arrive. NASA's large antennas on three continents take turns listening.",
+    "ru": "Эта тарелка всегда смотрит на Землю и передаёт снимки «Уэбба». Даже со скоростью света сигнал идёт около пяти секунд. Его по очереди слушают большие антенны НАСА на трёх континентах."
+   }
+  }
+ ]
+}

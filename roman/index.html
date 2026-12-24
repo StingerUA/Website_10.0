@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Nancy Grace Roman Uzay Teleskobu – Alba Space</title>
+<meta name="description" content="Nancy Grace Roman: 30 Ağustos 2026&#x27;da fırlatılan NASA teleskobu. 3D modelini parçalarına ayırıp 300 megapiksellik kamerasını inceleyin.">
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <script type="module" src="/assets/js/alba-viewer.js?v=20261224"></script>
+  <!-- styles via site.css -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const params = new URLSearchParams(window.location.search);
+      const lang = params.get('lang') || document.documentElement.lang || 'tr';
+      document.documentElement.lang = lang;
+      const trBtn = document.getElementById('lang-tr');
+      const enBtn = document.getElementById('lang-en');
+      if (trBtn && enBtn) {
+        if (lang === 'tr') {
+          trBtn.classList.add('active');
+        } else {
+          enBtn.classList.add('active');
+        }
+        function setLang(code) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('lang', code);
+          window.location.href = url.toString();
+        }
+        trBtn.onclick = () => setLang('tr');
+        enBtn.onclick = () => setLang('en');
+      }
+    });
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <link rel="stylesheet" href="/assets/css/fix-layout.css">
+  <link rel="stylesheet" href="/assets/css/model-viewer-controls.css" />
+  <script src="/assets/js/include.js" defer></script>
+  <script src="/assets/js/menu-toggle.js" defer></script>
+  <script src="/assets/js/model-viewer-debug.js" defer></script>
+<style>
+    html, body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      position: relative !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    * {
+      box-sizing: border-box !important;
+    }
+    </style></head>
+<body data-disable-model-player="true" data-disable-scanner="true">
+  <div data-include="/header-tr.html"></div>
+
+  <h1 style="margin-top: 20px;">Nancy Grace Roman Uzay Teleskobu</h1>
+
+  <div class="container">
+<p>Uzaydaşlar, merhaba! 👋✨<br><br>
+
+Ben Albamen. Hubble'ı bir anahtar deliğinden bakmaya benzetirsek, Roman pencereyi sonuna kadar açmaktır. İkisi de aynı keskinlikte görür, ama Roman tek bakışta en az yüz kat geniş bir alanı yakalar.<br><br>
+
+Teleskop adını Nancy Grace Roman'dan aldı. O, NASA'nın ilk baş gökbilimcisiydi ve Hubble'ın yapılması için o kadar çok çalıştı ki ona “Hubble'ın annesi” dendi.<br><br>
+
+Roman 30 Ağustos 2026'da yola çıktı ve ilk fotoğrafları 7 Aralık 2026'da yayımlandı. Yani bu, uzayın en yeni gözlerinden biri!<br><br>
+
+Görevi büyük: karanlık enerjinin izini sürmek, uzak galaksileri saymak ve binlerce yeni gezegen bulmak. Üstelik yıldızların göz kamaştıran ışığını örtüp yanlarındaki gezegenleri doğrudan görmeyi deneyecek.<br><br>
+
+Modeli parçalarına ayırın ve bu yeni teleskobu herkesten önce tanıyın.<br><br>
+
+Vael-khrun — Bilgi ışığı çocukları yıldızlara ulaştırsın.</p>
+      <model-viewer data-src="/assets/models/roman.glb" data-model-name="roman" camera-controls ar ar-modes="webxr scene-viewer quick-look" auto-rotate></model-viewer>
+
+      
+    </div>
+  </div>
+  <div data-include="/footer-tr.html"></div>
+
+    <!-- Model Viewer Fix Script - Direct initialization -->
+  <script>
+    (function() {
+      console.log('[Model-Viewer Init] Checking model-viewer status...');
+      
+      // Wait for model-viewer to be loaded
+      const checkModelViewer = () => {
+        const viewer = document.querySelector('model-viewer');
+        if (!viewer) {
+          console.log('[Model-Viewer Init] No model-viewer element found');
+          return;
+        }
+        
+        // Check if custom element is registered
+        if (window.customElements && window.customElements.get('model-viewer')) {
+          console.log('[Model-Viewer Init] model-viewer element is registered ✓');
+          return;
+        }
+        
+        // If not registered yet, check again in 500ms
+        setTimeout(checkModelViewer, 500);
+      };
+      
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkModelViewer);
+      } else {
+        setTimeout(checkModelViewer, 100);
+      }
+    })();
+  </script>
+
+  <script src="/assets/js/particles.js"></script>
+</body>
+</html>

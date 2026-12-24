@@ -1,0 +1,320 @@
+{
+ "title": {
+  "tr": "Euclid — parçalar",
+  "en": "Euclid — parts",
+  "ru": "Euclid — детали"
+ },
+ "orbit": "42deg 72deg 100%",
+ "parts": [
+  {
+   "id": "Baffle",
+   "nodes": {
+    "Payload_Module_Baffle_Panel_PlusX_East": [
+     1.5,
+     1.2,
+     0.0
+    ],
+    "Payload_Module_Baffle_Panel_PlusZ_North": [
+     0.0,
+     1.2,
+     1.5
+    ],
+    "Payload_Module_Baffle_Panel_MinusX_West": [
+     -1.5,
+     1.2,
+     0.0
+    ],
+    "Payload_Module_Baffle_Panel_MinusZ_South": [
+     0.0,
+     1.2,
+     -1.5
+    ],
+    "Payload_Module_Baffle_Structural_Ring_Frames": [
+     0,
+     1.2,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Teleskop gölgeliği",
+    "en": "Telescope baffle",
+    "ru": "Бленда телескопа"
+   },
+   "desc": {
+    "tr": "Bu siyah tüp teleskobu yan ışıktan korur. Euclid milyarlarca yıl önce yola çıkmış ışığı aradığı için içerisinin zifiri karanlık olması gerekir. Tüp ayrıca optiğin eksi 130 derecenin altında, sabit bir soğuklukta kalmasına yardım eder.",
+    "en": "This black tube protects the telescope from stray light. Euclid looks for light that set out billions of years ago, so it must be pitch dark inside. The tube also helps the optics stay steadily cold, below minus 130 degrees Celsius.",
+    "ru": "Эта чёрная труба защищает телескоп от постороннего света. Euclid ищет свет, вышедший в путь миллиарды лет назад, поэтому внутри должна быть полная темнота. Труба помогает и держать оптику в постоянном холоде, ниже минус 130 градусов."
+   }
+  },
+  {
+   "id": "Primary_Mirror",
+   "nodes": {
+    "Primary_Mirror_1_2m_SiC": [
+     0,
+     0.9,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Ana ayna (1,2 m)",
+    "en": "Primary mirror (1.2 m)",
+    "ru": "Главное зеркало (1,2 м)"
+   },
+   "desc": {
+    "tr": "1,2 metrelik ayna, silisyum karbürden yapıldı. Bu seramik neredeyse elmas kadar serttir ve soğukta şeklini korur. Ayna Hubble'ınkinden küçüktür ama Euclid tek karede çok daha geniş bir gökyüzü görür.",
+    "en": "The 1.2-metre mirror is made of silicon carbide. This ceramic is almost as hard as diamond and keeps its shape in the cold. The mirror is smaller than Hubble's, but Euclid sees a far wider piece of sky in a single shot.",
+    "ru": "Зеркало диаметром 1,2 метра сделано из карбида кремния. Эта керамика почти такая же твёрдая, как алмаз, и сохраняет форму на холоде. Зеркало меньше, чем у «Хаббла», зато Euclid за один кадр видит гораздо больший кусок неба."
+   }
+  },
+  {
+   "id": "Secondary_Mirror",
+   "nodes": {
+    "Secondary_Mirror_and_Tripod": [
+     0,
+     2.0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "İkincil ayna ve ayakları",
+    "en": "Secondary mirror and tripod",
+    "ru": "Вторичное зеркало и тренога"
+   },
+   "desc": {
+    "tr": "Üç ayak, küçük aynayı ana aynanın önünde tutar. Bir mekanizma aynayı mikrometreden küçük adımlarla kaydırarak görüntüyü netleştirir. Euclid galaksilerin biçimini ölçtüğü için netlik onun için her şeydir.",
+    "en": "Three legs hold the small mirror in front of the main one. A mechanism moves it in steps smaller than a micrometre to keep the picture sharp. Euclid measures the shapes of galaxies, so sharpness means everything.",
+    "ru": "Три опоры держат малое зеркало перед главным. Механизм сдвигает его шагами меньше микрометра и наводит резкость. Euclid измеряет форму галактик, поэтому чёткость для него — главное."
+   }
+  },
+  {
+   "id": "VIS",
+   "nodes": {
+    "VIS_Visible_Imager_36CCD": [
+     1.3,
+     0.35,
+     1.1
+    ]
+   },
+   "name": {
+    "tr": "VIS görünür ışık kamerası",
+    "en": "VIS visible camera",
+    "ru": "Камера видимого света VIS"
+   },
+   "desc": {
+    "tr": "VIS, 36 dedektörü ve yaklaşık 600 megapikseliyle uzaya gönderilmiş en büyük kameralardan biridir. Milyarlarca galaksinin biçimini ölçer. Karanlık madde ışığı hafifçe büktüğü için bu biçimlerdeki küçük bozulmalar onun yerini ele verir.",
+    "en": "With 36 detectors and about 600 megapixels, VIS is one of the largest cameras ever sent to space. It measures the shapes of over a billion galaxies. Dark matter bends light slightly, so tiny distortions in those shapes give away where it is.",
+    "ru": "VIS — одна из самых больших камер, отправленных в космос: 36 детекторов и около 600 мегапикселей. Она измеряет форму более миллиарда галактик. Тёмная материя слегка искривляет свет, и крошечные искажения этих форм выдают, где она находится."
+   }
+  },
+  {
+   "id": "NISP",
+   "nodes": {
+    "NISP_Near_Infrared_Spectrometer_Photometer": [
+     -1.4,
+     0.35,
+     -0.9
+    ]
+   },
+   "name": {
+    "tr": "NISP kızılötesi aleti",
+    "en": "NISP infrared instrument",
+    "ru": "Инфракрасный прибор NISP"
+   },
+   "desc": {
+    "tr": "NISP yakın kızılötesi ışıkta hem görüntü alır hem de ışığı renklerine ayırır. Böylece galaksilerin uzaklığı bulunur ve evrenin üç boyutlu haritası çıkarılır. Harita, son on milyar yılı kapsayacak.",
+    "en": "NISP takes images in near-infrared light and also splits that light into colours. This gives the distances to galaxies and builds a three-dimensional map of the universe. The map will cover the last ten billion years.",
+    "ru": "NISP снимает в ближнем инфракрасном свете и раскладывает этот свет на цвета. Так узнают расстояния до галактик и строят трёхмерную карту Вселенной. Карта охватит последние десять миллиардов лет."
+   }
+  },
+  {
+   "id": "Service_Module",
+   "nodes": {
+    "Service_Module_Hull_Panel_PlusX_East": [
+     1.6,
+     -1.1,
+     0.0
+    ],
+    "Service_Module_Hull_Panel_PlusZ_North": [
+     0.0,
+     -1.1,
+     1.6
+    ],
+    "Service_Module_Hull_Panel_MinusX_West": [
+     -1.6,
+     -1.1,
+     0.0
+    ],
+    "Service_Module_Hull_Panel_MinusZ_South": [
+     0.0,
+     -1.1,
+     -1.6
+    ],
+    "Service_Module_Hull_Structural_Ring_Frames": [
+     0,
+     -1.1,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Servis modülü",
+    "en": "Service module",
+    "ru": "Служебный модуль"
+   },
+   "desc": {
+    "tr": "Servis modülü, uydunun makine dairesidir: güç, bilgisayar, haberleşme ve itki burada. Sıcak cihazlar bu bölümde toplanır ve soğuk teleskoptan yalıtılır. Euclid 1 Temmuz 2023'te fırlatıldı ve Dünya'dan 1,5 milyon kilometre uzakta çalışıyor.",
+    "en": "The service module is the engine room: power, computer, communications and propulsion are here. The warm equipment is gathered in this section and insulated from the cold telescope. Euclid was launched on 1 July 2023 and works 1.5 million kilometres from Earth.",
+    "ru": "Служебный модуль — это машинное отделение: здесь питание, компьютер, связь и двигатели. Тёплые приборы собраны в этой части и изолированы от холодного телескопа. Euclid запустили 1 июля 2023 года, он работает в 1,5 миллиона километров от Земли."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheel_Assembly_1": [
+     0.4,
+     -1.1,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_2": [
+     0.0,
+     -1.1,
+     0.4
+    ],
+    "Reaction_Wheel_Assembly_3": [
+     -0.4,
+     -1.1,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_4": [
+     0.0,
+     -1.1,
+     -0.4
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerlekleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Bu ağır tekerlekler hızlanınca teleskop ters yöne döner, yavaşlayınca durur. Böylece yakıt harcamadan istenen yöne bakılır. Euclid'de tekerlekler yalnızca büyük dönüşlerde kullanılır; fotoğraf çekerken titreşim olmasın diye dururlar.",
+    "en": "When these heavy wheels speed up, the telescope turns the other way; when they slow down, it stops. That is how it points without using fuel. On Euclid the wheels are used only for big turns; they stop while pictures are taken so nothing shakes.",
+    "ru": "Когда эти тяжёлые колёса разгоняются, телескоп поворачивается в другую сторону, а когда тормозят — останавливается. Так он наводится на цель без расхода топлива. На Euclid маховики работают только при больших поворотах, а во время съёмки останавливаются, чтобы не было вибраций."
+   }
+  },
+  {
+   "id": "Computer_and_Power",
+   "nodes": {
+    "On_Board_Flight_Computer_OBC": [
+     0.4,
+     -1.1,
+     0.0
+    ],
+    "Power_Control_and_Distribution_Unit_PCDU": [
+     -0.4,
+     -1.1,
+     0.0
+    ],
+    "Lithium_Ion_Battery_Pack": [
+     0.0,
+     -1.1,
+     0.4
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayar, güç ve batarya",
+    "en": "Computer, power and battery",
+    "ru": "Компьютер, питание и батарея"
+   },
+   "desc": {
+    "tr": "Uçuş bilgisayarı komutları yürütür ve bütün sistemleri izler. Güç ünitesi elektriği cihazlara dağıtır, batarya ise panellerin yetmediği anlarda devreye girer. Euclid her gün yaklaşık yüz gigabayt veri üretir.",
+    "en": "The flight computer carries out commands and watches over every system. The power unit shares out electricity, and the battery steps in whenever the solar panels are not enough. Euclid produces around a hundred gigabytes of data every day.",
+    "ru": "Бортовой компьютер выполняет команды и следит за всеми системами. Блок питания распределяет электричество, а батарея помогает, когда солнечных панелей не хватает. Каждый день Euclid выдаёт около ста гигабайт данных."
+   }
+  },
+  {
+   "id": "Star_Trackers",
+   "nodes": {
+    "Star_Tracker_Optical_Head_1": [
+     0.596,
+     -1.1,
+     -0.3671
+    ],
+    "Star_Tracker_Optical_Head_2": [
+     -0.596,
+     -1.1,
+     -0.3671
+    ]
+   },
+   "name": {
+    "tr": "Yıldız izleyiciler",
+    "en": "Star trackers",
+    "ru": "Звёздные датчики"
+   },
+   "desc": {
+    "tr": "Bu küçük kameralar yıldızların fotoğrafını çekip bir yıldız haritasıyla karşılaştırır. Teleskop böylece uzayda tam olarak nereye baktığını bilir. En ince ayarı, teleskobun kendi içinden bakan hassas bir yönlendirme sensörü yapar.",
+    "en": "These small cameras photograph the stars and compare them with a star map. That tells the telescope exactly where it is pointing. The finest adjustment comes from a guidance sensor that looks through the telescope itself.",
+    "ru": "Эти небольшие камеры снимают звёзды и сравнивают их со звёздной картой. Так телескоп точно знает, куда он смотрит. Самую точную поправку даёт датчик наведения, который смотрит через сам телескоп."
+   }
+  },
+  {
+   "id": "Cold_Gas_Tank",
+   "nodes": {
+    "Cold_Gas_Nitrogen_Propellant_Tank": [
+     0,
+     -2.4,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Soğuk gaz tankı",
+    "en": "Cold gas tank",
+    "ru": "Бак холодного газа"
+   },
+   "desc": {
+    "tr": "Tankta sıkıştırılmış azot vardır. Minik püskürtücüler bu gazı nefes kadar hafif üfleyerek teleskobu hedefte tutar. Hiçbir parça dönmediği için görüntü titremez.",
+    "en": "This tank holds compressed nitrogen. Tiny jets puff it out as gently as a breath to hold the telescope on target. Nothing spins, so the picture does not shake.",
+    "ru": "В баке сжатый азот. Крошечные сопла выпускают его легко, как дыхание, и удерживают телескоп на цели. Ничего не вращается, поэтому изображение не дрожит."
+   }
+  },
+  {
+   "id": "Sunshield_Solar",
+   "nodes": {
+    "Sunshield_and_Solar_Array_Wall": [
+     2.9,
+     0.2,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Güneş kalkanı ve paneller",
+    "en": "Sunshield and solar array",
+    "ru": "Солнечный щит и панели"
+   },
+   "desc": {
+    "tr": "Bu yüksek duvarın ön yüzünde elektrik üreten güneş hücreleri vardır, arkasında ise teleskop gölgede durur. Euclid bu yüzünü hep Güneş'e çevirir. Böylece tek bir parça hem santral hem şemsiye olur.",
+    "en": "The front of this tall wall is covered with solar cells that make electricity, while the telescope stands in the shade behind it. Euclid always keeps this side toward the Sun. One part is both a power station and a parasol.",
+    "ru": "Спереди эта высокая стена покрыта солнечными элементами, которые дают электричество, а за ней в тени стоит телескоп. Euclid всегда повёрнут к Солнцу этой стороной. Одна деталь работает и электростанцией, и зонтиком."
+   }
+  },
+  {
+   "id": "High_Gain_Antenna",
+   "nodes": {
+    "K_Band_High_Gain_Antenna": [
+     -2.6,
+     -1.1,
+     0
+    ]
+   },
+   "name": {
+    "tr": "K-bant anteni",
+    "en": "K-band antenna",
+    "ru": "Антенна K-диапазона"
+   },
+   "desc": {
+    "tr": "Dönebilen bu çanak her gün yaklaşık dört saat Dünya'yla konuşur. K-bandı sıradan radyo bağlantılarından çok daha hızlıdır. Euclid'in altı yılda gökyüzünün üçte birini haritalaması için bu hız şarttır.",
+    "en": "This steerable dish talks to Earth for about four hours every day. The K band is much faster than ordinary radio links. Euclid needs that speed to map a third of the sky in six years.",
+    "ru": "Эта поворотная тарелка каждый день около четырёх часов говорит с Землёй. K-диапазон намного быстрее обычной радиосвязи. Такая скорость нужна, чтобы за шесть лет нанести на карту треть неба."
+   }
+  }
+ ]
+}

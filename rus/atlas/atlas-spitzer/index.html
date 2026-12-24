@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Космический телескоп «Спитцер» – Alba Space</title>
+<meta name="description" content="«Спитцер» — инфракрасный телескоп НАСА, видевший тепло Вселенной с 2003 по 2020 год. Прочитайте рассказ Альбамена в космическом атласе.">
+<!-- Универсальный favicon-блок -->
+<link href="/assets/icons/AlbaLogo.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/assets/icons/AlbaLogo.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/assets/icons/AlbaLogo.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="/manifest.json" rel="manifest"/>
+<meta content="#020617" name="theme-color"/>
+<meta content="#020617" name="msapplication-TileColor"/>
+<meta content="/favicon.png" name="msapplication-TileImage"/>
+<script type="module" src="/assets/js/alba-viewer.js?v=20261224"></script>
+<!-- styles via site.css -->
+<link href="/assets/css/site.css" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fix-layout.css">
+<script defer="" src="/assets/js/include.js"></script>
+<script defer="" src="/assets/js/menu-toggle.js"></script>
+<script defer="" src="/assets/js/model-viewer-debug.js"></script>
+</link><style>
+    html, body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      position: relative !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    * {
+      box-sizing: border-box !important;
+    }
+    
+</style></head>
+<body data-disable-model-player="true" data-disable-scanner="true">
+<div data-include="/header-ru.html"></div>
+<h1 style="margin-top: 20px;">Космический телескоп «Спитцер»</h1>
+<div class="container">
+<p>Космодрузья, здравствуйте! 👋✨<br><br>
+
+Я Альбамен. Поднесите ладонь к щеке. Чувствуете тепло, даже не касаясь? Это и есть инфракрасный свет, невидимый глазу. Именно в таком свете «Спитцер» видел Вселенную.<br><br>
+
+Инфракрасный свет проходит сквозь облака пыли. Благодаря этому «Спитцер» находил новорождённые звёзды, которые за ними прячутся.<br><br>
+
+Чтобы видеть тепло, нужно самому быть очень холодным. Поэтому «Спитцер» нёс бак с жидким гелием и остывал почти до самой низкой температуры, какая только возможна.<br><br>
+
+Моё любимое его открытие — семь планет у звезды TRAPPIST-1. Все они размером почти с Землю. Лара уже придумала имя каждой!<br><br>
+
+«Спитцер» завершил работу 30 января 2020 года.<br><br>
+
+Vael-khrun — Да свет знаний ведёт детей к звёздам.</p>
+<model-viewer id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="spitzer" data-track="model_view" loading="eager" reveal="auto" src="/assets/models/zaglushka.glb"></model-viewer>
+</div>
+
+  <!-- ═══════════════════════════════════════
+       ADD TO CART — 50 TL
+  ════════════════════════════════════════════ -->
+  <div class="mv-add-cart-wrap" id="mvCartWrap">
+    <button class="mv-add-cart-btn" id="mvAddCartBtn">
+      <svg viewBox="0 0 24 24" style="width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;flex-shrink:0"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      В корзину
+    </button>
+    <span class="mv-price-label">50 TL</span>
+  </div>
+
+  <script>
+  (function(){
+    var btn = document.getElementById('mvAddCartBtn');
+    if (!btn) return;
+    function getModelName() {
+      var h1 = document.querySelector('h1');
+      if (h1) return h1.textContent.trim();
+      return document.title.split('\u2013')[0].split('-')[0].trim() || 'Model';
+    }
+    function getSlug() {
+      var m = window.location.pathname.match(/atlas\/([^\/]+)/);
+      return m ? m[1] : 'model';
+    }
+    function getImage() { return '/assets/models-pictures/spitzer.webp'; }
+    function showToast(name) {
+      var t = document.getElementById('albaCartToast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'albaCartToast';
+        t.className = 'alba-cart-toast';
+        document.body.appendChild(t);
+      }
+      t.textContent = '\uD83D\uDED2 ' + name + ' добавлено в корзину!';
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(function(){ t.classList.remove('show'); }, 2500);
+    }
+    btn.addEventListener('click', function(){
+      var id = getSlug(), name = getModelName(), img = getImage(), price = 50;
+      if (window.cartManager && window.cartManager.addItem) {
+        window.cartManager.addItem({ id:id, name:name, price:price, image:img, url:window.location.href, qty:1 });
+      } else {
+        try {
+          var cart = JSON.parse(localStorage.getItem('alba_space_cart_v1') || '[]');
+          var idx = cart.findIndex(function(e){ return e.id === id; });
+          if (idx >= 0) { cart[idx].qty += 1; }
+          else { cart.push({ id:id, name:name, price:price, image:img, url:window.location.href, qty:1 }); }
+          localStorage.setItem('alba_space_cart_v1', JSON.stringify(cart));
+          var total = cart.reduce(function(s,e){ return s+(Number(e.qty)||0); }, 0);
+          document.querySelectorAll('[data-cart-count],.cart-count').forEach(function(b){ b.textContent=String(total); });
+        } catch(ex){}
+      }
+      showToast(name);
+    });
+  }());
+  </script>
+
+  <div data-include="/footer-ru.html"></div>
+<!-- Model Viewer Fix Script - Direct initialization -->
+<script>
+    (function() {
+      console.log('[Model-Viewer Init] Checking model-viewer status...');
+      
+      // Wait for model-viewer to be loaded
+      const checkModelViewer = () => {
+        const viewer = document.querySelector('model-viewer');
+        if (!viewer) {
+          console.log('[Model-Viewer Init] No model-viewer element found');
+          return;
+        }
+        
+        // Check if custom element is registered
+        if (window.customElements && window.customElements.get('model-viewer')) {
+          console.log('[Model-Viewer Init] model-viewer element is registered ✓');
+          return;
+        }
+        
+        // If not registered yet, check again in 500ms
+        setTimeout(checkModelViewer, 500);
+      };
+      
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkModelViewer);
+      } else {
+        setTimeout(checkModelViewer, 100);
+      }
+    })();
+  </script>
+
+    <script>
+      (function(){
+        var viewer = document.getElementById("mainViewer");
+        var m = window.location.pathname.match(/atlas-[^\/]+/);
+        var slug = m ? m[0] : null;
+        async function load() {
+          try {
+            var r = await fetch("https://albaspace-api.nncdecdgc.workers.dev/product-access?slug="+slug,{credentials:"include"});
+            if(r.ok){var d=await r.json();if(d.access==="premium"){var mr=await fetch("https://albaspace-api.nncdecdgc.workers.dev/model?slug="+slug,{credentials:"include"});viewer.setAttribute("src",URL.createObjectURL(await mr.blob()));}}
+          } catch(e){}
+        }
+        document.readyState==="loading"?document.addEventListener("DOMContentLoaded",load):load();
+      })();
+    </script>
+  <script src="/assets/js/particles.js"></script>
+</body>
+</html>

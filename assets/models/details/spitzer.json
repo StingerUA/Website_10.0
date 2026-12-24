@@ -1,0 +1,340 @@
+{
+ "title": {
+  "tr": "Spitzer — parçalar",
+  "en": "Spitzer — parts",
+  "ru": "Spitzer — детали"
+ },
+ "orbit": "40deg 74deg 100%",
+ "parts": [
+  {
+   "id": "Outer_Shell",
+   "nodes": {
+    "CTA_Outer_Shell_Panel_PlusX_East": [
+     1.5,
+     1.2,
+     0.0
+    ],
+    "CTA_Outer_Shell_Panel_PlusZ_North": [
+     0.0,
+     1.2,
+     1.5
+    ],
+    "CTA_Outer_Shell_Panel_MinusX_West": [
+     -1.5,
+     1.2,
+     0.0
+    ],
+    "CTA_Outer_Shell_Panel_MinusZ_South": [
+     0.0,
+     1.2,
+     -1.5
+    ],
+    "CTA_Outer_Shell_Structural_Ring_Frames": [
+     0,
+     1.2,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Dış kabuk",
+    "en": "Outer shell",
+    "ru": "Внешняя оболочка"
+   },
+   "desc": {
+    "tr": "Spitzer kızılötesi ışığı, yani ısıyı görüyordu. Bu yüzden önce kendisinin soğuk olması gerekiyordu. Dış kabuk, teleskobun ısısını uzaya yayıyor ve içerideki optiği Güneş'ten saklıyordu.",
+    "en": "Spitzer saw infrared light, which means heat. So first of all it had to be cold itself. The outer shell sent the telescope's heat away into space and hid the optics inside from the Sun.",
+    "ru": "«Спитцер» видел инфракрасный свет, то есть тепло. Поэтому прежде всего он сам должен был быть холодным. Внешняя оболочка отдавала тепло телескопа в космос и прятала оптику от Солнца."
+   }
+  },
+  {
+   "id": "Primary_Mirror",
+   "nodes": {
+    "Primary_Mirror_0_85m_Beryllium": [
+     0,
+     1.9,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Ana ayna (85 cm)",
+    "en": "Primary mirror (85 cm)",
+    "ru": "Главное зеркало (85 см)"
+   },
+   "desc": {
+    "tr": "85 santimetrelik ayna berilyumdan yapıldı. Bu metal hem çok hafiftir hem de aşırı soğukta şeklini korur. Ayna Hubble'ınkinden küçüktü ama soğuk olduğu için yerdeki dev teleskopların göremediği sönük ısıyı yakalayabildi.",
+    "en": "The 85-centimetre mirror was made of beryllium. This metal is very light and keeps its shape in extreme cold. The mirror was smaller than Hubble's, but because it was so cold it caught faint heat that giant telescopes on the ground could not see.",
+    "ru": "Зеркало диаметром 85 сантиметров сделали из бериллия. Этот металл очень лёгкий и сохраняет форму на сильном холоде. Зеркало меньше, чем у «Хаббла», но благодаря холоду оно ловило слабое тепло, которое не видели огромные телескопы на Земле."
+   }
+  },
+  {
+   "id": "Secondary_Mirror",
+   "nodes": {
+    "Secondary_Mirror_Assembly": [
+     0,
+     2.3,
+     0
+    ]
+   },
+   "name": {
+    "tr": "İkincil ayna",
+    "en": "Secondary mirror",
+    "ru": "Вторичное зеркало"
+   },
+   "desc": {
+    "tr": "Küçük ayna, ana aynadan gelen ışığı geri çevirip alttaki aletlere gönderirdi. Arkasındaki düzenek onu çok az ileri geri oynatabiliyordu. Teleskop böylece uzayda netleniyordu; fotoğraf makinesinin odak halkası gibi.",
+    "en": "This small mirror turned the light from the main mirror around and sent it down to the instruments. A mechanism behind it could shift it very slightly back and forth. That is how the telescope was focused in space, like the focus ring on a camera.",
+    "ru": "Это маленькое зеркало разворачивало свет от главного и отправляло его вниз, к приборам. Механизм позади мог чуть-чуть сдвигать его вперёд и назад. Так телескоп наводили на резкость в космосе, как кольцом фокусировки на фотоаппарате."
+   }
+  },
+  {
+   "id": "Helium_Tank",
+   "nodes": {
+    "Superfluid_Liquid_Helium_Cryostat_Tank": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Sıvı helyum tankı",
+    "en": "Liquid helium tank",
+    "ru": "Бак с жидким гелием"
+   },
+   "desc": {
+    "tr": "Tankta yaklaşık 360 litre sıvı helyum vardı. Helyum yavaşça buharlaşarak teleskobu mutlak sıfırın birkaç derece üstüne kadar soğuttu. Beş buçuk yıldan uzun süre yetti; bittikten sonra bile bir kamera on yıl daha çalıştı.",
+    "en": "The tank held about 360 litres of liquid helium. As it slowly boiled off, it cooled the telescope to a few degrees above absolute zero. It lasted more than five and a half years, and even after it ran out one camera kept working for another decade.",
+    "ru": "В баке было около 360 литров жидкого гелия. Медленно испаряясь, он охлаждал телескоп почти до абсолютного нуля. Гелия хватило больше чем на пять с половиной лет, но и потом одна камера проработала ещё десятилетие."
+   }
+  },
+  {
+   "id": "IRAC",
+   "nodes": {
+    "IRAC_Infrared_Array_Camera": [
+     0.75,
+     1.0,
+     0.55
+    ]
+   },
+   "name": {
+    "tr": "IRAC kızılötesi kamera",
+    "en": "IRAC infrared camera",
+    "ru": "Инфракрасная камера IRAC"
+   },
+   "desc": {
+    "tr": "IRAC, Spitzer'ın ana kamerasıydı ve dört farklı kızılötesi renkte çekim yapıyordu. Helyum bittikten sonra da iki kanalı çalışmaya devam etti. TRAPPIST-1 yıldızının çevresindeki yedi Dünya benzeri gezegeni ortaya çıkarmaya yardım etti.",
+    "en": "IRAC was Spitzer's main camera and took pictures in four infrared colours. Two of its channels kept working even after the helium was gone. It helped reveal the seven Earth-sized planets around the star TRAPPIST-1.",
+    "ru": "IRAC была главной камерой «Спитцера» и снимала в четырёх инфракрасных цветах. Два её канала работали и после того, как кончился гелий. Она помогла обнаружить семь планет размером с Землю у звезды TRAPPIST-1."
+   }
+  },
+  {
+   "id": "IRS",
+   "nodes": {
+    "IRS_Infrared_Spectrograph": [
+     -0.75,
+     1.0,
+     0.55
+    ]
+   },
+   "name": {
+    "tr": "IRS tayfölçeri",
+    "en": "IRS spectrograph",
+    "ru": "Спектрограф IRS"
+   },
+   "desc": {
+    "tr": "IRS kızılötesi ışığı renklerine ayırıyordu. Her molekül bu renklerde kendi parmak izini bırakır. Bilim insanları böylece genç yıldızların çevresindeki tozda su buharı ve organik maddeler buldu.",
+    "en": "IRS split infrared light into its colours. Every molecule leaves its own fingerprint there. That is how scientists found water vapour and organic material in the dust around young stars.",
+    "ru": "IRS раскладывал инфракрасный свет на цвета. Каждая молекула оставляет в них свой отпечаток. Так учёные нашли водяной пар и органические вещества в пыли вокруг молодых звёзд."
+   }
+  },
+  {
+   "id": "MIPS",
+   "nodes": {
+    "MIPS_Multiband_Imaging_Photometer": [
+     0,
+     1.0,
+     -0.8
+    ]
+   },
+   "name": {
+    "tr": "MIPS fotometresi",
+    "en": "MIPS photometer",
+    "ru": "Фотометр MIPS"
+   },
+   "desc": {
+    "tr": "MIPS en uzun kızılötesi dalgaları, yani en soğuk cisimleri görüyordu. Satürn'ün çevresinde gözle görülmeyen dev bir toz halkasını bu alet ortaya çıkardı. Halka o kadar büyüktür ki içine bir milyar Dünya sığar.",
+    "en": "MIPS saw the longest infrared waves, which come from the coldest objects. It discovered a giant dust ring around Saturn that the eye cannot see. The ring is so big that a billion Earths would fit inside it.",
+    "ru": "MIPS видел самые длинные инфракрасные волны, то есть самые холодные объекты. Именно он открыл вокруг Сатурна гигантское пылевое кольцо, невидимое глазом. Оно так велико, что в нём поместился бы миллиард таких планет, как Земля."
+   }
+  },
+  {
+   "id": "Spacecraft_Bus",
+   "nodes": {
+    "Octagonal_Bus_Hull_Panel_PlusX_East": [
+     1.2,
+     -1.2,
+     0.0
+    ],
+    "Octagonal_Bus_Hull_Panel_PlusZ_North": [
+     0.0,
+     -1.2,
+     1.2
+    ],
+    "Octagonal_Bus_Hull_Panel_MinusX_West": [
+     -1.2,
+     -1.2,
+     0.0
+    ],
+    "Octagonal_Bus_Hull_Panel_MinusZ_South": [
+     0.0,
+     -1.2,
+     -1.2
+    ],
+    "Octagonal_Bus_Hull_Structural_Ring_Frames": [
+     0,
+     -1.2,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Uydu gövdesi",
+    "en": "Spacecraft bus",
+    "ru": "Корпус аппарата"
+   },
+   "desc": {
+    "tr": "Sekiz köşeli gövde bilgisayarı, haberleşmeyi ve yönelim sistemini taşır. Bu cihazlar ısı ürettiği için soğuk teleskoptan özenle ayrılmıştır. Aralarındaki ince destekler ısının yukarı çıkmasını engeller.",
+    "en": "The eight-sided body carries the computer, communications and pointing system. These devices give off heat, so they are carefully separated from the cold telescope. Thin supports between them stop the heat from climbing up.",
+    "ru": "Восьмигранный корпус несёт компьютер, связь и систему ориентации. Эти приборы выделяют тепло, поэтому их тщательно отделили от холодного телескопа. Тонкие опоры между ними не дают теплу подниматься вверх."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheel_Assembly_1": [
+     0.4,
+     -1.2,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_2": [
+     0.0,
+     -1.2,
+     0.4
+    ],
+    "Reaction_Wheel_Assembly_3": [
+     -0.4,
+     -1.2,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_4": [
+     0.0,
+     -1.2,
+     -0.4
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerlekleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Bu ağır tekerlekler hızlanınca teleskop ters yöne döner, yavaşlayınca durur. Böylece yakıt harcamadan istenen yöne bakılır. Spitzer'da ayrıca küçük azot gazı püskürtücüleri vardı.",
+    "en": "When these heavy wheels speed up, the telescope turns the other way; when they slow down, it stops. That is how it points without using fuel. Spitzer also had small nitrogen gas jets.",
+    "ru": "Когда эти тяжёлые колёса разгоняются, телескоп поворачивается в другую сторону, а когда тормозят — останавливается. Так он наводится на цель без расхода топлива. Ещё у «Спитцера» были маленькие сопла, выпускавшие газ азот."
+   }
+  },
+  {
+   "id": "Computer_and_Power",
+   "nodes": {
+    "On_Board_Flight_Computer_OBC": [
+     0.4,
+     -1.2,
+     0.0
+    ],
+    "Power_Control_and_Distribution_Unit_PCDU": [
+     -0.4,
+     -1.2,
+     0.0
+    ],
+    "Lithium_Ion_Battery_Pack": [
+     0.0,
+     -1.2,
+     0.4
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayar, güç ve batarya",
+    "en": "Computer, power and battery",
+    "ru": "Компьютер, питание и батарея"
+   },
+   "desc": {
+    "tr": "Uçuş bilgisayarı komutları yürütür ve bütün sistemleri izler. Güç ünitesi elektriği cihazlara dağıtır, batarya ise panellerin yetmediği anlarda devreye girer. Spitzer günde bir iki kez Dünya'yla konuştuğu için gözlemlerini önce kendi hafızasında saklardı.",
+    "en": "The flight computer carries out commands and watches over every system. The power unit shares out electricity, and the battery steps in whenever the solar panels are not enough. Spitzer talked to Earth only once or twice a day, so it stored its observations in memory first.",
+    "ru": "Бортовой компьютер выполняет команды и следит за всеми системами. Блок питания распределяет электричество, а батарея помогает, когда солнечных панелей не хватает. «Спитцер» связывался с Землёй один-два раза в день, поэтому сначала сохранял наблюдения в своей памяти."
+   }
+  },
+  {
+   "id": "Star_Trackers",
+   "nodes": {
+    "Star_Tracker_Optical_Head_1": [
+     0.5962,
+     -1.2,
+     -0.3669
+    ],
+    "Star_Tracker_Optical_Head_2": [
+     -0.5962,
+     -1.2,
+     -0.3669
+    ]
+   },
+   "name": {
+    "tr": "Yıldız izleyiciler",
+    "en": "Star trackers",
+    "ru": "Звёздные датчики"
+   },
+   "desc": {
+    "tr": "Bu küçük kameralar yıldızların fotoğrafını çekip bir yıldız haritasıyla karşılaştırır. Teleskop böylece uzayda tam olarak nereye baktığını bilir. İkisinden biri yedekti.",
+    "en": "These small cameras photograph the stars and compare them with a star map. That tells the telescope exactly where it is pointing. One of the two was a spare.",
+    "ru": "Эти небольшие камеры снимают звёзды и сравнивают их со звёздной картой. Так телескоп точно знает, куда он смотрит. Один из двух был запасным."
+   }
+  },
+  {
+   "id": "Solar_Shield",
+   "nodes": {
+    "Solar_Panel_Thermal_Sunshield": [
+     2.4,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Güneş paneli ve kalkan",
+    "en": "Solar panel and shield",
+    "ru": "Солнечная панель и щит"
+   },
+   "desc": {
+    "tr": "Bu uzun panel aynı anda iki iş yapıyordu: elektrik üretiyor ve teleskobu gölgede tutuyordu. Spitzer bu yüzünü hiçbir zaman Güneş'ten çevirmedi. Arkasındaki boşluk, sıcak panelin teleskobu ısıtmasını önlüyordu.",
+    "en": "This long panel did two jobs at once: it made electricity and kept the telescope in shade. Spitzer never turned this face away from the Sun. The gap behind it stopped the hot panel from warming the telescope.",
+    "ru": "Эта длинная панель делала сразу два дела: вырабатывала электричество и держала телескоп в тени. «Спитцер» никогда не отворачивал её от Солнца. Зазор позади не давал горячей панели нагревать телескоп."
+   }
+  },
+  {
+   "id": "High_Gain_Antenna",
+   "nodes": {
+    "High_Gain_Antenna_Dish": [
+     0,
+     -2.2,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Yüksek kazançlı anten",
+    "en": "High-gain antenna",
+    "ru": "Остронаправленная антенна"
+   },
+   "desc": {
+    "tr": "Çanak gövdenin altına sabitti, bu yüzden Spitzer veri göndermek için bütünüyle Dünya'ya dönerdi. Teleskop Güneş çevresinde Dünya'yı geriden izliyor ve her yıl biraz daha uzaklaşıyordu. 30 Ocak 2020'de görevine son verildi.",
+    "en": "The dish was fixed under the body, so Spitzer turned its whole self toward Earth to send data. It followed Earth around the Sun from behind and drifted a little farther away each year. The mission ended on 30 January 2020.",
+    "ru": "Тарелка была закреплена под корпусом, поэтому для передачи данных «Спитцер» целиком поворачивался к Земле. Он летел вокруг Солнца позади Земли и каждый год немного отставал. Миссию завершили 30 января 2020 года."
+   }
+  }
+ ]
+}

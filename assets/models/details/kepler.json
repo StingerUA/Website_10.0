@@ -1,0 +1,315 @@
+{
+ "title": {
+  "tr": "Kepler — parçalar",
+  "en": "Kepler — parts",
+  "ru": "Kepler — детали"
+ },
+ "orbit": "52deg 74deg 100%",
+ "parts": [
+  {
+   "id": "Photometer_Tube",
+   "nodes": {
+    "Photometer_Tube_Panel_PlusX_East": [
+     0.2362,
+     0.1476,
+     0.0
+    ],
+    "Photometer_Tube_Panel_PlusZ_North": [
+     0.0,
+     0.1476,
+     0.2362
+    ],
+    "Photometer_Tube_Panel_MinusX_West": [
+     -0.2362,
+     0.1476,
+     0.0
+    ],
+    "Photometer_Tube_Panel_MinusZ_South": [
+     0.0,
+     0.1476,
+     -0.2362
+    ],
+    "Photometer_Tube_Structural_Ring_Frames": [
+     0.0,
+     0.1476,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Teleskop tüpü",
+    "en": "Telescope tube",
+    "ru": "Труба телескопа"
+   },
+   "desc": {
+    "tr": "Kepler'in tüpü, aynayı ve kamerayı karanlıkta ve sabit sıcaklıkta tutar. Bu çok önemliydi, çünkü Kepler bir yıldızın ışığındaki yüzde birin yüzde biri kadar küçük değişimleri ölçüyordu. En ufak ısınma bile ölçümü bozabilirdi.",
+    "en": "Kepler's tube keeps the mirror and camera dark and at a steady temperature. That mattered a lot, because Kepler measured changes in starlight as small as one hundredth of one percent. Even slight warming could spoil the measurement.",
+    "ru": "Труба «Кеплера» держит зеркало и камеру в темноте и при постоянной температуре. Это было очень важно: «Кеплер» измерял изменения света звезды в сотую долю процента. Даже слабый нагрев мог испортить измерение."
+   }
+  },
+  {
+   "id": "Sunshade",
+   "nodes": {
+    "Aperture_Sunshade_Hood": [
+     0.0,
+     0.502,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Güneşlik",
+    "en": "Sunshade",
+    "ru": "Солнцезащитная бленда"
+   },
+   "desc": {
+    "tr": "Güneşlik, avucunuzu gözünüzün üstüne siper etmek gibidir. Güneş ışığının teleskobun içine girmesini önler. Kepler bu sayede yıllarca gözünü kırpmadan aynı yıldızlara bakabildi.",
+    "en": "The sunshade is like holding your hand above your eyes on a bright day. It stops sunlight from getting into the telescope. That let Kepler watch the same stars for years without blinking.",
+    "ru": "Бленда — как ладонь, которой прикрывают глаза в яркий день. Она не пускает солнечный свет внутрь телескопа. Благодаря ей «Кеплер» годами не мигая смотрел на одни и те же звёзды."
+   }
+  },
+  {
+   "id": "Corrector_Plate",
+   "nodes": {
+    "Schmidt_Corrector_Plate_0_95m": [
+     0.0,
+     0.3248,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Düzeltici mercek",
+    "en": "Corrector plate",
+    "ru": "Корректирующая пластина"
+   },
+   "desc": {
+    "tr": "Tüpün girişindeki 95 santimetrelik bu cam, gelen ışığı çok hafifçe büker. Böylece geniş bir gökyüzü parçasındaki bütün yıldızlar aynı anda net görünür. Bu düzene, mucidinin adıyla Schmidt teleskobu denir.",
+    "en": "This 95-centimetre piece of glass at the entrance bends the incoming light very slightly. That keeps all the stars in a wide patch of sky in focus at once. The design is called a Schmidt telescope, after its inventor.",
+    "ru": "Это стекло шириной 95 сантиметров на входе в трубу чуть-чуть изгибает лучи света. Поэтому все звёзды на широком участке неба видны чётко одновременно. Такая схема называется телескопом Шмидта, по имени изобретателя."
+   }
+  },
+  {
+   "id": "Primary_Mirror",
+   "nodes": {
+    "Primary_Mirror_1_4m_Schmidt": [
+     0.0,
+     0.0443,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Ana ayna (1,4 m)",
+    "en": "Primary mirror (1.4 m)",
+    "ru": "Главное зеркало (1,4 м)"
+   },
+   "desc": {
+    "tr": "1,4 metrelik ayna, yıldız ışığını toplayıp tüpün ortasındaki kameraya odaklar. Arkası petek gibi oyulduğu için aynı boydaki dolu bir aynadan çok daha hafiftir. Üzerindeki gümüş kaplama ışığın neredeyse tamamını yansıtır.",
+    "en": "The 1.4-metre mirror gathers starlight and focuses it on the camera in the middle of the tube. Its back is hollowed out like a honeycomb, so it weighs far less than a solid mirror of the same size. A silver coating reflects almost all the light.",
+    "ru": "Зеркало диаметром 1,4 метра собирает свет звёзд и направляет его на камеру в середине трубы. Сзади оно выбрано как пчелиные соты, поэтому намного легче сплошного. Серебряное покрытие отражает почти весь свет."
+   }
+  },
+  {
+   "id": "CCD_Array",
+   "nodes": {
+    "Focal_Plane_42_CCD_Photometer_Array": [
+     0.0,
+     0.2215,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "42 dedektörlü kamera",
+    "en": "42-detector camera",
+    "ru": "Камера из 42 детекторов"
+   },
+   "desc": {
+    "tr": "Bu kamera 42 dedektörden oluşur ve yaklaşık 95 megapikseldir. Aynı anda 150 binden fazla yıldızın parlaklığını ölçtü. Bir gezegen yıldızının önünden geçince ışık azıcık azalır; Kepler böylece 2.600'den fazla gezegen buldu.",
+    "en": "This camera is made of 42 detectors with about 95 megapixels in total. It measured the brightness of more than 150,000 stars at once. When a planet crosses its star the light dips a little, and that is how Kepler found over 2,600 planets.",
+    "ru": "Эта камера состоит из 42 детекторов, всего около 95 мегапикселей. Она одновременно измеряла яркость более 150 тысяч звёзд. Когда планета проходит перед звездой, света становится чуть меньше: так «Кеплер» нашёл больше 2600 планет."
+   }
+  },
+  {
+   "id": "Spacecraft_Bus",
+   "nodes": {
+    "Hexagonal_Spacecraft_Bus_Panel_PlusX_East": [
+     0.2215,
+     -0.1919,
+     0.0
+    ],
+    "Hexagonal_Spacecraft_Bus_Panel_PlusZ_North": [
+     0.0,
+     -0.1919,
+     0.2215
+    ],
+    "Hexagonal_Spacecraft_Bus_Panel_MinusX_West": [
+     -0.2215,
+     -0.1919,
+     0.0
+    ],
+    "Hexagonal_Spacecraft_Bus_Panel_MinusZ_South": [
+     0.0,
+     -0.1919,
+     -0.2215
+    ],
+    "Hexagonal_Spacecraft_Bus_Structural_Ring_Frames": [
+     0.0,
+     -0.1919,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Uydu gövdesi",
+    "en": "Spacecraft bus",
+    "ru": "Корпус аппарата"
+   },
+   "desc": {
+    "tr": "Alttaki gövde, teleskobun yaşaması için gereken her şeyi taşır: bilgisayar, batarya, yönelim sistemi ve haberleşme. Altın renkli yalıtım, cihazların sıcaklığını dengede tutar.",
+    "en": "The body below carries everything the telescope needs to live: the computer, battery, pointing system and communications. The golden insulation keeps the temperature of the equipment steady.",
+    "ru": "Нижний корпус несёт всё, что нужно телескопу для жизни: компьютер, батарею, систему ориентации и связь. Золотистая изоляция держит температуру приборов ровной."
+   }
+  },
+  {
+   "id": "Solar_Panels",
+   "nodes": {
+    "Fixed_Solar_Array_Panel_1": [
+     0.3839,
+     0.0443,
+     0.0
+    ],
+    "Fixed_Solar_Array_Panel_2": [
+     0.3839,
+     0.0443,
+     0.0
+    ],
+    "Fixed_Solar_Array_Panel_3": [
+     0.3839,
+     0.0443,
+     0.0
+    ],
+    "Fixed_Solar_Array_Panel_4": [
+     0.3839,
+     0.0443,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Güneş panelleri",
+    "en": "Solar panels",
+    "ru": "Солнечные панели"
+   },
+   "desc": {
+    "tr": "Paneller gövdeye sabittir ve dönmez. Bunun yerine Kepler, panelleri Güneş'e baksın diye üç ayda bir kendi çevresinde çeyrek tur dönerdi. Paneller aynı zamanda teleskobu gölgede tutan bir kalkandı.",
+    "en": "The panels are fixed to the body and do not turn. Instead, Kepler rolled a quarter turn every three months to keep them facing the Sun. They also worked as a shield that kept the telescope in shade.",
+    "ru": "Панели закреплены на корпусе и не поворачиваются. Вместо этого «Кеплер» раз в три месяца сам делал четверть оборота, чтобы они смотрели на Солнце. Заодно они служили щитом и держали телескоп в тени."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheel_Assembly_1": [
+     0.0591,
+     -0.1919,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_2": [
+     0.0,
+     -0.1919,
+     0.0591
+    ],
+    "Reaction_Wheel_Assembly_3": [
+     -0.0591,
+     -0.1919,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_4": [
+     0.0,
+     -0.1919,
+     -0.0591
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerlekleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Bu ağır tekerlekler hızlanınca teleskop ters yöne döner, yavaşlayınca durur. Böylece yakıt harcamadan istenen yöne bakılır. 2013'te dört tekerlekten ikincisi bozulunca mühendisler Güneş ışığının itmesini üçüncü tekerlek gibi kullandı ve Kepler beş yıl daha çalıştı.",
+    "en": "When these heavy wheels speed up, the telescope turns the other way; when they slow down, it stops. That is how it points without using fuel. When the second of its four wheels failed in 2013, engineers used the push of sunlight as a stand-in for a third wheel, and Kepler worked for five more years.",
+    "ru": "Когда эти тяжёлые колёса разгоняются, телескоп поворачивается в другую сторону, а когда тормозят — останавливается. Так он наводится на цель без расхода топлива. Когда в 2013 году отказал второй маховик из четырёх, инженеры использовали давление солнечного света вместо третьего, и «Кеплер» проработал ещё пять лет."
+   }
+  },
+  {
+   "id": "Computer_and_Power",
+   "nodes": {
+    "On_Board_Flight_Computer_OBC": [
+     0.0591,
+     -0.1919,
+     0.0
+    ],
+    "Power_Control_and_Distribution_Unit_PCDU": [
+     -0.0591,
+     -0.1919,
+     0.0
+    ],
+    "Lithium_Ion_Battery_Pack": [
+     0.0,
+     -0.1919,
+     0.0591
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayar, güç ve batarya",
+    "en": "Computer, power and battery",
+    "ru": "Компьютер, питание и батарея"
+   },
+   "desc": {
+    "tr": "Uçuş bilgisayarı komutları yürütür ve bütün sistemleri izler. Güç ünitesi elektriği cihazlara dağıtır, batarya ise panellerin yetmediği anlarda devreye girer. Kepler yalnızca seçilmiş yıldızların piksellerini saklardı, çünkü bütün görüntüyü göndermek çok uzun sürerdi.",
+    "en": "The flight computer carries out commands and watches over every system. The power unit shares out electricity, and the battery steps in whenever the solar panels are not enough. Kepler stored only the pixels of chosen stars, because sending the whole picture would have taken far too long.",
+    "ru": "Бортовой компьютер выполняет команды и следит за всеми системами. Блок питания распределяет электричество, а батарея помогает, когда солнечных панелей не хватает. «Кеплер» хранил только пиксели выбранных звёзд: передавать снимок целиком было бы слишком долго."
+   }
+  },
+  {
+   "id": "Star_Trackers",
+   "nodes": {
+    "Star_Tracker_Optical_Head_1": [
+     0.1006,
+     -0.1919,
+     -0.062
+    ],
+    "Star_Tracker_Optical_Head_2": [
+     -0.1006,
+     -0.1919,
+     -0.062
+    ]
+   },
+   "name": {
+    "tr": "Yıldız izleyiciler",
+    "en": "Star trackers",
+    "ru": "Звёздные датчики"
+   },
+   "desc": {
+    "tr": "Bu küçük kameralar yıldızların fotoğrafını çekip bir yıldız haritasıyla karşılaştırır. Teleskop böylece uzayda tam olarak nereye baktığını bilir. Kepler dört yıl boyunca Kuğu ve Çalgı takımyıldızlarındaki aynı bölgeye baktı.",
+    "en": "These small cameras photograph the stars and compare them with a star map. That tells the telescope exactly where it is pointing. For four years Kepler looked at the same patch in the constellations Cygnus and Lyra.",
+    "ru": "Эти небольшие камеры снимают звёзды и сравнивают их со звёздной картой. Так телескоп точно знает, куда он смотрит. Четыре года «Кеплер» смотрел на один и тот же участок в созвездиях Лебедя и Лиры."
+   }
+  },
+  {
+   "id": "High_Gain_Antenna",
+   "nodes": {
+    "Ka_Band_High_Gain_Antenna": [
+     0.0,
+     -0.4134,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Ka-bant anteni",
+    "en": "Ka-band antenna",
+    "ru": "Антенна Ka-диапазона"
+   },
+   "desc": {
+    "tr": "Anten gövdeye sabit olduğu için Kepler ayda bir gözlemi bırakıp Dünya'ya dönerdi. Biriken verileri gönderir, sonra yeniden yıldızlarına bakardı. Yakıtı bitince 2018'de emekliye ayrıldı.",
+    "en": "Because the antenna is fixed to the body, Kepler paused its observations once a month and turned toward Earth. It sent the stored data, then went back to its stars. It was retired in 2018 when its fuel ran out.",
+    "ru": "Антенна закреплена на корпусе, поэтому раз в месяц «Кеплер» прерывал наблюдения и поворачивался к Земле. Он передавал накопленные данные и возвращался к своим звёздам. В 2018 году топливо кончилось, и его работу завершили."
+   }
+  }
+ ]
+}

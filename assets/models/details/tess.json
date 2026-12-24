@@ -1,0 +1,280 @@
+{
+ "title": {
+  "tr": "TESS — parçalar",
+  "en": "TESS — parts",
+  "ru": "TESS — детали"
+ },
+ "orbit": "48deg 66deg 72%",
+ "parts": [
+  {
+   "id": "Cameras",
+   "nodes": {
+    "Wide_Field_Optical_Camera_1": [
+     -0.75,
+     1.9,
+     0
+    ],
+    "Wide_Field_Optical_Camera_2": [
+     -0.25,
+     1.9,
+     0
+    ],
+    "Wide_Field_Optical_Camera_3": [
+     0.25,
+     1.9,
+     0
+    ],
+    "Wide_Field_Optical_Camera_4": [
+     0.75,
+     1.9,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Dört geniş açılı kamera",
+    "en": "Four wide-field cameras",
+    "ru": "Четыре широкоугольные камеры"
+   },
+   "desc": {
+    "tr": "TESS'in dev bir aynası yoktur; bunun yerine dört kamerası vardır. Kameralar yan yana durur ve ufuktan neredeyse tepe noktasına uzanan bir gökyüzü şeridini birlikte görür. Bir yıldızın ışığı düzenli olarak azalıyorsa, önünden bir gezegen geçiyor olabilir.",
+    "en": "TESS has no giant mirror; it has four cameras instead. Side by side, they see a strip of sky that would stretch from the horizon to almost straight overhead. If a star dims at regular intervals, a planet may be passing in front of it.",
+    "ru": "У TESS нет огромного зеркала, зато есть четыре камеры. Вместе они видят полосу неба, которая тянулась бы от горизонта почти до самого зенита. Если звезда регулярно тускнеет, возможно, перед ней проходит планета."
+   }
+  },
+  {
+   "id": "Camera_Plate",
+   "nodes": {
+    "Camera_Mounting_Optical_Plate": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Kamera plakası",
+    "en": "Camera plate",
+    "ru": "Плита для камер"
+   },
+   "desc": {
+    "tr": "Dört kamera bu sert plakaya bağlıdır ve her biri biraz farklı yöne bakar. Plaka bükülmediği için görüntüler hep aynı düzende yan yana gelir. Kameralar burada eksi 75 derece civarında, çok kararlı bir sıcaklıkta çalışır.",
+    "en": "The four cameras are bolted to this stiff plate, each looking in a slightly different direction. Because the plate does not bend, their pictures always line up the same way. The cameras work here at a very steady temperature of around minus 75 degrees Celsius.",
+    "ru": "Четыре камеры закреплены на этой жёсткой плите, и каждая смотрит чуть в свою сторону. Плита не гнётся, поэтому снимки всегда стыкуются одинаково. Камеры работают здесь при очень стабильной температуре — около минус 75 градусов."
+   }
+  },
+  {
+   "id": "Sunshade",
+   "nodes": {
+    "Camera_Array_Thermal_Sunshade": [
+     1.4,
+     1.3,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Kamera güneşliği",
+    "en": "Camera sunshade",
+    "ru": "Козырёк камер"
+   },
+   "desc": {
+    "tr": "Güneşlik, kameraları Güneş'ten, Dünya'dan ve Ay'dan gelen ışıktan korur. TESS çok küçük parlaklık değişimleri aradığı için en ufak yansıma bile sorun olurdu. Aynı zamanda kameraların soğuk kalmasına yardım eder.",
+    "en": "The sunshade protects the cameras from light coming from the Sun, Earth and the Moon. TESS looks for tiny changes in brightness, so even a faint reflection would be a problem. It also helps keep the cameras cold.",
+    "ru": "Козырёк защищает камеры от света Солнца, Земли и Луны. TESS ищет крошечные изменения яркости, поэтому помешал бы даже слабый отблеск. Заодно козырёк помогает камерам оставаться холодными."
+   }
+  },
+  {
+   "id": "Spacecraft_Bus",
+   "nodes": {
+    "Spacecraft_Bus_Hull_Panel_PlusX_East": [
+     1.1,
+     0,
+     0.0
+    ],
+    "Spacecraft_Bus_Hull_Panel_PlusZ_North": [
+     0.0,
+     0,
+     1.1
+    ],
+    "Spacecraft_Bus_Hull_Panel_MinusX_West": [
+     -1.1,
+     0,
+     0.0
+    ],
+    "Spacecraft_Bus_Hull_Panel_MinusZ_South": [
+     0.0,
+     0,
+     -1.1
+    ],
+    "Spacecraft_Bus_Hull_Structural_Ring_Frames": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Uydu gövdesi",
+    "en": "Spacecraft bus",
+    "ru": "Корпус аппарата"
+   },
+   "desc": {
+    "tr": "Gövde, bir buzdolabından biraz büyüktür. Bilgisayarı, yakıtı ve haberleşmeyi taşır. TESS 18 Nisan 2018'de fırlatıldı ve Dünya çevresindeki uzun turunu 13,7 günde tamamlıyor; bu, Ay'ın turunun tam yarısı kadardır.",
+    "en": "The body is a little bigger than a refrigerator. It carries the computer, fuel and communications. TESS was launched on 18 April 2018 and takes 13.7 days for its long loop around Earth, exactly half the time the Moon needs.",
+    "ru": "Корпус чуть больше холодильника. В нём компьютер, топливо и связь. TESS запустили 18 апреля 2018 года, и свой длинный виток вокруг Земли он проходит за 13,7 дня — ровно вдвое быстрее Луны."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheel_Assembly_1": [
+     0.4,
+     0,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_2": [
+     0.0,
+     0,
+     0.4
+    ],
+    "Reaction_Wheel_Assembly_3": [
+     -0.4,
+     0,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_4": [
+     0.0,
+     0,
+     -0.4
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerlekleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Bu ağır tekerlekler hızlanınca teleskop ters yöne döner, yavaşlayınca durur. Böylece yakıt harcamadan istenen yöne bakılır. TESS yaklaşık 27 gün aynı bölgeye bakar, sonra yeni bir gökyüzü dilimine döner.",
+    "en": "When these heavy wheels speed up, the telescope turns the other way; when they slow down, it stops. That is how it points without using fuel. TESS watches one region for about 27 days, then turns to a new slice of sky.",
+    "ru": "Когда эти тяжёлые колёса разгоняются, телескоп поворачивается в другую сторону, а когда тормозят — останавливается. Так он наводится на цель без расхода топлива. TESS смотрит на один участок около 27 дней, а затем поворачивается к новой полосе неба."
+   }
+  },
+  {
+   "id": "Computer_and_Power",
+   "nodes": {
+    "On_Board_Flight_Computer_OBC": [
+     0.4,
+     0,
+     0.0
+    ],
+    "Power_Control_and_Distribution_Unit_PCDU": [
+     -0.4,
+     0,
+     0.0
+    ],
+    "Lithium_Ion_Battery_Pack": [
+     0.0,
+     0,
+     0.4
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayar, güç ve batarya",
+    "en": "Computer, power and battery",
+    "ru": "Компьютер, питание и батарея"
+   },
+   "desc": {
+    "tr": "Uçuş bilgisayarı komutları yürütür ve bütün sistemleri izler. Güç ünitesi elektriği cihazlara dağıtır, batarya ise panellerin yetmediği anlarda devreye girer. Bilgisayar ayrıca milyonlarca yıldızın görüntüsünü bir sonraki bağlantıya kadar saklar.",
+    "en": "The flight computer carries out commands and watches over every system. The power unit shares out electricity, and the battery steps in whenever the solar panels are not enough. The computer also stores images of millions of stars until the next contact with Earth.",
+    "ru": "Бортовой компьютер выполняет команды и следит за всеми системами. Блок питания распределяет электричество, а батарея помогает, когда солнечных панелей не хватает. Ещё компьютер хранит снимки миллионов звёзд до следующего сеанса связи."
+   }
+  },
+  {
+   "id": "Star_Trackers",
+   "nodes": {
+    "Star_Tracker_Optical_Head_1": [
+     0.511,
+     0,
+     -0.3145
+    ],
+    "Star_Tracker_Optical_Head_2": [
+     -0.511,
+     0,
+     -0.3145
+    ]
+   },
+   "name": {
+    "tr": "Yıldız izleyiciler",
+    "en": "Star trackers",
+    "ru": "Звёздные датчики"
+   },
+   "desc": {
+    "tr": "Bu küçük kameralar yıldızların fotoğrafını çekip bir yıldız haritasıyla karşılaştırır. Teleskop böylece uzayda tam olarak nereye baktığını bilir. TESS'te ince ayarı bilim kameralarının kendisi yapar: seçilen yıldızlar bir pikselin küçük bir parçası kadar bile kaymaz.",
+    "en": "These small cameras photograph the stars and compare them with a star map. That tells the telescope exactly where it is pointing. On TESS the science cameras do the fine adjustment themselves, so chosen stars do not drift by even a small part of a pixel.",
+    "ru": "Эти небольшие камеры снимают звёзды и сравнивают их со звёздной картой. Так телескоп точно знает, куда он смотрит. Точную подстройку в TESS делают сами научные камеры: выбранные звёзды не сдвигаются даже на малую долю пикселя."
+   }
+  },
+  {
+   "id": "Propellant_Tank",
+   "nodes": {
+    "Hydrazine_Propellant_Tank": [
+     0,
+     -1.3,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Yakıt tankı",
+    "en": "Propellant tank",
+    "ru": "Топливный бак"
+   },
+   "desc": {
+    "tr": "Tanktaki hidrazin, TESS'i alışılmadık yörüngesine taşıdı. Uydu bunun için Ay'ın yakınından geçti ve Ay'ın çekiminden hız aldı. Yörüngesi o kadar kararlı ki, yerinde kalmak için neredeyse hiç yakıt harcamaz.",
+    "en": "The hydrazine in this tank carried TESS to its unusual orbit. To get there it flew past the Moon and used the Moon's gravity for a boost. The orbit is so stable that TESS needs almost no fuel to stay in it.",
+    "ru": "Гидразин из этого бака вывел TESS на его необычную орбиту. Для этого аппарат пролетел мимо Луны и получил ускорение от её притяжения. Орбита настолько устойчива, что топливо на её поддержание почти не тратится."
+   }
+  },
+  {
+   "id": "Solar_Arrays",
+   "nodes": {
+    "Solar_Array_Wing_North": [
+     0,
+     0,
+     1.5
+    ],
+    "Solar_Array_Wing_South": [
+     0,
+     0,
+     -1.5
+    ]
+   },
+   "name": {
+    "tr": "Güneş panelleri",
+    "en": "Solar arrays",
+    "ru": "Солнечные панели"
+   },
+   "desc": {
+    "tr": "İki kanat fırlatmadan sonra açıldı ve bütün uyduyu besler. Yaklaşık 400 vat üretirler; bu, güçlü bir dizüstü bilgisayarın birkaç katı kadardır. Koca bir gezegen avcısı bu kadar az enerjiyle çalışır.",
+    "en": "The two wings opened after launch and power the whole satellite. They produce about 400 watts, only a few times what a powerful laptop uses. A whole planet hunter runs on that little energy.",
+    "ru": "Два крыла раскрылись после запуска и питают весь спутник. Они дают около 400 ватт — лишь в несколько раз больше, чем нужно мощному ноутбуку. Целый охотник за планетами обходится такой малостью."
+   }
+  },
+  {
+   "id": "High_Gain_Antenna",
+   "nodes": {
+    "Ka_Band_High_Gain_Dish": [
+     -1.6,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Ka-bant anteni",
+    "en": "Ka-band antenna",
+    "ru": "Антенна Ka-диапазона"
+   },
+   "desc": {
+    "tr": "TESS yörüngesinde Dünya'ya en çok yaklaştığı sırada anteni yeryüzüne çevirir ve biriken görüntüleri hızla indirir. Bu birkaç saat sürer. Sonra yeniden uzaklaşır ve gezegen aramayı sürdürür.",
+    "en": "When its orbit brings TESS closest to Earth, it turns the antenna toward us and quickly sends down the stored images. This takes a few hours. Then it moves away again and goes on hunting for planets.",
+    "ru": "Когда TESS подходит ближе всего к Земле, он направляет антенну на нас и быстро передаёт накопленные снимки. Это занимает несколько часов. Потом он снова удаляется и продолжает искать планеты."
+   }
+  }
+ ]
+}

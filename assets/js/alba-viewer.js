@@ -16,7 +16,7 @@ import {DRACOLoader} from '../vendor/three/addons/loaders/DRACOLoader.js';
 import {OrbitControls} from '../vendor/three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from '../vendor/three/addons/environments/RoomEnvironment.js';
 
-const VERSION = '20261218';
+const VERSION = '20261224';
 const LANG = (() => {
   const l = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
   if (['tr', 'en', 'ru'].includes(l)) return l;
@@ -419,7 +419,7 @@ class AlbaViewer extends HTMLElement {
     this._radius = r; this._center = center;
     const cam = this._camera, c = this._controls;
     // camera-orbit="theta phi radius" (model-viewer syntax); default 0deg 75deg 105%
-    const orbit = (this.getAttribute('camera-orbit') || '').trim().split(/\s+/);
+    const orbit = (this.getAttribute('camera-orbit') || this._cfgOrbit || '').trim().split(/\s+/);
     const ang = (v, d) => { const n = parseFloat(v); return isNaN(n) ? d : (/rad/.test(v) ? n : n * Math.PI / 180); };
     const theta = ang(orbit[0], 0), phi = ang(orbit[1], 75 * Math.PI / 180);
     const fov = cam.fov * Math.PI / 180;
@@ -520,23 +520,28 @@ class AlbaViewer extends HTMLElement {
     const st = this._st, chips = this._ui.chips;
     chips.textContent = '';
     st.classList.remove('has-parts');
+    this._cfgOrbit = (cfg && cfg.orbit) || '';   // default viewing angle from the details file
     if (!cfg) return;
     const root = this._model;
     cfg.parts.forEach(p => {
-      const node = root.getObjectByName(p.id) || root.getObjectByName(String(p.id).replace(/[^\w-]/g, '_'));
-      if (!node) return;
-      const dir = new THREE.Vector3().fromArray(p.explode || [0, 0, 0]);
-      const inv = new THREE.Matrix4().copy(node.parent.matrixWorld).invert();
-      const o = new THREE.Vector3().applyMatrix4(inv), d = dir.clone().applyMatrix4(inv).sub(o);
-      const part = {cfg: p, node, p0: node.position.clone(), d, meshes: []};
-      node.traverse(m => {
+      // one card can drive several nodes, each with its own direction: "nodes": {"NodeName": [x, y, z], ...}
+      const items = Object.entries(p.nodes || {[p.id]: p.explode || [0, 0, 0]}).map(([id, ex]) => {
+        const node = root.getObjectByName(id) || root.getObjectByName(String(id).replace(/[^\w-]/g, '_'));
+        if (!node) return null;
+        const inv = new THREE.Matrix4().copy(node.parent.matrixWorld).invert();
+        const o = new THREE.Vector3().applyMatrix4(inv), d = new THREE.Vector3().fromArray(ex).applyMatrix4(inv).sub(o);
+        return {node, p0: node.position.clone(), d};
+      }).filter(Boolean);
+      if (!items.length) return;
+      const part = {cfg: p, items, meshes: []};
+      items.forEach(i => i.node.traverse(m => {
         if (!m.isMesh) return;
         m.material = Array.isArray(m.material) ? m.material.map(x => x.clone()) : m.material.clone();
         (Array.isArray(m.material) ? m.material : [m.material]).forEach(mat => {
           mat.userData.base = {e: mat.emissive ? mat.emissive.clone() : null, t: mat.transparent, o: mat.opacity, dw: mat.depthWrite};
         });
         this._partOf.set(m, part); part.meshes.push(m); this._meshes.push(m);
-      });
+      }));
       this._parts.push(part);
     });
     if (!this._parts.length) return;
@@ -548,10 +553,11 @@ class AlbaViewer extends HTMLElement {
       b.addEventListener('click', () => this._select(p)); p.chip = b; chips.appendChild(b);
     });
     // home framing must contain the fully exploded model too
-    this._parts.forEach(p => p.node.position.copy(p.p0).add(p.d));
+    const place = k => this._parts.forEach(p => p.items.forEach(i => i.node.position.copy(i.p0).addScaledVector(i.d, k)));
+    place(1);
     root.updateMatrixWorld(true);
     const exploded = new THREE.Box3().setFromObject(root);
-    this._parts.forEach(p => p.node.position.copy(p.p0));
+    place(0);
     root.updateMatrixWorld(true);
     const assembled = new THREE.Box3().setFromObject(root);
     this._homeBox = assembled;
@@ -562,7 +568,7 @@ class AlbaViewer extends HTMLElement {
 
   _setExplode(k) {
     this._explode = k;
-    this._parts.forEach(p => p.node.position.copy(p.p0).addScaledVector(p.d, k));
+    this._parts.forEach(p => p.items.forEach(i => i.node.position.copy(i.p0).addScaledVector(i.d, k)));
     if (this._ui) {
       this._ui.rng.value = Math.round(k * 1000);
       this._ui.ex.textContent = k > .5 ? UI.close : UI.open;
@@ -619,7 +625,7 @@ class AlbaViewer extends HTMLElement {
 
   _focus(p) {
     if (this._selected !== p) return;
-    const b = new THREE.Box3().setFromObject(p.node);
+    const b = new THREE.Box3(); p.items.forEach(i => b.expandByObject(i.node));
     const c = b.getCenter(new THREE.Vector3()), r = Math.max(b.getSize(new THREE.Vector3()).length() / 2, this._radius * .04);
     const dir = this._camera.position.clone().sub(this._controls.target).normalize();
     const f = (this._fsHost || this).clientWidth < (this._fsHost || this).clientHeight ? 3.6 : 2.6;

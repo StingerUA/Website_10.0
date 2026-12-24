@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Compton Gama Işını Gözlemevi – Alba Space</title>
+<meta name="description" content="Compton: 1991-2000 arasında gama ışınlarını izleyen 17 tonluk NASA gözlemevi. 3D modelini parçalarına ayırıp dört aletini tanıyın.">
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <script type="module" src="/assets/js/alba-viewer.js?v=20261224"></script>
+  <!-- styles via site.css -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const params = new URLSearchParams(window.location.search);
+      const lang = params.get('lang') || document.documentElement.lang || 'tr';
+      document.documentElement.lang = lang;
+      const trBtn = document.getElementById('lang-tr');
+      const enBtn = document.getElementById('lang-en');
+      if (trBtn && enBtn) {
+        if (lang === 'tr') {
+          trBtn.classList.add('active');
+        } else {
+          enBtn.classList.add('active');
+        }
+        function setLang(code) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('lang', code);
+          window.location.href = url.toString();
+        }
+        trBtn.onclick = () => setLang('tr');
+        enBtn.onclick = () => setLang('en');
+      }
+    });
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <link rel="stylesheet" href="/assets/css/fix-layout.css">
+  <link rel="stylesheet" href="/assets/css/model-viewer-controls.css" />
+  <script src="/assets/js/include.js" defer></script>
+  <script src="/assets/js/menu-toggle.js" defer></script>
+  <script src="/assets/js/model-viewer-debug.js" defer></script>
+<style>
+    html, body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      position: relative !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    * {
+      box-sizing: border-box !important;
+    }
+    </style></head>
+<body data-disable-model-player="true" data-disable-scanner="true">
+  <div data-include="/header-tr.html"></div>
+
+  <h1 style="margin-top: 20px;">Compton Gama Işını Gözlemevi</h1>
+
+  <div class="container">
+<p>Uzaydaşlar, merhaba! 👋✨<br><br>
+
+Ben Albamen. Işığın en güçlü türü gama ışınıdır. Evrende onu ancak en büyük olaylar üretir: dev yıldızların patlaması, çarpışan nötron yıldızları, kara delikler.<br><br>
+
+Compton bu ışınları izlemek için 5 Nisan 1991'de uzay mekiği Atlantis ile fırlatıldı. Tam 17 tondu; neredeyse üç fil ağırlığında!<br><br>
+
+Başlangıcı heyecanlıydı. Anteni sıkışıp açılmayınca iki astronot planda olmayan bir uzay yürüyüşüne çıktı ve onu elleriyle kurtardı. Lara bu hikâyeyi her akşam yeniden anlatmamı ister.<br><br>
+
+Compton neredeyse her gün gökyüzünde kısa ve çok parlak bir gama parlaması gördü. Bu patlamaların çok uzak galaksilerden geldiğini anlamamıza yardım etti.<br><br>
+
+4 Haziran 2000'de görevini tamamladı ve güvenle okyanusa indirildi. Modelini ayırın ve köşelerdeki sekiz patlama dedektörünü sayın.<br><br>
+
+Vael-khrun — Bilgi ışığı çocukları yıldızlara ulaştırsın.</p>
+      <model-viewer data-src="/assets/models/cgro.glb" data-model-name="cgro" camera-controls ar ar-modes="webxr scene-viewer quick-look" auto-rotate></model-viewer>
+
+      
+    </div>
+  </div>
+  <div data-include="/footer-tr.html"></div>
+
+    <!-- Model Viewer Fix Script - Direct initialization -->
+  <script>
+    (function() {
+      console.log('[Model-Viewer Init] Checking model-viewer status...');
+      
+      // Wait for model-viewer to be loaded
+      const checkModelViewer = () => {
+        const viewer = document.querySelector('model-viewer');
+        if (!viewer) {
+          console.log('[Model-Viewer Init] No model-viewer element found');
+          return;
+        }
+        
+        // Check if custom element is registered
+        if (window.customElements && window.customElements.get('model-viewer')) {
+          console.log('[Model-Viewer Init] model-viewer element is registered ✓');
+          return;
+        }
+        
+        // If not registered yet, check again in 500ms
+        setTimeout(checkModelViewer, 500);
+      };
+      
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkModelViewer);
+      } else {
+        setTimeout(checkModelViewer, 100);
+      }
+    })();
+  </script>
+
+  <script src="/assets/js/particles.js"></script>
+</body>
+</html>

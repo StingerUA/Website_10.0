@@ -1,0 +1,490 @@
+{
+ "title": {
+  "tr": "Hubble — parçalar",
+  "en": "Hubble — parts",
+  "ru": "Hubble — детали"
+ },
+ "orbit": "50deg 72deg 78%",
+ "parts": [
+  {
+   "id": "Light_Shield",
+   "nodes": {
+    "Forward_Light_Shield_Panel_PlusX_East": [
+     0.4935,
+     0.6729,
+     0.0
+    ],
+    "Forward_Light_Shield_Panel_PlusZ_North": [
+     0.0,
+     0.6729,
+     0.4935
+    ],
+    "Forward_Light_Shield_Panel_MinusX_West": [
+     -0.4935,
+     0.6729,
+     0.0
+    ],
+    "Forward_Light_Shield_Panel_MinusZ_South": [
+     0.0,
+     0.6729,
+     -0.4935
+    ],
+    "Forward_Light_Shield_Structural_Ring_Frames": [
+     0.0,
+     0.6729,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Işık kalkanı",
+    "en": "Light shield",
+    "ru": "Светозащитная труба"
+   },
+   "desc": {
+    "tr": "Teleskobun ön kısmındaki bu uzun tüp, Güneş'ten, Ay'dan ve Dünya'dan gelen yan ışığın aynaya ulaşmasını engeller. Dışındaki gümüş renkli yalıtım, uydu her doksan küsur dakikada bir gölgeye girip çıkarken sıcaklığı dengede tutar.",
+    "en": "This long tube at the front of the telescope keeps stray light from the Sun, the Moon and Earth away from the mirror. The silver insulation outside keeps the temperature steady while Hubble slips in and out of Earth's shadow about every hour and a half.",
+    "ru": "Эта длинная труба в передней части телескопа не пускает к зеркалу боковой свет от Солнца, Луны и Земли. Серебристая изоляция снаружи держит температуру ровной, пока «Хаббл» примерно каждые полтора часа входит в тень Земли и выходит из неё."
+   }
+  },
+  {
+   "id": "Aperture_Door",
+   "nodes": {
+    "Aperture_Door_Hinged": [
+     0.3589,
+     1.0318,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Açıklık kapağı",
+    "en": "Aperture door",
+    "ru": "Крышка апертуры"
+   },
+   "desc": {
+    "tr": "Kapak, teleskobun göz kapağı gibidir. Teleskop yanlışlıkla Güneş'e doğru dönerse kendiliğinden kapanır ve hassas optiği korur. Gözlem sırasında ise açık durur ve ek bir gölgelik görevi görür.",
+    "en": "The door works like the telescope's eyelid. If Hubble ever turns toward the Sun by mistake, it closes by itself and protects the delicate optics. During observations it stays open and acts as an extra sunshade.",
+    "ru": "Крышка работает как веко телескопа. Если «Хаббл» по ошибке повернётся к Солнцу, она закроется сама и защитит чувствительную оптику. Во время наблюдений крышка открыта и служит дополнительным козырьком от света."
+   }
+  },
+  {
+   "id": "Equipment_Section",
+   "nodes": {
+    "Equipment_Section_Bay_Panel_PlusX_East": [
+     0.5832,
+     0.0,
+     0.0
+    ],
+    "Equipment_Section_Bay_Panel_PlusZ_North": [
+     0.0,
+     0.0,
+     0.5832
+    ],
+    "Equipment_Section_Bay_Panel_MinusX_West": [
+     -0.5832,
+     0.0,
+     0.0
+    ],
+    "Equipment_Section_Bay_Panel_MinusZ_South": [
+     0.0,
+     0.0,
+     -0.5832
+    ],
+    "Equipment_Section_Bay_Structural_Ring_Frames": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Ekipman bölümü",
+    "en": "Equipment section",
+    "ru": "Приборный отсек"
+   },
+   "desc": {
+    "tr": "Gövdenin ortasını saran bu halka, bilgisayarları, bataryaları ve yönelim sistemini taşıyan bölmelerden oluşur. Bölmelerin kapakları astronotların uzay yürüyüşünde açabileceği şekilde yapıldı. Bu sayede Hubble yörüngede beş kez onarıldı ve yenilendi.",
+    "en": "This ring around the middle of the body is made of bays that hold the computers, batteries and pointing system. Their doors were built so that astronauts could open them on a spacewalk. That is how Hubble was repaired and upgraded in orbit five times.",
+    "ru": "Это кольцо вокруг середины корпуса состоит из отсеков с компьютерами, батареями и системой ориентации. Их дверцы сделаны так, чтобы космонавты могли открыть их в открытом космосе. Поэтому «Хаббл» пять раз чинили и обновляли прямо на орбите."
+   }
+  },
+  {
+   "id": "Aft_Shroud",
+   "nodes": {
+    "Aft_Shroud_Panel_PlusX_East": [
+     0.628,
+     -0.6729,
+     0.0
+    ],
+    "Aft_Shroud_Panel_PlusZ_North": [
+     0.0,
+     -0.6729,
+     0.628
+    ],
+    "Aft_Shroud_Panel_MinusX_West": [
+     -0.628,
+     -0.6729,
+     0.0
+    ],
+    "Aft_Shroud_Panel_MinusZ_South": [
+     0.0,
+     -0.6729,
+     -0.628
+    ],
+    "Aft_Shroud_Structural_Ring_Frames": [
+     0.0,
+     -0.6729,
+     0.0
+    ],
+    "Aft_Bulkhead_Closure_Plate": [
+     0.0,
+     -1.1215,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Arka gövde",
+    "en": "Aft shroud",
+    "ru": "Кормовой кожух"
+   },
+   "desc": {
+    "tr": "Arka gövde, bilim aletlerinin evidir. Işık ana aynadaki delikten geçerek buraya ulaşır ve kameralarla tayfölçerlere dağıtılır. İçerisi, aletlerin görüntüyü bozmaması için karanlık ve sabit sıcaklıkta tutulur.",
+    "en": "The aft shroud is home to the science instruments. Light passes through the hole in the main mirror, arrives here and is shared between cameras and spectrographs. Inside it is kept dark and at a steady temperature so nothing spoils the image.",
+    "ru": "Кормовой кожух — дом научных приборов. Свет проходит через отверстие в главном зеркале, попадает сюда и распределяется между камерами и спектрографами. Внутри темно и держится постоянная температура, чтобы ничто не портило изображение."
+   }
+  },
+  {
+   "id": "Primary_Mirror",
+   "nodes": {
+    "Primary_Mirror_2_4m_Ritchey_Chretien": [
+     0.0,
+     0.3813,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Ana ayna (2,4 m)",
+    "en": "Primary mirror (2.4 m)",
+    "ru": "Главное зеркало (2,4 м)"
+   },
+   "desc": {
+    "tr": "Hubble'ın kalbi 2,4 metre çapındaki bu aynadır. İlk yapıldığında kenarı saç telinden çok daha ince bir hatayla cilalanmıştı ve görüntüler bulanık çıkıyordu. 1993'te astronotlar teleskoba âdeta gözlük taktı ve görüntüler netleşti.",
+    "en": "Hubble's heart is this mirror, 2.4 metres across. It was first polished with an error far thinner than a human hair, and the pictures came out blurry. In 1993 astronauts gave the telescope a kind of pair of glasses, and the images became sharp.",
+    "ru": "Сердце «Хаббла» — это зеркало диаметром 2,4 метра. При изготовлении его отполировали с ошибкой намного тоньше человеческого волоса, и снимки получались размытыми. В 1993 году астронавты надели телескопу своего рода очки, и изображение стало чётким."
+   }
+  },
+  {
+   "id": "Secondary_Mirror",
+   "nodes": {
+    "Secondary_Mirror_0_3m_and_Spider": [
+     0.0,
+     1.1664,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "İkincil ayna",
+    "en": "Secondary mirror",
+    "ru": "Вторичное зеркало"
+   },
+   "desc": {
+    "tr": "Ana aynadan yansıyan ışık, yaklaşık 30 santimetrelik bu küçük aynaya çarpar. Ayna ışığı geri göndererek ana aynanın ortasındaki delikten aletlere ulaştırır. İnce kollar aynayı tam yerinde tutar ve çok az ışık keser.",
+    "en": "Light bouncing off the main mirror hits this small mirror, about 30 centimetres wide. It sends the light back through the hole in the centre of the main mirror to the instruments. Thin arms hold it exactly in place and block very little light.",
+    "ru": "Свет, отражённый главным зеркалом, попадает на это маленькое зеркало шириной около 30 сантиметров. Оно отправляет свет обратно, через отверстие в центре главного зеркала, к приборам. Тонкие растяжки держат его точно на месте и почти не загораживают свет."
+   }
+  },
+  {
+   "id": "Metering_Truss",
+   "nodes": {
+    "Graphite_Epoxy_Metering_Truss": [
+     0.0,
+     0.6729,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Karbon kafes",
+    "en": "Metering truss",
+    "ru": "Углепластиковая ферма"
+   },
+   "desc": {
+    "tr": "Bu karbon elyaf kafes, iki ayna arasındaki mesafeyi korur. Uydu gölgede soğur, güneşte ısınır; sıradan metal bu sırada uzayıp kısalır ve görüntü bozulur. Karbon elyaf ise neredeyse hiç değişmez.",
+    "en": "This carbon-fibre cage keeps the distance between the two mirrors constant. The telescope cools in shadow and warms in sunlight, and ordinary metal would stretch and shrink, spoiling the focus. Carbon fibre hardly changes at all.",
+    "ru": "Эта углепластиковая ферма сохраняет расстояние между двумя зеркалами. В тени телескоп остывает, на солнце нагревается, и обычный металл растягивался бы и сжимался, сбивая фокус. Углепластик почти не меняется."
+   }
+  },
+  {
+   "id": "WFC3",
+   "nodes": {
+    "Wide_Field_Camera_3_WFC3": [
+     0.4933,
+     -0.5832,
+     0.0125
+    ]
+   },
+   "name": {
+    "tr": "Geniş Alan Kamerası 3",
+    "en": "Wide Field Camera 3",
+    "ru": "Широкоугольная камера 3"
+   },
+   "desc": {
+    "tr": "Hubble'ın en ünlü fotoğraflarının birçoğunu bu kamera çekti. Morötesinden görünür ışığa ve yakın kızılötesine kadar görebilir. Astronotlar onu 2009'daki son bakım uçuşunda taktı.",
+    "en": "This camera took many of Hubble's most famous photos. It can see from ultraviolet through visible light to the near infrared. Astronauts installed it during the last servicing flight in 2009.",
+    "ru": "Эта камера сделала многие из самых известных снимков «Хаббла». Она видит от ультрафиолета через видимый свет до ближнего инфракрасного. Астронавты установили её во время последнего ремонтного полёта в 2009 году."
+   }
+  },
+  {
+   "id": "ACS",
+   "nodes": {
+    "Advanced_Camera_for_Surveys_ACS": [
+     -0.3428,
+     -0.6729,
+     0.3549
+    ]
+   },
+   "name": {
+    "tr": "ACS araştırma kamerası",
+    "en": "Advanced Camera for Surveys",
+    "ru": "Обзорная камера ACS"
+   },
+   "desc": {
+    "tr": "ACS, 2002'de takılan geniş açılı bir kameradır. Çok sönük ve uzak galaksileri aramak için yapıldı. Hubble'ın binlerce galaksiyi tek karede gösteren ünlü derin uzay görüntüsünün en önemli kaynağıdır.",
+    "en": "ACS is a wide-angle camera installed in 2002. It was built to search for very faint and distant galaxies. It is the main source of Hubble's famous ultra-deep image showing thousands of galaxies in a single frame.",
+    "ru": "ACS — широкоугольная камера, установленная в 2002 году. Её создали для поиска очень тусклых и далёких галактик. Именно она в основном сняла знаменитый сверхглубокий кадр «Хаббла» с тысячами галактик."
+   }
+  },
+  {
+   "id": "COS",
+   "nodes": {
+    "Cosmic_Origins_Spectrograph_COS": [
+     0.3428,
+     -0.6729,
+     0.3549
+    ]
+   },
+   "name": {
+    "tr": "COS tayfölçeri",
+    "en": "Cosmic Origins Spectrograph",
+    "ru": "Спектрограф COS"
+   },
+   "desc": {
+    "tr": "Tayfölçer, ışığı gökkuşağı gibi renklerine ayırır. COS bunu morötesi ışıkta yapar ve çok sönük kaynaklarla çalışabilir. Bilim insanları bu renklerden galaksiler arasındaki gazın nelerden oluştuğunu okur.",
+    "en": "A spectrograph splits light into its colours like a rainbow. COS does this in ultraviolet light and can work with very faint sources. From those colours scientists read what the gas between galaxies is made of.",
+    "ru": "Спектрограф раскладывает свет на цвета, как радуга. COS делает это в ультрафиолете и умеет работать с очень тусклыми источниками. По этим цветам учёные узнают, из чего состоит газ между галактиками."
+   }
+  },
+  {
+   "id": "STIS",
+   "nodes": {
+    "Space_Telescope_Imaging_Spectrograph_STIS": [
+     -0.3551,
+     -0.6729,
+     -0.3426
+    ]
+   },
+   "name": {
+    "tr": "STIS tayfölçeri",
+    "en": "Imaging Spectrograph STIS",
+    "ru": "Спектрограф STIS"
+   },
+   "desc": {
+    "tr": "STIS hem görüntü alır hem de ışığı renklerine ayırır. Galaksilerin merkezinde dönen gazın hızını ölçerek dev kara deliklerin varlığını göstermeye yardım etti. 2004'te bozuldu, 2009'da bir astronot onu uzay yürüyüşünde onardı.",
+    "en": "STIS both takes images and splits light into colours. By measuring how fast gas whirls in the centres of galaxies, it helped reveal giant black holes. It broke in 2004, and an astronaut repaired it on a spacewalk in 2009.",
+    "ru": "STIS и снимает изображения, и раскладывает свет на цвета. Измеряя скорость газа в центрах галактик, он помог обнаружить гигантские чёрные дыры. В 2004 году прибор сломался, а в 2009-м астронавт починил его в открытом космосе."
+   }
+  },
+  {
+   "id": "NICMOS",
+   "nodes": {
+    "Near_Infrared_Camera_NICMOS": [
+     0.3551,
+     -0.6729,
+     -0.3426
+    ]
+   },
+   "name": {
+    "tr": "NICMOS kızılötesi kamera",
+    "en": "NICMOS infrared camera",
+    "ru": "Инфракрасная камера NICMOS"
+   },
+   "desc": {
+    "tr": "NICMOS, toz bulutlarının içini kızılötesi ışıkta görmek için 1997'de takıldı. Isı kendi görüntüsünü bozmasın diye çok soğuk tutulması gerekiyordu. 2008'den beri kullanılmıyor; görevini Geniş Alan Kamerası 3 devraldı.",
+    "en": "NICMOS was installed in 1997 to look inside dust clouds in infrared light. It had to be kept very cold so that its own heat would not spoil the picture. It has not been used since 2008; Wide Field Camera 3 took over its job.",
+    "ru": "NICMOS установили в 1997 году, чтобы заглядывать внутрь пылевых облаков в инфракрасном свете. Камеру приходилось сильно охлаждать, чтобы собственное тепло не портило снимок. С 2008 года она не работает, её задачу взяла на себя Широкоугольная камера 3."
+   }
+  },
+  {
+   "id": "Fine_Guidance_Sensors",
+   "nodes": {
+    "Fine_Guidance_Sensor_FGS_1": [
+     0.0,
+     -0.3365,
+     0.5383
+    ],
+    "Fine_Guidance_Sensor_FGS_2": [
+     -0.5383,
+     -0.3365,
+     0.0085
+    ],
+    "Fine_Guidance_Sensor_FGS_3": [
+     0.0,
+     -0.3365,
+     -0.5383
+    ]
+   },
+   "name": {
+    "tr": "Hassas yönlendirme sensörleri",
+    "en": "Fine guidance sensors",
+    "ru": "Датчики точного наведения"
+   },
+   "desc": {
+    "tr": "Bu üç sensör rehber yıldızlara kilitlenir ve teleskobu şaşırtıcı bir kararlılıkla hedefte tutar. Bu, bir lazer ışığını yüzlerce kilometre ötedeki bir madeni paranın üzerinde tutmaya benzer.",
+    "en": "These three sensors lock onto guide stars and hold the telescope on target with amazing steadiness. It is like keeping a laser beam on a coin hundreds of kilometres away.",
+    "ru": "Эти три датчика захватывают опорные звёзды и держат телескоп на цели с поразительной точностью. Это как удерживать лазерный луч на монетке за сотни километров."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheel_Assembly_1": [
+     0.1122,
+     0.0,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_2": [
+     0.0,
+     0.0,
+     0.1122
+    ],
+    "Reaction_Wheel_Assembly_3": [
+     -0.1122,
+     0.0,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_4": [
+     0.0,
+     0.0,
+     -0.1122
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerlekleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Bu ağır tekerlekler hızlanınca teleskop ters yöne döner, yavaşlayınca durur. Böylece yakıt harcamadan istenen yöne bakılır. Hubble'da motor yoktur, çünkü yakıt dumanı aynayı kirletebilirdi.",
+    "en": "When these heavy wheels speed up, the telescope turns the other way; when they slow down, it stops. That is how it points without using fuel. Hubble has no thrusters, because exhaust could dirty its mirror.",
+    "ru": "Когда эти тяжёлые колёса разгоняются, телескоп поворачивается в другую сторону, а когда тормозят — останавливается. Так он наводится на цель без расхода топлива. У «Хаббла» нет двигателей: их выхлоп мог бы загрязнить зеркало."
+   }
+  },
+  {
+   "id": "Computer_and_Power",
+   "nodes": {
+    "On_Board_Flight_Computer_OBC": [
+     0.1122,
+     0.0,
+     0.0
+    ],
+    "Power_Control_and_Distribution_Unit_PCDU": [
+     -0.1122,
+     0.0,
+     0.0
+    ],
+    "Lithium_Ion_Battery_Pack": [
+     0.0,
+     0.0,
+     0.1122
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayar, güç ve batarya",
+    "en": "Computer, power and battery",
+    "ru": "Компьютер, питание и батарея"
+   },
+   "desc": {
+    "tr": "Uçuş bilgisayarı komutları yürütür ve bütün sistemleri izler. Güç ünitesi elektriği cihazlara dağıtır, batarya ise panellerin yetmediği anlarda devreye girer. Hubble'ın bataryaları nikel-hidrojen türündedir ve 2009'da astronotlar hepsini yeniledi.",
+    "en": "The flight computer carries out commands and watches over every system. The power unit shares out electricity, and the battery steps in whenever the solar panels are not enough. Hubble's batteries are the nickel-hydrogen type, and astronauts replaced all of them in 2009.",
+    "ru": "Бортовой компьютер выполняет команды и следит за всеми системами. Блок питания распределяет электричество, а батарея помогает, когда солнечных панелей не хватает. Батареи «Хаббла» никель-водородные, в 2009 году астронавты заменили их все."
+   }
+  },
+  {
+   "id": "Star_Trackers_Gyros",
+   "nodes": {
+    "Star_Tracker_Optical_Head_1": [
+     0.1907,
+     0.0,
+     -0.1181
+    ],
+    "Star_Tracker_Optical_Head_2": [
+     -0.1907,
+     0.0,
+     -0.1181
+    ],
+    "Rate_Sensor_Unit_Gyroscopes": [
+     0.0,
+     0.0,
+     -0.314
+    ]
+   },
+   "name": {
+    "tr": "Yıldız izleyiciler ve jiroskoplar",
+    "en": "Star trackers and gyros",
+    "ru": "Звёздные датчики и гироскопы"
+   },
+   "desc": {
+    "tr": "Yıldız izleyiciler gökyüzünü bir haritayla karşılaştırıp teleskobun nereye baktığını bulur. Jiroskoplar ise en küçük dönüşü bile hisseder. Jiroskoplar zamanla yıprandığı için astronotlar onları birkaç kez değiştirdi; mühendisler teleskobu tek jiroskopla çalıştırmayı bile öğrendi.",
+    "en": "The star trackers compare the sky with a map to find where the telescope is looking. The gyros feel even the slightest turn. Gyros wear out, so astronauts replaced them several times, and engineers even learned to run the telescope on a single one.",
+    "ru": "Звёздные датчики сравнивают небо с картой и определяют, куда смотрит телескоп. Гироскопы чувствуют малейший поворот. Со временем они изнашиваются, поэтому астронавты несколько раз их меняли, а инженеры научились управлять телескопом даже с одним гироскопом."
+   }
+  },
+  {
+   "id": "Solar_Arrays",
+   "nodes": {
+    "Solar_Array_Wing_North": [
+     0.0,
+     0.0,
+     0.7626
+    ],
+    "Solar_Array_Wing_South": [
+     0.0,
+     0.0,
+     -0.7626
+    ]
+   },
+   "name": {
+    "tr": "Güneş panelleri",
+    "en": "Solar arrays",
+    "ru": "Солнечные панели"
+   },
+   "desc": {
+    "tr": "İki kanat, Güneş ışığını elektriğe çevirir ve teleskop gölgedeyken kullanılacak enerjiyi bataryalara doldurur. Bu, Hubble'ın üçüncü panel takımıdır; 2002'de takıldı. Öncekilerden daha küçük ama daha güçlüdür.",
+    "en": "The two wings turn sunlight into electricity and charge the batteries for the time spent in shadow. This is Hubble's third set of arrays, installed in 2002. They are smaller than the earlier ones but more powerful.",
+    "ru": "Два крыла превращают солнечный свет в электричество и заряжают батареи на время полёта в тени. Это третий комплект панелей «Хаббла», его установили в 2002 году. Они меньше прежних, но мощнее."
+   }
+  },
+  {
+   "id": "High_Gain_Antennas",
+   "nodes": {
+    "High_Gain_Antenna_Dish_1": [
+     0.7626,
+     0.0,
+     0.0
+    ],
+    "High_Gain_Antenna_Dish_2": [
+     -0.7626,
+     0.0,
+     0.0
+    ]
+   },
+   "name": {
+    "tr": "Yüksek kazançlı antenler",
+    "en": "High-gain antennas",
+    "ru": "Остронаправленные антенны"
+   },
+   "desc": {
+    "tr": "Hubble fotoğraflarını doğrudan yere göndermez. Bu iki çanak, verileri daha yüksekteki aktarma uydularına yollar, onlar da yer istasyonuna iletir. Çanaklar uzun kolların ucunda döner, böylece teleskop hedefe bakarken bile bağlantı sürer.",
+    "en": "Hubble does not send its photos straight to the ground. These two dishes beam the data to relay satellites higher up, which pass it on to a ground station. They swivel on long arms, so the link holds even while the telescope stares at its target.",
+    "ru": "«Хаббл» не отправляет снимки прямо на Землю. Эти две тарелки передают данные на спутники-ретрансляторы, которые летают выше, а те — на наземную станцию. Тарелки поворачиваются на длинных штангах, и связь не прерывается, пока телескоп смотрит на цель."
+   }
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "title": {
+  "tr": "Compton — parçalar",
+  "en": "Compton — parts",
+  "ru": "Compton — детали"
+ },
+ "orbit": "38deg 64deg 66%",
+ "parts": [
+  {
+   "id": "Platform",
+   "nodes": {
+    "Platform_Panel_Top": [
+     0,
+     1.1,
+     0
+    ],
+    "Platform_Panel_Bottom": [
+     0,
+     -1.6,
+     0
+    ],
+    "Platform_Panel_North": [
+     0,
+     0,
+     1.6
+    ],
+    "Platform_Panel_South": [
+     0,
+     0,
+     -1.6
+    ]
+   },
+   "name": {
+    "tr": "Ana platform",
+    "en": "Main platform",
+    "ru": "Основная платформа"
+   },
+   "desc": {
+    "tr": "Platform dört ağır aleti sırtında taşır. Compton 17 tonluk ağırlığıyla o güne kadar uzaya çıkarılan en ağır astronomi uydusuydu. Uzay mekiği Atlantis onu 5 Nisan 1991'de taşıdı.",
+    "en": "The platform carries four heavy instruments on its back. At 17 tonnes, Compton was the heaviest astronomy satellite launched up to that time. The space shuttle Atlantis carried it up on 5 April 1991.",
+    "ru": "Платформа несёт на себе четыре тяжёлых прибора. При массе 17 тонн «Комптон» был самым тяжёлым астрономическим спутником того времени. 5 апреля 1991 года его поднял шаттл «Атлантис»."
+   }
+  },
+  {
+   "id": "EGRET",
+   "nodes": {
+    "EGRET_Energetic_Gamma_Ray_Telescope": [
+     0.9,
+     3.0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "EGRET teleskobu",
+    "en": "EGRET telescope",
+    "ru": "Телескоп EGRET"
+   },
+   "desc": {
+    "tr": "EGRET en yüksek enerjili gama ışınlarını yakaladı. Aletin içinde bir gama ışını iki parçacığa dönüşür ve parçacıklar kıvılcımlardan bir iz bırakır. İzin yönü, ışının nereden geldiğini gösterir.",
+    "en": "EGRET caught the most energetic gamma rays. Inside it, a gamma ray turns into two particles that leave a trail of sparks. The direction of the trail shows where the ray came from.",
+    "ru": "EGRET ловил гамма-лучи самых высоких энергий. Внутри прибора гамма-луч превращается в две частицы, которые оставляют след из искр. Направление следа показывает, откуда пришёл луч."
+   }
+  },
+  {
+   "id": "COMPTEL",
+   "nodes": {
+    "COMPTEL_Imaging_Compton_Telescope": [
+     0,
+     3.0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "COMPTEL teleskobu",
+    "en": "COMPTEL telescope",
+    "ru": "Телескоп COMPTEL"
+   },
+   "desc": {
+    "tr": "COMPTEL orta enerjili gama ışınlarının haritasını çıkardı. Işın önce üstteki dedektöre çarpıp yön değiştirir, sonra alttakine düşer; bilgisayar geldiği yeri hesaplar. Bu saçılmayı keşfeden Arthur Compton, gözlemevine de adını verdi.",
+    "en": "COMPTEL mapped medium-energy gamma rays. A ray first bounces off the upper detector and then lands in the lower one, and a computer works out where it came from. Arthur Compton discovered this kind of scattering, and the whole observatory is named after him.",
+    "ru": "COMPTEL составлял карту гамма-лучей средних энергий. Луч сначала отскакивает в верхнем детекторе, потом попадает в нижний, и компьютер вычисляет, откуда он пришёл. Такое рассеяние открыл Артур Комптон, в честь него названа вся обсерватория."
+   }
+  },
+  {
+   "id": "OSSE",
+   "nodes": {
+    "OSSE_Oriented_Scintillation_Spectrometer": [
+     -0.9,
+     3.0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "OSSE tayfölçeri",
+    "en": "OSSE spectrometer",
+    "ru": "Спектрометр OSSE"
+   },
+   "desc": {
+    "tr": "OSSE'nin dört dedektörü ayrı ayrı dönebiliyordu. Biri kaynağa bakarken öteki yanındaki boş gökyüzünü ölçer, aradaki fark gerçek sinyali verirdi. Samanyolu'nun merkezinde karşı maddenin yok oluş ışığını inceledi.",
+    "en": "OSSE had four detectors that could swivel separately. One looked at the source while another measured the empty sky beside it, and the difference gave the true signal. It studied the glow of antimatter being destroyed near the centre of the Milky Way.",
+    "ru": "Четыре детектора OSSE могли поворачиваться по отдельности. Один смотрел на источник, другой измерял пустое небо рядом, а разница давала настоящий сигнал. Прибор изучал свечение от уничтожения антиматерии в центре Млечного Пути."
+   }
+  },
+  {
+   "id": "BATSE",
+   "nodes": {
+    "BATSE_Burst_Detector_Module_1": [
+     -1.6484,
+     0,
+     -0.723
+    ],
+    "BATSE_Burst_Detector_Module_2": [
+     -1.6484,
+     0,
+     0.723
+    ],
+    "BATSE_Burst_Detector_Module_3": [
+     -1.6484,
+     0,
+     -0.723
+    ],
+    "BATSE_Burst_Detector_Module_4": [
+     -1.6484,
+     0,
+     0.723
+    ],
+    "BATSE_Burst_Detector_Module_5": [
+     1.6484,
+     0,
+     -0.723
+    ],
+    "BATSE_Burst_Detector_Module_6": [
+     1.6484,
+     0,
+     0.723
+    ],
+    "BATSE_Burst_Detector_Module_7": [
+     1.6484,
+     0,
+     -0.723
+    ],
+    "BATSE_Burst_Detector_Module_8": [
+     1.6484,
+     0,
+     0.723
+    ]
+   },
+   "name": {
+    "tr": "BATSE patlama dedektörleri",
+    "en": "BATSE burst detectors",
+    "ru": "Детекторы вспышек BATSE"
+   },
+   "desc": {
+    "tr": "Platformun sekiz köşesindeki bu dedektörler gökyüzünün tamamını aynı anda izledi. Dokuz yılda yaklaşık 2.700 gama ışını patlaması yakaladılar. Patlamaların gökyüzüne eşit dağılması, çok uzak galaksilerden geldiklerinin ilk güçlü işaretiydi.",
+    "en": "Placed at the eight corners of the platform, these detectors watched the whole sky at once. In nine years they caught about 2,700 gamma-ray bursts. The bursts were spread evenly over the sky, the first strong hint that they come from very distant galaxies.",
+    "ru": "Эти детекторы на восьми углах платформы следили сразу за всем небом. За девять лет они поймали около 2700 гамма-всплесков. Всплески распределялись по небу равномерно, и это был первый серьёзный признак, что они приходят из очень далёких галактик."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheel_Assembly_1": [
+     0.5,
+     0,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_2": [
+     0.0,
+     0,
+     0.5
+    ],
+    "Reaction_Wheel_Assembly_3": [
+     -0.5,
+     0,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_4": [
+     0.0,
+     0,
+     -0.5
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerlekleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Bu ağır tekerlekler hızlanınca teleskop ters yöne döner, yavaşlayınca durur. Böylece yakıt harcamadan istenen yöne bakılır. Compton gibi 17 tonluk bir uyduyu döndürmek için özellikle güçlü tekerlekler gerekiyordu.",
+    "en": "When these heavy wheels speed up, the telescope turns the other way; when they slow down, it stops. That is how it points without using fuel. Turning a 17-tonne satellite like Compton took especially powerful wheels.",
+    "ru": "Когда эти тяжёлые колёса разгоняются, телескоп поворачивается в другую сторону, а когда тормозят — останавливается. Так он наводится на цель без расхода топлива. Чтобы поворачивать 17-тонный «Комптон», нужны были особенно мощные маховики."
+   }
+  },
+  {
+   "id": "Computer_and_Power",
+   "nodes": {
+    "On_Board_Flight_Computer_OBC": [
+     0.5,
+     0,
+     0.0
+    ],
+    "Power_Control_and_Distribution_Unit_PCDU": [
+     -0.5,
+     0,
+     0.0
+    ],
+    "Lithium_Ion_Battery_Pack": [
+     0.0,
+     0,
+     0.5
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayar, güç ve batarya",
+    "en": "Computer, power and battery",
+    "ru": "Компьютер, питание и батарея"
+   },
+   "desc": {
+    "tr": "Uçuş bilgisayarı komutları yürütür ve bütün sistemleri izler. Güç ünitesi elektriği cihazlara dağıtır, batarya ise panellerin yetmediği anlarda devreye girer. Compton'ın bataryaları, o yıllarda yaygın olan nikel-kadmiyum türündendi.",
+    "en": "The flight computer carries out commands and watches over every system. The power unit shares out electricity, and the battery steps in whenever the solar panels are not enough. Compton's batteries were the nickel-cadmium type common in those years.",
+    "ru": "Бортовой компьютер выполняет команды и следит за всеми системами. Блок питания распределяет электричество, а батарея помогает, когда солнечных панелей не хватает. Батареи «Комптона» были никель-кадмиевые, обычные для тех лет."
+   }
+  },
+  {
+   "id": "Star_Trackers",
+   "nodes": {
+    "Star_Tracker_Optical_Head_1": [
+     0.7665,
+     0,
+     -0.4717
+    ],
+    "Star_Tracker_Optical_Head_2": [
+     -0.7665,
+     0,
+     -0.4717
+    ]
+   },
+   "name": {
+    "tr": "Yıldız izleyiciler",
+    "en": "Star trackers",
+    "ru": "Звёздные датчики"
+   },
+   "desc": {
+    "tr": "Bu küçük kameralar yıldızların fotoğrafını çekip bir yıldız haritasıyla karşılaştırır. Teleskop böylece uzayda tam olarak nereye baktığını bilir. Aralık 1999'da üç jiroskoptan biri bozulunca NASA uyduyu güvenle düşürmeye karar verdi.",
+    "en": "These small cameras photograph the stars and compare them with a star map. That tells the telescope exactly where it is pointing. When one of its three gyroscopes failed in December 1999, NASA decided to bring the satellite down safely.",
+    "ru": "Эти небольшие камеры снимают звёзды и сравнивают их со звёздной картой. Так телескоп точно знает, куда он смотрит. Когда в декабре 1999 года отказал один из трёх гироскопов, НАСА решило безопасно свести спутник с орбиты."
+   }
+  },
+  {
+   "id": "Propellant_Tanks",
+   "nodes": {
+    "Hydrazine_Propellant_Tanks_CGRO": [
+     -2.6,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Yakıt tankları",
+    "en": "Propellant tanks",
+    "ru": "Топливные баки"
+   },
+   "desc": {
+    "tr": "Hidrazin tankları Compton'ı yörüngesinde tuttu ve gerektiğinde yükseltti. Son yakıt en önemli iş için saklandı. 4 Haziran 2000'de motorlar uyduyu kontrollü biçimde Büyük Okyanus'un ıssız bir bölgesine düşürdü.",
+    "en": "The hydrazine tanks kept Compton in orbit and raised it when needed. The last of the fuel was saved for the most important job. On 4 June 2000 the engines brought the satellite down under control over an empty part of the Pacific Ocean.",
+    "ru": "Баки с гидразином удерживали «Комптон» на орбите и при необходимости поднимали её. Последнее топливо сберегли для самого важного. 4 июня 2000 года двигатели управляемо свели спутник в безлюдный район Тихого океана."
+   }
+  },
+  {
+   "id": "Solar_Arrays",
+   "nodes": {
+    "Solar_Array_Wing_North": [
+     0,
+     0,
+     3.4
+    ],
+    "Solar_Array_Wing_South": [
+     0,
+     0,
+     -3.4
+    ]
+   },
+   "name": {
+    "tr": "Güneş panelleri",
+    "en": "Solar arrays",
+    "ru": "Солнечные панели"
+   },
+   "desc": {
+    "tr": "İki uzun kanat akordeon gibi katlanarak mekiğin kargo bölümüne sığdırıldı. Compton hâlâ mekiğin robot kolundayken açıldılar. Kanatlar aletlerin hepsini aynı anda besleyebiliyordu.",
+    "en": "The two long wings were folded like an accordion to fit in the shuttle's cargo bay. They were opened while Compton was still held by the shuttle's robot arm. They could power all the instruments at the same time.",
+    "ru": "Два длинных крыла сложили гармошкой, чтобы они поместились в грузовой отсек шаттла. Раскрыли их, пока «Комптон» ещё держала роботизированная рука корабля. Крылья могли питать все приборы сразу."
+   }
+  },
+  {
+   "id": "High_Gain_Antenna",
+   "nodes": {
+    "High_Gain_Antenna_Dish": [
+     0,
+     -3.0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Yüksek kazançlı anten",
+    "en": "High-gain antenna",
+    "ru": "Остронаправленная антенна"
+   },
+   "desc": {
+    "tr": "Uydu bırakılmadan önce antenin kolu takıldı ve açılmadı. İki astronot planda olmayan bir uzay yürüyüşüne çıktı; biri kolu elleriyle iterek kurtardı. Compton'ın görevi bu sayede başlayabildi.",
+    "en": "Before the satellite was released, the antenna boom got stuck and would not open. Two astronauts went out on an unplanned spacewalk, and one of them pushed it free by hand. Only then could Compton's mission begin.",
+    "ru": "Перед тем как отпустить спутник, штангу антенны заклинило. Два астронавта вышли в незапланированный выход в открытый космос, и один из них освободил её, толкая руками. Только после этого миссия «Комптона» смогла начаться."
+   }
+  }
+ ]
+}

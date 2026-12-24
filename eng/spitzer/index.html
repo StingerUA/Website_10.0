@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Spitzer Space Telescope – Alba Space</title>
+<meta name="description" content="Spitzer was NASA&#x27;s infrared telescope that saw the heat of the universe from 2003 to 2020. Take its 3D model apart to see the helium tank and instruments.">
+<link href="/favicon.png" rel="icon" type="image/png"/>
+<script type="module" src="/assets/js/alba-viewer.js?v=20261224"></script>
+<!-- styles via site.css -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const params = new URLSearchParams(window.location.search);
+      const lang = params.get('lang') || document.documentElement.lang || 'tr';
+      document.documentElement.lang = lang;
+      const trBtn = document.getElementById('lang-tr');
+      const enBtn = document.getElementById('lang-en');
+      if (trBtn && enBtn) {
+        if (lang === 'tr') {
+          trBtn.classList.add('active');
+        } else {
+          enBtn.classList.add('active');
+        }
+        function setLang(code) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('lang', code);
+          window.location.href = url.toString();
+        }
+        trBtn.onclick = () => setLang('tr');
+        enBtn.onclick = () => setLang('en');
+      }
+    });
+  </script>
+<link href="/assets/css/site.css" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/fix-layout.css">
+<script defer="" src="/assets/js/include.js"></script>
+<script defer="" src="/assets/js/menu-toggle.js"></script>
+<script defer="" src="/assets/js/model-viewer-debug.js"></script>
+<style>
+    html, body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      position: relative !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    * {
+      box-sizing: border-box !important;
+    }
+    </style></head>
+<body data-disable-model-player="true" data-disable-scanner="true">
+<div data-include="/header-en.html"></div>
+<h1 style="margin-top: 20px;">Spitzer Space Telescope</h1>
+<div class="container">
+<p>Spacemates, hello! 👋✨<br><br>
+
+I am Albaman. Hold your hand close to your cheek. You can feel its warmth without touching, can't you? That is infrared light, invisible to the eye. Spitzer saw the universe in exactly this light.<br><br>
+
+Infrared light can pass through clouds of dust. That let Spitzer find newborn stars hiding behind them.<br><br>
+
+To see heat, you must first be very cold yourself. So Spitzer carried a tank full of liquid helium and cooled down almost to the lowest temperature possible.<br><br>
+
+My favourite of its discoveries is the seven planets around the star TRAPPIST-1. All of them are close to Earth in size. Lara has already given each one a name!<br><br>
+
+Spitzer finished its mission on 30 January 2020. Take its model apart and get to know it from the inside.<br><br>
+
+Vael-khrun — May the light of knowledge guide children to the stars.</p>
+<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="spitzer" data-track="model_view" src="/assets/models/spitzer.glb"></model-viewer>
+</div>
+<div data-include="/footer-en.html"></div>
+<!-- Model Viewer Fix Script - Direct initialization -->
+<script>
+    (function() {
+      console.log('[Model-Viewer Init] Checking model-viewer status...');
+      
+      // Wait for model-viewer to be loaded
+      const checkModelViewer = () => {
+        const viewer = document.querySelector('model-viewer');
+        if (!viewer) {
+          console.log('[Model-Viewer Init] No model-viewer element found');
+          return;
+        }
+        
+        // Check if custom element is registered
+        if (window.customElements && window.customElements.get('model-viewer')) {
+          console.log('[Model-Viewer Init] model-viewer element is registered ✓');
+          return;
+        }
+        
+        // If not registered yet, check again in 500ms
+        setTimeout(checkModelViewer, 500);
+      };
+      
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkModelViewer);
+      } else {
+        setTimeout(checkModelViewer, 100);
+      }
+    })();
+  </script>
+  <script src="/assets/js/particles.js"></script>
+</body>
+</html>

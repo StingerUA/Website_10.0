@@ -1,0 +1,380 @@
+{
+ "title": {
+  "tr": "Chandra — parçalar",
+  "en": "Chandra — parts",
+  "ru": "Chandra — детали"
+ },
+ "orbit": "50deg 74deg 76%",
+ "parts": [
+  {
+   "id": "Optical_Bench_Tube",
+   "nodes": {
+    "Optical_Bench_Tube_Panel_PlusX_East": [
+     2.0,
+     0,
+     0.0
+    ],
+    "Optical_Bench_Tube_Panel_PlusZ_North": [
+     0.0,
+     0,
+     2.0
+    ],
+    "Optical_Bench_Tube_Panel_MinusX_West": [
+     -2.0,
+     0,
+     0.0
+    ],
+    "Optical_Bench_Tube_Panel_MinusZ_South": [
+     0.0,
+     0,
+     -2.0
+    ],
+    "Optical_Bench_Tube_Structural_Ring_Frames": [
+     0,
+     0,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Teleskop tüpü",
+    "en": "Telescope tube",
+    "ru": "Труба телескопа"
+   },
+   "desc": {
+    "tr": "X-ışınları çok küçük açılarla yansır, bu yüzden odaklanmaları için uzun bir yol gerekir. Tüp, aynalar ile kameralar arasında on metrelik mesafeyi korur. Karbon elyaftan yapıldığı için sıcaklık değişse de boyu neredeyse aynı kalır.",
+    "en": "X-rays reflect only at very small angles, so they need a long path to come to a focus. The tube keeps ten metres between the mirrors and the cameras. It is made of carbon fibre, so its length hardly changes with temperature.",
+    "ru": "Рентгеновские лучи отражаются только под очень малыми углами, поэтому для фокусировки им нужен длинный путь. Труба удерживает десять метров между зеркалами и камерами. Она из углепластика, и её длина почти не меняется с температурой."
+   }
+  },
+  {
+   "id": "HRMA_Housing",
+   "nodes": {
+    "HRMA_Mirror_Housing_Panel_PlusX_East": [
+     2.4,
+     2.2,
+     0.0
+    ],
+    "HRMA_Mirror_Housing_Panel_PlusZ_North": [
+     0.0,
+     2.2,
+     2.4
+    ],
+    "HRMA_Mirror_Housing_Panel_MinusX_West": [
+     -2.4,
+     2.2,
+     0.0
+    ],
+    "HRMA_Mirror_Housing_Panel_MinusZ_South": [
+     0.0,
+     2.2,
+     -2.4
+    ],
+    "HRMA_Mirror_Housing_Structural_Ring_Frames": [
+     0,
+     2.2,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Ayna muhafazası",
+    "en": "Mirror housing",
+    "ru": "Корпус зеркал"
+   },
+   "desc": {
+    "tr": "Bu muhafaza, Chandra'nın en değerli parçasını, yani aynaları korur. Isıtıcılar aynaları her zaman oda sıcaklığına yakın tutar. Sıcaklık biraz bile oynasa camın şekli değişir ve görüntü bulanırdı.",
+    "en": "This housing protects Chandra's most precious part, the mirrors. Heaters always keep them close to room temperature. If the temperature changed even a little, the glass would shift shape and the image would blur.",
+    "ru": "Этот корпус защищает самое ценное в «Чандре» — зеркала. Нагреватели всегда держат их почти при комнатной температуре. Если бы она хоть немного менялась, стекло меняло бы форму и изображение размывалось."
+   }
+  },
+  {
+   "id": "Sunshade_Door",
+   "nodes": {
+    "Sunshade_Aperture_Door": [
+     1.6,
+     6.4,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Güneşlik kapağı",
+    "en": "Sunshade door",
+    "ru": "Крышка-козырёк"
+   },
+   "desc": {
+    "tr": "Fırlatma sırasında kapak kapalıydı ve aynaları tozdan korudu. Yörüngede bir kez açıldı ve öyle kaldı. Şimdi bir şapka siperi gibi Güneş'i aynalardan uzak tutuyor.",
+    "en": "During launch the door was closed and protected the mirrors from dust. It opened once in orbit and has stayed that way. Now it keeps the Sun off the mirrors like the brim of a hat.",
+    "ru": "При запуске крышка была закрыта и защищала зеркала от пыли. На орбите она открылась один раз и так и осталась. Теперь она заслоняет зеркала от Солнца, как козырёк кепки."
+   }
+  },
+  {
+   "id": "XRay_Mirrors",
+   "nodes": {
+    "Wolter_I_Iridium_XRay_Mirror_Shell_1": [
+     0,
+     2.2,
+     0
+    ],
+    "Wolter_I_Iridium_XRay_Mirror_Shell_2": [
+     0,
+     3.2,
+     0
+    ],
+    "Wolter_I_Iridium_XRay_Mirror_Shell_3": [
+     0,
+     4.2,
+     0
+    ],
+    "Wolter_I_Iridium_XRay_Mirror_Shell_4": [
+     0,
+     5.2,
+     0
+    ]
+   },
+   "name": {
+    "tr": "İç içe dört ayna",
+    "en": "Four nested mirrors",
+    "ru": "Четыре вложенных зеркала"
+   },
+   "desc": {
+    "tr": "X-ışınları sıradan aynanın içinden geçip gider. Bu yüzden Chandra'nın aynaları fıçı biçimindedir ve ışınlar, suda seken taş gibi yüzeye sıyırarak çarpar. İridyum kaplı dört ayna iç içe durur ve dünyanın en pürüzsüz aynaları arasındadır.",
+    "en": "X-rays go straight into an ordinary mirror instead of bouncing off. So Chandra's mirrors are barrel-shaped, and the rays skim off them like stones skipping on water. Four iridium-coated mirrors sit one inside another, and they are among the smoothest ever made.",
+    "ru": "Обычное зеркало рентгеновские лучи не отражает. Поэтому зеркала «Чандры» похожи на бочки, и лучи скользят по ним, как камешки, прыгающие по воде. Четыре зеркала с иридиевым покрытием вложены друг в друга, и это одни из самых гладких зеркал в мире."
+   }
+  },
+  {
+   "id": "Gratings",
+   "nodes": {
+    "HETG_LETG_Transmission_Gratings": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Kırınım ızgaraları",
+    "en": "Diffraction gratings",
+    "ru": "Дифракционные решётки"
+   },
+   "desc": {
+    "tr": "Çok ince altın çizgilerden oluşan bu ızgaralar, gerektiğinde ışınların yoluna girer. X-ışınlarını enerjilerine göre ayırırlar; tıpkı prizmanın ışığı renklerine ayırması gibi. Böylece milyonlarca derecelik gazın nelerden oluştuğu anlaşılır.",
+    "en": "Made of extremely fine gold lines, these gratings swing into the beam when needed. They sort X-rays by energy, just as a prism sorts light into colours. That reveals what gas at millions of degrees is made of.",
+    "ru": "Эти решётки из тончайших золотых линий при необходимости вводятся на путь лучей. Они сортируют рентгеновские лучи по энергии, как призма раскладывает свет на цвета. Так узнают, из чего состоит газ с температурой в миллионы градусов."
+   }
+  },
+  {
+   "id": "SIM_Enclosure",
+   "nodes": {
+    "SIM_Aft_Enclosure_Panel_PlusX_East": [
+     2.0,
+     -2,
+     0.0
+    ],
+    "SIM_Aft_Enclosure_Panel_PlusZ_North": [
+     0.0,
+     -2,
+     2.0
+    ],
+    "SIM_Aft_Enclosure_Panel_MinusX_West": [
+     -2.0,
+     -2,
+     0.0
+    ],
+    "SIM_Aft_Enclosure_Panel_MinusZ_South": [
+     0.0,
+     -2,
+     -2.0
+    ],
+    "SIM_Aft_Enclosure_Structural_Ring_Frames": [
+     0,
+     -2,
+     0
+    ]
+   },
+   "name": {
+    "tr": "Bilim aletleri modülü",
+    "en": "Science instrument module",
+    "ru": "Модуль научных приборов"
+   },
+   "desc": {
+    "tr": "Tüpün ucundaki bu modül, iki kamerayı taşır. İçindeki kızak, istenen kamerayı aynaların tam odağına kaydırır. Ayarın hassasiyeti saç telinin kalınlığından daha küçüktür.",
+    "en": "This module at the end of the tube carries the two cameras. A sliding table inside moves the chosen camera exactly into the focus of the mirrors. The adjustment is finer than the width of a hair.",
+    "ru": "Этот модуль на конце трубы несёт две камеры. Подвижная платформа внутри сдвигает нужную камеру точно в фокус зеркал. Точность настройки меньше толщины волоса."
+   }
+  },
+  {
+   "id": "ACIS",
+   "nodes": {
+    "ACIS_CCD_Imaging_Spectrometer": [
+     1.0,
+     -2,
+     0
+    ]
+   },
+   "name": {
+    "tr": "ACIS kamerası",
+    "en": "ACIS camera",
+    "ru": "Камера ACIS"
+   },
+   "desc": {
+    "tr": "ACIS, Chandra'nın en çok kullanılan kamerasıdır. On dedektörü her bir X-ışını parçacığının hem yerini hem enerjisini kaydeder. Patlamış yıldızların renkli X-ışını fotoğrafları bu sayede ortaya çıkar.",
+    "en": "ACIS is Chandra's most used camera. Its ten detectors record both the position and the energy of every X-ray particle. That is how the colourful X-ray pictures of exploded stars are made.",
+    "ru": "ACIS — самая используемая камера «Чандры». Её десять детекторов записывают и место, и энергию каждой частицы рентгеновского излучения. Так получаются цветные рентгеновские портреты взорвавшихся звёзд."
+   }
+  },
+  {
+   "id": "HRC",
+   "nodes": {
+    "HRC_High_Resolution_Camera": [
+     -1.0,
+     -2,
+     0
+    ]
+   },
+   "name": {
+    "tr": "HRC yüksek çözünürlüklü kamera",
+    "en": "HRC high-resolution camera",
+    "ru": "Камера высокого разрешения HRC"
+   },
+   "desc": {
+    "tr": "HRC'nin içinde saç telinden ince on milyonlarca cam tüpçük vardır. Tüpe giren X-ışını bir elektrik sinyaline dönüşür ve sinyal milyonlarca kat güçlendirilir. Çok hızlı olduğu için titreşen nötron yıldızlarını izlemeye uygundur.",
+    "en": "Inside HRC are tens of millions of glass tubes thinner than a hair. An X-ray entering a tube becomes an electric signal that is amplified millions of times. It is very fast, which makes it good for watching flickering neutron stars.",
+    "ru": "Внутри HRC десятки миллионов стеклянных трубочек тоньше волоса. Рентгеновский луч, попав в трубочку, превращается в электрический сигнал, который усиливается в миллионы раз. Камера очень быстрая и подходит для наблюдения за мерцающими нейтронными звёздами."
+   }
+  },
+  {
+   "id": "Reaction_Wheels",
+   "nodes": {
+    "Reaction_Wheel_Assembly_1": [
+     0.3,
+     0,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_2": [
+     0.0,
+     0,
+     0.3
+    ],
+    "Reaction_Wheel_Assembly_3": [
+     -0.3,
+     0,
+     0.0
+    ],
+    "Reaction_Wheel_Assembly_4": [
+     0.0,
+     0,
+     -0.3
+    ]
+   },
+   "name": {
+    "tr": "Tepki tekerlekleri",
+    "en": "Reaction wheels",
+    "ru": "Маховики"
+   },
+   "desc": {
+    "tr": "Bu ağır tekerlekler hızlanınca teleskop ters yöne döner, yavaşlayınca durur. Böylece yakıt harcamadan istenen yöne bakılır. Chandra bir hedefe saatlerce, hatta günlerce bakabilir.",
+    "en": "When these heavy wheels speed up, the telescope turns the other way; when they slow down, it stops. That is how it points without using fuel. Chandra can look at one target for hours, or even days.",
+    "ru": "Когда эти тяжёлые колёса разгоняются, телескоп поворачивается в другую сторону, а когда тормозят — останавливается. Так он наводится на цель без расхода топлива. «Чандра» может смотреть на одну цель часами и даже сутками."
+   }
+  },
+  {
+   "id": "Computer_and_Power",
+   "nodes": {
+    "On_Board_Flight_Computer_OBC": [
+     0.3,
+     0,
+     0.0
+    ],
+    "Power_Control_and_Distribution_Unit_PCDU": [
+     -0.3,
+     0,
+     0.0
+    ],
+    "Lithium_Ion_Battery_Pack": [
+     0.0,
+     0,
+     0.3
+    ]
+   },
+   "name": {
+    "tr": "Bilgisayar, güç ve batarya",
+    "en": "Computer, power and battery",
+    "ru": "Компьютер, питание и батарея"
+   },
+   "desc": {
+    "tr": "Uçuş bilgisayarı komutları yürütür ve bütün sistemleri izler. Güç ünitesi elektriği cihazlara dağıtır, batarya ise panellerin yetmediği anlarda devreye girer. Chandra'nın tüm sistemleri, bir saç kurutma makinesinden fazla elektrik harcamaz.",
+    "en": "The flight computer carries out commands and watches over every system. The power unit shares out electricity, and the battery steps in whenever the solar panels are not enough. All of Chandra's systems together use no more electricity than a hair dryer.",
+    "ru": "Бортовой компьютер выполняет команды и следит за всеми системами. Блок питания распределяет электричество, а батарея помогает, когда солнечных панелей не хватает. Все системы «Чандры» вместе потребляют не больше электричества, чем фен."
+   }
+  },
+  {
+   "id": "Star_Trackers",
+   "nodes": {
+    "Star_Tracker_Optical_Head_1": [
+     0.4256,
+     0,
+     -0.2624
+    ],
+    "Star_Tracker_Optical_Head_2": [
+     -0.4256,
+     0,
+     -0.2624
+    ]
+   },
+   "name": {
+    "tr": "Yıldız izleyiciler",
+    "en": "Star trackers",
+    "ru": "Звёздные датчики"
+   },
+   "desc": {
+    "tr": "Bu küçük kameralar yıldızların fotoğrafını çekip bir yıldız haritasıyla karşılaştırır. Teleskop böylece uzayda tam olarak nereye baktığını bilir. Chandra o kadar keskin görür ki bir trafik levhasını yaklaşık 20 kilometreden okuyabilirdi.",
+    "en": "These small cameras photograph the stars and compare them with a star map. That tells the telescope exactly where it is pointing. Chandra's vision is so sharp that it could read a road sign from about 20 kilometres away.",
+    "ru": "Эти небольшие камеры снимают звёзды и сравнивают их со звёздной картой. Так телескоп точно знает, куда он смотрит. «Чандра» видит так чётко, что прочла бы дорожный знак примерно за 20 километров."
+   }
+  },
+  {
+   "id": "Solar_Arrays",
+   "nodes": {
+    "Solar_Array_Wing_North": [
+     0,
+     0,
+     2.6
+    ],
+    "Solar_Array_Wing_South": [
+     0,
+     0,
+     -2.6
+    ]
+   },
+   "name": {
+    "tr": "Güneş panelleri",
+    "en": "Solar arrays",
+    "ru": "Солнечные панели"
+   },
+   "desc": {
+    "tr": "İki kanat açıldığında uçtan uca yaklaşık yirmi metreye ulaşır. Chandra çok uzun bir yörüngede döner ve en uzak noktasında Ay yolunun üçte birinden fazlasına kadar gider. Bu yüzden zamanının büyük bölümünü güneş ışığında geçirir.",
+    "en": "With both wings open, the span is about twenty metres from tip to tip. Chandra flies a very stretched orbit that takes it more than a third of the way to the Moon. So it spends most of its time in sunlight.",
+    "ru": "С раскрытыми крыльями размах около двадцати метров. «Чандра» летает по очень вытянутой орбите и уходит дальше чем на треть пути до Луны. Поэтому бо́льшую часть времени она проводит на солнечном свету."
+   }
+  },
+  {
+   "id": "Propulsion",
+   "nodes": {
+    "Integral_Propulsion_System_IPS_Engine": [
+     0,
+     -3.8,
+     0
+    ]
+   },
+   "name": {
+    "tr": "İtki sistemi",
+    "en": "Propulsion system",
+    "ru": "Двигательная установка"
+   },
+   "desc": {
+    "tr": "Uzay mekiği Columbia, Chandra'yı 1999'da alçak bir yörüngeye bıraktı. Teleskop kendi motorlarını birkaç kez çalıştırarak bugünkü yüksek yörüngesine tırmandı. Chandra, bir mekiğin taşıdığı en uzun uyduydu.",
+    "en": "The space shuttle Columbia released Chandra into a low orbit in 1999. The telescope then fired its own engines several times to climb to the high orbit it uses today. It was the longest satellite a shuttle ever carried.",
+    "ru": "В 1999 году шаттл «Колумбия» вывел «Чандру» на низкую орбиту. Затем телескоп несколько раз включал собственные двигатели и поднялся на нынешнюю высокую орбиту. Это был самый длинный спутник, который когда-либо вёз шаттл."
+   }
+  }
+ ]
+}

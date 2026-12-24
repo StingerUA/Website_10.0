@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Космический телескоп «Спитцер» – Alba Space</title>
+<meta name="description" content="«Спитцер» — инфракрасный телескоп НАСА, видевший тепло Вселенной с 2003 по 2020 год. Разберите 3D-модель и рассмотрите бак с гелием и приборы.">
+<link href="/favicon.png" rel="icon" type="image/png"/>
+<script type="module" src="/assets/js/alba-viewer.js?v=20261224"></script>
+<!-- styles via site.css -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const params = new URLSearchParams(window.location.search);
+      const lang = params.get('lang') || document.documentElement.lang || 'tr';
+      document.documentElement.lang = lang;
+      const trBtn = document.getElementById('lang-tr');
+      const enBtn = document.getElementById('lang-en');
+      if (trBtn && enBtn) {
+        if (lang === 'tr') {
+          trBtn.classList.add('active');
+        } else {
+          enBtn.classList.add('active');
+        }
+        function setLang(code) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('lang', code);
+          window.location.href = url.toString();
+        }
+        trBtn.onclick = () => setLang('tr');
+        enBtn.onclick = () => setLang('en');
+      }
+    });
+  </script>
+<link href="/assets/css/site.css" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/fix-layout.css">
+<script defer="" src="/assets/js/include.js"></script>
+<script defer="" src="/assets/js/menu-toggle.js"></script>
+<script defer="" src="/assets/js/model-viewer-debug.js"></script>
+<style>
+    html, body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      position: relative !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    * {
+      box-sizing: border-box !important;
+    }
+    </style></head>
+<body data-disable-model-player="true" data-disable-scanner="true">
+<div data-include="/header-ru.html"></div>
+<h1 style="margin-top: 20px;">Космический телескоп «Спитцер»</h1>
+<div class="container">
+<p>Космодрузья, здравствуйте! 👋✨<br><br>
+
+Я Альбамен. Поднесите ладонь к щеке. Чувствуете тепло, даже не касаясь? Это и есть инфракрасный свет, невидимый глазу. Именно в таком свете «Спитцер» видел Вселенную.<br><br>
+
+Инфракрасный свет проходит сквозь облака пыли. Благодаря этому «Спитцер» находил новорождённые звёзды, которые за ними прячутся.<br><br>
+
+Чтобы видеть тепло, нужно самому быть очень холодным. Поэтому «Спитцер» нёс бак с жидким гелием и остывал почти до самой низкой температуры, какая только возможна.<br><br>
+
+Моё любимое его открытие — семь планет у звезды TRAPPIST-1. Все они размером почти с Землю. Лара уже придумала имя каждой!<br><br>
+
+«Спитцер» завершил работу 30 января 2020 года. Разберите его модель на части и познакомьтесь с ним изнутри.<br><br>
+
+Vael-khrun — Да свет знаний ведёт детей к звёздам.</p>
+<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="spitzer" data-track="model_view" src="/assets/models/spitzer.glb"></model-viewer>
+</div>
+<div data-include="/footer-ru.html"></div>
+<!-- Model Viewer Fix Script - Direct initialization -->
+<script>
+    (function() {
+      console.log('[Model-Viewer Init] Checking model-viewer status...');
+      
+      // Wait for model-viewer to be loaded
+      const checkModelViewer = () => {
+        const viewer = document.querySelector('model-viewer');
+        if (!viewer) {
+          console.log('[Model-Viewer Init] No model-viewer element found');
+          return;
+        }
+        
+        // Check if custom element is registered
+        if (window.customElements && window.customElements.get('model-viewer')) {
+          console.log('[Model-Viewer Init] model-viewer element is registered ✓');
+          return;
+        }
+        
+        // If not registered yet, check again in 500ms
+        setTimeout(checkModelViewer, 500);
+      };
+      
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkModelViewer);
+      } else {
+        setTimeout(checkModelViewer, 100);
+      }
+    })();
+  </script>
+  <script src="/assets/js/particles.js"></script>
+</body>
+</html>
