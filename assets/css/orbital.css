@@ -2,11 +2,11 @@
    Each section owns one colour, so a child always knows where they are.
    Works on top of site.css / include.js, so rules those files force with !important are answered here. */
 
-@font-face { font-family: "Unbounded Alba"; src: url("/assets/fonts/unbounded-tr-base.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
-@font-face { font-family: "Unbounded Alba"; src: url("/assets/fonts/unbounded-tr-ext.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+011E-011F, U+0130-0131, U+015E-015F; }
+@font-face { font-family: "Unbounded Alba"; src: url("/assets/fonts/unbounded-tr-base.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: "Unbounded Alba"; src: url("/assets/fonts/unbounded-tr-ext.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+011E-011F, U+0130, U+015E-015F; }
 @font-face { font-family: "Unbounded Alba"; src: url("/assets/fonts/unbounded-cyrillic.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Onest Alba"; src: url("/assets/fonts/onest-tr-base.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
-@font-face { font-family: "Onest Alba"; src: url("/assets/fonts/onest-tr-ext.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+011E-011F, U+0130-0131, U+015E-015F; }
+@font-face { font-family: "Onest Alba"; src: url("/assets/fonts/onest-tr-base.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: "Onest Alba"; src: url("/assets/fonts/onest-tr-ext.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+011E-011F, U+0130, U+015E-015F; }
 @font-face { font-family: "Onest Alba"; src: url("/assets/fonts/onest-cyrillic.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 
 /* ───────── tokens ───────── */
@@ -508,6 +508,22 @@ html body.oa-body main .oa-live__head h1 { font-size: clamp(32px, 5vw, 62px) !im
 }
 @media (max-width: 1023px) {
   .oa-contextnav { margin-top: 74px !important; }
+}
+/* laptops and tablets: keep the section tabs from leaving one tab alone on a second row */
+@media (min-width: 761px) and (max-width: 1359px) {
+  .oa-contextnav__links { gap: 6px; }
+  .oa-body .oa-contextnav__links a { gap: 6px; padding-inline: 9px 11px; font-size: 13px !important; }
+  .oa-contextnav__links a .oa-ico { width: 18px; height: 18px; }
+}
+/* Russian tab names are the longest: stay compact on every desktop width */
+@media (min-width: 761px) {
+  html[lang="ru"] .oa-contextnav__links { gap: 6px; }
+  html[lang="ru"] body.oa-body .oa-contextnav__links a { gap: 6px; padding-inline: 9px 11px; font-size: 13px !important; }
+  html[lang="ru"] .oa-contextnav__links a .oa-ico { width: 18px; height: 18px; }
+}
+@media (min-width: 761px) and (max-width: 1139px) {
+  .oa-contextnav__links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .oa-body .oa-contextnav__links a { justify-content: center; white-space: normal; text-align: center; }
 }
 @media (max-width: 760px) {
   .oa-shell, .oc-shell { width: calc(100% - 24px); }
