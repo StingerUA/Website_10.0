@@ -34,3 +34,12 @@ Run the builder against the **original** (pre-2026) GLB — it measures the old 
 PMA and solar-wing geometry to place the new parts. The original is in git history before this change.
 `review-2026.jpg` shows Cycles checks of the merged file. Pin positions for the explorer are in
 `exterior-2026.json` → `pins_threejs`.
+
+## December 2026: solar arrays
+
+The last two iROSA arrays were installed in autumn 2026 (2A on 29 October, 3B on 5 November), so all 8 wings carry one.
+`update_solar_arrays_2026.mjs` adds them to the shipped `iss.glb` and gives the sunlit side of the legacy wings dark blue
+cells, so both generations read as one colour. Textures come from `make_solar_cells.py`.
+
+    python3 tools/iss-exterior/make_solar_cells.py <folder>
+    node tools/iss-exterior/update_solar_arrays_2026.mjs <in iss.glb> <folder> <out iss.glb>

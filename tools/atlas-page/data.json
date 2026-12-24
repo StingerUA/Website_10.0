@@ -1,0 +1,76 @@
+{
+ "worlds": [
+  {"id": "kahramanlar", "title": "Kahramanlar ve ilkler", "short": "Kahramanlar", "count": "keşif", "icon": "neil-armstrong",
+   "intro": "Uzayda bir şeyi ilk kez başaranlarla tanış.",
+   "groups": [{"kind": "moon", "items": [
+     {"id": "albamen", "name": "Albamen", "fact": "Albaris gezegeninden gelen rehberin. Lara'nın babası.", "href": "/atlas/atlas-albamen/", "alt": "Kırmızı pelerinli Albamen"},
+     {"id": "sputnik", "name": "Sputnik", "year": 1957, "fact": "İnsanların uzaya gönderdiği ilk uydu. “Bip bip” sesi radyolardan duyuldu.", "href": "/sputnik/", "free": true},
+     {"id": "neil-armstrong", "name": "Neil Armstrong", "year": 1969, "fact": "Ay'a ilk adımı atan insan.", "href": "/atlas/atlas-neil-armstrong/", "alt": "Neil Armstrong'un Ay giysisi"},
+     {"id": "voyager2", "name": "Voyager 2", "year": 1977, "fact": "Uranüs ve Neptün'ü yakından gören tek uzay aracı."},
+     {"id": "voyager1", "name": "Voyager 1", "year": 1977, "fact": "Dünya'dan en uzağa giden insan yapımı araç."},
+     {"id": "iss", "name": "ISS", "full": "Uluslararası Uzay İstasyonu", "year": 1998, "fact": "Dünya'yı 90 dakikada bir dolaşan uzay evi."}
+   ]}]},
+  {"id": "turk-uydulari", "title": "Türk uyduları", "short": "Türk uyduları", "count": "uydu", "icon": "gokturk-2",
+   "intro": "Dünya'yı yukarıdan izleyen ve yayınlarımızı taşıyan uydularımız.",
+   "groups": [
+    {"title": "Dünya'yı izleyenler", "kind": "float", "items": [
+     {"id": "gokturk-1", "name": "Göktürk-1", "year": 2016, "fact": "Yaklaşık 700 km yukarıdan Dünya'nın çok net fotoğraflarını çeker.", "href": "/gokturk-1/", "free": true},
+     {"id": "gokturk-2", "name": "Göktürk-2", "year": 2012, "fact": "TÜBİTAK UZAY ve TUSAŞ mühendislerinin birlikte yaptığı gözlem uydusu."},
+     {"id": "rasat", "name": "RASAT", "year": 2011, "fact": "Türkiye'de tasarlanıp üretilen ilk gözlem uydusu.", "href": "/rasat/", "free": true},
+     {"id": "imece", "name": "İMECE", "year": 2023, "fact": "Bir metreden küçük ayrıntıları görebilen yerli uydu."},
+     {"id": "lagari", "name": "Lagari", "fact": "Adını, efsaneye göre roketle uçan Lagari Hasan Çelebi'den alır."}]},
+    {"title": "Türksat ailesi: haberleşme uyduları", "kind": "float", "items": [
+     {"id": "turksat-1A", "pic": "turksat-1a", "name": "Türksat 1A", "year": 1994, "fact": "İlk denememiz. Roketi arızalanınca yörüngeye ulaşamadı."},
+     {"id": "turksat-1B", "pic": "turksat-1b", "name": "Türksat 1B", "year": 1994, "fact": "Yörüngeye ulaşan ilk Türk uydusu."},
+     {"id": "turksat-1C", "pic": "turksat-1b", "name": "Türksat 1C", "year": 1996, "fact": "2008'de görevini Türksat 3A'ya devretti."},
+     {"id": "turksat-2A", "pic": "turksat-1b", "name": "Türksat 2A", "year": 2001, "fact": "2014'te yayınlarını Türksat 4A'ya devretti."},
+     {"id": "turksat-3A", "pic": "turksat-3a", "name": "Türksat 3A", "year": 2008, "fact": "Dünya ile aynı hızda döner, bu yüzden gökyüzünde hep aynı yerde durur."},
+     {"id": "turksat-3B", "pic": "turksat-3a", "name": "Türksat 3B", "fact": "Geniş bant internet ve veri iletimi için tasarlanan uydu."},
+     {"id": "turksat-4A", "pic": "turksat-4a", "name": "Türksat 4A", "year": 2014, "fact": "Afrika'dan Orta Asya'ya kadar yayın taşır."},
+     {"id": "turksat-5A", "pic": "turksat-5a", "name": "Türksat 5A", "year": 2021, "fact": "Falcon 9 roketiyle fırlatıldı. Televizyon kanallarını evlere ulaştırır."},
+     {"id": "turksat-5B", "pic": "turksat-5a", "name": "Türksat 5B", "year": 2021, "fact": "Türksat 4A'dan en az 20 kat daha verimli çalışır."},
+     {"id": "turksat-6A", "pic": "turksat-1b", "name": "Türksat 6A", "year": 2024, "fact": "Türkiye'nin kendi ürettiği ilk haberleşme uydusu."}]}]},
+  {"id": "gezegenler", "title": "Gezegenler", "short": "Gezegenler", "count": "gezegen", "icon": "saturn",
+   "intro": "Güneş'ten yola çık, Neptün'e kadar uç.",
+   "groups": [{"kind": "planets", "items": [
+     {"id": "mercury", "name": "Merkür", "size": 44, "fact": "En küçük gezegen ve Güneş'e en yakın olanı."},
+     {"id": "venus", "name": "Venüs", "size": 62, "fact": "En sıcak gezegen: yaklaşık 465 °C."},
+     {"id": "earth", "name": "Dünya", "size": 66, "fact": "Yaşam olduğunu bildiğimiz tek gezegen."},
+     {"id": "mars", "name": "Mars", "size": 52, "fact": "Bilinen en yüksek yanardağ burada: Olympus Mons."},
+     {"id": "jupiter", "name": "Jüpiter", "size": 100, "fact": "En büyük gezegen. İçine 1.300 Dünya sığar."},
+     {"id": "saturn", "name": "Satürn", "size": 118, "fact": "Halkaları buz ve kaya parçalarından oluşur."},
+     {"id": "uranus", "name": "Uranüs", "size": 80, "fact": "Yan yatmış hâlde döner."},
+     {"id": "neptune", "name": "Neptün", "size": 78, "fact": "Rüzgârları saatte 2.000 km'ye ulaşır."}]}]},
+  {"id": "mars", "title": "Mars görevleri", "short": "Mars", "count": "görev", "icon": "perseverance",
+   "intro": "Kızıl Gezegen'de gezen, uçan ve onu yukarıdan izleyen robotlar.",
+   "groups": [
+    {"title": "Mars'ın çevresinde dönenler", "kind": "float", "items": [
+     {"id": "marsodyssey", "name": "Mars Odyssey", "year": 2001, "fact": "Mars'ta en uzun süre çalışan uzay aracı."},
+     {"id": "marsreconnaissance", "name": "MRO", "full": "Mars Reconnaissance Orbiter", "year": 2006, "fact": "Yörüngeden bir masa kadar küçük şeyleri bile görebilir."},
+     {"id": "exomars", "name": "ExoMars", "year": 2016, "fact": "Mars'ın havasındaki gazları “koklayan” araç."}]},
+    {"title": "Mars'ın üstünde gezenler", "kind": "mars", "items": [
+     {"id": "sojourner", "name": "Sojourner", "year": 1997, "fact": "Mars'ta gezen ilk araç. Mikrodalga fırın kadar küçüktü.", "href": "/sojourner/", "free": true},
+     {"id": "spirit", "pic": "opportunity", "name": "Spirit", "year": 2004, "fact": "90 gün için gönderildi, 6 yıl çalıştı."},
+     {"id": "opportunity", "name": "Opportunity", "year": 2004, "fact": "Mars'ta 45 km yol gitti. Bir maratondan uzun!", "href": "/opportunity/", "free": true},
+     {"id": "curiosity", "name": "Curiosity", "year": 2012, "fact": "Araba büyüklüğünde bir kâşif. Kayaları lazerle inceler."},
+     {"id": "perseverance", "name": "Perseverance", "year": 2021, "fact": "Eski bir göl yatağında yaşam izi arıyor."},
+     {"id": "ingenuity", "name": "Ingenuity", "year": 2021, "fact": "Başka bir gezegende uçan ilk helikopter."},
+     {"id": "zhurong", "name": "Zhurong", "year": 2021, "fact": "Çin'in Mars'a indirdiği ilk gezgin."}]}]},
+  {"id": "teleskoplar", "title": "Uzay teleskopları", "short": "Teleskoplar", "count": "teleskop", "icon": "hubble",
+   "intro": "Her teleskop evrene başka bir ışıkla bakar. Gözümüz bu ışıkların çoğunu göremez.",
+   "groups": [{"kind": "scopes", "items": [
+     {"id": "cgro", "name": "Compton", "band": "gama", "year": 1991, "fact": "Evrendeki en güçlü patlamaları izledi.", "full": "Compton Gama Işını Gözlemevi"},
+     {"id": "fermi", "name": "Fermi", "band": "gama", "year": 2008, "fact": "Bütün gökyüzünü yaklaşık üç saatte bir tarar.", "full": "Fermi Gama Işını Uzay Teleskobu"},
+     {"id": "chandra", "name": "Chandra", "band": "xray", "year": 1999, "fact": "Kara deliklerin çevresindeki sıcak gazı görür.", "full": "Chandra X-Işını Gözlemevi"},
+     {"id": "hubble", "name": "Hubble", "band": "gorunur", "year": 1990, "fact": "30 yıldan uzun süredir evrenin fotoğraflarını çekiyor.", "full": "Hubble Uzay Teleskobu"},
+     {"id": "kepler", "name": "Kepler", "band": "gorunur", "year": 2009, "fact": "2.600'den fazla yeni gezegen buldu.", "full": "Kepler Uzay Teleskobu"},
+     {"id": "gaia", "name": "Gaia", "band": "gorunur", "year": 2013, "fact": "Yaklaşık iki milyar yıldızın haritasını çıkardı.", "full": "Gaia Uzay Gözlemevi"},
+     {"id": "tess", "name": "TESS", "band": "gorunur", "year": 2018, "fact": "Yakın yıldızların çevresinde gezegen avlıyor.", "full": "TESS Gezegen Avcısı"},
+     {"id": "euclid", "name": "Euclid", "band": "gorunur", "year": 2023, "fact": "Karanlık maddeyi anlamak için galaksileri haritalıyor.", "full": "Euclid Uzay Teleskobu"},
+     {"id": "spitzer", "name": "Spitzer", "band": "kizil", "year": 2003, "fact": "Yedi gezegenli TRAPPIST-1 sistemini ortaya çıkardı.", "full": "Spitzer Uzay Teleskobu"},
+     {"id": "herschel", "name": "Herschel", "band": "kizil", "year": 2009, "fact": "Yıldızların doğduğu soğuk gaz bulutlarını izledi.", "full": "Herschel Uzay Gözlemevi"},
+     {"id": "jameswebb", "name": "James Webb", "band": "kizil", "year": 2021, "fact": "Altın aynasıyla evrenin ilk galaksilerini arıyor.", "full": "James Webb Uzay Teleskobu"},
+     {"id": "roman", "name": "Roman", "band": "kizil", "year": 2026, "fact": "Hubble'dan en az 100 kat geniş görür.", "full": "Nancy Grace Roman Uzay Teleskobu"}]}]}
+ ],
+ "bands": {"gama": "Gama ışını", "xray": "X ışını", "gorunur": "Görünür ışık", "kizil": "Kızılötesi"}
+}

@@ -19,11 +19,16 @@ function normalizeHref(href){
 
 async function extractFromFile(filePath, prefix = ''){
   const content = await fs.readFile(filePath, 'utf8');
+  let section;
   const idx = content.indexOf('<section class="grid"');
-  if (idx === -1) return [];
-  const endIdx = content.indexOf('</section>', idx);
-  if (endIdx === -1) return [];
-  const section = content.slice(idx, endIdx);
+  if (idx !== -1) {
+    const endIdx = content.indexOf('</section>', idx);
+    if (endIdx === -1) return [];
+    section = content.slice(idx, endIdx);
+  } else {
+    // redesigned atlas (tools/atlas-page): object links carry class="aw-link"
+    section = (content.match(/<a class="aw-link" href="[^"]+">/g) || []).join('\n');
+  }
   const re = /<a\s+[^>]*href=("|')([^"']+)\1/ig;
   const hrefs = [];
   const seen = new Set();
