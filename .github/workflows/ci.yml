@@ -45,6 +45,9 @@ jobs:
           test -f ar/account.html
           grep -q "localizedAccountPage" assets/js/worker-auth.js
 
+      - name: Validate ALBAMEN Cosmos game
+        run: node --test games/albamen-cosmos/tests/progress.test.mjs games/albamen-cosmos/tests/content.test.mjs
+
       - name: Validate multilingual AlbaSpace game
         run: node cloudflare-worker/tests/albaspace.audit.mjs
 
@@ -98,6 +101,11 @@ jobs:
       - name: Validate private Albamen book access
         run: |
           node --check cloudflare-worker/worker-auth.settings.index.js
+          node --check cloudflare-worker/access-backend.js
+          node --check assets/js/alba-access.js
+          node --check assets/js/atlas-access.js
+          node --check assets/js/admin-access.js
+          node --check assets/js/cart-order.js
           node --check assets/js/book-reader.js
           grep -q 'albaspace-private-books' cloudflare-worker/wrangler.toml
           grep -q 'albamen_book_access' cloudflare-worker/migrations/20261214_albamen_book_access.sql

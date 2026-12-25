@@ -1,6 +1,7 @@
 import baseWorker, { GameRoomDO } from './worker-auth.quick.index.js';
 import { isAccountSettingsRoute, handleAccountSettingsRequest } from './account-settings-backend.js';
 import { isAccessRoute, handleAccessRequest, modelAccess, modelPath, canOpen, accessState } from './access-backend.js';
+import { COSMOS_PROGRESS_PATH, handleCosmosProgress } from './cosmos-progress-backend.js';
 
 export { GameRoomDO };
 
@@ -9,7 +10,7 @@ export default {
     const url = new URL(request.url);
     const cors = buildCors(request, env);
 
-    if (request.method === 'OPTIONS' && (isAccountSettingsPath(url.pathname) || isBookAccessPath(url.pathname) || isAccessRoute(url.pathname))) {
+    if (request.method === 'OPTIONS' && (isAccountSettingsPath(url.pathname) || isBookAccessPath(url.pathname) || isAccessRoute(url.pathname) || url.pathname === COSMOS_PROGRESS_PATH)) {
       return new Response(null, { status: 204, headers: cors });
     }
 
@@ -26,6 +27,16 @@ export default {
     if ((url.pathname === '/product-access' || url.pathname === '/model') && request.method === 'GET') {
       const answer = await handleModelAccess(request, env, ctx, cors, url);
       if (answer) return answer;
+    }
+
+    if (url.pathname === COSMOS_PROGRESS_PATH) {
+      try {
+        const { status, body } = await handleCosmosProgress(request, env, await getBookSessionUser(request, env, ctx));
+        return json(body, status, cors);
+      } catch (error) {
+        console.error('Cosmos progress failed', error);
+        return json({ error: 'PROGRESS_UNAVAILABLE' }, 503, cors);
+      }
     }
 
     if (url.pathname === '/api/book-access' && request.method === 'GET') {

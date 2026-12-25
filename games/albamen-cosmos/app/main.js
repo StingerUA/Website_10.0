@@ -1,121 +1,445 @@
-const API='https://api.albaspace.com.tr';
-const TOKEN_KEY='albaspace_access_token';
-const CATEGORY_META={
-  'gunes-sistemi':['☀️','#FFB347'],'gezegenler':['🪐','#87CEEB'],'ay':['🌙','#C8C8C8'],'yildizlar':['⭐','#FFD700'],
-  'supernovalar':['💥','#FF6B6B'],'kara-delikler':['🕳️','#9B59B6'],'galaksiler':['🌌','#4F6EF7'],'asteroitler':['☄️','#95A5A6'],
-  'otegezegenler':['🌍','#2ECC71'],'uzay-araclari':['🚀','#E74C3C']
-};
-const LOCKED_CATEGORIES=[
-  ['teleskoplar','🔒',{tr:'Teleskoplar',en:'Telescopes',ru:'Телескопы'}],
-  ['uzay-gorevleri','🔒',{tr:'Uzay Görevleri',en:'Space Missions',ru:'Космические миссии'}],
-  ['kozmoloji','🔒',{tr:'Kozmoloji',en:'Cosmology',ru:'Космология'}],
-  ['astrobiyoloji','🔒',{tr:'Astrobiyoloji',en:'Astrobiology',ru:'Астробиология'}],
-  ['astrofizik','🔒',{tr:'Astrofizik',en:'Astrophysics',ru:'Астрофизика'}]
-];
-const UI={
-tr:{home:'Ana Sayfa',quiz:'Quiz',cards:'Kartlar',map:'Harita',profile:'Profil',welcome:'Hoş geldin',spaceMate:'UZAYDAŞ',level:'Seviye',correct:'Doğru',learned:'Öğrenilen',achievement:'Başarım',albamenSays:'ALBAMEN DİYOR Kİ...',quickAccess:'Hızlı Erişim',quickQuiz:'Hızlı Quiz',quickQuizSub:'5 soruluk hızlı test',flashcards:'Flashcards',flashSub:'Bilgileri pekiştir',cosmicMap:'Kozmik Harita',mapSub:'İlerleme haritanı gör',achievements:'Başarılar',earned:'kazanıldı',dailyTasks:'Günlük Görevler',taskQuiz:'5 Quiz Sorusu Çöz',taskCards:'10 Flashcard İncele',taskLogin:'Günlük Girişini Tamamla',done:'Tamamlandı',questions:'soru',byCategory:'Kategoriye Göre',answered:'yanıtlandı',dailyQuiz:'Günlük Quiz',dailyQuizSub:'5 özel soru',mixed:'Karışık Evren',mixedSub:'Tüm kategoriler',expert:'Uzman Modu',expertSub:'Sadece zor sorular',back:'Geri',next:'Sonraki',results:'Sonuçlar',again:'Tekrar Oyna',toQuiz:'Quizlere Dön',score:'Skor',sessionXP:'Kazanılan XP',difficulty:{easy:'Kolay',medium:'Orta',hard:'Zor'},tap:'Cevabı görmek için karta dokun',allCategories:'Tüm Kategoriler',markLearned:'Öğrendim',markReview:'Tekrar Et',markHard:'Zor',quizProgress:'quiz',cardProgress:'kart',overallProgress:'Genel İlerleme',mapJourney:'Astronomi yolculuğundaki ilerlemen haritası',activeCategories:'kategori aktif',totalComplete:'Toplam tamamlandı',studyAll:'Tüm Kartları Çalış',cardWord:'kart',reviewLabel:'Tekrar Et',hardLabel:'Zorlandım',soon:'Yakında',locked:'Kilitli',correctAnswers:'Doğru Cevap',answeredQuestions:'Yanıtlanan Soru',learnedCards:'Öğrenilen Kart',studiedCards:'İncelenen Kart',streak:'Günlük Seri',nextLevel:'Sonraki seviyeye',signIn:'Oynamak için giriş yapın',signText:'ALBAMEN Cosmos AlbaSpace hesabınızı kullanır. Oyun ilerlemeniz bu cihazda her hesap için ayrı tutulur.',continueAccount:'AlbaSpace ile devam et',loading:'Evren hazırlanıyor…',loadError:'Oyun yüklenemedi. Lütfen sayfayı yenileyin.',on1t:'ALBAMEN Cosmos',on1d:'Evrenin sırlarını keşfetmeye hazır mısın? Premium astronomi eğitim deneyimine hoş geldin.',on2t:'Evreni Öğren',on2d:'Güneş Sistemi’nden kara deliklere, galaksilerden ötegezegenlere kadar astronomiyi keşfet.',on3t:'ALBAMEN Seninle',on3d:'Rehberin ALBAMEN doğru cevaplarda seni kutlar, zorlandığında destekler ve her adımda seninle olur.',on4t:'Quiz & Flashcard',on4d:'100 quiz sorusu ve 100 flashcard ile bilgilerini test et, tekrar et ve pekiştir. XP kazan, seviye atla!',on5t:'Kozmik Yolculuğuna Başla',on5d:'XP kazan, başarımlar elde et ve kozmik haritanda ilerle. Astronomi uzmanı olmaya hazır mısın?',continue:'Devam Et',skip:'Atla',start:'🚀 Başlayalım!',levelUp:'SEVİYE ATLADI!',levelCongrats:'Tebrikler! Kozmik yolculuğunda bir adım daha ilerledin!',good:'🎉 Harika! Doğru cevap!',bad:'💪 Bir dahaki sefere!',homeMsg0:'UZAYLARCA SELAM, UZAYDAŞ! İlk quiz sorusunu çözerek kozmik yolculuğuna başla! 🚀',homeMsg1:'Harika gidiyorsun! Devam et, her doğru cevap seni evrene daha da yaklaştırıyor!',homeMsg2:'Müthiş bir ilerleme! Sen gerçek bir astronomi ustası oluyorsun! 🌟'},
-en:{home:'Home',quiz:'Quiz',cards:'Cards',map:'Map',profile:'Profile',welcome:'Welcome',spaceMate:'SPACE MATE',level:'Level',correct:'Correct',learned:'Learned',achievement:'Achievements',albamenSays:'ALBAMEN SAYS...',quickAccess:'Quick Access',quickQuiz:'Quick Quiz',quickQuizSub:'5-question quick test',flashcards:'Flashcards',flashSub:'Strengthen your knowledge',cosmicMap:'Cosmic Map',mapSub:'See your progress map',achievements:'Achievements',earned:'earned',dailyTasks:'Daily Tasks',taskQuiz:'Answer 5 Quiz Questions',taskCards:'Review 10 Flashcards',taskLogin:'Complete Daily Login',done:'Completed',questions:'questions',byCategory:'By Category',answered:'answered',dailyQuiz:'Daily Quiz',dailyQuizSub:'5 special questions',mixed:'Mixed Universe',mixedSub:'All categories',expert:'Expert Mode',expertSub:'Hard questions only',back:'Back',next:'Next',results:'Results',again:'Play Again',toQuiz:'Back to Quizzes',score:'Score',sessionXP:'XP Earned',difficulty:{easy:'Easy',medium:'Medium',hard:'Hard'},tap:'Tap the card to reveal the answer',allCategories:'All Categories',markLearned:'Learned',markReview:'Review',markHard:'Hard',quizProgress:'quiz',cardProgress:'cards',overallProgress:'Overall Progress',mapJourney:'Your progress map through the astronomy journey',activeCategories:'categories active',totalComplete:'Total completed',studyAll:'Study All Cards',cardWord:'cards',reviewLabel:'Review',hardLabel:'Hard',soon:'Coming soon',locked:'Locked',correctAnswers:'Correct Answers',answeredQuestions:'Answered Questions',learnedCards:'Learned Cards',studiedCards:'Reviewed Cards',streak:'Day Streak',nextLevel:'To next level',signIn:'Sign in to play',signText:'ALBAMEN Cosmos uses your AlbaSpace account. Your game progress is stored separately for each account on this device.',continueAccount:'Continue with AlbaSpace',loading:'Preparing the universe…',loadError:'Unable to load the game. Please refresh the page.',on1t:'ALBAMEN Cosmos',on1d:'Ready to discover the secrets of the universe? Welcome to a premium astronomy learning experience.',on2t:'Learn the Universe',on2d:'Explore astronomy from the Solar System and black holes to galaxies and exoplanets.',on3t:'ALBAMEN Is With You',on3d:'Your guide ALBAMEN celebrates correct answers, supports you when it gets hard, and stays with you at every step.',on4t:'Quiz & Flashcard',on4d:'Test and strengthen your knowledge with 100 quiz questions and 100 flashcards. Earn XP and level up!',on5t:'Start Your Cosmic Journey',on5d:'Earn XP, unlock achievements and advance through your cosmic map. Ready to become an astronomy expert?',continue:'Continue',skip:'Skip',start:'🚀 Start!',levelUp:'LEVEL UP!',levelCongrats:'Congratulations! You moved one step farther on your cosmic journey!',good:'🎉 Great! Correct answer!',bad:'💪 You’ll get it next time!',homeMsg0:'COSMIC HELLO, SPACE MATE! Answer your first quiz question and begin your journey through the universe! 🚀',homeMsg1:'Great progress! Keep going — every correct answer takes you closer to the stars!',homeMsg2:'Amazing progress! You are becoming a true astronomy expert! 🌟'},
-ru:{home:'Главная',quiz:'Квиз',cards:'Карточки',map:'Карта',profile:'Профиль',welcome:'Добро пожаловать',spaceMate:'КОСМОНАВТ',level:'Уровень',correct:'Верно',learned:'Выучено',achievement:'Достижения',albamenSays:'АЛЬБАМЕН ГОВОРИТ...',quickAccess:'Быстрый доступ',quickQuiz:'Быстрый квиз',quickQuizSub:'Быстрый тест из 5 вопросов',flashcards:'Карточки',flashSub:'Закрепить знания',cosmicMap:'Космическая карта',mapSub:'Посмотреть прогресс',achievements:'Достижения',earned:'получено',dailyTasks:'Ежедневные задания',taskQuiz:'Ответить на 5 вопросов',taskCards:'Изучить 10 карточек',taskLogin:'Ежедневный вход',done:'Выполнено',questions:'вопросов',byCategory:'По категориям',answered:'отвечено',dailyQuiz:'Квиз дня',dailyQuizSub:'5 специальных вопросов',mixed:'Смешанная Вселенная',mixedSub:'Все категории',expert:'Режим эксперта',expertSub:'Только сложные вопросы',back:'Назад',next:'Далее',results:'Результаты',again:'Играть ещё раз',toQuiz:'К списку квизов',score:'Счёт',sessionXP:'Получено XP',difficulty:{easy:'Легко',medium:'Средне',hard:'Сложно'},tap:'Нажмите на карточку, чтобы увидеть ответ',allCategories:'Все категории',markLearned:'Выучено',markReview:'Повторить',markHard:'Сложно',quizProgress:'квиз',cardProgress:'карточки',overallProgress:'Общий прогресс',mapJourney:'Карта вашего прогресса в путешествии по астрономии',activeCategories:'категорий активно',totalComplete:'Всего завершено',studyAll:'Изучать все карточки',cardWord:'карточек',reviewLabel:'Повторить',hardLabel:'Сложно',soon:'Скоро',locked:'Закрыто',correctAnswers:'Верных ответов',answeredQuestions:'Отвечено вопросов',learnedCards:'Выучено карточек',studiedCards:'Просмотрено карточек',streak:'Дней подряд',nextLevel:'До следующего уровня',signIn:'Войдите, чтобы играть',signText:'ALBAMEN Cosmos использует ваш аккаунт AlbaSpace. Прогресс на этом устройстве хранится отдельно для каждого аккаунта.',continueAccount:'Продолжить с AlbaSpace',loading:'Готовим Вселенную…',loadError:'Не удалось загрузить игру. Обновите страницу.',on1t:'ALBAMEN Cosmos',on1d:'Готовы раскрывать тайны Вселенной? Добро пожаловать в премиальный образовательный опыт по астрономии.',on2t:'Изучайте Вселенную',on2d:'Исследуйте астрономию: от Солнечной системы и чёрных дыр до галактик и экзопланет.',on3t:'АЛЬБАМЕН с вами',on3d:'Ваш проводник АЛЬБАМЕН радуется правильным ответам, поддерживает при ошибках и сопровождает вас на каждом шаге.',on4t:'Квиз и карточки',on4d:'Проверяйте и закрепляйте знания с помощью 100 вопросов и 100 карточек. Получайте XP и повышайте уровень!',on5t:'Начните космическое путешествие',on5d:'Получайте XP, открывайте достижения и продвигайтесь по космической карте. Готовы стать экспертом по астрономии?',continue:'Продолжить',skip:'Пропустить',start:'🚀 Начать!',levelUp:'НОВЫЙ УРОВЕНЬ!',levelCongrats:'Поздравляем! Вы продвинулись ещё на один шаг в космическом путешествии!',good:'🎉 Отлично! Правильный ответ!',bad:'💪 Ничего, в следующий раз получится!',homeMsg0:'КОСМИЧЕСКИЙ ПРИВЕТ! Ответьте на первый вопрос и начните путешествие по Вселенной! 🚀',homeMsg1:'Отлично идёте! Каждый правильный ответ приближает вас к звёздам!',homeMsg2:'Потрясающий прогресс! Вы становитесь настоящим знатоком астрономии! 🌟'}
-};
-const ACH=[
- ['first','🎯',{tr:'İlk Adım',en:'First Step',ru:'Первый шаг'},{tr:'İlk quiz sorusunu doğru yanıtla',en:'Answer your first quiz question correctly',ru:'Правильно ответьте на первый вопрос'},s=>s.correct>=1],
- ['xp100','⚡',{tr:'100 XP Ustası',en:'100 XP Master',ru:'Мастер 100 XP'},{tr:'Toplam 100 XP kazan',en:'Earn 100 XP',ru:'Наберите 100 XP'},s=>s.xp>=100],
- ['xp500','💫',{tr:'Kozmik Güç',en:'Cosmic Power',ru:'Космическая сила'},{tr:'Toplam 500 XP kazan',en:'Earn 500 XP',ru:'Наберите 500 XP'},s=>s.xp>=500],
- ['xp1000','🌟',{tr:'Yıldız Gezgin',en:'Star Traveler',ru:'Звёздный путешественник'},{tr:'Toplam 1000 XP kazan',en:'Earn 1000 XP',ru:'Наберите 1000 XP'},s=>s.xp>=1000],
- ['quiz10','🔍',{tr:'Quiz Kaşifi',en:'Quiz Explorer',ru:'Исследователь квизов'},{tr:'10 quiz sorusu doğru yanıtla',en:'Get 10 correct quiz answers',ru:'Дайте 10 правильных ответов'},s=>s.correct>=10],
- ['quiz50','🏆',{tr:'Astronomi Uzmanı',en:'Astronomy Expert',ru:'Эксперт по астрономии'},{tr:'50 quiz sorusu doğru yanıtla',en:'Get 50 correct quiz answers',ru:'Дайте 50 правильных ответов'},s=>s.correct>=50],
- ['cards10','🃏',{tr:'Kart Koleksiyoncusu',en:'Card Collector',ru:'Коллекционер карточек'},{tr:'10 flashcard öğren',en:'Learn 10 flashcards',ru:'Выучите 10 карточек'},s=>learnedCount(s)>=10],
- ['cards50','📚',{tr:'Bilgi Hazinesi',en:'Knowledge Vault',ru:'Сокровищница знаний'},{tr:'50 flashcard öğren',en:'Learn 50 flashcards',ru:'Выучите 50 карточек'},s=>learnedCount(s)>=50],
- ['streak3','🔥',{tr:'3 Gün Serisi',en:'3 Day Streak',ru:'Серия 3 дня'},{tr:'3 gün üst üste oyna',en:'Play 3 days in a row',ru:'Играйте 3 дня подряд'},s=>s.streak>=3],
- ['streak7','🌠',{tr:'Haftalık Kahraman',en:'Weekly Hero',ru:'Герой недели'},{tr:'7 gün üst üste oyna',en:'Play 7 days in a row',ru:'Играйте 7 дней подряд'},s=>s.streak>=7],
- ['level5','🚀',{tr:'Uzay Kâşifi',en:'Space Explorer',ru:'Исследователь космоса'},{tr:'Seviye 5’e ulaş',en:'Reach level 5',ru:'Достигните 5 уровня'},s=>getLevel(s)>=5],
- ['level10','🌌',{tr:'Galaksi Efendisi',en:'Galaxy Master',ru:'Мастер галактики'},{tr:'Seviye 10’a ulaş',en:'Reach level 10',ru:'Достигните 10 уровня'},s=>getLevel(s)>=10]
-];
-const LOGO_IMG='assets/ui/logo.webp',ALBAMEN_IMG='assets/ui/albamen.webp';
-const V=new URL(import.meta.url).search;
-const FREE_TOPIC='gunes-sistemi'; // первая тема открыта без входа
-let guest=false;
-let DATA=null,user=null,state=null,locale=getLocale(),tab='home',quiz=null,quizMode='select',cardsMode='overview',flashFilter='all',flashIndex=0,flipped=false,onboardStep=0,levelOverlay=false,lastLevel=1;
-const root=document.getElementById('root');
-function getLocale(){const l=document.documentElement.lang;return l==='ru'||l==='en'?l:'tr'}
-function hero(v){return typeof v!=='string'?v:locale==='en'?v.replace(/ALBAMEN/g,'ALBAMAN'):v.replace(/АЛЬБАМЕН/g,'АЛЬБАМЭН')}
-function t(k){return hero(UI[locale]?.[k]??UI.en[k]??k)}
-function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
-function hexRgb(hex){const h=hex.replace('#','');return `${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)}`}
-function dayOf(ts){const d=new Date(ts);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function today(){return dayOf(Date.now())}
-function getLevel(s=state){return Math.floor((s?.xp||0)/200)+1}
-function levelPct(s=state){return ((s?.xp||0)%200)/2}
-function nextLevelXP(s=state){return 200-((s?.xp||0)%200)}
-function learnedCount(s=state){return Object.values(s?.cards||{}).filter(x=>(typeof x==='string'?x:x?.status)==='learned').length}
-function cardStatus(id){const x=state.cards?.[id];return typeof x==='string'?x:x?.status||''}
-function qids(){return Object.keys(DATA.qmeta||{})}
-function fids(){return Object.keys(DATA.fcmeta||{})}
-function q(id){return {...DATA.qmeta[id],...DATA.translations[locale][id],id}}
-function fc(id){return {...DATA.fcmeta[id],...DATA.translations[locale][id],id}}
-function cat(cid){return DATA.categories?.[locale]?.[cid]||cid}
-function catMeta(cid){return CATEGORY_META[cid]||['✨','#4F6EF7']}
-function diffName(d){return t('difficulty')[d]||d}
-function setLocale(l){locale=l;localStorage.setItem('albamen_cosmos_lang',l);document.documentElement.lang=l;const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState({},document.title,u.pathname+u.search+u.hash);render()}
-function langButtons(){return `<div class="lang">${['tr','en','ru'].map(l=>`<button data-lang="${l}" class="${locale===l?'active':''}">${l.toUpperCase()}</button>`).join('')}</div>`}
-function bindLang(){document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLocale(b.dataset.lang))}
-function consumeToken(){const u=new URL(location.href);let token=null;for(const k of [TOKEN_KEY,'access_token','token']){if(u.searchParams.get(k)){token=u.searchParams.get(k);u.searchParams.delete(k)}}const hash=new URLSearchParams(u.hash.replace(/^#/,''));for(const k of [TOKEN_KEY,'access_token','token']){if(hash.get(k)){token=hash.get(k);hash.delete(k)}}if(token)localStorage.setItem(TOKEN_KEY,token);if(token){const h=hash.toString();history.replaceState({},document.title,u.pathname+(u.searchParams.toString()?'?'+u.searchParams.toString():'')+(h?'#'+h:''))}}
-async function currentUser(){consumeToken();const token=localStorage.getItem(TOKEN_KEY)||'';const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8000);try{const r=await fetch(API+'/me',{credentials:'include',mode:'cors',signal:ctl.signal,headers:token?{Authorization:'Bearer '+token}:{}});return r.ok?await r.json():null}catch{return null}finally{clearTimeout(timer)}}
-function login(){try{sessionStorage.setItem('albaspace_auth_return_to',location.pathname+location.search+location.hash)}catch{}location.href=locale==='en'?'/eng/account-menu.html':locale==='ru'?'/rus/account-menu.html':'/account-menu.html'}
-function needLogin(cid){if(!guest||cid===FREE_TOPIC)return false;if(user&&window.AlbaAccess)AlbaAccess.require('game-cosmos',{lang:locale,name:'Albamen Cosmos'});else login();return true}
-function uid(u){if(!u)return'guest';return String(u?.id??u?.userId??u?.email??'account')}
-function defaultState(){return{xp:0,answered:0,correct:0,quiz:{},cards:{},studied:0,cardTimes:{},dailyRewards:{},onboardingComplete:false,streak:1,lastPlayDate:today()}}
-function normalizeState(s){const raw=s||{},d=defaultState(),v={...d,...raw};v.quiz=v.quiz||{};v.cards=v.cards||{};v.cardTimes=v.cardTimes||{};v.dailyRewards=v.dailyRewards||{};if(!Object.prototype.hasOwnProperty.call(raw,'onboardingComplete'))v.onboardingComplete=(v.answered>0||v.studied>0);const now=today();if(!v.lastPlayDate){v.lastPlayDate=now;v.streak=1}else if(v.lastPlayDate!==now){const a=new Date(v.lastPlayDate+'T00:00:00'),b=new Date(now+'T00:00:00'),days=Math.round((b-a)/86400000);v.streak=days===1?(v.streak||1)+1:1;v.lastPlayDate=now}return v}
-function loadState(){try{return normalizeState(JSON.parse(localStorage.getItem('albamen_cosmos_state_'+uid(user))||'{}'))}catch{return defaultState()}}
-function save(){try{localStorage.setItem('albamen_cosmos_state_'+uid(user),JSON.stringify(state))}catch{}}
-// Гость вошёл в аккаунт: переносим начатую тему, если в аккаунте ещё пусто
-function adoptGuest(){if(!user)return;try{const g=localStorage.getItem('albamen_cosmos_state_guest'),k='albamen_cosmos_state_'+uid(user),own=JSON.parse(localStorage.getItem(k)||'{}');if(g&&!own.answered&&!own.studied){localStorage.setItem(k,g);localStorage.removeItem('albamen_cosmos_state_guest')}}catch{}}
-function addXP(n){const before=getLevel();state.xp+=n;save();const after=getLevel();if(after>before){lastLevel=after;levelOverlay=true}}
+// ALBAMEN Cosmos — экраны игры. Правила прогресса — progress.js, тексты — i18n.js и content/, мини-игры — games.js
+const V = new URL(import.meta.url).search;
+const [P, { UI }, { icon }, A, G] = await Promise.all(['progress', 'i18n', 'icons', 'audio', 'games'].map(n => import(`./${n}.js${V}`)));
 
-async function getJson(p){const r=await fetch(p+V);if(!r.ok)throw new Error(p);return r.json()}
-async function loadData(){const [m,c]=await Promise.all([getJson('content/meta.json'),getJson(`content/${locale}.json`)]);return{...m,translations:{[locale]:c.translations},categories:{[locale]:c.categories}}}
-function shuffle(a,seed=Math.random()){a=[...a];let s=typeof seed==='number'?Math.floor(seed*1e9):String(seed).split('').reduce((x,c)=>(x*31+c.charCodeAt(0))>>>0,2166136261);for(let i=a.length-1;i>0;i--){s=(s*1664525+1013904223)>>>0;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function dateSeed(){return today()}
-function stars(){let html='<div class="stars">';for(let i=0;i<80;i++){const x=(i*47)%100,y=(i*83+13)%100,size=.6+(i%5)*.32,delay=(i%13)*.27;html+=`<i class="star" style="left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-delay:${delay}s"></i>`}return html+'</div><div class="orb a"></div><div class="orb b"></div>'}
-function shell(content,noNav=false){return `<div class="app-shell">${stars()}<div class="page ${noNav?'no-nav':''}">${content}</div>${!noNav?bottomNav():''}${levelOverlay?levelUpHtml():''}</div>`}
-function topbar(){return `<div class="topbar"><div><div class="welcome-kicker">${esc(t('welcome'))}</div><div class="welcome-name">${esc(t('spaceMate'))}</div></div><div class="home-logo-wrap">${logo()}</div></div>`}
-function bottomNav(){const items=[['home','🏠','home'],['quiz','❓','quiz'],['cards','🃏','cards'],['map','🗺️','map'],['profile','👤','profile']];return `<nav class="bottom-nav">${items.map(([v,i,k])=>`<button data-tab="${v}" class="${tab===v?'active':''}"><span class="ni">${i}</span><span class="nl">${esc(t(k))}</span></button>`).join('')}</nav>`}
-function bindNav(){document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;quiz=null;quizMode='select';if(tab==='cards')cardsMode='overview';render()})}
-function logo(){return `<img src="${LOGO_IMG}" class="brand-logo" alt="ALBAMEN Cosmos">`}
-function albamen(){return ALBAMEN_IMG}
-function statChip(icon,value,label,color){return `<div class="stat-chip" style="--chip-color:${color};--chip-bg:rgba(${hexRgb(color)},.08);--chip-border:rgba(${hexRgb(color)},.20)"><div class="si">${icon}</div><div class="sv">${value}</div><div class="sl">${esc(label)}</div></div>`}
-function homeMessage(){return state.correct===0?t('homeMsg0'):state.correct<10?t('homeMsg1'):t('homeMsg2')}
-function dailyStats(){const d=today();const quizToday=Object.values(state.quiz||{}).filter(x=>x?.at&&dayOf(x.at)===d).length;const cardsToday=Object.values(state.cardTimes||{}).filter(ts=>ts&&dayOf(ts)===d).length;return{quizToday,cardsToday,login:1}}
-function taskHtml(icon,name,current,target,xp,key){const done=current>=target;return `<div class="cosmos-card task ${done?'done':''}"><div class="task-top"><div class="task-name"><span>${icon}</span><span>${esc(name)}</span></div><span class="task-reward">${done?'✓ '+esc(t('done')):'+'+xp+' XP'}</span></div><div class="progress"><span style="width:${Math.min(100,current/target*100)}%"></span></div><div class="task-meta"><span>${Math.min(current,target)}/${target}</span><span>${done?'100%':Math.round(Math.min(1,current/target)*100)+'%'}</span></div></div>`}
-function maybeRewardDaily(){const before=getLevel(),ds=dailyStats(),d=today();const rules=[['login',ds.login,1,20],['quiz',ds.quizToday,5,30],['cards',ds.cardsToday,10,25]];let changed=false;for(const [k,c,target,xp] of rules){const key=d+':'+k;if(c>=target&&!state.dailyRewards[key]){state.dailyRewards[key]=true;state.xp+=xp;changed=true}}if(changed){save();if(getLevel()>before)levelOverlay=true}}
-function renderHome(){maybeRewardDaily();const ds=dailyStats();const ach=ACH.filter(a=>a[4](state)).length;return `${topbar()}${guestBanner()}<div class="cosmos-card glow-blue level-card"><img class="ghost-albamen" src="${albamen()}" alt=""><div class="xp-row"><div class="level-badge">${getLevel()}</div><div class="xp-info"><div class="xp-head"><span>${esc(t('level').toUpperCase())} ${getLevel()}</span><span>${state.xp} XP</span></div><div class="progress"><span style="width:${levelPct()}%"></span></div></div></div><div class="stat-chips">${statChip('✅',state.correct,t('correct'),'#4F6EF7')}${statChip('🃏',learnedCount(),t('learned'),'#00D4FF')}${statChip('🏆',ach,t('achievement'),'#FFD700')}</div></div><div style="height:13px"></div><div class="cosmos-card albamen-message"><img src="${albamen()}" alt="ALBAMEN"><div><div class="label">${esc(t('albamenSays'))}</div><p>${esc(homeMessage())}</p></div></div><div class="section-title"><h2>${esc(t('quickAccess'))}</h2></div><div class="quick-grid">${quickCard('❓',t('quickQuiz'),t('quickQuizSub'),'#4F6EF7','quiz')}${quickCard('🃏',t('flashcards'),t('flashSub'),'#00D4FF','cards')}${quickCard('🗺️',t('cosmicMap'),t('mapSub'),'#9B59B6','map')}${quickCard('🏆',t('achievements'),`${ach} ${t('earned')}`,'#FFD700','profile')}</div><div class="section-title"><h2>${esc(t('dailyTasks'))}</h2></div><div class="daily-list">${taskHtml('❓',t('taskQuiz'),ds.quizToday,5,30,'quiz')}${taskHtml('🃏',t('taskCards'),ds.cardsToday,10,25,'cards')}${taskHtml('🌟',t('taskLogin'),1,1,20,'login')}</div><div class="section-title"><h2>${locale==='tr'?'Kategoriler':locale==='ru'?'Категории':'Categories'}</h2></div><div class="home-cat-strip">${homeCategoryStrip()}</div>`}
-function quickCard(icon,title,sub,color,target){return `<button class="quick-card" data-goto="${target}" style="--qc-border:rgba(${hexRgb(color)},.25);--qc-bg:rgba(${hexRgb(color)},.08)"><div class="icon">${icon}</div><strong>${esc(title)}</strong><small>${esc(sub)}</small></button>`}
-function categoryRows(){return Object.keys(DATA.categories[locale]).map(cid=>{const ids=qids().filter(id=>DATA.qmeta[id].cid===cid),ans=ids.filter(id=>state.quiz[id]).length,cor=ids.filter(id=>state.quiz[id]?.correct).length,pct=ids.length?Math.round(cor/ids.length*100):0,[icon,color]=catMeta(cid);return `<button class="category-row" data-cat="${cid}" style="--cat-color:${color};--cat-border:rgba(${hexRgb(color)},.28);--cat-bg:rgba(${hexRgb(color)},.14)"><div class="category-icon">${icon}</div><div class="category-body"><strong>${lockIf(cid)}${esc(cat(cid))}</strong><small>${ans}/${ids.length} ${esc(t('answered'))}</small><div class="progress"><span style="width:${pct}%;background:${color}"></span></div></div><div class="category-pct">${pct}%</div></button>`}).join('')}
-function lockedCategoryRows(){return LOCKED_CATEGORIES.map(([id,icon,names])=>`<div class="category-row locked-category"><div class="category-icon">${icon}</div><div class="category-body"><strong>${esc(names[locale])}</strong><small>${esc(t('soon'))}</small></div><div class="category-pct">${esc(t('locked'))}</div></div>`).join('')}
-function homeCategoryStrip(){return Object.keys(DATA.categories[locale]).map(cid=>{const [icon,color]=catMeta(cid);return `<button class="home-cat" data-home-cat="${cid}" style="--cat-color:${color};--cat-border:rgba(${hexRgb(color)},.35);--cat-bg:rgba(${hexRgb(color)},.12)"><span>${icon}</span><small>${esc(cat(cid))}</small></button>`}).join('')}
-function renderQuizSelect(){return `<div class="screen-head">${logo()}<h1>${esc(t('quiz'))}</h1></div><div class="mode-grid">${modeCard('⚡',t('quickQuiz'),t('quickQuizSub'),'#4F6EF7','quick')}${modeCard('📅',t('dailyQuiz'),t('dailyQuizSub'),'#00D4FF','daily')}${modeCard('🔀',t('mixed'),t('mixedSub'),'#9B59B6','mixed')}${modeCard('🧠',t('expert'),t('expertSub'),'#FF6B6B','expert')}</div><div class="section-title"><h2>${esc(t('byCategory'))}</h2><small>10 × 10</small></div><div class="category-stack">${categoryRows()}${lockedCategoryRows()}</div>`}
-function lockIf(cid){return guest&&cid!==FREE_TOPIC?'🔒 ':''}
-function guestBanner(){return guest&&!user?`<div class="cosmos-card guest-banner"><p>${esc(GUEST[locale][0])}</p><button class="login-btn" id="guest-login">${esc(GUEST[locale][1])}</button></div>`:''}
-const GUEST={tr:['Güneş Sistemi konusu herkese açık. Diğer konuları açmak ve ilerlemeni kaydetmek için giriş yap.','Giriş yap'],en:['The Solar System topic is open to everyone. Sign in to open the other topics and keep your progress.','Sign in'],ru:['Тема «Солнечная система» открыта всем. Войдите, чтобы открыть остальные темы и сохранить прогресс.','Войти']};
-function modeCard(icon,title,sub,color,mode){return `<button class="mode-card" data-mode="${mode}" style="--qc-border:rgba(${hexRgb(color)},.30);--qc-bg:rgba(${hexRgb(color)},.10)"><div class="icon">${icon}</div><strong>${esc(title)}</strong><small>${esc(sub)}</small></button>`}
-function startQuiz(mode,cid=null){if(guest){if(mode==='quick'){cid=FREE_TOPIC}else if(needLogin(cid))return}let ids=qids();if(mode==='quick'&&cid)ids=ids.filter(id=>DATA.qmeta[id].cid===cid);if(mode==='expert')ids=ids.filter(id=>DATA.qmeta[id].difficulty==='hard');if(mode==='category')ids=ids.filter(id=>DATA.qmeta[id].cid===cid);let count=mode==='daily'?5:mode==='quick'?5:mode==='mixed'?15:10;ids=shuffle(ids,mode==='daily'?dateSeed():Math.random());if(mode!=='daily')ids=[...ids.filter(id=>!state.quiz[id]?.correct),...ids.filter(id=>state.quiz[id]?.correct)];ids=ids.slice(0,count);if(mode!=='daily')ids=shuffle(ids);quiz={ids,order:Object.fromEntries(ids.map(id=>[id,shuffle(Object.keys(DATA.translations[locale][id].options))])),index:0,score:0,xp:0,answered:false,selected:null,mode,cid};quizMode='active';render()}
-function renderQuizActive(){if(!quiz||quiz.index>=quiz.ids.length){quizMode='result';return renderQuizResult()}const item=q(quiz.ids[quiz.index]),meta=DATA.qmeta[item.id],ok=quiz.answered&&quiz.selected===meta.correct;const diff=meta.difficulty||'medium',dc=diff==='easy'?'#2ECC71':diff==='medium'?'#F39C12':'#E74C3C';return `<div class="quiz-active"><div class="quiz-top"><button class="back-btn" id="quiz-back">← ${esc(t('back'))}</button><span class="quiz-counter">${quiz.index+1} / ${quiz.ids.length}</span><span class="session-xp">${quiz.xp} XP</span></div><div class="progress quiz-progress"><span style="width:${(quiz.index+1)/quiz.ids.length*100}%"></span></div><div class="cosmos-card glow-blue question-card" data-question-id="${esc(item.id)}"><div class="question-meta"><span class="difficulty" style="--diff-color:${dc};--diff-bg:rgba(${hexRgb(dc)},.14);--diff-border:rgba(${hexRgb(dc)},.30)">${esc(diffName(diff))}</span><span class="qcat">${esc(cat(meta.cid))}</span></div><div class="question-text">${esc(item.question)}</div><div class="answers">${quiz.order[item.id].map(k=>[k,item.options[k]]).map(([k,v],i)=>`<button class="answer ${quiz.answered?(k===meta.correct?'correct':(k===quiz.selected?'wrong':'')):''}" data-answer="${k}" ${quiz.answered?'disabled':''}><span class="answer-key">${'ABCD'[i]}</span><span>${esc(v)}</span></button>`).join('')}</div>${quiz.answered?`<div class="feedback ${ok?'good':'bad'}"><img class="mood" src="assets/ui/albamen-${ok?'happy.webp':'sad.webp'}" alt=""><div><strong>${esc(ok?t('good'):t('bad'))}</strong><span>${esc(item.explanation)}</span></div></div><button class="next-btn" id="next-q">${esc(quiz.index===quiz.ids.length-1?t('results'):t('next'))} →</button>`:''}</div></div>`}
-function answerQuiz(k){if(quiz.answered)return;const id=quiz.ids[quiz.index],meta=DATA.qmeta[id],ok=k===meta.correct;quiz.answered=true;quiz.selected=k;const solved=!!state.quiz[id]?.correct;let gain=0;if(ok){quiz.score++;if(!solved){gain=meta.xp||10;quiz.xp+=gain;addXP(gain)}}state.answered++;if(ok&&!solved)state.correct++;state.quiz[id]={correct:ok||solved,at:Date.now()};save();render();if(gain){root.insertAdjacentHTML('beforeend',`<div class="xp-pop">+${gain} XP ⚡</div>`);setTimeout(()=>document.querySelector('.xp-pop')?.remove(),1200)}}
-function nextQuestion(){quiz.index++;quiz.answered=false;quiz.selected=null;if(quiz.index>=quiz.ids.length)quizMode='result';render()}
-function renderQuizResult(){const pct=quiz?.ids?.length?Math.round(quiz.score/quiz.ids.length*100):0;const emoji=pct>=80?'🏆':pct>=50?'🚀':'🪐';return `<div class="cosmos-card result-card"><img class="result-albamen" src="${albamen()}" alt="ALBAMEN"><div class="result-emoji">${emoji}</div><h2>${esc(t('results'))}</h2><div class="result-score">${quiz.score}/${quiz.ids.length}</div><p>${pct}% · ${esc(t('sessionXP'))}: ${quiz.xp} XP</p><div class="result-actions"><button class="primary-btn" id="again">${esc(t('again'))}</button><button class="secondary-btn" id="quiz-list">${esc(t('toQuiz'))}</button></div></div>`}
-function filteredCards(){return fids().filter(id=>flashFilter==='all'||DATA.fcmeta[id].cid===flashFilter)}
-function cardStatusCounts(){const ids=fids();return{learned:ids.filter(id=>cardStatus(id)==='learned').length,review:ids.filter(id=>cardStatus(id)==='review').length,hard:ids.filter(id=>cardStatus(id)==='hard').length}}
-function renderCardsOverview(){const cs=cardStatusCounts();const rows=Object.keys(DATA.categories[locale]).map(cid=>{const ids=fids().filter(id=>DATA.fcmeta[id].cid===cid),done=ids.filter(id=>cardStatus(id)==='learned').length,[icon,color]=catMeta(cid),pct=ids.length?Math.round(done/ids.length*100):0;return `<button class="category-row card-category-row" data-study-cat="${cid}" style="--cat-color:${color};--cat-border:rgba(${hexRgb(color)},.28);--cat-bg:rgba(${hexRgb(color)},.14)"><div class="category-icon">${icon}</div><div class="category-body"><strong>${lockIf(cid)}${esc(cat(cid))}</strong><small>${done}/${ids.length} ${esc(t('learned').toLowerCase())}</small><div class="progress"><span style="width:${pct}%;background:${color}"></span></div></div><div class="category-pct">${ids.length}</div></button>`}).join('');return `<div class="screen-head">${logo()}<h1>${esc(t('flashcards'))}</h1></div><button class="study-all-btn" id="study-all">🃏 ${esc(t('studyAll'))} (${fids().length} ${esc(t('cardWord'))})</button><div class="cosmos-card cards-summary"><div><b style="color:#2ECC71">${cs.learned}</b><span>✅ ${esc(t('learned'))}</span></div><div><b style="color:#F39C12">${cs.review}</b><span>🔄 ${esc(t('reviewLabel'))}</span></div><div><b style="color:#E74C3C">${cs.hard}</b><span>😅 ${esc(t('hardLabel'))}</span></div></div><div class="section-title"><h2>${esc(t('byCategory'))}</h2></div><div class="category-stack">${rows}</div>`}
-function renderCardStudy(){const ids=filteredCards();if(!ids.length)return renderCardsOverview();flashIndex=Math.min(flashIndex,ids.length-1);const item=fc(ids[flashIndex]),status=cardStatus(item.id);return `<div class="screen-head">${logo()}<h1>${esc(t('cards'))}</h1><button class="back-btn cards-back" id="cards-overview">← ${esc(t('back'))}</button></div><div class="filter-row"><button class="filter-chip ${flashFilter==='all'?'active':''}" data-filter="all">${esc(t('allCategories'))}</button>${Object.keys(DATA.categories[locale]).map(cid=>`<button class="filter-chip ${flashFilter===cid?'active':''}" data-filter="${cid}">${catMeta(cid)[0]} ${esc(cat(cid))}</button>`).join('')}</div><div class="section-title" style="margin-top:6px"><h2>${esc(cat(item.cid))}</h2><small>${flashIndex+1}/${ids.length}</small></div><div class="flash-wrap"><div class="flash-card ${flipped?'flipped':''}" id="flash" data-card-id="${esc(item.id)}"><div class="cosmos-card glow-cyan flash-face flash-front"><span class="flash-badge">${esc(cat(item.cid))}</span><h2>${esc(item.front)}</h2><div class="hint">${esc(t('tap'))}</div></div><div class="cosmos-card glow-cyan flash-face flash-back"><span class="flash-badge">${esc(cat(item.cid))}</span><div class="flash-answer">${esc(item.back)}</div><div class="flash-explain">${esc(item.explanation)}</div></div></div></div><div class="card-actions"><button data-status="learned" class="learned ${status==='learned'?'active':''}">✅ ${esc(t('markLearned'))}</button><button data-status="review" class="review ${status==='review'?'active':''}">🔄 ${esc(t('markReview'))}</button><button data-status="hard" class="hard ${status==='hard'?'active':''}">😅 ${esc(t('markHard'))}</button></div><div class="pager"><button class="secondary-btn" id="prev-card">←</button><button class="secondary-btn" id="next-card">→</button></div>`}
-function renderCards(){return cardsMode==='overview'?renderCardsOverview():renderCardStudy()}
-function setCardStatus(status){const id=filteredCards()[flashIndex],prev=cardStatus(id);if(!prev)state.studied++;state.cards[id]=status;state.cardTimes[id]=Date.now();if(status==='learned'&&prev!=='learned')addXP(5);save();render()}
-function renderMap(){const activeRows=Object.keys(DATA.categories[locale]).map((cid,i)=>{const qs=qids().filter(id=>DATA.qmeta[id].cid===cid),fs=fids().filter(id=>DATA.fcmeta[id].cid===cid),qc=qs.filter(id=>state.quiz[id]?.correct).length,fcnt=fs.filter(id=>cardStatus(id)==='learned').length,pct=Math.round((qc+fcnt)/(qs.length+fs.length)*100),[icon,color]=catMeta(cid),active=pct>0&&pct<100;return `<div class="map-node"><div class="node-circle" style="--node-color:${color};--node-bg:${pct===100?`rgba(${hexRgb(color)},.28)`:active?'rgba(79,110,247,.18)':'rgba(20,24,48,.82)'};--node-shadow:${active?`0 0 13px rgba(${hexRgb(color)},.38)`:'none'}">${pct===100?'✓':icon}</div><div class="cosmos-card node-card"><div class="node-top"><strong>${esc(cat(cid))}</strong><span style="--node-color:${color}">${pct}%</span></div><div class="node-meta"><span>❓ ${qc}/${qs.length} ${esc(t('quizProgress'))}</span><span>🃏 ${fcnt}/${fs.length} ${esc(t('cardProgress'))}</span></div><div class="progress"><span style="width:${pct}%;background:${color}"></span></div></div></div>`}).join('');const lockedRows=LOCKED_CATEGORIES.map(([id,icon,names])=>`<div class="map-node locked-map"><div class="node-circle">🔒</div><div class="node-card locked-node"><strong>${esc(names[locale])}</strong><span>${esc(t('locked'))}</span></div></div>`).join('');const allq=qids().filter(id=>state.quiz[id]?.correct).length,allf=fids().filter(id=>cardStatus(id)==='learned').length,overall=Math.round((allq+allf)/(qids().length+fids().length)*100),activeCats=Object.keys(DATA.categories[locale]).filter(cid=>{const qs=qids().filter(id=>DATA.qmeta[id].cid===cid),fs=fids().filter(id=>DATA.fcmeta[id].cid===cid);return qs.some(id=>state.quiz[id])||fs.some(id=>cardStatus(id))}).length;return `<div class="screen-head map-head">${logo()}<div><h1>${esc(t('cosmicMap'))}</h1><p>${esc(t('mapJourney'))}</p></div></div><div class="cosmos-card glow-blue map-hero"><img src="${albamen()}" alt="ALBAMEN"><div class="map-hero-copy"><strong>${esc(t('overallProgress'))}</strong><span>${activeCats}/10 ${esc(t('activeCategories'))}</span><div class="progress"><span style="width:${overall}%"></span></div><small>${esc(t('totalComplete'))}: ${overall}%</small></div></div><div class="map-route"><div class="route-line"></div>${activeRows}${lockedRows}</div>`}
-function renderProfile(){const earned=ACH.filter(a=>a[4](state)).length,account=user?.name||user?.full_name||user?.email||'AlbaSpace',display=t('spaceMate');const stats=[[ '❓',state.correct,t('correctAnswers'),'#4F6EF7'],['📝',state.answered,t('answeredQuestions'),'#9B59B6'],['🃏',learnedCount(),t('learnedCards'),'#00D4FF'],['📚',state.studied,t('studiedCards'),'#F39C12']];return `<div class="screen-head">${logo()}<h1>${esc(t('profile'))}</h1></div><div class="cosmos-card glow-blue profile-hero"><img class="profile-ghost" src="${albamen()}" alt=""><div class="profile-avatar">🚀</div><div class="profile-name">${esc(display)}</div><div class="profile-sub">${esc(t('level'))} ${getLevel()} · ${state.streak||1} ${esc(t('streak'))}</div><div class="xp-row" style="position:relative"><div class="level-badge">${getLevel()}</div><div class="xp-info"><div class="xp-head"><span>${esc(t('level').toUpperCase())} ${getLevel()}</span><span>${state.xp} XP</span></div><div class="progress"><span style="width:${levelPct()}%"></span></div></div></div><div class="profile-next">${esc(t('nextLevel'))}: ${nextLevelXP()} XP</div></div><div class="stats-grid">${stats.map(([i,v,l,c])=>`<div class="cosmos-card stat-card" style="--stat-color:${c}"><div class="ico">${i}</div><div class="val">${v}</div><div class="lab">${esc(l)}</div></div>`).join('')}</div><div class="section-title"><h2>${esc(t('achievements'))} (${earned}/${ACH.length})</h2></div><div class="ach-grid">${ACH.map(a=>{const ok=a[4](state);return `<div class="cosmos-card achievement ${ok?'':'locked'}"><div class="ai">${a[1]}</div><strong>${esc(a[2][locale])}</strong><small>${esc(a[3][locale])}</small></div>`}).join('')}</div><div class="profile-account"><span>${esc(account)}</span>${langButtons()}</div>`}
-function onboardingSlides(){return [[`<img class="logo" src="${LOGO_IMG}" alt="ALBAMEN Cosmos">`,t('on1t'),t('on1d')],[`<div class="onboard-emoji">🌌</div>`,t('on2t'),t('on2d')],[`<img class="albamen" src="${albamen()}" alt="ALBAMEN">`,t('on3t'),t('on3d')],[`<div class="onboard-emoji">❓</div>`,t('on4t'),t('on4d')],[`<div class="onboard-emoji">🚀</div>`,t('on5t'),t('on5d')]]}
-function renderOnboarding(){const slides=onboardingSlides(),s=slides[onboardStep];return shell(`<div class="onboarding"><div class="onboarding-inner"><div class="onboard-visual">${s[0]}</div><div><h1>${esc(s[1])}</h1><p>${esc(s[2])}</p></div><div class="dots">${slides.map((_,i)=>`<div class="dot ${i===onboardStep?'active':''}"></div>`).join('')}</div><div class="onboard-actions">${onboardStep<slides.length-1?`<button class="primary-btn" id="on-next">${esc(t('continue'))} →</button><button class="skip-btn" id="on-skip">${esc(t('skip'))}</button>`:`<button class="accent-btn" id="on-start">${esc(t('start'))}</button>`}</div></div></div>`,true)}
-function completeOnboarding(){state.onboardingComplete=true;save();render()}
-function levelUpHtml(){return `<div class="level-overlay"><div class="level-box"><img src="${albamen()}" alt="ALBAMEN"><div class="party">🎉</div><h2>${esc(t('levelUp'))}</h2><div class="new-level">${esc(t('level'))} ${getLevel()}</div><p>${esc(t('levelCongrats'))}</p><button class="accent-btn" id="close-level">${esc(t('continue'))} 🚀</button></div></div>`}
-function render(){if(!DATA){root.innerHTML=shell(`<div class="error"><div><strong>ALBAMEN Cosmos</strong><p>${esc(t('loading'))}</p></div></div>`,true);return}if(!state.onboardingComplete){root.innerHTML=renderOnboarding();bindLang();document.getElementById('on-next')?.addEventListener('click',()=>{onboardStep++;render()});document.getElementById('on-skip')?.addEventListener('click',completeOnboarding);document.getElementById('on-start')?.addEventListener('click',completeOnboarding);return}let content='';if(tab==='home')content=renderHome();else if(tab==='quiz')content=quizMode==='select'?renderQuizSelect():quizMode==='active'?renderQuizActive():renderQuizResult();else if(tab==='cards')content=renderCards();else if(tab==='map')content=renderMap();else content=renderProfile();root.innerHTML=shell(content);bindLang();bindNav();document.getElementById('guest-login')?.addEventListener('click',login);document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{tab=b.dataset.goto;quizMode='select';if(tab==='cards')cardsMode='overview';render()});document.querySelectorAll('[data-home-cat]').forEach(b=>b.onclick=()=>{tab='quiz';quizMode='select';render();setTimeout(()=>document.querySelector(`[data-cat=\"${b.dataset.homeCat}\"]`)?.scrollIntoView({block:'center'}),0)});if(tab==='quiz')bindQuiz();if(tab==='cards')bindCards();document.getElementById('close-level')?.addEventListener('click',()=>{levelOverlay=false;render()})}
-function bindQuiz(){document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>startQuiz(b.dataset.mode));document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>startQuiz('category',b.dataset.cat));document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>answerQuiz(b.dataset.answer));document.getElementById('quiz-back')?.addEventListener('click',()=>{quizMode='select';quiz=null;render()});document.getElementById('next-q')?.addEventListener('click',nextQuestion);document.getElementById('again')?.addEventListener('click',()=>{const m=quiz.mode,c=quiz.cid;startQuiz(m,c)});document.getElementById('quiz-list')?.addEventListener('click',()=>{quizMode='select';quiz=null;render()})}
-function bindCards(){if(cardsMode==='overview'){document.getElementById('study-all')?.addEventListener('click',()=>{if(guest){flashFilter=FREE_TOPIC}else flashFilter='all';cardsMode='study';flashIndex=0;flipped=false;render()});document.querySelectorAll('[data-study-cat]').forEach(b=>b.onclick=()=>{if(needLogin(b.dataset.studyCat))return;cardsMode='study';flashFilter=b.dataset.studyCat;flashIndex=0;flipped=false;render()});return}document.getElementById('cards-overview')?.addEventListener('click',()=>{cardsMode='overview';flashFilter='all';flashIndex=0;flipped=false;render()});document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{if(needLogin(b.dataset.filter))return;flashFilter=b.dataset.filter;flashIndex=0;flipped=false;render()});document.getElementById('flash')?.addEventListener('click',()=>{flipped=!flipped;render()});document.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>setCardStatus(b.dataset.status));document.getElementById('prev-card')?.addEventListener('click',()=>{const n=filteredCards().length;flashIndex=(flashIndex-1+n)%n;flipped=false;render()});document.getElementById('next-card')?.addEventListener('click',()=>{const n=filteredCards().length;flashIndex=(flashIndex+1)%n;flipped=false;render()})}
-(async()=>{try{root.innerHTML=shell(`<div class="error"><div><strong>ALBAMEN Cosmos</strong><p>${esc(t('loading'))}</p></div></div>`,true);[DATA,user]=await Promise.all([loadData(),currentUser()]);const access=window.AlbaAccess?await AlbaAccess.state():null;/* правила задаёт администратор на /admin/ */guest=access?!access.items['game-cosmos']?.allowed:!user;const fav=document.createElement('link');fav.rel='icon';fav.href=LOGO_IMG;document.head.appendChild(fav);adoptGuest();state=loadState();save();lastLevel=getLevel();document.documentElement.lang=locale;render();window.AlbamenTopicCardVisuals?.install()}catch(e){console.error(e);root.innerHTML=shell(`<div class="error"><div><strong>ALBAMEN Cosmos</strong><p>${esc(t('loadError'))}</p></div></div>`,true)}})();
+const LANG = UI[document.documentElement.lang] ? document.documentElement.lang : 'tr';
+const T = UI[LANG];
+const API = 'https://api.albaspace.com.tr', TOKEN_KEY = 'albaspace_access_token', STATE_KEY = 'albamen_cosmos_state_', READ_KEY = 'albamen_cosmos_read';
+const ACCOUNT_PAGE = { tr: '/account-menu.html', en: '/eng/account-menu.html', ru: '/rus/account-menu.html' }[LANG];
+const FREE = 'gunes-sistemi', ROUND = 5;
+const root = document.getElementById('root');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (s, ...a) => s.replace(/\{(\d)\}/g, (_, i) => a[i]);
+const one = list => list[Math.floor(Math.random() * list.length)];
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let meta, text, user = null, full = false, S = P.blank(), view = { name: 'map' }, stopGame = null, lastTopic = null, shipAt = null, recorded = new Set();
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+
+// ── Аккаунт и сохранение ──
+const uid = () => (user ? String(user.id ?? user.userId ?? user.email ?? 'account') : 'guest');
+const parse = s => { try { return JSON.parse(s || '{}'); } catch { return {}; } };
+function takeToken() {
+  const u = new URL(location.href), h = new URLSearchParams(u.hash.slice(1));
+  let token = null;
+  for (const k of [TOKEN_KEY, 'access_token', 'token']) for (const p of [u.searchParams, h]) if (p.get(k)) { token = p.get(k); p.delete(k); }
+  if (!token) return;
+  store.set(TOKEN_KEY, token);
+  history.replaceState(null, '', u.pathname + (u.searchParams.size ? '?' + u.searchParams : '') + (h.size ? '#' + h : ''));
+}
+async function api(path, { body, ms = 8000, keepalive = false } = {}) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms), token = store.get(TOKEN_KEY);
+  try {
+    const r = await fetch(API + path, { method: body ? 'POST' : 'GET', body, keepalive, credentials: 'include', signal: ctl.signal, headers: { ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}) } });
+    return r.ok ? await r.json() : null;
+  } catch { return null; } finally { clearTimeout(timer); }
+}
+let pushTimer = 0, cloud = false;
+function save() {
+  store.set(STATE_KEY + uid(), JSON.stringify(S));
+  if (!user) return;
+  clearTimeout(pushTimer); pushTimer = setTimeout(push, 2500);
+}
+async function push(leaving = false) {
+  clearTimeout(pushTimer); pushTimer = 0;
+  const body = JSON.stringify({ state: S }), r = await api('/api/cosmos/progress', { body, keepalive: leaving && body.length < 60000 });
+  if (r?.state) { cloud = true; if (!leaving) S = P.merge(S, r.state), store.set(STATE_KEY + uid(), JSON.stringify(S)); }
+}
+addEventListener('visibilitychange', () => { if (document.hidden) { A.hush(); if (user && pushTimer) push(true); } });
+function login() {
+  try { sessionStorage.setItem('albaspace_auth_return_to', location.pathname + location.search); } catch {}
+  location.href = ACCOUNT_PAGE;
+}
+async function loadProgress() {
+  S = P.normalize(parse(store.get(STATE_KEY + uid())));
+  if (!user) return;
+  const g = store.get(STATE_KEY + 'guest');
+  if (g) { S = P.merge(S, parse(g)); store.del(STATE_KEY + 'guest'); }
+  const r = await api('/api/cosmos/progress', { ms: 5000 });
+  if (r) { cloud = true; if (r.state) S = P.merge(S, r.state); }
+  save();
+}
+
+// ── Данные ──
+const topic = id => meta.topics.find(t => t.id === id);
+const name = id => text.topics[id];
+// full — открыта вся игра: решает администратор на /admin/ (assets/js/alba-access.js), без ответа сайта — всем вошедшим
+const isOpen = id => full || id === FREE;
+const stars = id => P.stopStars(S, id, topic(id));
+const starTotal = () => meta.topics.reduce((n, t) => n + stars(t.id).total, 0);
+const allQ = () => meta.topics.flatMap(t => t.q);
+const topicOfQ = id => meta.topics.find(t => t.q.includes(id));
+const stopPic = id => `assets/stops/${id}.webp`;
+const pic = rel => `assets/topic-images/${rel}`;
+const missed = () => P.missedIds(S).filter(q => meta.q[q] && isOpen(topicOfQ(q).id));
+const nextTopic = () => meta.topics.find(t => stars(t.id).total < 3) || null;
+const GAME = { order: 'gOrder', catch: 'gCatch', pairs: 'gPairs' };
+const ACH = {
+  first: s => P.solvedCount(s) >= 1, xp100: s => P.totalXp(s) >= 100, xp500: s => P.totalXp(s) >= 500, xp1000: s => P.totalXp(s) >= 1000,
+  quiz10: s => P.solvedCount(s) >= 10, quiz50: s => P.solvedCount(s) >= 50, cards10: s => P.learnedCount(s) >= 10, cards50: s => P.learnedCount(s) >= 50,
+  streak3: s => P.currentStreak(s) >= 3, streak7: s => P.currentStreak(s) >= 7, level5: s => P.levelOf(s) >= 5, level10: s => P.levelOf(s) >= 10,
+  sticker1: s => Object.keys(s.stickers).length >= 1, sticker5: s => Object.keys(s.stickers).length >= 5, sticker15: s => Object.keys(s.stickers).length >= 15, games15: s => Object.keys(s.games).length >= 15
+};
+
+// После любого действия: награды, новый уровень, достижения, наклейка
+function earnAch(quiet) { for (const k in ACH) if (!S.ach[k] && ACH[k](S)) { S.ach[k] = Date.now(); if (!quiet) toast(fmt(T.achUp, T.ACH[k][0]), 'star'); } }
+function settle(cid, before) {
+  const daily = P.claimDaily(S);
+  if (daily) toast(fmt(T.dailyUp, daily), 'star');
+  if (cid && P.claimSticker(S, cid, topic(cid))) view.sticker = cid;
+  earnAch();
+  if (P.levelOf(S) > before.level) { toast(fmt(T.levelUp, P.levelOf(S)), 'flame'); setTimeout(() => A.sfx('level'), 500); }
+  save();
+}
+const snap = cid => ({ level: P.levelOf(S), stars: cid ? stars(cid) : null });
+// Сообщения показываются по одному, чтобы не закрывать экран
+const queue = [];
+function toast(msg, ic) { queue.push([msg, ic]); if (queue.length === 1) showToast(); }
+function showToast() {
+  let box = document.getElementById('toasts');
+  if (!box) { box = document.createElement('div'); box.id = 'toasts'; box.setAttribute('aria-live', 'polite'); document.body.append(box); }
+  const [msg, ic] = queue[0], d = document.createElement('div');
+  d.className = 'toast'; d.innerHTML = icon(ic) + `<span>${esc(msg)}</span>`; box.append(d);
+  setTimeout(() => { d.remove(); queue.shift(); if (queue.length) showToast(); }, queue.length > 1 ? 1600 : 2600);
+}
+
+// ── Навигация: у каждого экрана свой шаг в истории, поэтому работает кнопка «Назад» телефона ──
+const keyOf = v => `${v.name}:${v.id || ''}`;
+function go(next, { replace = false } = {}) {
+  const from = replace ? history.state?.from : keyOf(view);
+  history[replace ? 'replaceState' : 'pushState']({ view: { name: next.name, id: next.id, mode: next.mode }, from }, '');
+  open(next);
+}
+function open(next) {
+  A.hush(); stopGame?.(); stopGame = null;
+  if (next.id && !isOpen(next.id)) next = { name: 'map' };
+  if (!full && next.name === 'quiz' && !next.id && next.mode !== 'review') next = { name: 'map' };
+  view = next;
+  if (next.id) lastTopic = next.id;
+  if (next.name === 'quiz') startQuiz(); if (next.name === 'cards') startCards();
+  render(true);
+}
+addEventListener('popstate', e => { closeSheet(); open(e.state?.view || { name: 'map' }); });
+function up() {
+  const to = view.id && view.name !== 'stop' ? { name: 'stop', id: view.id } : { name: view.mode && view.mode !== 'review' ? 'games' : 'map' };
+  if (history.state?.from === keyOf(to)) history.back(); else go(to, { replace: true });
+}
+
+// ── Общие куски ──
+const port = (id, cls = '') => `<span class="port ${cls}"><img src="${stopPic(id)}" alt="" draggable="false"></span>`;
+const starRow = (n, cls = '') => `<span class="stars ${cls}" aria-hidden="true">${[0, 1, 2].map(i => icon('star', i < n ? 'on' : '')).join('')}</span>`;
+const bar = (v, max) => `<span class="bar"><i style="width:${Math.min(100, Math.round(v / max * 100))}%"></i></span>`;
+const TABS = [['map', 'map'], ['games', 'games'], ['album', 'album'], ['log', 'log']];
+function tabs() { return `<nav class="tabs">${TABS.map(([v, i]) => `<button data-act="tab" data-to="${v}" ${view.name === v ? 'aria-current="page"' : ''}>${icon(i)}<span>${esc(T[v])}</span></button>`).join('')}</nav>`; }
+function head() {
+  return `<header class="head"><img class="logo" src="assets/ui/logo.webp" alt="${LANG === 'en' ? 'Albaman' : 'Albamen'} Cosmos">
+    <div class="head-r"><span class="pill" title="${esc(fmt(T.level, P.levelOf(S)))}">${icon('star', 'on')}<b>${starTotal()}</b></span>${soundBtn()}</div></header>`;
+}
+const soundBtn = () => `<button class="round" data-act="sound" aria-label="${esc(A.soundOn() ? T.soundOff : T.soundOn)}">${icon(A.soundOn() ? 'sound' : 'mute')}</button>`;
+const playHead = (title, extra = '') => `<header class="play-head"><button class="round" data-act="up" aria-label="${esc(T.back)}">${icon('back')}</button><div class="play-title">${title}</div>${extra || soundBtn()}</header>`;
+
+// ── Карта ──
+function mapView() {
+  const nt = nextTopic(), miss = missed(), fresh = !Object.keys(S.quiz).length && !Object.keys(S.cards).length && !Object.keys(S.games).length;
+  const hello = fresh ? T.helloNew : !nt ? T.helloAll : miss.length >= 3 ? T.helloMiss : fmt(T.helloNext, name(nt.id));
+  const main = !nt ? `<button class="btn" data-act="tab" data-to="album">${icon('album')}${esc(T.toAlbum)}</button>`
+    : `<button class="btn" data-act="stop" data-id="${nt.id}">${esc(fresh ? T.start : fmt(T.next, name(nt.id)))}</button>`;
+  const rev = miss.length ? `<button class="btn ghost" data-act="review">${icon('wrench')}<span>${esc(T.review)}<small>${esc(fmt(T.reviewN, miss.length))}</small></span></button>` : '';
+  let html = '';
+  meta.topics.forEach((t, i) => {
+    if (i % 5 === 0) html += `<h2 class="sector" data-sector="${i / 5}">${esc(T.sectors[i / 5])}</h2>`;
+    const s = stars(t.id), lock = !isOpen(t.id);
+    html += `<button class="stop ${lock ? 'locked' : ''} ${s.total === 3 ? 'full' : ''} ${nt?.id === t.id ? 'now' : ''}" data-act="stop" data-id="${t.id}" aria-label="${esc(name(t.id))}, ${s.total}/3${lock ? ', ' + esc(T.locked) : ''}">${port(t.id)}${lock ? `<span class="lock">${icon('lock')}</span>` : ''}${starRow(s.total)}<b>${esc(name(t.id))}</b></button>`;
+  });
+  return `${head()}<section class="hero"><img class="hero-man" src="assets/ui/albamen-fly.webp" alt="" fetchpriority="high"><div class="hero-say"><p tabindex="-1" class="focus">${esc(hello)}</p></div><div class="hero-go">${main}${rev}</div></section>
+    ${dailyBox()}<section class="route"><svg class="path" aria-hidden="true"><path class="p-all"/><path class="p-done"/></svg>${html}<img class="ship" src="assets/ui/starsheep.webp" alt=""></section>`;
+}
+function dailyBox() {
+  if (!user) return '';
+  const have = P.dailyCounts(S), label = { login: T.dLogin, quiz: T.dQuiz, cards: T.dCards };
+  return `<section class="daily"><h2>${esc(T.today)}</h2><ul>${P.DAILY.map(([k, , goal, xp]) => `<li class="${have[k] >= goal ? 'ok' : ''}"><span>${esc(label[k])}</span><b>${have[k] >= goal ? icon('check') : `${have[k]}/${goal}`}</b>${bar(have[k], goal)}<small>+${xp} XP</small></li>`).join('')}</ul></section>`;
+}
+function layoutMap(first) {
+  const box = root.querySelector('.route');
+  if (!box) return;
+  const w = box.clientWidth, wide = w >= 760, stops = [...box.querySelectorAll('.stop')], heads = [...box.querySelectorAll('.sector')], pts = [];
+  let y = 0;
+  heads.forEach((h, s) => {
+    h.style.top = y + 'px'; y += wide ? 78 : 66;
+    for (let k = 0; k < 5; k++) {
+      const fx = wide ? 0.1 + 0.2 * (s % 2 ? 4 - k : k) : [0.27, 0.71, 0.32, 0.74, 0.29][k], fy = wide ? y + 92 + (k % 2 ? 46 : 0) : y + 74 + k * 158;
+      pts.push([w * fx, fy]);
+    }
+    y += wide ? 290 : 5 * 158 + 26;
+  });
+  box.style.height = y + 'px';
+  stops.forEach((b, i) => { b.style.left = pts[i][0] + 'px'; b.style.top = pts[i][1] + 'px'; });
+  const d = n => pts.slice(0, n).reduce((str, [x, yy], i) => {
+    if (!i) return `M${x} ${yy}`;
+    const [px, py] = pts[i - 1], flat = Math.abs(yy - py) < 90, k = flat ? (x - px) * 0.5 : 0, m = flat ? 0 : (yy - py) * 0.55;
+    return `${str}C${px + k} ${py + m} ${x - k} ${yy - m} ${x} ${yy}`;
+  }, '');
+  const nt = nextTopic(), cur = nt ? meta.topics.indexOf(nt) : 14, svg = box.querySelector('.path');
+  svg.setAttribute('viewBox', `0 0 ${w} ${y}`); svg.style.height = y + 'px';
+  svg.querySelector('.p-all').setAttribute('d', d(15)); svg.querySelector('.p-done').setAttribute('d', d(cur + 1));
+  const ship = box.querySelector('.ship'), at = i => `translate3d(${pts[i][0]}px,${pts[i][1]}px,0)`;
+  if (first && shipAt !== null && shipAt !== cur) {
+    ship.style.transition = 'none'; ship.style.transform = at(shipAt); void ship.offsetWidth; ship.style.transition = '';
+    setTimeout(() => { ship.style.transform = at(cur); A.sfx('fly'); }, 350);
+  } else ship.style.transform = at(cur);
+  shipAt = cur;
+}
+
+// ── Остановка ──
+function stopView() {
+  const t = topic(view.id), s = stars(t.id);
+  const row = (act, ic, title, sub, on) => `<button class="task ${on ? 'on' : ''}" data-act="${act}" data-id="${t.id}"><span class="task-ic">${icon(ic)}</span><span class="task-t"><b>${esc(title)}</b><small>${esc(sub)}</small></span>${icon('star', `task-star ${on ? 'on' : ''}`)}</button>`;
+  const best = S.games[t.id];
+  return `${playHead('')}<section class="stop-top">${port(t.id, 'big')}<h1 tabindex="-1" class="focus">${esc(name(t.id))}</h1><p class="soft">${esc(s.total === 3 ? T.stickerReady : T.stickerHow)}</p></section>
+    <section class="tasks">${row('cards', 'cards', T.cards, fmt(T.cardsSub, s.seen, t.c.length), s.cards)}${row('quiz', 'quiz', T.quiz, fmt(T.quizSub, s.solved, t.q.length, P.QUIZ_GOAL), s.quiz)}${row('game', 'games', T[GAME[t.game]], best ? fmt(T.best, best.best) : T[GAME[t.game] + 'Sub'], s.game)}</section>
+    <div class="stop-links">${s.total === 3 ? `<a class="btn alt" href="${t.href[LANG]}">${icon('cube')}${esc(T.link[t.link])}</a>` : ''}<button class="btn ghost" data-act="tab" data-to="map">${icon('map')}${esc(T.toMap)}</button></div>`;
+}
+
+// ── Карточки ──
+function startCards() {
+  const c = topic(view.id).c, left = c.filter(k => !S.cards[k]), weak = c.filter(k => S.cards[k]?.s === 'review');
+  view.ids = left.length ? left : weak.length ? weak : [...c]; view.i = 0; view.flipped = false; view.start = snap(view.id); view.learned = 0; view.back = new Set();
+}
+function cardsView() {
+  const id = view.ids[view.i];
+  if (!id) return resultView({ title: T.cardsDone, sub: fmt(T.cardsDoneSub, view.learned), main: `<button class="btn" data-act="quiz" data-id="${view.id}">${icon('quiz')}${esc(T.quiz)}</button>` });
+  const [f, b, e] = text.c[id], m = meta.c[id];
+  return `${playHead(esc(fmt(T.cardOf, view.i + 1, view.ids.length)))}${bar(view.i + (view.flipped ? 1 : 0), view.ids.length)}
+    <button class="card ${view.flipped ? 'up' : ''}" data-act="flip" aria-expanded="${view.flipped}"><span class="c-in">
+      <span class="c-face"><img src="${pic(m.f)}" alt="" draggable="false"><b tabindex="-1" class="focus">${esc(f)}</b><small>${esc(T.flip)}</small></span>
+      <span class="c-face c-ans" ${view.flipped ? '' : 'aria-hidden="true"'}><img src="${pic(m.b)}" alt="" draggable="false"><b>${esc(b)}</b><span>${esc(e)}</span></span></span></button>
+    <div class="card-go">${view.flipped ? `<button class="btn ghost" data-act="mark" data-ok="0">${esc(T.again)}</button><button class="btn" data-act="mark" data-ok="1">${icon('check')}${esc(T.gotIt)}</button>` : ''}</div>`;
+}
+
+// ── Вопросы ──
+function startQuiz() {
+  const { id, mode } = view, pool = mode === 'expert' ? allQ().filter(q => meta.q[q].d === 'h') : allQ();
+  view.ids = id ? P.pickRound(S, topic(id).q, ROUND) : mode === 'review' ? P.shuffle(missed()).slice(0, ROUND) : mode === 'daily' ? dailyIds() : P.pickRound(S, pool, 10);
+  Object.assign(view, { total: view.ids.length, i: 0, picked: null, hint: false, right: 0, gain: 0, start: snap(id), marks: [], line: '' });
+  nextOptions();
+}
+const dailyIds = () => P.shuffle(allQ(), P.seeded('gun:' + P.dayKey())).slice(0, 5);
+function nextOptions() { view.opts = P.shuffle([0, 1, 2, 3]); view.off = []; view.picked = null; view.hint = false; }
+function quizView() {
+  const id = view.ids[view.i];
+  if (!id) return resultView({ title: view.right === view.total ? T.roundGood : T.roundDone, sub: fmt(T.roundScore, view.right, view.total), dots: true, gain: view.gain, main: view.id && !stars(view.id).quiz || view.mode === 'review' && missed().length ? `<button class="btn" data-act="round">${esc(T.more)}</button>` : '' });
+  const [q, o, e] = text.q[id], m = meta.q[id], done = view.picked !== null, ok = view.picked === 0, redo = view.i >= view.total;
+  const level = { e: ['easy', T.easy], m: ['medium', T.medium], h: ['hard', T.hard] }[m.d];
+  const canRead = A.canRead(LANG, recorded.has(id));
+  return `${playHead(redo ? esc(T.second) : esc(fmt(T.qOf, Math.min(view.i + 1, view.total), view.total)))}
+    <div class="dots">${Array.from({ length: view.total }, (_, i) => `<i class="${view.marks[i] || (i === view.i ? 'now' : '')}"></i>`).join('')}</div>
+    <section class="quiz ${done ? 'done' : ''}"><div class="q-pic"><img src="${pic(done ? m.b : m.f)}" alt="" draggable="false"><span class="lvl ${level[0]}">${esc(level[1])}</span>${canRead ? `<button class="round listen" data-act="listen" aria-label="${esc(T.listen)}">${icon('sound')}</button>` : ''}</div>
+    <div class="q-body"><h1 tabindex="-1" class="focus">${esc(q)}</h1>
+    <div class="opts">${view.opts.map(k => `<button class="opt ${done ? (k === 0 ? 'right' : k === view.picked ? 'wrong' : 'dim') : ''}" data-act="pick" data-k="${k}" ${done || view.off.includes(k) ? 'disabled' : ''}>${esc(o[k])}${done && k === 0 ? icon('check') : ''}</button>`).join('')}</div>
+    ${done ? `<div class="say ${ok ? 'good' : 'bad'}" role="status"><img src="assets/ui/albamen-${ok ? 'happy' : 'sad'}.webp" alt=""><p><b>${esc(view.line)}</b>${esc(e)}${!ok && !redo ? `<small>${esc(T.retry)}</small>` : ''}</p></div><button class="btn wide" data-act="next">${esc(T.cont)}</button>`
+    : view.hint ? `<div class="say lara"><img src="assets/ui/lara-face.webp" alt=""><p><b>Lara</b>${esc(T.hintSaid)}</p></div>` : `<button class="hint" data-act="hint"><img src="assets/ui/lara-face.webp" alt="">${esc(T.hint)}</button>`}</div></section>`;
+}
+function pick(k) {
+  if (view.picked !== null) return;
+  const id = view.ids[view.i], ok = k === 0, redo = view.i >= view.total, before = snap(view.id), full = meta.q[id].x;
+  const gain = P.answer(S, id, ok, view.hint || redo ? full / 2 : full);
+  view.picked = k; view.gain += gain; view.line = one(ok ? T.good : T.bad);
+  if (!redo) { view.marks[view.i] = ok ? 'yes' : 'no'; if (ok) view.right++; else view.ids.push(id); }
+  A.sfx(ok ? 'ok' : 'no');
+  settle(view.id || topicOfQ(id).id, before);
+  render();
+  if (gain) floatXp(gain);
+  root.querySelector('[data-act=next]')?.focus({ preventScroll: true });
+  root.querySelector('.say')?.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
+}
+function floatXp(n) { const d = document.createElement('div'); d.className = 'xp'; d.textContent = `+${n} XP`; document.body.append(d); setTimeout(() => d.remove(), 1300); }
+function listen(auto) {
+  const id = view.ids[view.i], [q, o] = text.q[id], btn = root.querySelector('.listen');
+  if (!btn || (!auto && btn.classList.contains('on'))) { btn?.classList.remove('on'); return A.hush(); }
+  btn.classList.add('on');
+  const off = () => btn.classList.remove('on'), rest = view.opts.filter(k => !view.off.includes(k)).map(k => o[k] + '.');
+  if (recorded.has(id)) A.play(`assets/voice/${LANG}/${id}.mp3${V}`, () => (A.canRead(LANG) && view.picked === null ? A.read(LANG, rest, off) : off()));
+  else A.read(LANG, [q, ...rest], off);
+}
+
+// ── Итог раунда, звезда, наклейка ──
+function resultView({ title, sub, main = '', gain = 0, dots = false, extra = '' }) {
+  const s = view.id ? stars(view.id) : null, b = view.start?.stars;
+  const won = s && b ? ['cards', 'quiz', 'game'].find(k => s[k] && !b[k]) : null;
+  view.wonStar = won;
+  return `${playHead('')}<section class="result">${won ? `<div class="big-star">${icon('star', 'on')}</div><p class="won">${esc(T.starFor[won])}</p>` : view.id ? port(view.id, 'mid') : `<img class="res-man" src="assets/ui/albamen-fly.webp" alt="">`}
+    <h1 tabindex="-1" class="focus">${esc(title)}</h1><p>${esc(sub)}</p>${dots ? `<div class="dots big">${view.marks.map(m => `<i class="${m}"></i>`).join('')}</div>` : ''}${gain ? `<p class="gain">${esc(fmt(T.earned, gain))}</p>` : ''}${extra}
+    <div class="res-go">${view.sticker ? `<button class="btn" data-act="sticker">${icon('album')}${esc(T.newSticker)}</button>` : main}<button class="btn ghost" data-act="up">${esc(view.id ? T.toStop : view.mode === 'review' ? T.toMap : T.back)}</button></div></section>`;
+}
+function stickerView() {
+  const t = topic(view.id);
+  return `<section class="party"><div class="rays" aria-hidden="true"></div>${confetti()}<p class="party-t">${esc(T.newSticker)}</p><div class="sticker huge">${port(t.id)}</div><h1 tabindex="-1" class="focus">${esc(name(t.id))}</h1><p>${esc(fmt(T.stickerText, name(t.id)))}</p>
+    <div class="res-go"><button class="btn" data-act="tab" data-to="map">${esc(T.flyOn)}</button><a class="btn alt" href="${t.href[LANG]}">${icon('cube')}${esc(T.link[t.link])}</a><button class="btn ghost" data-act="tab" data-to="album">${esc(T.toAlbum)}</button></div>
+    <img class="party-man" src="assets/ui/albamen-fly.webp" alt=""><img class="party-girl" src="assets/ui/lara.webp" alt=""></section>`;
+}
+const confetti = () => `<div class="confetti" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 9) * 0.22}s;--r:${(i * 53) % 360}deg" class="k${i % 4}"></i>`).join('')}</div>`;
+
+// ── Игры ──
+function gameView() { const t = topic(view.id); return `${playHead(esc(T[GAME[t.game]]))}<section class="game" id="game"></section>`; }
+function runGame() {
+  const t = topic(view.id), el = document.getElementById('game'), data = text.g[t.id];
+  view.start = snap(t.id);
+  const planets = ['sun', 'mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
+  const done = (score, n, extra = '') => {
+    const gain = P.finishGame(S, t.id, score);
+    settle(t.id, view.start);
+    setTimeout(() => {
+      if (view.name !== 'game') return;
+      stopGame?.(); stopGame = null;
+      root.querySelector('.view').innerHTML = resultView({ title: T.gameDone, sub: fmt(T.gameScore[t.game], n), gain, extra, main: `<button class="btn" data-act="replay">${esc(T.playAgain)}</button>` });
+      focusTop();
+    }, 900);
+  };
+  const kit = { T, sfx: A.sfx, shuffle: P.shuffle, done, narrate: t.id === FREE };
+  stopGame = t.game === 'order' ? G.order(el, data, kit) : t.game === 'catch' ? G.catcher(el, data, kit) : G.pairs(el, data, kit);
+  view.fact = i => A.play(`/${{ tr: '', en: 'eng/', ru: 'rus/' }[LANG]}assets/audio/albamen/${planets[i + 1]}.mp3`);
+}
+function gamesView() {
+  const kinds = ['order', 'catch', 'pairs'].map(k => `<section class="kind"><h2>${esc(T[GAME[k]])}</h2><p class="soft">${esc(T[GAME[k] + 'Sub'])}</p><div class="kind-row">${meta.topics.filter(t => t.game === k).map(t => `<button class="mini ${isOpen(t.id) ? '' : 'locked'}" data-act="game" data-id="${t.id}">${port(t.id)}${isOpen(t.id) ? '' : `<span class="lock">${icon('lock')}</span>`}<b>${esc(name(t.id))}</b><small>${S.games[t.id] ? esc(fmt(T.best, S.games[t.id].best)) : '&nbsp;'}</small></button>`).join('')}</div></section>`).join('');
+  const today = P.dayKey(), dd = dailyIds().every(q => S.quiz[q]?.at && P.dayKey(S.quiz[q].at) === today);
+  const sp = (mode, ic, title, sub) => `<button class="task" data-act="special" data-mode="${mode}"><span class="task-ic">${icon(full || mode === 'review' ? ic : 'lock')}</span><span class="task-t"><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`;
+  return `${head()}<section class="title"><h1 tabindex="-1" class="focus">${esc(T.gamesTitle)}</h1><p class="soft">${esc(T.gamesSub)}</p></section>${kinds}
+    <section class="kind"><h2>${esc(T.special)}</h2><div class="tasks">${sp('daily', 'star', T.daily, dd ? T.dailyDone : T.dailySub)}${sp('mixed', 'map', T.mixed, T.mixedSub)}${sp('expert', 'flame', T.expert, T.expertSub)}${missed().length ? sp('review', 'wrench', T.review, fmt(T.reviewN, missed().length)) : ''}</div></section>`;
+}
+
+// ── Альбом и капитан ──
+function albumView() {
+  const n = Object.keys(S.stickers).length;
+  return `${head()}<section class="title"><h1 tabindex="-1" class="focus">${esc(T.albumTitle)}</h1><p class="soft">${esc(n ? fmt(T.albumSub, n, meta.topics.length) : T.albumEmpty)}</p></section>
+    <section class="album">${meta.topics.map((t, i) => { const on = S.stickers[t.id]; return `<button class="slot-s ${on ? 'on' : ''}" data-act="peek" data-id="${t.id}" style="--tilt:${[-5, 3, -2, 5, -4][i % 5]}deg"><span class="sticker">${port(t.id)}</span>${on ? '' : starRow(stars(t.id).total)}<b>${esc(name(t.id))}</b></button>`; }).join('')}</section>`;
+}
+function logView() {
+  const lv = P.levelOf(S), xp = P.totalXp(S), rank = T.ranks[Math.min(T.ranks.length - 1, Math.floor((lv - 1) / 3))], got = Object.keys(ACH).filter(k => S.ach[k]).length;
+  const stat = (v, l) => `<li><b>${v}</b><span>${esc(l)}</span></li>`, who = user?.name || user?.full_name || user?.username || user?.email || '';
+  return `${head()}<section class="cabin"><img src="assets/ui/lara.webp" alt=""><div><h1 tabindex="-1" class="focus">${esc(rank)}</h1><p>${esc(fmt(T.level, lv))}, ${xp} XP</p>${bar(xp % P.LEVEL_XP, P.LEVEL_XP)}<p class="soft">${esc(fmt(T.toNext, P.LEVEL_XP - xp % P.LEVEL_XP))}</p></div></section>
+    ${user ? '' : `<section class="note"><p>${esc(T.guestSave)}</p><button class="btn" data-act="login">${esc(T.signIn)}</button></section>`}
+    <ul class="stats">${stat(P.currentStreak(S), T.streak)}${stat(P.solvedCount(S), T.solved)}${stat(P.learnedCount(S), T.learned)}${stat(Object.keys(S.stickers).length, T.stickers)}</ul>
+    ${dailyBox()}<section class="kind"><h2>${esc(T.ach)} ${got}/${Object.keys(ACH).length}</h2><ul class="ach">${Object.keys(ACH).map(k => `<li class="${S.ach[k] ? 'on' : ''}">${icon('star', S.ach[k] ? 'on' : '')}<span><b>${esc(T.ACH[k][0])}</b><small>${esc(T.ACH[k][1])}</small></span></li>`).join('')}</ul></section>
+    <section class="opts-box">${A.canRead(LANG, recorded.size > 0) ? `<label class="switch"><input type="checkbox" data-act="autoread" ${store.get(READ_KEY) === '1' ? 'checked' : ''}><span>${esc(T.readAloud)}</span></label>` : ''}${user ? `<p class="soft">${who ? esc(fmt(T.account, who)) + '. ' : ''}${cloud ? esc(T.synced) : ''}</p>` : ''}</section>`;
+}
+
+// ── Окна ──
+function sheet(html) {
+  closeSheet();
+  const d = document.createElement('dialog');
+  d.className = 'sheet'; d.innerHTML = `<button class="round x" data-act="close" aria-label="${esc(T.close)}">×</button>${html}`;
+  d.addEventListener('click', e => { if (e.target === d) closeSheet(); else act(e); });
+  d.addEventListener('close', () => d.remove());
+  document.body.append(d); d.showModal();
+}
+function closeSheet() { document.querySelector('dialog.sheet')?.close(); }
+const askLogin = () => { A.sfx('hint'); if (user && window.AlbaAccess) return void AlbaAccess.require('game-cosmos', { lang: LANG, name: 'Albamen Cosmos' }).then(ok => { if (ok) { full = true; render(); } }); sheet(`<img class="sheet-girl" src="assets/ui/lara.webp" alt=""><h2>${esc(T.lockTitle)}</h2><p>${esc(T.lockText)}</p><button class="btn wide" data-act="login">${esc(T.signIn)}</button><button class="btn ghost wide" data-act="stay">${esc(T.stay)}</button>`); };
+
+// ── Рисуем ──
+const VIEWS = { map: mapView, stop: stopView, cards: cardsView, quiz: quizView, game: gameView, sticker: stickerView, games: gamesView, album: albumView, log: logView };
+const TAB_VIEWS = ['map', 'games', 'album', 'log'];
+function focusTop() { root.querySelector('.view .focus')?.focus({ preventScroll: true }); }
+function render(entering = false) {
+  const tab = TAB_VIEWS.includes(view.name);
+  root.innerHTML = `<main class="view v-${view.name}">${VIEWS[view.name]()}</main>${tab ? tabs() : ''}`;
+  if (view.name === 'map') layoutMap(entering);
+  if (view.name === 'game') runGame();
+  if (!entering) return;
+  const back = view.name === 'map' && lastTopic && root.querySelector(`.stop[data-id="${lastTopic}"]`);
+  if (back) back.scrollIntoView({ block: 'center' }); else scrollTo(0, 0);
+  if (!back) focusTop();
+  if (view.name === 'sticker') A.sfx('sticker'); else if (view.name === 'quiz') afterQuestion();
+}
+function afterQuestion() {
+  const id = view.ids[view.i];
+  if (!id) return;
+  for (const src of [meta.q[id].b, meta.q[view.ids[view.i + 1]]?.f]) if (src) new Image().src = pic(src);
+  if (store.get(READ_KEY) === '1') setTimeout(() => view.name === 'quiz' && view.picked === null && listen(true), 350);
+}
+
+const ACT = {
+  tab: d => { if (d.to !== view.name) go({ name: d.to }); },
+  sound: (d, b) => { A.setSound(!A.soundOn()); A.sfx('tap'); b.outerHTML = soundBtn(); },
+  up, login, close: closeSheet, stay: closeSheet,
+  stop: d => (isOpen(d.id) ? (closeSheet(), go({ name: 'stop', id: d.id })) : askLogin()),
+  cards: d => go({ name: 'cards', id: d.id }, { replace: view.name !== 'stop' }),
+  quiz: d => go({ name: 'quiz', id: d.id }, { replace: view.name !== 'stop' }),
+  game: d => (isOpen(d.id) ? go({ name: 'game', id: d.id }) : askLogin()),
+  special: d => (full || d.mode === 'review' ? go({ name: 'quiz', mode: d.mode }) : askLogin()),
+  review: () => go({ name: 'quiz', mode: 'review' }),
+  round: () => go({ name: 'quiz', id: view.id, mode: view.mode }, { replace: true }),
+  replay: () => go({ name: 'game', id: view.id }, { replace: true }),
+  sticker: () => go({ name: 'sticker', id: view.sticker }, { replace: true }),
+  flip: () => { view.flipped = !view.flipped; A.sfx('flip'); const c = root.querySelector('.card'); c.classList.toggle('up', view.flipped); setTimeout(() => { if (view.name === 'cards') render(); }, calm() ? 0 : 420); },
+  mark: d => {
+    const id = view.ids[view.i], ok = d.ok === '1', before = snap(view.id), gain = P.studyCard(S, id, ok);
+    if (ok) view.learned++; else if (!view.back.has(id)) { view.back.add(id); view.ids.push(id); }
+    A.sfx(ok ? 'ok' : 'tap'); settle(view.id, before);
+    view.i++; view.flipped = false; render(); scrollTo(0, 0); focusTop(); if (gain) floatXp(gain);
+    if (!view.ids[view.i] && view.wonStar) A.sfx('star');
+  },
+  pick: d => pick(+d.k),
+  hint: () => { view.hint = true; view.off = P.shuffle([1, 2, 3]).slice(0, 2); A.sfx('hint'); render(); },
+  next: () => { view.i++; A.hush(); if (view.ids[view.i]) nextOptions(); render(); scrollTo(0, 0); focusTop(); afterQuestion(); if (!view.ids[view.i] && view.wonStar) A.sfx('star'); },
+  listen: () => listen(false),
+  autoread: (d, b) => store.set(READ_KEY, b.checked ? '1' : '0'),
+  fact: d => view.fact?.(+d.fact),
+  peek: d => {
+    const t = topic(d.id), on = S.stickers[t.id];
+    if (!isOpen(t.id)) return askLogin();
+    sheet(`<div class="sticker huge ${on ? '' : 'off'}">${port(t.id)}</div><h2>${esc(name(t.id))}</h2><p>${esc(on ? T.stickerReady : T.stickerHow)}</p>${on ? `<a class="btn alt wide" href="${t.href[LANG]}">${icon('cube')}${esc(T.link[t.link])}</a>` : ''}<button class="btn ${on ? 'ghost' : ''} wide" data-act="stop" data-id="${t.id}">${esc(T.visit)}</button>`);
+  }
+};
+function act(e) {
+  const b = e.target.closest('[data-act],[data-fact]');
+  if (!b || b.disabled) return;
+  const name = b.dataset.act || 'fact';
+  if (['tab', 'stop', 'cards', 'quiz', 'game', 'special', 'review', 'round', 'up', 'peek', 'stay', 'close', 'replay', 'next'].includes(name)) A.sfx('tap');
+  ACT[name]?.(b.dataset, b);
+}
+root.addEventListener('click', act);
+addEventListener('keydown', e => { if (view.name === 'quiz' && view.picked === null && /^[1-4]$/.test(e.key)) root.querySelectorAll('.opt')[e.key - 1]?.click(); });
+let rs = 0;
+addEventListener('resize', () => { cancelAnimationFrame(rs); rs = requestAnimationFrame(() => layoutMap(false)); });
+A.onVoices(() => { if (view.name === 'quiz' && view.ids && view.picked === null && !root.querySelector('.listen')) render(); });
+
+// ── Небо: один рисунок на весь экран ──
+function sky() {
+  const c = document.createElement('canvas'), dpr = Math.min(2, devicePixelRatio || 1);
+  c.id = 'sky'; c.setAttribute('aria-hidden', 'true'); document.body.prepend(c);
+  const draw = () => {
+    const w = c.width = innerWidth * dpr, h = c.height = innerHeight * dpr, x = c.getContext('2d'), rnd = P.seeded('sky');
+    for (const [cx, cy, r, col] of [[0.85, 0.12, 0.75, '92,60,190'], [0.08, 0.5, 0.7, '30,110,200'], [0.75, 0.95, 0.8, '190,70,130']]) {
+      const g = x.createRadialGradient(cx * w, cy * h, 0, cx * w, cy * h, r * Math.max(w, h) * 0.6);
+      g.addColorStop(0, `rgba(${col},.34)`); g.addColorStop(1, `rgba(${col},0)`); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    }
+    for (let i = 0; i < w * h / 5200 / dpr; i++) {
+      const s = rnd() ** 3 * 1.7 * dpr + 0.4; x.globalAlpha = 0.25 + rnd() * 0.7; x.fillStyle = ['#fff', '#cfe0ff', '#ffe3cf'][Math.floor(rnd() * 3)];
+      x.beginPath(); x.arc(rnd() * w, rnd() * h, s, 0, 7); x.fill();
+    }
+    x.globalAlpha = 1;
+  };
+  let lastW = innerWidth; draw();
+  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; draw(); } });
+}
+
+// ── Старт ──
+try {
+  takeToken(); sky();
+  root.innerHTML = `<div class="boot"><img src="assets/ui/starsheep.webp" alt=""><p>${esc(T.loading)}</p></div>`;
+  const json = async p => { const r = await fetch(p + V); if (!r.ok) throw new Error(p); return r.json(); };
+  const [m, c, me, access, voice] = await Promise.all([json('content/meta.json'), json(`content/${LANG}.json`), api('/me'), window.AlbaAccess ? AlbaAccess.state() : null, json(`content/voice-${LANG}.json`).catch(() => [])]);
+  meta = m; text = c; user = me && !me.error ? me : null; full = access?.items?.['game-cosmos'] ? access.items['game-cosmos'].allowed : !!user; recorded = new Set(voice);
+  await loadProgress();
+  P.claimDaily(S); earnAch(true); save();
+  history.replaceState({ view: { name: 'map' } }, '');
+  open({ name: 'map' });
+} catch (e) {
+  console.error('[ALBAMEN Cosmos]', e);
+  root.innerHTML = `<div class="boot"><img src="assets/ui/starsheep.webp" alt=""><p>${esc(T.loadError)}</p><button class="btn" id="reload">${esc(T.reload)}</button></div>`;
+  document.getElementById('reload').onclick = () => location.reload();
+}

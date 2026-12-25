@@ -1,6 +1,9 @@
 # ALBAMEN Cosmos illustrations
 
-`manifest.json` is the image routing table for the game. Its `quiz` entries use
+Since 25 December 2026 the game takes its image routes from `content/meta.json`;
+`manifest.json` below is kept as the record of the original mapping.
+
+`manifest.json` is the original image routing table. Its `quiz` entries use
 the actual question IDs (for example, `Q-PLN-001`); its `cards` entries use the
 actual study-card IDs (for example, `FC-PLANET-006`). Each entry has a `front`
 image and a `back` image, with paths relative to this directory.
