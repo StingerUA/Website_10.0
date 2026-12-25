@@ -14,11 +14,12 @@ def material(st, path, p):
     def reader(var):
         r = UsdShade.Shader.Define(st, f'{path}/{var}'); r.CreateIdAttr('UsdPrimvarReader_float2'); r.CreateInput('varname', Sdf.ValueTypeNames.String).Set(var); r.CreateOutput('result', F2); return r
     readers = {}
-    def tex(name, file, var, space, wrap, normal=False):
+    def tex(name, file, var, space, wrap, normal=False, scale=None):
         r = readers.get(var) or readers.setdefault(var, reader(var))
         t = UsdShade.Shader.Define(st, f'{path}/{name}'); t.CreateIdAttr('UsdUVTexture'); t.CreateInput('file', Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath('textures/' + file))
         t.CreateInput('st', F2).ConnectToSource(r.ConnectableAPI(), 'result'); t.CreateInput('sourceColorSpace', TK).Set(space)
         t.CreateInput('wrapS', TK).Set(wrap); t.CreateInput('wrapT', TK).Set(wrap)
+        if scale: t.CreateInput('scale', Sdf.ValueTypeNames.Float4).Set(Gf.Vec4f(*scale, 1))
         if normal: t.CreateInput('scale', Sdf.ValueTypeNames.Float4).Set(Gf.Vec4f(2, 2, 2, 1)); t.CreateInput('bias', Sdf.ValueTypeNames.Float4).Set(Gf.Vec4f(-1, -1, -1, 0))
         return t
     def link(inp, typ, t, chan, ctyp): t.CreateOutput(chan, ctyp); s.CreateInput(inp, typ).ConnectToSource(t.ConnectableAPI(), chan)
@@ -33,25 +34,30 @@ def material(st, path, p):
     if 'normal' in f: link('normal', Sdf.ValueTypeNames.Normal3f, tex('Normal', f['normal'], 'st', 'raw', wrap, True), 'rgb', F3)
     if not palette:
         link('occlusion', F, tex('Shade', 'shade.png', 'st1', 'raw', 'clamp'), 'r', F)
-        if any(x > 0 for x in p['emissive']): s.CreateInput('emissiveColor', C).Set(Gf.Vec3f(*p['emissive']))
+        if any(x > 0 for x in p['emissive']):
+            if p.get('glow') and 'color' in f: link('emissiveColor', C, tex('Glow', f['color'], 'st', 'sRGB', wrap, scale=p['emissive']), 'rgb', F3)
+            else: s.CreateInput('emissiveColor', C).Set(Gf.Vec3f(*p['emissive']))
+        if 'alpha' in f: link('opacity', F, tex('Alpha', f['alpha'], 'st', 'raw', wrap), 'r', F)
+        elif p.get('opacity', 1) < 1: s.CreateInput('opacity', F).Set(p['opacity'])
+        if p.get('coat'): s.CreateInput('clearcoat', F).Set(1.0); s.CreateInput('clearcoatRoughness', F).Set(.05)
     return mat
 
 for name in names:
     src = f'{work}/{name}'; m = json.load(open(f'{src}/model.json')); tmp = tempfile.mkdtemp()
     st = Usd.Stage.CreateNew(f'{tmp}/{name}.usdc'); UsdGeom.SetStageUpAxis(st, UsdGeom.Tokens.y); UsdGeom.SetStageMetersPerUnit(st, 1)
-    root = UsdGeom.Xform.Define(st, f'/{name}'); st.SetDefaultPrim(root.GetPrim()); Usd.ModelAPI(root).SetKind(Kind.Tokens.component); UsdGeom.Scope.Define(st, f'/{name}/Materials'); tris = 0
+    top = name.replace('-', '_'); root = UsdGeom.Xform.Define(st, f'/{top}'); st.SetDefaultPrim(root.GetPrim()); Usd.ModelAPI(root).SetKind(Kind.Tokens.component); UsdGeom.Scope.Define(st, f'/{top}/Materials'); tris = 0
     for i, p in enumerate(m['parts']):
         rd = lambda e, t, w: np.fromfile(f'{src}/{i}.{e}', t).reshape(-1, w)
         P, N, T, I = rd('p', np.float32, 3), rd('n', np.float32, 3), rd('t', np.float32, 2).copy(), np.fromfile(f'{src}/{i}.i', np.uint32).astype(np.int32)
         T[:, 1] = 1 - T[:, 1]; T = np.round(T * 16384) / 16384; tris += len(I) // 3
-        key = f'm{i:02d}_' + ''.join(c if c.isalnum() else '_' for c in p['name']); mesh = UsdGeom.Mesh.Define(st, f'/{name}/{key}')
+        key = f'm{i:02d}_' + ''.join(c if c.isalnum() else '_' for c in p['name']); mesh = UsdGeom.Mesh.Define(st, f'/{top}/{key}')
         mesh.CreatePointsAttr(Vt.Vec3fArray.FromNumpy(P)); mesh.CreateNormalsAttr(Vt.Vec3fArray.FromNumpy(N)); mesh.SetNormalsInterpolation('vertex')
         mesh.CreateFaceVertexCountsAttr(Vt.IntArray.FromNumpy(np.full(len(I) // 3, 3, np.int32))); mesh.CreateFaceVertexIndicesAttr(Vt.IntArray.FromNumpy(I))
         mesh.CreateSubdivisionSchemeAttr('none'); mesh.CreateDoubleSidedAttr(False); mesh.CreateExtentAttr(Vt.Vec3fArray([Gf.Vec3f(*map(float, P.min(0))), Gf.Vec3f(*map(float, P.max(0)))]))
         pv = UsdGeom.PrimvarsAPI(mesh); pv.CreatePrimvar('st', Sdf.ValueTypeNames.TexCoord2fArray, 'vertex').Set(Vt.Vec2fArray.FromNumpy(T.astype(np.float32)))
         if 'tex' in p:
             S = np.fromfile(f'{src}/{i}.s', np.float32); pv.CreatePrimvar('st1', Sdf.ValueTypeNames.TexCoord2fArray, 'vertex').Set(Vt.Vec2fArray.FromNumpy(np.stack([S, np.full_like(S, .5)], 1)))
-        UsdShade.MaterialBindingAPI.Apply(mesh.GetPrim()).Bind(material(st, f'/{name}/Materials/{key}', p))
+        UsdShade.MaterialBindingAPI.Apply(mesh.GetPrim()).Bind(material(st, f'/{top}/Materials/{key}', p))
     st.GetRootLayer().Save(); res = os.path.abspath(f'{out}/{name}.usdz')
     # usdz = zip without compression, every file aligned to 64 bytes (the writer does it), the scene first
     pics = sorted(f for f in os.listdir(src) if f.endswith(('.png', '.jpg')))

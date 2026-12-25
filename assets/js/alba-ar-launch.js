@@ -7,33 +7,35 @@
  * Scene Viewer and Quick Look read light copies of the models: /assets/models/ar/ (made by tools/ar/build.mjs).
  * map.json "_full": models with a rich copy for strong phones with good internet: glb for our own AR, usdz for the iPhone, sv for
  * Google Scene Viewer. The space station there has the interiors of all modules inside: enlarge it and step in
- * (tools/ar/iss-full.mjs); the telescopes have every part of the maximum-detail versions (tools/ar/telescopes.mjs).
+ * (tools/ar/iss-full.mjs); the telescopes, satellites, rovers, planets and the car have the parts of the maximum-detail versions (tools/ar/telescopes.mjs).
  * Weaker phones get the light copies, without any message.
  */
-import {deviceTier, netTier} from './alba-device.js?v=20261225f';
-const V = '20261225f';
+import {deviceTier, netTier} from './alba-device.js?v=20261225g';
+const V = '20261225g';
 const NO_GOOGLE = '#alba-ar-camera', SV_KEY = 'alba-ar-google-failed', DAY = 864e5;
 const isAndroid = /Android/i.test(navigator.userAgent);
 const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const base = new URL('../models/ar/', import.meta.url).href;
 
 const anchorMod = import('./alba-ar-anchor.js?v=' + V);
-let support;                                               // undefined = not known yet
-const supportReady = Promise.race([anchorMod.then(m => m.anchoredARSupport()), new Promise(r => setTimeout(r, 2500, null))]).then(s => (support = s), () => (support = null));
+// undefined = not known yet. The iPhone answers at once: no waiting for the module while a heavy model is being drawn
+let support = isIOS && !navigator.xr && document.createElement('a').relList?.supports?.('ar') ? 'quicklook' : undefined;
+const supportReady = Promise.race([anchorMod.then(m => m.anchoredARSupport()), new Promise(r => setTimeout(r, 2500, null))]).then(s => (support = s || support || null), () => (support = support || null));
 let map = {};
 const mapReady = fetch(base + 'map.json?v=' + V).then(r => r.ok ? r.json() : {}).then(m => { map = m; }).catch(() => {});
 
 const store = {get() { try { return +localStorage.getItem(SV_KEY) || 0; } catch { return 0; } }, set(v) { try { v ? localStorage.setItem(SV_KEY, v) : localStorage.removeItem(SV_KEY); } catch {} }};
 const fileName = src => /^(blob|data):/.test(src || '') ? '' : (src || '').split(/[?#]/)[0].split('/').pop().replace(/\.glb$/i, '');
+const isStandIn = src => fileName(src) === 'zaglushka';      // pages without the purchase show only this model, in AR too
 /* light copy; a bought model arrives as blob:, then its page name tells which one it is */
 function lightUrl({src, name}) {
-  const key = map[fileName(src)] || map[name];
+  const key = map[fileName(src)] || (!isStandIn(src) && map[name]);
   return key ? base + key + '.glb?v=' + V : '';
 }
 
 /* rich copy, if this phone and its internet can take it (always: 'usdz' files that replace building one in the browser) */
 function richUrl({src, name}, kind) {
-  const f = map._full && (map._full[fileName(src)] || map._full[name]);
+  const f = map._full && (map._full[fileName(src)] || (!isStandIn(src) && map._full[name]));
   if (!f) return '';
   const strong = deviceTier() === 'high' && netTier() !== 'slow', file = strong ? f[kind] : f[kind + 'Light'];   // not hdAllowed(): AR runs in the phone's own program, it can take more than the page
   return file ? base + file + '?v=' + V : '';

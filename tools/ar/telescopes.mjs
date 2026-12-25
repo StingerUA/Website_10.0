@@ -1,19 +1,29 @@
+// The new models were made with USDZ_TRIS=400000 SV_MB=7 (Earth and Saturn SV_MB=9)
 // node telescopes.mjs <assets/models dir> <out dir> <work dir> [names]
-// Detailed telescopes for AR, from the maximum-detail models (assets/models/hd):
+// Detailed models for AR, from the maximum-detail models (assets/models/hd):
 //   <work>/<name>/   meshes + textures, about 600 000 triangles -> telescopes_usdz.py makes <name>.usdz for iPhone
 //   <out>/<name>-sv.glb   for Google Scene Viewer: plain glTF below 15 MB
 // Quick Look reads no vertex colours, so the baked shadows go another way: all parts of one plain colour share a single
 // material with a small palette picture (row = paint, column = shadow); foils, solar cells, boxes keep their own pictures
 // and get the shadow through a second set of texture coordinates (st1, iOS 16+).
-import {NodeIO, Document} from '@gltf-transform/core';
+import {NodeIO, Document, getBounds} from '@gltf-transform/core';
 import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
 import {MeshoptDecoder, MeshoptSimplifier, MeshoptEncoder} from 'meshoptimizer';
 import draco from 'draco3dgltf'; import sharp from 'sharp'; import fs from 'fs';
 const [src, out, work, only] = process.argv.slice(2);
-const NAMES = 'hubble jameswebb kepler chandra spitzer tess euclid gaia roman herschel cgro fermi'.split(' ').filter(n => !only || only.split(',').includes(n));
+const PLANETS = 'mercury venus earth mars jupiter saturn uranus neptune'.split(' ');
+const NAMES = ('hubble jameswebb kepler chandra spitzer tess euclid gaia roman herschel cgro fermi ' +
+  'turksat-1b turksat-2a turksat-3a turksat-4a turksat-5a turksat-5b turksat-6a rasat gokturk-1 gokturk-2 imece lagari sputnik voyager1 marsodyssey marsreconnaissance exomars ' +
+  'curiosity perseverance opportunity sojourner zhurong ingenuity toyota ' + PLANETS.join(' ')).split(' ').filter(n => !only || only.split(',').includes(n));
 const SIZE = 1;                                  // metres, longest side when it is put in the room
 const USDZ_TRIS = +process.env.USDZ_TRIS || 600000, SV_MB = +process.env.SV_MB || 13.6;
-const KEEP = /MLI|Kapton$|Teflon|Sunshield|CFRP|Honeycomb|Solar|Silicon|Circuit|^Box|OSR|CCD|etector/;   // always with their own pictures
+/* size in the room, as in alba-ar-anchor.js: models made in real size (0.4-5 m) keep it, the others are 1 m */
+const TELE = /^(hubble|jameswebb|kepler|chandra|spitzer|tess|euclid|gaia|roman|herschel|cgro|fermi)$/;
+async function roomSize(name) {
+  const f = `${src}/${name}.glb`; if (TELE.test(name) || !fs.existsSync(f)) return 1;
+  const b = getBounds((await io.read(f)).getRoot().listScenes()[0]), big = Math.max(...b.max.map((v, i) => v - b.min[i])); return big >= .4 && big <= 5 ? big : 1;
+}
+const KEEP = /MLI|Kapton$|Teflon|Sunshield|CFRP|Honeycomb|Solar|Silicon|cells|gold$|Circuit|^Box|OSR|CCD|etector|Flag|record|plate$|label|badge|Tyre|Instruments|screen|Seat|Leather|Carpet|Wheel|skin/;   // always with their own pictures
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'draco3d.decoder': await draco.createDecoderModule(), 'meshopt.decoder': MeshoptDecoder});
 await MeshoptSimplifier.ready; await MeshoptEncoder.ready;
 const srgb = v => Math.round(255 * (v <= .0031308 ? 12.92 * v : 1.055 * Math.max(0, v) ** (1 / 2.4) - .055)), linear = b => { b /= 255; return b <= .04045 ? b / 12.92 : ((b + .055) / 1.055) ** 2.4; };
@@ -74,13 +84,17 @@ async function paint(m) {   // one flat colour, roughness and metalness of a mat
 const jpg = (img, max, q, sub) => sharp(img).resize(max, max, {fit: 'inside', withoutEnlargement: true}).flatten({background: '#fff'}).jpeg({quality: q, mozjpeg: true, chromaSubsampling: sub}).toBuffer();
 /* how strong a relief picture is, in steps of 0..255: a weak one needs finer JPEG, or its blocks show in the reflections */
 const relief = async img => Math.max(...(await sharp(img).stats()).channels.slice(0, 2).map(c => c.stdev));
-async function pictures(m, big) {
-  const f = m.getBaseColorFactor(), t = {}, b = m.getBaseColorTexture(), n = m.getNormalTexture(), r = m.getMetallicRoughnessTexture();
+async function pictures(m, big, fine = big) {
+  const f = m.getBaseColorFactor(), t = {}, blend = m.getAlphaMode() === 'BLEND', glow = !!m.getEmissiveTexture(), b = m.getBaseColorTexture(), n = m.getNormalTexture(), r = m.getMetallicRoughnessTexture();
+  if (blend && b) t.alpha = await sharp(b.getImage()).ensureAlpha().extractChannel(3).resize(Math.min(big, 4096), Math.min(big, 4096), {fit: 'inside', withoutEnlargement: true}).jpeg({quality: 90, mozjpeg: true}).toBuffer();
   if (b) { let im = b.getImage(); if (f.slice(0, 3).some(x => x < .995)) { const {data, info} = await sharp(im).removeAlpha().raw().toBuffer({resolveWithObject: true}); for (let i = 0; i < data.length; i++) data[i] = srgb(linear(data[i]) * f[i % 3]); im = await sharp(data, {raw: info}).png().toBuffer(); } t.color = await jpg(im, big, 88, '4:4:4'); }
-  if (n) { const s = await relief(n.getImage()); if (s > 1.2) { t.normal = await jpg(n.getImage(), big, s < 6 ? 97 : 90, '4:4:4'); t.fine = s < 6; } }
+  if (n) { const s = await relief(n.getImage()); if (s > 1.2) { t.normal = await jpg(n.getImage(), fine, s < 6 ? 97 : 90, '4:4:4'); t.fine = s < 6; } }
   if (r) { let im = r.getImage(); const {data, info} = await sharp(im).removeAlpha().raw().toBuffer({resolveWithObject: true}); for (let i = 0; i < data.length; i += info.channels) { data[i] = 255; data[i + 1] = Math.round(data[i + 1] * m.getRoughnessFactor()); data[i + 2] = Math.round(data[i + 2] * m.getMetallicFactor()); } t.mr = await jpg(await sharp(data, {raw: info}).png().toBuffer(), 512, 88, '4:4:4'); }
-  return {t, color: f.slice(0, 3), rough: m.getRoughnessFactor(), metal: m.getMetallicFactor(), emissive: m.getEmissiveFactor()};
+  return {t, color: f.slice(0, 3), rough: m.getRoughnessFactor(), metal: m.getMetallicFactor(), emissive: m.getEmissiveFactor(), glow, opacity: blend ? f[3] : 1, coat: m.getExtension('KHR_materials_clearcoat') ? 1 : 0};
 }
+/* colour + opacity in one PNG for glTF */
+async function cutout(color, alpha, big) { const {data, info} = await sharp(color).resize(big, big, {fit: 'inside', withoutEnlargement: true}).removeAlpha().raw().toBuffer({resolveWithObject: true});
+  return sharp(data, {raw: info}).joinChannel(await sharp(alpha).resize(info.width, info.height, {fit: 'fill'}).extractChannel(0).raw().toBuffer(), {raw: {width: info.width, height: info.height, channels: 1}}).png({compressionLevel: 9}).toBuffer(); }
 const COLS = 32, ROW = 16;
 async function palette(rows) {
   let H = 32; while (H < rows.length * ROW) H *= 2;
@@ -94,12 +108,12 @@ const shadeU = a => (.5 + Math.min(1, Math.max(0, a)) * (COLS - 1)) / COLS;
 /* parts of the model at a given fineness: [{name, mat | null (palette), P N T A I}] */
 function assemble(list, err) {
   const parts = [], plain = {P: [], N: [], T: [], I: [], n: 0}; let tris = 0;
-  for (const o of list) { const c = compact(o.g, reduced(o.g, err, o.own)); if (!c.I.length) continue; tris += c.I.length / 3;
+  for (const o of list) { const c = compact(o.g, o.name === 'Rings' ? o.g.I : reduced(o.g, err, o.own)); if (!c.I.length) continue; tris += c.I.length / 3;
     if (o.own) { parts.push({name: o.name, mat: o, ...c}); continue; }
     const k = c.P.length / 3, T = new Float32Array(k * 2); for (let i = 0; i < k; i++) { T[i * 2] = shadeU(c.A[i]); T[i * 2 + 1] = o.row; }
     plain.P.push(c.P); plain.N.push(c.N); plain.T.push(T); plain.I.push(c.I.map(x => x + plain.n)); plain.n += k; }
   const cat = (l, F) => { const r = new F(l.reduce((s, x) => s + x.length, 0)); let q = 0; for (const x of l) { r.set(x, q); q += x.length; } return r; };
-  parts.unshift({name: 'Parts', mat: null, P: cat(plain.P, Float32Array), N: cat(plain.N, Float32Array), T: cat(plain.T, Float32Array), I: cat(plain.I, Uint32Array)});
+  if (plain.n) parts.unshift({name: 'Parts', mat: null, P: cat(plain.P, Float32Array), N: cat(plain.N, Float32Array), T: cat(plain.T, Float32Array), I: cat(plain.I, Uint32Array)});
   return {parts, tris};
 }
 const verts = parts => parts.reduce((s, p) => s + p.P.length / 3, 0);
@@ -111,31 +125,36 @@ function fit(list, ok, label) {   // finest version that fits
 }
 
 for (const name of NAMES) {
-  const t0 = Date.now(), doc = await io.read(`${src}/hd/${name}.glb`), mats = collect(doc.getRoot()), list = [], rows = []; let total = 0, before = 0;
+  const t0 = Date.now(), planet = PLANETS.includes(name), room = await roomSize(name), doc = await io.read(`${src}/hd/${name}.glb`);
+  // a planet stands closed in the room: no faces of the cut; Quick Look and Scene Viewer have no glowing air
+  for (const mesh of doc.getRoot().listMeshes()) for (const p of mesh.listPrimitives()) { const m = p.getMaterial(); if (m.getExtras().rim || planet && / (cut|inside)$/.test(m.getName())) p.dispose(); }
+  const mats = collect(doc.getRoot()), list = [], rows = []; let total = 0, before = 0;
   for (const o of mats.values()) { o.area = area(o); total += o.area; before += o.I.length / 3; }
-  for (const [m, o] of mats) { const own = !!m.getBaseColorTexture() && (KEEP.test(m.getName()) || o.area > .05 * total) || m.getEmissiveFactor().some(x => x > 0);
-    const e = {name: m.getName(), own, g: weld(o, own), share: o.area / total}; if (own) Object.assign(e, await pictures(m, 2048)); else { e.row = rows.length; rows.push(await paint(m)); } list.push(e); }
+  for (const [m, o] of mats) { const outer = planet && [...mats.values()].slice(0, 2).some(x => x === o && x.area > .15 * total) , own = planet || m.getAlphaMode() === 'BLEND' || /^Pearl/.test(m.getName()) || !!m.getBaseColorTexture() && (KEEP.test(m.getName()) || o.area > .05 * total) || m.getEmissiveFactor().some(x => x > 0);
+    const e = {name: m.getName(), own, g: weld(o, own), share: o.area / total}; if (own) Object.assign(e, planet ? await pictures(m, outer ? 6144 : 2048, outer ? 4096 : 2048) : await pictures(m, 2048), {outer}); else { e.row = rows.length; rows.push(await paint(m)); } list.push(e); }
+  if (!rows.length) rows.push({color: [1, 1, 1], rough: 1, metal: 0});
   const pal = await palette(rows); for (const e of list) if (!e.own) e.row = (e.row * ROW + ROW / 2) / pal.H;
   /* iPhone */
   const A = fit(list, r => r.tris <= USDZ_TRIS), dir = `${work}/${name}`; fs.rmSync(dir, {recursive: true, force: true}); fs.mkdirSync(dir, {recursive: true});
   const save = (f, a) => fs.writeFileSync(`${dir}/${f}`, Buffer.from(a.buffer, a.byteOffset, a.byteLength));
   fs.writeFileSync(`${dir}/palette.png`, pal.color); fs.writeFileSync(`${dir}/palette_mr.png`, pal.mr); fs.writeFileSync(`${dir}/shade.png`, pal.shade);
   fs.writeFileSync(`${dir}/model.json`, JSON.stringify({name, parts: A.parts.map((p, i) => {
-    save(`${i}.p`, p.P); save(`${i}.n`, p.N); save(`${i}.t`, p.T); save(`${i}.i`, p.I); if (!p.mat) return {name: p.name};
+    save(`${i}.p`, p.P.map(x => x * room)); save(`${i}.n`, p.N); save(`${i}.t`, p.T); save(`${i}.i`, p.I); if (!p.mat) return {name: p.name};
     save(`${i}.s`, Float32Array.from(p.A, shadeU)); const id = p.name.replace(/\W+/g, '_'), f = {}; for (const [k, b] of Object.entries(p.mat.t)) if (k !== 'fine') { f[k] = `${id}_${k}.jpg`; fs.writeFileSync(`${dir}/${f[k]}`, b); }
-    return {name: p.name, tex: f, color: p.mat.color, rough: p.mat.rough, metal: p.mat.metal, emissive: p.mat.emissive}; })}));
+    return {name: p.name, tex: f, color: p.mat.color, rough: p.mat.rough, metal: p.mat.metal, emissive: p.mat.emissive, glow: p.mat.glow, opacity: p.mat.opacity, coat: p.mat.coat}; })}));
   /* Google Scene Viewer */
-  const small = {}; let texBytes = 60000; for (const e of list) if (e.own) { small[e.name] = {}; for (const [k, b] of Object.entries(e.t)) if (k !== 'fine') texBytes += (small[e.name][k] = await jpg(b, k === 'mr' ? 512 : 1024, k !== 'normal' ? 86 : e.t.fine ? 97 : 88, k === 'normal' && e.t.fine ? '4:4:4' : '4:2:0')).length; }
+  const small = {}; let texBytes = 60000; for (const e of list) if (e.own) { small[e.name] = {}; if (e.t.alpha) texBytes += (small[e.name].color = await cutout(e.t.color, e.t.alpha, e.outer ? 2048 : 1024)).length;
+    for (const [k, b] of Object.entries(e.t)) if (k !== 'fine' && k !== 'alpha' && !(k === 'color' && e.t.alpha)) texBytes += (small[e.name][k] = await jpg(b, k === 'mr' ? 512 : e.outer ? k === 'color' ? 4096 : 2048 : 1024, k !== 'normal' ? 86 : e.t.fine ? 97 : 88, k === 'normal' && e.t.fine ? '4:4:4' : '4:2:0')).length; }
   const G = fit(list, r => (verts(r.parts) * 32 + r.tris * 12 + texBytes) / 1048576 <= SV_MB), d = new Document(), buf = d.createBuffer(), acc = (type, a, norm) => d.createAccessor().setType(type).setArray(a).setBuffer(buf).setNormalized(!!norm);
   const tex = (n, b) => d.createTexture(n).setImage(new Uint8Array(b)).setMimeType(b[0] === 0x89 ? 'image/png' : 'image/jpeg'), mesh = d.createMesh(name);
   for (const p of G.parts) {
-    const pr = d.createPrimitive().setIndices(acc('SCALAR', p.I)).setAttribute('POSITION', acc('VEC3', p.P)).setAttribute('NORMAL', acc('VEC3', p.N)), M = d.createMaterial(p.name);
+    const pr = d.createPrimitive().setIndices(acc('SCALAR', p.I)).setAttribute('POSITION', acc('VEC3', p.P.map(x => x * room))).setAttribute('NORMAL', acc('VEC3', p.N)), M = d.createMaterial(p.name);
     if (!p.mat) { pr.setAttribute('TEXCOORD_0', acc('VEC2', Uint16Array.from(p.T, x => Math.round(x * 65535)), true)); M.setBaseColorTexture(tex('palette', pal.color)).setMetallicRoughnessTexture(tex('palette mr', pal.mr)).setMetallicFactor(1).setRoughnessFactor(1); for (const i of [M.getBaseColorTextureInfo(), M.getMetallicRoughnessTextureInfo()]) i.setWrapS(33071).setWrapT(33071); }
     else { const s = small[p.name]; pr.setAttribute('TEXCOORD_0', acc('VEC2', p.T)); const c = new Uint8Array(p.A.length * 4); p.A.forEach((a, i) => { const v = Math.round(255 * Math.min(1, a)); c.set([v, v, v, 255], i * 4); }); pr.setAttribute('COLOR_0', acc('VEC4', c, true));
-      if (s.color) M.setBaseColorTexture(tex(p.name + ' colour', s.color)); else M.setBaseColorFactor([...p.mat.color, 1]); if (s.normal) M.setNormalTexture(tex(p.name + ' normal', s.normal));
+      if (s.color) M.setBaseColorTexture(tex(p.name + ' colour', s.color)); else M.setBaseColorFactor([...p.mat.color, p.mat.opacity]); if (p.mat.opacity < 1 || p.mat.t.alpha) M.setAlphaMode('BLEND'); if (p.mat.glow) M.setEmissiveTexture(M.getBaseColorTexture()); if (s.normal) M.setNormalTexture(tex(p.name + ' normal', s.normal));
       if (s.mr) M.setMetallicRoughnessTexture(tex(p.name + ' mr', s.mr)).setMetallicFactor(1).setRoughnessFactor(1); else M.setMetallicFactor(p.mat.metal).setRoughnessFactor(p.mat.rough); M.setEmissiveFactor(p.mat.emissive); }
     mesh.addPrimitive(pr.setMaterial(M)); }
   const scene = d.createScene(name).addChild(d.createNode(name).setMesh(mesh)); d.getRoot().setDefaultScene(scene);
   const bin = await new NodeIO().writeBinary(d); fs.writeFileSync(`${out}/${name}-sv.glb`, bin);
-  console.log(name, Math.round(before), '| iPhone', Math.round(A.tris), 'tris', verts(A.parts), 'verts', A.parts.length, 'materials, error', (A.err * 1e3).toFixed(3), 'mm | Google', Math.round(G.tris), 'tris', (G.err * 1e3).toFixed(3), 'mm', (bin.length / 1048576).toFixed(1), 'MB, pictures', (texBytes / 1048576).toFixed(1), 'MB |', ((Date.now() - t0) / 1000 | 0) + ' s', '| own:', list.filter(e => e.own).map(e => e.name).join(', '));
+  console.log(name, room.toFixed(2) + ' m', Math.round(before), '| iPhone', Math.round(A.tris), 'tris', verts(A.parts), 'verts', A.parts.length, 'materials, error', (A.err * 1e3).toFixed(3), 'mm | Google', Math.round(G.tris), 'tris', (G.err * 1e3).toFixed(3), 'mm', (bin.length / 1048576).toFixed(1), 'MB, pictures', (texBytes / 1048576).toFixed(1), 'MB |', ((Date.now() - t0) / 1000 | 0) + ' s', '| own:', list.filter(e => e.own).map(e => e.name).join(', '));
 }

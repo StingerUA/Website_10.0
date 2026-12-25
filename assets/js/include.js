@@ -1921,7 +1921,7 @@ function ensureModelViewerLoaded() {
     if (!document.querySelector('script[src*="/assets/js/alba-viewer.js"]')) {
       const s = document.createElement('script');
       s.type = 'module';
-      s.src = '/assets/js/alba-viewer.js?v=20261225f';
+      s.src = '/assets/js/alba-viewer.js?v=20261225g';
       document.head.appendChild(s);
     }
     return;

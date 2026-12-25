@@ -26,7 +26,7 @@
     frame = document.createElement('iframe');
     frame.className = 'home-iss-frame';
     frame.title = title;
-    frame.src = sourcePath + '?embed=home&v=20261225f';
+    frame.src = sourcePath + '?embed=home&v=20261225g';
     frame.allow = 'fullscreen; xr-spatial-tracking; camera; web-share';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
