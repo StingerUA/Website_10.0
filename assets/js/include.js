@@ -520,7 +520,7 @@ runAfterDomReady(() => {
         const settingsCopy = settingsLang === 'ru'
           ? {
               title:'Настройки виджета',
-              label:'Режим Альбамена',
+              label:'Режим Альбамэна',
               modelLabel:'Текстовая модель',
               imageLabel:'Создавать иллюстрацию',
               imageHint:'После полного ответа Albamen создаст одну картинку через Nano Banana.',
@@ -784,7 +784,7 @@ runAfterDomReady(() => {
       const playerLocale = (location.pathname || '').toLowerCase();
       const playerLang = playerLocale.startsWith('/eng/') ? 'en' : playerLocale.startsWith('/rus/') ? 'ru' : playerLocale.startsWith('/ar/') ? 'ar' : 'tr';
       const playerCopy = playerLang === 'ru'
-        ? { track: 'Голос Альбамена', play: 'Воспроизвести', pause: 'Пауза', stop: 'Стоп', ready: 'Готово к воспроизведению' }
+        ? { track: 'Голос Альбамэна', play: 'Воспроизвести', pause: 'Пауза', stop: 'Стоп', ready: 'Готово к воспроизведению' }
         : playerLang === 'en'
           ? { track: 'Albaman Voice', play: 'Play', pause: 'Pause', stop: 'Stop', ready: 'Ready to play' }
           : playerLang === 'ar'
@@ -942,7 +942,7 @@ runAfterDomReady(() => {
     } : isRu ? {
       placeholder: 'Напишите сообщение...',
       listening: 'Слушаю...',
-      connect: 'Запускаю Альбамена… первый ответ может занять до нескольких минут.',
+      connect: 'Запускаю Альбамэна… первый ответ может занять до нескольких минут.',
       initialStatus: 'Чем я могу вам помочь?',
       talkPrompt: 'Нажми и говори 🔊',
       welcomeBack: 'С возвращением, ',
@@ -1191,7 +1191,7 @@ runAfterDomReady(() => {
         const copy = document.createElement('span');
         copy.className = 'ai-loading-copy';
         const title = document.createElement('strong');
-        title.textContent = isRu ? 'Запускаю Альбамена…' : isEn ? 'Waking up Albaman…' : 'Albamen uyandırılıyor…';
+        title.textContent = isRu ? 'Запускаю Альбамэна…' : isEn ? 'Waking up Albaman…' : 'Albamen uyandırılıyor…';
         const detail = document.createElement('span');
         detail.textContent = isRu ? 'Первый ответ может занять несколько минут. Не закрывай чат.' : isEn ? 'The first reply can take a few minutes. Keep this chat open.' : 'İlk yanıt birkaç dakika sürebilir. Sohbeti açık tut.';
         copy.append(title, detail);
@@ -1335,7 +1335,7 @@ runAfterDomReady(() => {
         resetProgress();
         const els = ui();
         if (els) els.tot.textContent = '0:00';
-        setMode('loading', t('Загружаю голос Альбамена…', 'Loading Albaman voice…', 'جارٍ تحميل صوت ألبامين…', 'Albamen sesi yükleniyor…'));
+        setMode('loading', t('Загружаю голос Альбамэна…', 'Loading Albaman voice…', 'جارٍ تحميل صوت ألبامين…', 'Albamen sesi yükleniyor…'));
 
         abortCtrl = new AbortController();
         const workerUrl = 'https://divine-flower-a0ae.nncdecdgc.workers.dev';

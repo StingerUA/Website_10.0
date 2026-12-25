@@ -66,7 +66,7 @@
         { href: 'https://albaspace.com.tr/hyperclub', label: 'Hyper Club', external: true }
       ],
       albamen: [
-        { href: '/rus/albamen.html', label: 'АЛЬБАМЕН' },
+        { href: '/rus/albamen.html', label: 'АЛЬБАМЭН' },
         { href: '/orbital-atlas.html', label: 'ОРБИТАЛЬНЫЙ АТЛАС' },
         { href: '/rus/atlas.html', label: 'АТЛАС' },
         { href: '/rus/games.html', label: 'ИГРЫ' }

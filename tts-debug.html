@@ -91,7 +91,7 @@
     lastAudioBlob = null;
     const samples = {
       tr: 'Merhaba! Ben Albamen. Uzayın sırlarını birlikte keşfedelim.',
-      ru: 'Привет! Я Альбамен. Давай вместе исследовать тайны космоса.',
+      ru: 'Привет! Я Альбамэн. Давай вместе исследовать тайны космоса.',
       en: 'Hello! I am Albamen. Let us explore the secrets of space together.',
       ar: 'مرحباً! أنا ألبامين. هيا نستكشف أسرار الفضاء معاً.'
     };
@@ -167,7 +167,7 @@
       return;
     }
     log('log4', 'window.albamenSpeak найден. Запускаю тестовую серверную озвучку.', 'ok');
-    window.albamenSpeak('Привет! Я Альбамен.', 'ru')
+    window.albamenSpeak('Привет! Я Альбамэн.', 'ru')
       .then(() => log('log4', 'Вызов завершился.', 'ok'))
       .catch(error => log('log4', 'Ошибка TTS: ' + error.message, 'err'));
   }

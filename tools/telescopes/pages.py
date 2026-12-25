@@ -181,7 +181,7 @@ P = {
    "Разберите модель на части и найдите башни и кристаллы под ними."])),
 }
 ORDER = ['chandra', 'spitzer', 'tess', 'euclid', 'gaia', 'roman', 'herschel', 'cgro', 'fermi']
-HELLO = ("Uzaydaşlar, merhaba! 👋✨<br><br>\n\nBen Albamen.", "Spacemates, hello! 👋✨<br><br>\n\nI am Albaman.", "Космодрузья, здравствуйте! 👋✨<br><br>\n\nЯ Альбамен.")
+HELLO = ("Uzaydaşlar, merhaba! 👋✨<br><br>\n\nBen Albamen.", "Spacemates, hello! 👋✨<br><br>\n\nI am Albaman.", "Космодрузья, здравствуйте! 👋✨<br><br>\n\nЯ Альбамэн.")
 BYE = ("Vael-khrun — Bilgi ışığı çocukları yıldızlara ulaştırsın.", "Vael-khrun — May the light of knowledge guide children to the stars.", "Vael-khrun — Да свет знаний ведёт детей к звёздам.")
 TITLE = "{} – Alba Space"
 ATLAS_CART_IMG = re.compile(r"    function getImage\(\) \{.*?\n    \}\n", re.S)
@@ -198,7 +198,7 @@ def make(src, dst, slug, li, atlas):
     if atlas:   # the atlas page shows the locked placeholder: no "take the model apart" there
         end = ' '.join(x for x in re.split(r'(?<=[.!?])\s+', story[li][-1]) if not re.search('odel|модел', x))
         story = [story[i][:-1] + ([end] if i == li and end else []) for i in range(3)]
-        tail = ("Albamen'in Uzay Atlası'ndaki hikâyesini okuyun.", "Read Albaman's story in the Space Atlas.", "Прочитайте рассказ Альбамена в космическом атласе.")[li]
+        tail = ("Albamen'in Uzay Atlası'ndaki hikâyesini okuyun.", "Read Albaman's story in the Space Atlas.", "Прочитайте рассказ Альбамэна в космическом атласе.")[li]
         desc = [re.split(r'(?<=[.!?])\s+(?=3D modelini|Take its|Разберите)', d)[0] + ' ' + tail for d in desc]
     s = Path(src).read_text(encoding='utf-8')
     s = sub1(r'<title>.*?</title>', f'<title>{TITLE.format(names[li])}</title>', s)

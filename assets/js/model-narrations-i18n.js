@@ -659,7 +659,7 @@
 
     'zhurong': {
       kind: 'marsrover',
-      title: { tr: 'Zhurong', en: 'Zhurong', ru: 'Чжужун' },
+      title: { tr: 'Zhurong', en: 'Zhurong', ru: 'Журонг' },
       facts: {
         tr: [
           'Zhurong, Çin’in Tianwen-1 Mars görevinin roverıdır. Tianwen-1 2020’de fırlatıldı; Zhurong 14 Mayıs 2021’de Utopia Planitia bölgesine indi ve Çin’i Mars yüzeyinde başarılı biçimde rover çalıştıran ülkeler arasına soktu. Yaklaşık 240 kilogramlık altı tekerlekli araç güneş enerjisiyle çalışıyordu. 🇨🇳🔴',
@@ -670,7 +670,7 @@
           'Its cameras, weather instruments, surface sensors and ground-penetrating radar studied Martian soil and geology. A mission planned for about 90 sols continued for more than a year, and the rover travelled roughly 1.9 kilometres. Zhurong entered a dormant state as northern winter approached in 2022; communication did not resume as expected, and as of 2026 there is no verified announcement that active contact has been restored. 📡'
         ],
         ru: [
-          'Чжужун был марсоходом китайской миссии Tianwen-1. Комплекс стартовал в 2020 году, а 14 мая 2021-го Чжужун сел в равнине Утопия, сделав Китай одной из стран, сумевших успешно эксплуатировать марсоход на поверхности Марса. Шестиколёсный аппарат массой около 240 килограммов работал на солнечной энергии. 🇨🇳🔴',
+          'Журонг был марсоходом китайской миссии Tianwen-1. Комплекс стартовал в 2020 году, а 14 мая 2021-го Журонг сел в равнине Утопия, сделав Китай одной из стран, сумевших успешно эксплуатировать марсоход на поверхности Марса. Шестиколёсный аппарат массой около 240 килограммов работал на солнечной энергии. 🇨🇳🔴',
           'Камеры, метеоприборы, анализаторы поверхности и георадар исследовали грунт и геологию Марса. Миссия, рассчитанная примерно на 90 солов, продолжалась больше года, а аппарат прошёл около 1,9 километра. В 2022 году перед марсианской зимой он перешёл в спящий режим; связь в ожидаемое время не восстановилась, и по состоянию на 2026 год подтверждённых сообщений о возвращении активного контакта нет. 📡'
         ]
       }
