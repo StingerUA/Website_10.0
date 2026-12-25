@@ -243,7 +243,9 @@
     const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
     if (!gl) return;   // без WebGL остаётся ровный тёмный фон
 
-    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // «Уменьшить движение» в системе: небо не движется само (нет вращения, инерции и сдвига
+    // при прокрутке), но мерцает и по-прежнему откликается на мышь и палец
+    const motion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
     const stars = buildStars();
     let starProg, milkyProg, W = 0, H = 0, dpr = 1, focal = 1, maxSize = 64, ready = false;
 
@@ -331,49 +333,47 @@
     const mouse = { x: 0, y: 0 }, drag = { x: 0, y: 0 };
     let finger = null;
 
-    if (!calm) {
-      const passive = { passive: true, capture: true };
-      window.addEventListener('pointermove', e => {
-        if (e.pointerType === 'touch') return;
-        mouse.x = (e.clientX / window.innerWidth - 0.5) * SKY.mouse * window.innerWidth;
-        mouse.y = (e.clientY / window.innerHeight - 0.5) * SKY.mouse * window.innerWidth;
-        wake();
-      }, passive);
-      window.addEventListener('touchstart', e => {
-        const t = e.touches[0];
-        finger = { x: t.clientX, y: t.clientY, t: performance.now() };
-        fling.x = fling.y = 0;
-      }, passive);
-      window.addEventListener('touchmove', e => {
-        const t = e.touches[0], now = performance.now();
-        if (!finger) { finger = { x: t.clientX, y: t.clientY, t: now }; return; }
-        const dx = (finger.x - t.clientX) * SKY.touch, dy = (finger.y - t.clientY) * SKY.touch;
-        const dt = Math.max(8, now - finger.t) / 1000;
-        drag.x += dx; drag.y += dy;
-        fling.x += (dx / dt - fling.x) * 0.4; fling.y += (dy / dt - fling.y) * 0.4;
-        finger = { x: t.clientX, y: t.clientY, t: now };
-        wake();
-      }, passive);
-      const lift = e => {
-        if (e.touches.length) { finger = null; return; }
-        if (finger && performance.now() - finger.t > 80) fling.x = fling.y = 0;
-        finger = null;
-      };
-      window.addEventListener('touchend', lift, passive);
-      window.addEventListener('touchcancel', lift, passive);
-      window.addEventListener('scroll', () => wake(), { passive: true });
-    }
+    const passive = { passive: true, capture: true };
+    window.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      mouse.x = (e.clientX / window.innerWidth - 0.5) * SKY.mouse * window.innerWidth;
+      mouse.y = (e.clientY / window.innerHeight - 0.5) * SKY.mouse * window.innerWidth;
+      wake();
+    }, passive);
+    window.addEventListener('touchstart', e => {
+      const t = e.touches[0];
+      finger = { x: t.clientX, y: t.clientY, t: performance.now() };
+      fling.x = fling.y = 0;
+    }, passive);
+    window.addEventListener('touchmove', e => {
+      const t = e.touches[0], now = performance.now();
+      if (!finger) { finger = { x: t.clientX, y: t.clientY, t: now }; return; }
+      const dx = (finger.x - t.clientX) * SKY.touch, dy = (finger.y - t.clientY) * SKY.touch;
+      const dt = Math.max(8, now - finger.t) / 1000;
+      drag.x += dx; drag.y += dy;
+      fling.x += (dx / dt - fling.x) * 0.4; fling.y += (dy / dt - fling.y) * 0.4;
+      finger = { x: t.clientX, y: t.clientY, t: now };
+      wake();
+    }, passive);
+    const lift = e => {
+      if (e.touches.length) { finger = null; return; }
+      if (finger && performance.now() - finger.t > 80) fling.x = fling.y = 0;
+      finger = null;
+    };
+    window.addEventListener('touchend', lift, passive);
+    window.addEventListener('touchcancel', lift, passive);
+    window.addEventListener('scroll', () => wake(), { passive: true });
 
     // Полноэкранный 3D-просмотр и AR-камера закрывают небо целиком — не тратим на него батарею
     const covered = () => !!document.fullscreenElement ||
       document.body.classList.contains('neil-portrait-open') || !!document.querySelector('.alba-viewer-fs');
 
-    let raf = 0, last = 0, drawn = 0, active = 0, clock = 0, hidden = false, checked = 0, fade = 0;
+    let raf = 0, last = 0, drawn = 0, active = 0, clock = 0, turn = 0, hidden = false, checked = 0, fade = 0;
     const wake = () => { active = performance.now(); };
 
     function render() {
       const px = dpr / focal;
-      const cam = mul(mul(rotX(view.y * px), rotY(-view.x * px)), mul(base, rotZ(-clock * SKY.drift * RAD)));
+      const cam = mul(mul(rotX(view.y * px), rotY(-view.x * px)), mul(base, rotZ(-turn * RAD)));
       gl.viewport(0, 0, W, H);
       gl.clear(gl.COLOR_BUFFER_BIT);
       if (SKY.milkyWay > 0) {
@@ -394,7 +394,7 @@
       gl.uniform1f(starProg.u.uTime, clock % 3600);
       gl.uniform1f(starProg.u.uZero, W / dpr < 700 ? 4.5 : 5.3);
       gl.uniform1f(starProg.u.uFade, fade);
-      gl.uniform1f(starProg.u.uTwinkle, calm ? 0 : SKY.twinkle);
+      gl.uniform1f(starProg.u.uTwinkle, SKY.twinkle);
       gl.uniform1f(starProg.u.uMaxSize, maxSize);
       gl.bindBuffer(gl.ARRAY_BUFFER, starBuf);
       gl.enableVertexAttribArray(0);
@@ -413,6 +413,8 @@
       const dt = Math.min(0.1, (now - last) / 1000);
       last = drawn = now;
       clock += dt;
+      if (!motion.matches) turn += dt * SKY.drift;
+      else fling.x = fling.y = 0;
       fade = Math.min(1, fade + dt / 1.2);
       if (!finger) {
         drag.x += fling.x * dt; drag.y += fling.y * dt;
@@ -420,24 +422,21 @@
         fling.x *= slow; fling.y *= slow;
       }
       aim.x = mouse.x + drag.x;
-      aim.y = mouse.y + drag.y + window.scrollY * SKY.scroll;
+      aim.y = mouse.y + drag.y + (motion.matches ? 0 : window.scrollY * SKY.scroll);
       const ease = 1 - Math.exp(-dt * (finger ? 14 : 4.5));
       view.x += (aim.x - view.x) * ease;
       view.y += (aim.y - view.y) * ease;
       render();
     }
 
-    function still() { fade = 1; if (ready) render(); }   // «уменьшить движение»: неподвижное небо
-
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); ready = false; });
-    canvas.addEventListener('webglcontextrestored', () => { setup(); if (calm) still(); });
-    window.addEventListener('resize', () => { resize(); if (calm) still(); else wake(); });
+    canvas.addEventListener('webglcontextrestored', () => { setup(); });
+    window.addEventListener('resize', () => { resize(); wake(); });
 
     setup();
     resize();
-    view.y = window.scrollY * SKY.scroll;
-    if (calm) still();
-    else raf = requestAnimationFrame(t => { last = t; frame(t); });
+    if (!motion.matches) view.y = window.scrollY * SKY.scroll;
+    raf = requestAnimationFrame(t => { last = t; frame(t); });
   }
 
   try { startSky(); } catch (err) { console.warn('[particles] star sky failed', err); }
