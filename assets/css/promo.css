@@ -84,6 +84,8 @@ html body.pr-body .pr h3 { font-size: clamp(20px, 2vw, 27px); line-height: 1.22;
 .pr-fleet { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px clamp(14px, 2.6vw, 38px); align-items: end; margin-top: 44px !important; }
 .pr-fleet img { width: 100%; height: clamp(110px, 14vw, 190px) !important; object-fit: contain; object-position: bottom; }
 html body.pr-body .pr .pr-fleet li { color: var(--ice) !important; font-weight: 600; text-align: center !important; }
+.pr-fleet--worlds { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.pr-fleet--worlds img { height: auto !important; margin-bottom: 8px; }
 .pr-lede { max-width: 46ch; margin-top: 12px !important; font-size: 18px; }
 
 .pr-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px clamp(28px, 6vw, 90px); margin-top: 38px !important; }
@@ -189,6 +191,8 @@ html body.pr-body .pr .pr-dog__hint { flex-basis: 100%; font-size: 15px; pointer
   .pr-feats--phones .pr-shot img { height: 480px; }
   .pr-fleet { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 28px; }
   .pr-fleet li { grid-column: span 2; } .pr-fleet li:nth-child(n+4) { grid-column: span 3; }
+  .pr-fleet--worlds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pr-fleet--worlds li:nth-child(n) { grid-column: span 1; }
   .pr-steps, .pr-more, .pr-note { grid-template-columns: minmax(0, 1fr); }
   html body.pr-body .pr .pr-steps li { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: baseline; }
   .pr-steps li::before { margin: 0; font-size: 34px; }
