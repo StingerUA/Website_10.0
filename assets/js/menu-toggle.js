@@ -29,7 +29,8 @@
         { href: '/albamen.html', label: 'ALBAMEN' },
         { href: '/tr/orbital-atlas.html', label: 'YÖRÜNGE ATLASI' },
         { href: '/atlas.html', label: 'ATLAS' },
-        { href: '/games/index.html', label: 'OYUNLAR' }
+        { href: '/games/index.html', label: 'OYUNLAR' },
+        { href: '/apps/index.html', label: 'UYGULAMALAR' }
       ],
       about: [
         { href: '/hakkimizda.html', label: 'HAKKIMIZDA' },
@@ -49,7 +50,8 @@
         { href: '/eng/albamen.html', label: 'ALBAMAN' },
         { href: '/eng/orbital-atlas.html', label: 'ORBITAL ATLAS' },
         { href: '/eng/atlas.html', label: 'ATLAS' },
-        { href: '/eng/games.html', label: 'GAMES' }
+        { href: '/eng/games.html', label: 'GAMES' },
+        { href: '/eng/apps/index.html', label: 'APPS' }
       ],
       about: [
         { href: '/eng/hakkimizda.html', label: 'ABOUT US' },
@@ -69,7 +71,8 @@
         { href: '/rus/albamen.html', label: 'АЛЬБАМЭН' },
         { href: '/orbital-atlas.html', label: 'ОРБИТАЛЬНЫЙ АТЛАС' },
         { href: '/rus/atlas.html', label: 'АТЛАС' },
-        { href: '/rus/games.html', label: 'ИГРЫ' }
+        { href: '/rus/games.html', label: 'ИГРЫ' },
+        { href: '/rus/apps/index.html', label: 'ПРИЛОЖЕНИЯ' }
       ],
       about: [
         { href: '/rus/hakkimizda.html', label: 'О НАС' },
@@ -356,15 +359,18 @@
     set('border-radius', '8px');
     set('z-index', '2147483647');
 
-    // Four items per row (25% each), all in one horizontal line, extra compact
+    // Four items per row (25% each), all in one horizontal line, extra compact.
+    // A longer list (ALBAMEN has five) shares the same row in smaller type.
+    const many = items.length > 4, share = `calc(${many ? 100 / items.length : 25}% - 3px)`;
     items.forEach(item => {
       const setItem = (prop, value) => item.style.setProperty(prop, value, 'important');
-      setItem('flex', '0 0 calc(25% - 3px)');
-      setItem('width', 'calc(25% - 3px)');
-      setItem('max-width', 'calc(25% - 3px)');
+      setItem('flex', '0 0 ' + share);
+      setItem('width', share);
+      setItem('max-width', share);
       setItem('height', '30px');
-      setItem('padding', '2px 3px');
-      setItem('font-size', '9px');
+      setItem('padding', many ? '2px 1px' : '2px 3px');
+      setItem('font-size', many ? '8px' : '9px');
+      if (many) setItem('letter-spacing', '-.01em');
       setItem('line-height', '1.1');
       setItem('box-sizing', 'border-box');
       setItem('white-space', 'normal');
