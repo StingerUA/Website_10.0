@@ -38,7 +38,7 @@ await call(room, "/command", "POST", p1, { type: "SUBMIT_ANSWER", requestId: "an
 const result = await call(room, "/command", "POST", teacher, { type: "CLOSE_ANSWERS", requestId: "close-1", payload: {} });
 const playerView = await call(room, "/command", "POST", p1, { type: "REQUEST_ROOM_SNAPSHOT", requestId: "snapshot-after-result", payload: {} });
 const playerResult = playerView.state.players.find(player => player.id === playerView.state.viewerPlayerId);
-assert.equal(playerResult.credits, 340);
+assert.equal(playerResult.credits, 450);
 assert.equal(playerView.state.results.items.find(item => item.playerId === playerResult.id).knowledge, 2);
 await call(room, "/command", "POST", teacher, { type: "START_STATION_PHASE", requestId: "station-1", payload: {} });
 const stationRoom = await room.load();

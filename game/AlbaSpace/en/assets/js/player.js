@@ -67,10 +67,9 @@ function connect() {
   });
 }
 function me() { return state?.players.find(player => player.id === state.viewerPlayerId); }
-function modeLabel() { return state?.presentationMode === "AR" ? "AR · mobile fallback" : "3D · laptop station"; }
 function renderHud(player) {
   hud.innerHTML = player ? `<span class="kpi">ALBA Coins ${player.credits}</span><span class="kpi">🛰️ ${player.small + player.large}/10</span><span class="kpi">🎓 ${player.graduates}</span>` : "";
-  phaseLabel.textContent = state ? `${state.phase} · ${AlbaGame.esc(player?.company || "Player")} · ${modeLabel()}` : "Sign in";
+  phaseLabel.textContent = state ? `${AlbaSpace.phaseName(state.phase)} · ${AlbaGame.esc(player?.company || "Player")}` : "Sign in";
 }
 function render() {
   const player = me();
@@ -105,20 +104,15 @@ function renderCadetSetup() {
   document.getElementById("confirm").onclick = () => send("SELECT_START_CADETS", { topics:selectedTopics });
 }
 function renderWaiting(player) {
-  app.innerHTML = `<section class="card hero"><div class="phase">Ready · ${modeLabel()}</div><h1>🚀 ${AlbaGame.esc(player.company)}</h1><p>Your crew is ready. Waiting for the teacher…</p><div class="kpis" style="justify-content:center"><span class="kpi">ALBA Coins ${player.credits}</span><span class="kpi">🛰️ ${player.small + player.large}/10</span><span class="kpi">👨‍🚀 ${player.cadets.length}/${player.seatCapacity}</span></div></section>`;
+  app.innerHTML = `<section class="card hero"><div class="phase">Ready</div><h1>🚀 ${AlbaGame.esc(player.company)}</h1><p>Your crew is ready. Waiting for the teacher…</p><div class="kpis" style="justify-content:center"><span class="kpi">ALBA Coins ${player.credits}</span><span class="kpi">🛰️ ${player.small + player.large}/10</span><span class="kpi">👨‍🚀 ${player.cadets.length}/${player.seatCapacity}</span></div></section>`;
 }
 function stationLayout(player, rightPanel) {
   const active = (player.cadets || []).filter(cadet => cadet.status === "ACTIVE");
   const moduleCount = player.small + player.large;
-  return `<div class="station-experience"><section class="station-stage card"><div class="station-stage-bar"><div><div class="phase">${state.phase === "QUESTION" ? "Question · station remains visible" : state.phase === "RESULT" ? "Result · station remains visible" : "Your orbital station"}</div><strong>${AlbaGame.esc(player.company)}</strong></div><div class="station-stage-actions"><span class="kpi">${moduleCount}/10 modules</span><button id="resetView" class="btn ghost compact">⌂ Reset view</button></div></div><div id="station3d" class="station-viewport" aria-label="Interactive 3D station"></div><div class="station-bottom"><span class="muted">${modeLabel()} · drag to rotate · wheel to zoom</span><span class="muted">${active.length}/${player.seatCapacity} places occupied</span></div></section>${rightPanel}</div>`;
+  return `<div class="station-experience"><section class="station-stage card"><div class="station-stage-bar"><div><div class="phase">${state.phase === "QUESTION" ? "Question · station remains visible" : state.phase === "RESULT" ? "Result · station remains visible" : "Your orbital station"}</div><strong>${AlbaGame.esc(player.company)}</strong></div><div class="station-stage-actions"><span class="kpi">${moduleCount}/10 modules</span><button id="resetView" class="btn ghost compact">⌂ Reset view</button></div></div><div id="station3d" class="station-viewport" aria-label="Interactive 3D station"></div><div class="station-bottom"><span class="muted">Drag to turn, scroll to zoom</span><span class="muted">${active.length}/${player.seatCapacity} places occupied</span></div></section>${rightPanel}</div>`;
 }
 function mount3D(player) {
   const host = document.getElementById("station3d");
-  if (state.presentationMode === "AR") {
-    stationRenderer?.dispose(); stationRenderer = null; stationView = null;
-    host.innerHTML = `<div class="ar-development-fallback"><div class="phase">AR mode</div><h2>Mobile preparation mode</h2><p>The full AR renderer is not connected yet. The room and multiplayer continue to work through the lightweight interface.</p><p class="muted">Later this will use: AR Anchor → StationRoot.</p></div>`;
-    return;
-  }
   if (!window.AlbaStation3D || !host) return;
   if (stationRenderer?.ready && stationRenderer.canvas) {
     stationRenderer.host = host; host.innerHTML = ""; host.appendChild(stationRenderer.canvas); stationRenderer.update(state, player);
@@ -136,29 +130,28 @@ function openSelection(selection) {
 }
 function renderQuestion(player) {
   const question = state.currentQuestion;
-  if (!question) { app.innerHTML = `<section class="card center"><h2>Waiting for a question…</h2></section>`; return; }
+  if (!question) { app.innerHTML = `<section class="card center"><h2>${AlbaQuestion.waiting}</h2></section>`; return; }
   if (draftRound !== state.round) { draftRound = state.round; draftAnswer = ""; }
-  const already = player.answered;
-  const safe = AlbaGame.esc(draftAnswer);
-  const panel = `<aside class="question-panel card"><div class="phase">${AlbaGame.esc(question.topicLabel)} · ${AlbaGame.esc(question.difficulty || "")}</div><h2>${AlbaGame.esc(question.text)}</h2>${already ? `<div class="notice"><strong>🔒 Answer accepted</strong><p class="muted">Your answer: ${AlbaGame.esc(player.lastAnswer ?? draftAnswer ?? "—")}</p><p class="muted">Waiting for the other players.</p></div>` : `<input id="answer" class="input" ${question.type === "NUMBER" ? 'inputmode="decimal"' : ""} value="${safe}" autocomplete="off" placeholder="${question.type === "NUMBER" ? "Enter a number" : "Enter your answer"}">${question.unit ? `<p class="muted">${AlbaGame.esc(question.unit)}</p>` : ""}<button id="submit" class="btn primary" style="width:100%">Submit answer</button>`}</aside>`;
-  app.innerHTML = stationLayout(player, panel); mount3D(player);
-  const input = document.getElementById("answer");
-  if (input) { input.addEventListener("input", () => { draftAnswer = input.value; }); if (document.activeElement !== input) input.focus(); document.getElementById("submit").onclick = () => { draftAnswer = input.value; send("SUBMIT_ANSWER", { value:draftAnswer }); }; }
+  const questionPanel = `<aside class="question-panel card"><div class="phase">${AlbaGame.esc(question.topicLabel)}</div><div class="cq-head"><h2>${AlbaGame.esc(question.text)}</h2>${AlbaQuestion.picture(question)}</div>${AlbaQuestion.form(question, draftAnswer, player)}</aside>`;
+  app.innerHTML = stationLayout(player, questionPanel);
+  mount3D(player);
+  AlbaQuestion.bind(question, value => { draftAnswer = value; }, value => send("SUBMIT_ANSWER", { value }));
 }
+
 function renderResult(player) {
   const item = state.results?.items?.find(result => result.playerId === player.id);
   const question = state.currentQuestion;
   if (!item || !question || !state.results) return renderStation(player);
   const cls = item.isWinner || item.valid ? "result-good" : item.submitted ? "result-warn" : "result-bad";
   const title = item.isWinner ? "🏆 Best answer" : item.valid ? "✅ Correct" : item.submitted ? "🌌 Not quite" : "⌛ No answer submitted";
-  const panel = `<aside class="question-panel result-panel card"><div class="phase">${AlbaGame.esc(question.topicLabel)}</div><h2 class="${cls}">${title}</h2><p>Your answer: <strong>${item.submitted ? AlbaGame.esc(item.answer) : "—"}</strong></p><p>Correct answer: <strong>${AlbaGame.esc(state.results.correct)}${question.unit ? ` ${AlbaGame.esc(question.unit)}` : ""}</strong></p><div class="grid two"><div class="reward"><strong>ALBA Coins +${item.credits}</strong><span>ALBA Coins</span></div><div class="reward"><strong>🧠 +${item.knowledge}</strong><span>knowledge</span></div></div><div class="notice" style="margin-top:14px">🤖 ${AlbaGame.esc(state.results.explanation || "Every question helps your crew learn.")}</div><p class="muted small-note">Waiting for the next phase…</p></aside>`;
+  const panel = `<aside class="question-panel result-panel card"><div class="phase">${AlbaGame.esc(question.topicLabel)}</div><h2 class="${cls}">${title}</h2><p>Your answer: <strong>${item.submitted ? AlbaGame.esc(AlbaQuestion.answer(question, item.answer)) : "—"}</strong></p><p>Correct answer: <strong>${AlbaGame.esc(AlbaQuestion.answer(question, state.results.correct))}</strong></p><div class="grid two"><div class="reward"><strong>ALBA Coins +${item.credits}</strong><span>ALBA Coins</span></div><div class="reward"><strong>🧠 +${item.knowledge}</strong><span>knowledge</span></div></div><div class="notice" style="margin-top:14px">🤖 ${AlbaGame.esc(state.results.explanation || "Every question helps your crew learn.")}</div><p class="muted small-note">Waiting for the next phase…</p></aside>`;
   app.innerHTML = stationLayout(player, panel); mount3D(player);
 }
 function renderStation(player) {
   const free = AlbaSpace.freeSeats(player);
   const active = (player.cadets || []).filter(cadet => cadet.status === "ACTIVE");
   const crew = active.map(cadet => `<button class="drawer-row recruit-like" data-cadet="${AlbaGame.esc(cadet.id)}"><span>${AlbaGame.esc(cadet.name || AlbaSpace.TOPICS[cadet.topic]?.label || "Cadet")}</span><span>${AlbaSpace.TOPICS[cadet.topic]?.label || cadet.topic} · ${cadet.knowledge}/4</span></button>`).join("");
-  const panel = `<aside class="station-controls card"><div class="control-tabs"><button class="btn ghost compact" data-drawer="crew">Crew ▾</button><button class="btn ghost compact" data-drawer="ranking">Ranking ▾</button></div><div id="drawer" class="drawer hidden"></div><div class="phase">Station · ${modeLabel()}</div><div class="notice">Free places: <strong>${free}</strong></div><h2>+ Module</h2><div class="grid two"><button id="small" class="btn" ${player.small >= AlbaSpace.MAX.small || player.credits < AlbaSpace.ECON.small ? "disabled" : ""}>SMALL<br><strong>650 ALBA Coins</strong><br>+2 places</button><button id="large" class="btn" ${player.large >= AlbaSpace.MAX.large || player.credits < AlbaSpace.ECON.large ? "disabled" : ""}>LARGE<br><strong>950 ALBA Coins</strong><br>+3 places</button></div><p class="muted small-note">After server confirmation, available docking ports will be highlighted in Build View.</p><div class="sep"></div><h2>Recruit a cadet</h2>${free > 0 ? `<div class="grid two">${Object.entries(AlbaSpace.TOPICS).map(([key,topic]) => `<button class="btn ghost recruit" data-topic="${key}">${topic.label}</button>`).join("")}</div>` : `<p class="muted">No free places.</p>`}</aside>`;
+  const panel = `<aside class="station-controls card"><div class="control-tabs"><button class="btn ghost compact" data-drawer="crew">Crew ▾</button><button class="btn ghost compact" data-drawer="ranking">Ranking ▾</button></div><div id="drawer" class="drawer hidden"></div><div class="phase">Station</div><div class="notice">Free places: <strong>${free}</strong></div><h2>+ Module</h2><div class="grid two"><button id="small" class="btn" ${player.small >= AlbaSpace.MAX.small || player.credits < AlbaSpace.ECON.small ? "disabled" : ""}>SMALL<br><strong>${AlbaSpace.ECON.small} ALBA Coins</strong><br>+2 places</button><button id="large" class="btn" ${player.large >= AlbaSpace.MAX.large || player.credits < AlbaSpace.ECON.large ? "disabled" : ""}>LARGE<br><strong>${AlbaSpace.ECON.large} ALBA Coins</strong><br>+3 places</button></div><p class="muted small-note">After server confirmation, available docking ports will be highlighted in Build View.</p><div class="sep"></div><h2>Recruit a cadet</h2>${free > 0 ? `<div class="grid two">${Object.entries(AlbaSpace.TOPICS).map(([key,topic]) => `<button class="btn ghost recruit" data-topic="${key}">${topic.label}</button>`).join("")}</div>` : `<p class="muted">No free places.</p>`}</aside>`;
   app.innerHTML = stationLayout(player, panel) + `<section class="card station-summary"><div class="phase">Station status</div><div class="kpis"><span class="kpi">LARGE ${player.large}/3</span><span class="kpi">SMALL ${player.small}/7</span><span class="kpi">Crew ${active.length}/${player.seatCapacity}</span></div>${player.small + player.large === 9 ? `<div class="milestone">🚨 One module left!</div>` : ""}</section>`;
   mount3D(player);
   document.getElementById("small")?.addEventListener("click", () => send("BUY_MODULE", { type:"SMALL" }));

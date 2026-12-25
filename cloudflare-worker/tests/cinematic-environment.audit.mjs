@@ -25,7 +25,7 @@ assert.match(source, /window\.AlbaStationCinematicEnvironment/);
 
 for (const lang of ["ru", "tr", "en"]) {
   const html = readFileSync(join(root, `game/AlbaSpace/${lang}/player.html`), "utf8");
-  assert.match(html, /\.\.\/shared\/station-cinematic-environment\.js\?v=20260909-cinematic1/);
+  assert.match(html, /\.\.\/shared\/station-cinematic-environment\.js\?v=20261225a/);
   assert.ok(html.indexOf("station-external-equipment.js") < html.indexOf("station-cinematic-environment.js"));
   assert.ok(html.indexOf("station-cinematic-environment.js") < html.indexOf("station-build-mode.js"));
 }

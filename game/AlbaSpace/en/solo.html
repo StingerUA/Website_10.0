@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alba Space Academy: solo space mission</title>
+<meta name="description" content="Build the International Space Station with Albaman and Lara. A free 3D space quiz game for ages 6–12, no sign-up.">
+<meta name="theme-color" content="#03060f">
+<link rel="canonical" href="https://albaspace.com.tr/game/AlbaSpace/en/solo.html">
+<link rel="alternate" hreflang="tr" href="https://albaspace.com.tr/game/AlbaSpace/tr/solo.html"><link rel="alternate" hreflang="en" href="https://albaspace.com.tr/game/AlbaSpace/en/solo.html"><link rel="alternate" hreflang="ru" href="https://albaspace.com.tr/game/AlbaSpace/ru/solo.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:title" content="Alba Space Academy: solo space mission"><meta property="og:description" content="Build the International Space Station with Albaman and Lara. A free 3D space quiz game for ages 6–12, no sign-up.">
+<meta property="og:image" content="https://albaspace.com.tr/game/AlbaSpace/shared/solo/img/share.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="../shared/solo/img/cover.webp">
+<link rel="stylesheet" href="../shared/solo/solo.css?v=20261225a">
+</head>
+<body>
+<main id="academy" data-screen="start">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="overlay"></div>
+<header id="hud" hidden>
+<a class="round" id="exit" href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+<div class="gauge"><span id="progress" role="img"></span><b id="count"></b></div>
+<div class="gauge" id="coinbox"><i class="coin" aria-hidden="true"></i><b id="coins">0</b></div>
+<button class="round" id="sound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="cross" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+</header>
+<section id="panel" aria-live="off"><noscript><div class="plate"><h2>Please turn on JavaScript in your browser to play.</h2></div></noscript></section>
+<div id="toast" role="status" hidden></div>
+</main>
+<script type="module" src="../shared/solo/main.js?v=20261225a"></script>
+</body>
+</html>

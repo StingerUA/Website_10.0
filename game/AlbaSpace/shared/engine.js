@@ -8,7 +8,7 @@
       modes: { SPRINT:"⚡ Спринт", STANDARD:"⚖️ Стандарт", LEARNING:"🐢 Обучение" }
     },
     tr: {
-      topics: { PLANETS:"🟣 Gezegenler", SATELLITES:"🔵 Uydular", TELESCOPES:"🟢 Teleskoplar", ROVERS:"🟠 Mars araçları", TURKISH_SATELLITES:"🟡 Türk uyduları" },
+      topics: { PLANETS:"🟣 Gezegenler", SATELLITES:"🔵 Uydular", TELESCOPES:"🟢 Teleskoplar", ROVERS:"🟠 Mars gezginleri", TURKISH_SATELLITES:"🟡 Türk uyduları" },
       presentation: { "3D": ["3D · masadaki dizüstü bilgisayarlar", "Her çocuğun dizüstü bilgisayarında tam istasyon arayüzü."], AR: ["AR · telefonlar ve masa işaretçileri", "İstasyon arayüzü, masadaki işaretçi üzerinden telefon kamerasına yerleştirilir."] },
       modes: { SPRINT:"⚡ Sprint", STANDARD:"⚖️ Standart", LEARNING:"🐢 Öğrenme" }
     },
@@ -26,9 +26,15 @@
     STANDARD: { label:c.modes.STANDARD, answer:{EASY:15,NORMAL:24,HARD:30,EXPERT:36} },
     LEARNING: { label:c.modes.LEARNING, answer:{EASY:20,NORMAL:30,HARD:38,EXPERT:45} }
   };
-  const ECON = { start:300, participation:10, winner:30, graduation:350, small:650, large:950 };
+  const ECON = { start:300, participation:20, correct:80, winner:50, graduation:200, small:350, large:500 };
   const MAX = { small:7, large:3, knowledge:4 };
   const rank = room => [...(room?.players || [])].sort((a,b) => (b.small+b.large)-(a.small+a.large) || b.credits-a.credits || b.graduates-a.graduates);
   const freeSeats = player => (player?.seatCapacity || 0) - (player?.cadets || []).filter(cadet => cadet.status === "ACTIVE").length;
-  window.AlbaSpace = { LOCALE, TOPICS, PRESENTATION_MODES, MODES, ECON, MAX, rank, freeSeats };
+  const PHASES = {
+    ru:{ LOBBY:"Сбор игроков", QUESTION:"Вопрос", RESULT:"Результат", STATION:"Станция", ENDGAME:"Финал" },
+    tr:{ LOBBY:"Oyuncular toplanıyor", QUESTION:"Soru", RESULT:"Sonuç", STATION:"İstasyon", ENDGAME:"Final" },
+    en:{ LOBBY:"Players are joining", QUESTION:"Question", RESULT:"Result", STATION:"Station", ENDGAME:"Finale" }
+  }[LOCALE];
+  const phaseName = phase => PHASES[phase] || phase || "";
+  window.AlbaSpace = { LOCALE, TOPICS, PRESENTATION_MODES, MODES, ECON, MAX, rank, freeSeats, phaseName };
 })();

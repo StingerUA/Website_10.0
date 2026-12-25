@@ -1,3 +1,5 @@
+import { shuffled, textMatches } from "../game/AlbaSpace/shared/answers.js";
+
 const SUPPORTED_LOCALES = ["ru", "tr", "en"];
 const localeOf = value => SUPPORTED_LOCALES.includes(String(value || "").toLowerCase()) ? String(value).toLowerCase() : "ru";
 
@@ -27,7 +29,10 @@ const MODES = {
   STANDARD: { label: "⚖️ Стандарт", answer: { EASY: 15, NORMAL: 24, HARD: 30, EXPERT: 36 } },
   LEARNING: { label: "🐢 Обучение", answer: { EASY: 20, NORMAL: 30, HARD: 38, EXPERT: 45 } }
 };
-const ECON = { start: 300, participation: 10, winner: 30, graduation: 350, small: 650, large: 950 };
+/* Tuned so that a good player completes the station in about 15 questions (see tests/class-questions.test.mjs). Keep in step with game/AlbaSpace/shared/engine.js. */
+const ECON = { start: 300, participation: 20, correct: 80, winner: 50, graduation: 200, small: 350, large: 500 };
+const AGE_GROUPS = ["6-8", "9-12", "ALL"];
+const ageGroupOf = value => AGE_GROUPS.includes(value) ? value : "ALL";
 const MAX = { small: 7, large: 3, knowledge: 4 };
 const LARGE_ROLES = ["COMMAND", "SCIENCE", "OPERATIONS"];
 const SMALL_VARIANTS = ["GENERAL", "NAVIGATION", "OBSERVATION", "COMMUNICATIONS"];
@@ -42,28 +47,6 @@ class GameError extends Error { constructor(message, status = 400) { super(messa
 
 function normalize(value) {
   return String(value ?? "").trim().toLowerCase().replace(/ё/g, "е").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’'`´]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\s+/g, " ").trim();
-}
-function damerau(a, b) {
-  const n = a.length, m = b.length, d = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
-  for (let i = 0; i <= n; i++) d[i][0] = i;
-  for (let j = 0; j <= m; j++) d[0][j] = j;
-  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) {
-    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
-    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
-  }
-  return d[n][m];
-}
-function textMatches(value, accepted = []) {
-  const given = normalize(value).replace(/\s/g, "");
-  if (!given) return false;
-  return accepted.some(answer => {
-    const expected = normalize(answer).replace(/\s/g, "");
-    if (!expected) return false;
-    const len = Math.max(given.length, expected.length);
-    const allowed = len <= 5 ? 1 : len <= 9 ? 2 : len <= 15 ? 3 : 4;
-    return given === expected || damerau(given, expected) <= allowed;
-  });
 }
 function userId(user) { return String(user?.id || user?.google_id || user?.email || ""); }
 function playerFor(state, uid) { return state.players.find(player => player.userId === uid); }
@@ -340,6 +323,10 @@ function localizedQuestion(state, locale) {
   const byLocale = state.currentQuestionI18n || null;
   return clone(byLocale?.[lang] || byLocale?.ru || byLocale?.tr || byLocale?.en || state.currentQuestion || null);
 }
+/* Choice questions are answered by option index, so every player sees the answers in their own language. */
+function answerText(question, value) {
+  return Array.isArray(question?.options) && Number.isInteger(value) ? question.options[value] ?? null : value;
+}
 function safeQuestion(question, role, phase) {
   if (!question) return null;
   const output = clone(question);
@@ -348,14 +335,16 @@ function safeQuestion(question, role, phase) {
     delete output.answers;
     delete output.tolerance;
     delete output.acceptedAnswers;
+    delete output.correctIndex;
     if (role !== "teacher") delete output.explanation;
   }
   return output;
 }
-function localizeResults(results, locale) {
+function localizeResults(results, locale, question = null) {
   if (!results) return null;
   const lang = localeOf(locale);
   const output = clone(results);
+  output.items = (output.items || []).map(item => ({ ...item, answer: answerText(question, item.answer) }));
   if (output.correctByLocale) output.correct = output.correctByLocale[lang] ?? output.correctByLocale.ru ?? output.correct;
   if (output.explanationByLocale) output.explanation = output.explanationByLocale[lang] ?? output.explanationByLocale.ru ?? output.explanation;
   delete output.correctByLocale;
@@ -370,27 +359,29 @@ function safeState(state, user, locale = "ru") {
   output.presentationMode = PRESENTATION_MODES[state.presentationMode] ? state.presentationMode : "3D";
   output.presentation = presentationFor(output.presentationMode, lang);
   output.locale = lang;
-  output.currentQuestion = safeQuestion(localizedQuestion(state, lang), role, state.phase);
+  const question = localizedQuestion(state, lang);
+  output.currentQuestion = safeQuestion(question, role, state.phase);
+  output.ageGroup = ageGroupOf(state.ageGroup);
   delete output.currentQuestionI18n;
   output.players = output.players.map(player => {
-    const item = { ...player, lastAnswer: player.userId === viewerId ? player.lastAnswer : null };
+    const item = { ...player, lastAnswer: player.userId === viewerId ? answerText(question, player.lastAnswer) : null };
     delete item.userId;
     delete item.email;
     if (role !== "teacher" && player.userId !== viewerId) item.answered = !!player.answered;
     return item;
   });
   output.viewerPlayerId = playerFor(state, viewerId)?.id || null;
-  if (state.phase === "RESULT" || state.phase === "ENDGAME") output.results = localizeResults(state.results, lang);
+  if (state.phase === "RESULT" || state.phase === "ENDGAME") output.results = localizeResults(state.results, lang, question);
   else if (role !== "teacher") output.results = null;
   return { ...output, role };
 }
 
-function initialState(roomId, code, mode, teacher, presentationMode = "3D", locale = "ru") {
+function initialState(roomId, code, mode, teacher, presentationMode = "3D", locale = "ru", ageGroup = "ALL") {
   const creatorLocale = localeOf(locale);
   return {
     roomId, code, status: "LOBBY", phase: "LOBBY", mode: MODES[mode] ? mode : "STANDARD",
     presentationMode: PRESENTATION_MODES[presentationMode] ? presentationMode : "3D",
-    locale: creatorLocale, creatorLocale, round: 0,
+    locale: creatorLocale, creatorLocale, ageGroup: ageGroupOf(ageGroup), round: 0,
     teacherUserId: userId(teacher), teacher: { name: teacher.name || teacher.email || "Учитель", email: teacher.email || "" },
     players: [], usedQuestionIds: [], topicBag: [], currentQuestion: null, currentQuestionI18n: null,
     deadline: null, startedAt: null, results: null, winnerId: null, createdAt: now(), updatedAt: now(), version: 1,
@@ -432,7 +423,7 @@ export class GameRoomDO {
         const body = await request.json();
         const current = await this.load();
         if (!current) {
-          const room = initialState(body.roomId, body.code, body.mode, user, body.presentationMode, body.locale || locale);
+          const room = initialState(body.roomId, body.code, body.mode, user, body.presentationMode, body.locale || locale, body.ageGroup);
           await this.save(room);
           return json({ ok: true, state: safeState(room, user, locale) });
         }
@@ -554,12 +545,27 @@ export class GameRoomDO {
     const availableTopics = Object.keys(TOPICS);
     if (!room.topicBag.length) room.topicBag = availableTopics.sort(() => Math.random() - 0.5);
     const topic = room.topicBag.shift();
-    let pool = canonical.filter(q => q.topic === topic && !room.usedQuestionIds.includes(q.id));
-    if (!pool.length) pool = canonical.filter(q => q.topic === topic);
+    const ageGroup = ageGroupOf(room.ageGroup);
+    const onTopic = canonical.filter(q => q.topic === topic);
+    const forAge = onTopic.filter(q => ageGroup === "ALL" || !q.age || q.age === ageGroup);
+    const candidates = forAge.length ? forAge : onTopic;
+    let pool = candidates.filter(q => !room.usedQuestionIds.includes(q.id));
+    if (!pool.length) pool = candidates;
     if (!pool.length) throw new GameError("Нет вопросов для этой темы", 500);
-    const question = clone(pool[Math.floor(Math.random() * pool.length)]);
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    // The bank keeps the right option first; the order shown to the class is shuffled once, the same in every language.
+    const order = Array.isArray(picked.options) ? (picked.type === "BOOL" ? picked.options.map((_, index) => index) : shuffled(picked.options.length)) : null;
+    const present = item => {
+      const output = clone(item);
+      if (!order || !Array.isArray(output.options)) return output;
+      output.correctIndex = order.findIndex(index => item.options[index] === item.answers?.[0]);
+      output.options = order.map(index => item.options[index]);
+      if (Array.isArray(output.optionImages)) output.optionImages = order.map(index => item.optionImages[index]);
+      return output;
+    };
+    const question = present(picked);
     const byLocale = {};
-    for (const locale of SUPPORTED_LOCALES) byLocale[locale] = clone(localizedSets[locale]?.find(item => item.id === question.id) || question);
+    for (const locale of SUPPORTED_LOCALES) byLocale[locale] = present(localizedSets[locale]?.find(item => item.id === picked.id) || picked);
     room.usedQuestionIds.push(question.id);
     room.round += 1;
     room.phase = "QUESTION";
@@ -573,7 +579,11 @@ export class GameRoomDO {
     const player = this.getPlayer(room, user);
     if (room.phase !== "QUESTION") throw new GameError("Сейчас нельзя отвечать");
     if (player.answered) throw new GameError("Вы уже отвечали на этот вопрос");
-    if (room.currentQuestion.type === "NUMBER") {
+    if (Array.isArray(room.currentQuestion.options)) {
+      const index = Number(value);
+      if (value === null || value === "" || !Number.isInteger(index) || index < 0 || index >= room.currentQuestion.options.length) throw new GameError("Выберите ответ");
+      player.lastAnswer = index;
+    } else if (room.currentQuestion.type === "NUMBER") {
       const number = Number(String(value).replace(",", ".").replace(/\s/g, ""));
       if (!Number.isFinite(number)) throw new GameError("Введите число");
       player.lastAnswer = number;
@@ -594,6 +604,7 @@ export class GameRoomDO {
     const scored = room.players.map(player => {
       const submitted = player.lastAnswer !== null && player.lastAnswer !== undefined;
       if (!submitted) return { player, submitted: false, valid: false, distance: null };
+      if (Array.isArray(q.options)) return { player, submitted: true, valid: player.lastAnswer === q.correctIndex, distance: null };
       if (q.type === "NUMBER") {
         const distance = Math.abs(Number(player.lastAnswer) - Number(q.correct));
         return { player, submitted: true, valid: distance <= Number(q.tolerance || 0), distance };
@@ -614,6 +625,7 @@ export class GameRoomDO {
       const winner = winners.includes(player.id);
       if (winner) { player.credits += ECON.winner; player.wins += 1; credits += ECON.winner; }
       if (item.valid) {
+        player.credits += ECON.correct; credits += ECON.correct;
         player.correct += 1;
         knowledge = winner ? 2 : 1;
         let left = knowledge;
@@ -742,6 +754,7 @@ export async function handleGameRequest(request, env, user, cors) {
       const mode = MODES[body.mode] ? body.mode : "STANDARD";
       const presentationMode = PRESENTATION_MODES[body.presentationMode] ? body.presentationMode : "3D";
       const locale = localeOf(body.locale || headerLocale);
+      const ageGroup = ageGroupOf(body.ageGroup);
       let roomId = id(), code = String(10000 + Math.floor(Math.random() * 90000));
       for (let attempt = 0; attempt < 8; attempt++) {
         try {
@@ -752,7 +765,7 @@ export async function handleGameRequest(request, env, user, cors) {
           roomId = id(); code = String(10000 + Math.floor(Math.random() * 90000));
         }
       }
-      const result = await roomFetch(env, roomId, "/init", "POST", user, { roomId, code, mode, presentationMode, locale }, locale);
+      const result = await roomFetch(env, roomId, "/init", "POST", user, { roomId, code, mode, presentationMode, locale, ageGroup }, locale);
       return json(result, 201, headers);
     }
     if (url.pathname === "/api/game/rooms/join" && request.method === "POST") {

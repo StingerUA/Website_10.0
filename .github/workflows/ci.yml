@@ -48,6 +48,15 @@ jobs:
       - name: Validate ALBAMEN Cosmos game
         run: node --test games/albamen-cosmos/tests/progress.test.mjs games/albamen-cosmos/tests/content.test.mjs
 
+      - name: Validate Alba Space Academy question bank
+        run: node cloudflare-worker/tests/question-bank.audit.mjs
+
+      - name: Test Alba Space Academy solo rules
+        run: node cloudflare-worker/tests/solo-rules.test.mjs
+
+      - name: Test Alba Space Academy class questions
+        run: node cloudflare-worker/tests/class-questions.test.mjs
+
       - name: Validate multilingual AlbaSpace game
         run: node cloudflare-worker/tests/albaspace.audit.mjs
 
