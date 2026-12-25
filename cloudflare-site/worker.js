@@ -104,6 +104,10 @@ export default {
     if (isModelAsset && key.toLowerCase().endsWith(".glb")) {
       headers.set("content-type", "model/gltf-binary");
     }
+    // iPhone opens AR Quick Look only for this type; with any other one Safari offers a download.
+    if (isModelAsset && key.toLowerCase().endsWith(".usdz")) {
+      headers.set("content-type", "model/vnd.usdz+zip");
+    }
 
     // HTML-страницы: добавляем скрипт панели Albaman перед </body>
     const isHtml = (headers.get("content-type") || "").toLowerCase().includes("text/html") || key.toLowerCase().endsWith(".html");
