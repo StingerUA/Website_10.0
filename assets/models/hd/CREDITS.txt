@@ -1,0 +1,3 @@
+Detailed planets: geometry, interiors and colour grading by AlbaSpace.
+Surface maps of Earth's land and clouds, Mars, Mercury, Venus, Jupiter, Saturn, Uranus, Neptune: Solar System Scope, https://www.solarsystemscope.com/textures/, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), colours and details changed.
+Earth's oceans: NASA Blue Marble. Heights: GEBCO (Earth), NASA/GSFC MOLA (Mars), NASA/USGS Magellan (Venus).
