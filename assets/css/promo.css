@@ -207,18 +207,21 @@ html body.pr-body .pr .pr-dog__hint { flex-basis: 100%; font-size: 15px; pointer
   .pr-door { min-height: 430px; }
   .pr-door::before { background: linear-gradient(0deg, #0b1a2b 34%, rgba(11, 26, 43, .4) 62%, transparent); }
   .pr-door > img { height: 66% !important; object-position: 68% 50%; }
-  .pr-dog__stage { height: auto; }
-  .pr-dog__copy { position: static; margin: 0 auto; padding: 34px 0 0; }
-  .pr-dog canvas, .pr-dog__still { position: relative; display: block; height: min(58vh, 112vw) !important; }
-  .pr-dog__still { position: absolute; top: auto; bottom: 0; }
-  .pr-dog__view { position: relative; }
-  .pr-dog__panel { position: static; margin: 0 20px; padding: 6px 0 28px; }
   .pr-dog__acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
   html body.pr-body .pr .pr-dog__acts button { padding-inline: 8px; }
   .pr-dog__acts [data-act="follow"], .pr-dog__acts [data-act="stop"] { grid-column: span 3; }
   .pr-pad { margin: 6px auto 0; grid-template-columns: repeat(3, 68px); }
   html body.pr-body .pr .pr-pad button { width: 68px; min-height: 58px; }
 }
-@media (min-width: 901px) { .pr-dog__view { position: absolute; inset: 0; } }
+/* up to a small laptop the robot stands below the text, not behind the buttons */
+@media (max-width: 1240px) {
+  .pr-dog__stage { height: auto; }
+  .pr-dog__copy { position: static; width: auto; max-width: 720px; margin: 0 20px; padding: 34px 0 0; }
+  .pr-dog canvas, .pr-dog__still { position: relative; display: block; height: min(58vh, 112vw) !important; }
+  .pr-dog__still { position: absolute; top: auto; bottom: 0; }
+  .pr-dog__view { position: relative; }
+  .pr-dog__panel { position: static; margin: 0 20px; padding: 6px 0 28px; }
+}
+@media (min-width: 1241px) { .pr-dog__view { position: absolute; inset: 0; } }
 @media (min-width: 901px) and (max-width: 1100px) { .pr-tile--3 { grid-column: span 6; } }
 @media (prefers-reduced-motion: reduce) { .pr *, html:has(body.pr-body) { transition: none !important; scroll-behavior: auto; } }
