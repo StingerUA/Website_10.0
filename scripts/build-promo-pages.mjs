@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://albaspace.com.tr';
 const LANGS = ['tr', 'en', 'ru'];
 const IMG = '/assets/images/promo/';
-const V = '20261225-4';
+const V = '20261225-6';
 const FLEET = { sputnik: 'Sputnik', sojourner: 'Sojourner', rasat: 'RASAT', gokturk: 'Göktürk-1', opportunity: 'Opportunity' };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
