@@ -115,15 +115,42 @@ function disposeObject(object){
  if(!object)return;
  object.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});
 }
+/* strong phones and computers with good internet get the station in maximum detail (assets/models/hd/iss.glb), the others the usual one */
+let noHd=false;
+async function stationHd(){
+ if(noHd)return null;
+ try{
+  const d=await import('/assets/js/alba-device.js?v=20261225f');if(!d.hdAllowed())return null;
+  const list=await fetch('/assets/models/hd/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{});
+  return list.iss?{url:'/assets/models/hd/iss.glb?v='+list.iss.v,d}:null;
+ }catch(_){return null;}
+}
+function studioLight(){                                          // bright panels around the station, so that metal has something to reflect
+ if(scene.environment)return;
+ const s=new THREE.Scene(),panel=(c,k,w,h,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m);};
+ s.background=new THREE.Color(0x141c2b);panel(0xffffff,5,9,6,8,8,5);panel(0xbfd8ff,2.2,12,5,-9,3,-6);panel(0x3f78c8,1.6,16,16,0,-10,0);panel(0xffffff,2.4,3,10,-3,4,10);panel(0xffe9cf,1.6,5,5,10,-1,-7);
+ const g=new THREE.PMREMGenerator(renderer);scene.environment=g.fromScene(s,.03).texture;g.dispose();
+}
+function watchHd(hd,done,url){                                  // too slow for this device: the usual station takes its place without a word
+ let n=0,slow=0,last=0;const seq=requestSeq,t0=performance.now();
+ const look=now=>{if(seq!==requestSeq)return done();if(last&&!document.hidden&&onScreen){n++;if(now-last>70)slow++;}last=now;if(n<60&&now-t0<12000)return requestAnimationFrame(look);done();if(hd.d.forced===null&&n>12&&slow/n>.5){hd.d.hdFailed();noHd=true;loadStation(url);}};
+ setTimeout(()=>requestAnimationFrame(look),900);
+}
 function loadStation(url){
  const seq=++requestSeq;showLoading('',2);
- loadGLTF(url,p=>{if(seq===requestSeq)progress(p);}).then(gltf=>{
+ stationHd().then(hd=>{if(seq===requestSeq)openStation(url,seq,hd);});
+}
+function openStation(url,seq,hd){
+ const done=hd?hd.d.hdGuard():null;
+ loadGLTF(hd?hd.url:url,p=>{if(seq===requestSeq)progress(p);}).then(gltf=>{
+  if(hd)studioLight();
   if(seq!==requestSeq){disposeObject(gltf.scene);return;}
   clearGroup(exteriorGroup);moduleMeshes.clear();clickableMeshes.length=0;
   const modelRoot=gltf.scene;modelRoot.traverse(o=>{if(!o.isMesh)return;if(o.material)o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();const id=moduleIdFrom(o);if(id)registerMesh(o,id);});
   MODULES.forEach(m=>{if(moduleMeshes.has(m.id))return;const [sx,sy,sz]=m.size;const hit=new THREE.Mesh(new THREE.BoxGeometry(Math.max(sx*1.8,.12),Math.max(sy*1.8,.12),Math.max(sz*1.8,.12)),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));hit.position.set(...m.pos);registerMesh(hit,m.id);modelRoot.add(hit);});
-  exteriorGroup.add(modelRoot);hideLoading();frameStation(modelRoot);showToast(t().loaded);announceReady();
+  exteriorGroup.add(modelRoot);hideLoading();frameStation(modelRoot);showToast(t().loaded);announceReady();if(hd)watchHd(hd,done,url);
  }).catch(error=>{
+  if(hd){done();noHd=true;if(seq===requestSeq)loadStation(url);return;}
   if(seq!==requestSeq)return;console.warn('[ISS] Station GLB failed; using procedural station.',error);buildProceduralStation();hideLoading();
  });
 }
@@ -351,7 +378,7 @@ function wireButtons(){
 /* AR: one tap, no extra window. On the home page the station lives in a frame, so AR is started by the page itself
    (a frame may not use the camera or open other apps). alba-ar-launch.js chooses the best AR of this phone. */
 const arHost=(()=>{try{return window.top.location.origin===location.origin?window.top:window;}catch(_){return window;}})();
-function loadAr(){if(!state.arReady)state.arReady=new Promise((ok,fail)=>{if(arHost.AlbaAR)return ok();const d=arHost.document,s=d.createElement('script');s.type='module';s.src='/assets/js/alba-ar-launch.js?v=20261225e';s.onload=()=>ok();s.onerror=()=>{state.arReady=null;fail();};d.head.appendChild(s);});state.arReady.catch(()=>{});return state.arReady;}
+function loadAr(){if(!state.arReady)state.arReady=new Promise((ok,fail)=>{if(arHost.AlbaAR)return ok();const d=arHost.document,s=d.createElement('script');s.type='module';s.src='/assets/js/alba-ar-launch.js?v=20261225f';s.onload=()=>ok();s.onerror=()=>{state.arReady=null;fail();};d.head.appendChild(s);});state.arReady.catch(()=>{});return state.arReady;}
 async function openAr(name,src,title){const o={name,src,title,placement:'float'};if(!arHost.AlbaAR){try{await loadAr();}catch(_){return;}}arHost.AlbaAR.launch(o);}
 const arBusy=()=>arHost.document.body.classList.contains('neil-portrait-open');
 let onScreen=true;

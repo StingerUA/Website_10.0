@@ -1,0 +1,12 @@
+"""python3 iss_textures.py iss_plain.glb out_dir   sharper hull pictures (x2) and relief maps made from them, for iss_merge.mjs"""
+import sys, json, struct, io, os, numpy as np, cv2
+f, out = sys.argv[1:3]; os.makedirs(out, exist_ok=True); b = open(f, 'rb').read(); L = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + L]); o = 20 + L + 8; rng = np.random.default_rng(3); done = {}
+def pic(i): v = j['bufferViews'][j['images'][i]['bufferView']]; s = o + v.get('byteOffset', 0); return cv2.imdecode(np.frombuffer(b[s:s + v['byteLength']], np.uint8), cv2.IMREAD_COLOR).astype(np.float32) / 255
+for m in j['materials']:
+    t = m['pbrMetallicRoughness'].get('baseColorTexture')
+    if not t or 'normalTexture' in m or m['name'].startswith('ISS2026'): continue
+    i = j['textures'][t['index']]['source']; key = f'tex{i}'
+    if key not in done and m['name'] in ('ISS_01_dull', 'ISS_02_dull', 'ISS_03_dull', 'ISS_04_dull'):      # the four colour pictures of the hulls; the grey ones only hold soft shade
+        a = pic(i); w = a.shape[1]; big = cv2.resize(a, (2048, 2048), interpolation=cv2.INTER_LANCZOS4); soft = cv2.GaussianBlur(big, (0, 0), 2.2); big = np.clip(big + (big - soft) * .9, 0, 1); n1 = cv2.resize(rng.normal(size=(512, 512)).astype(np.float32), (2048, 2048), interpolation=cv2.INTER_CUBIC); n2 = cv2.resize(rng.normal(size=(1024, 1024)).astype(np.float32), (2048, 2048), interpolation=cv2.INTER_CUBIC); n3 = rng.normal(size=(2048, 2048)).astype(np.float32); lum = big.mean(-1); colour = m['name'].startswith(('ISS_0', 'ecostress', 'shiny'))
+        grain = (.010 * n1 + .008 * n2 + .006 * n3) if colour else .006 * n2; big = np.clip(big * (1 + grain[..., None]), 0, 1); cv2.imwrite(f'{out}/{key}.png', (big * 255 + .5).astype(np.uint8))
+        l = cv2.GaussianBlur(cv2.cvtColor(soft, cv2.COLOR_BGR2GRAY), (0, 0), 1.); hp = l - cv2.GaussianBlur(l, (0, 0), 14); fold = cv2.GaussianBlur(cv2.resize(rng.normal(size=(256, 256)).astype(np.float32), (2048, 2048), interpolation=cv2.INTER_CUBIC), (0, 0), 3); h = np.clip(hp, -.25, .25) * 9. + (fold * .16 + n1 * .06) * (1. if colour else .35); gx, gy = np.gradient(h, axis=1), np.gradient(h, axis=0); k = 1.3; n = np.stack([-gx * k, gy * k, np.ones_like(h)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True); cv2.imwrite(f'{out}/{key}_n.png', ((n[..., ::-1] * .5 + .5) * 255 + .5).astype(np.uint8)); done[key] = 1; print(key, w, colour)

@@ -17,10 +17,10 @@ import {GLTFLoader} from '../vendor/three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from '../vendor/three/addons/loaders/DRACOLoader.js';
 import {OrbitControls} from '../vendor/three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from '../vendor/three/addons/environments/RoomEnvironment.js';
-import {hdAllowed, hdFailed, hdGuard, fetchFast, forced} from './alba-device.js?v=20261225e';
-import {studioScene} from './alba-studio.js?v=20261225e';
+import {hdAllowed, hdFailed, hdGuard, fetchFast, forced} from './alba-device.js?v=20261225f';
+import {studioScene} from './alba-studio.js?v=20261225f';
 
-const VERSION = '20261225e';
+const VERSION = '20261225f';
 const LANG = (() => {
   const l = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
   if (['tr', 'en', 'ru'].includes(l)) return l;
@@ -167,7 +167,7 @@ async function hdVersion(name, src) {
   if (!name || /zaglushka/i.test(src) || !hdAllowed()) return null;
   hdIndex = hdIndex || fetch(HD + 'index.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const e = (await hdIndex)[name];
-  return e ? {url: HD + (e.file || name) + '.glb?v=' + e.v, size: e.size, cfg: e.cfg} : null;
+  return e && !(e.only && !src.includes(e.only)) ? {url: HD + (e.file || name) + '.glb?v=' + e.v, size: e.size, cfg: e.cfg} : null;
 }
 /* glow of the air round a planet: bright along the edge of the disc, fading out into space (material extras "rim") */
 const isRim = m => m && m.userData && m.userData.rim;
@@ -180,7 +180,7 @@ function rimMaterial(src) {
   return m;
 }
 let arLaunch = null;                                       // one AR button: alba-ar-launch.js picks the way
-const loadArLaunch = () => arLaunch || (arLaunch = import('./alba-ar-launch.js?v=20261225e'));
+const loadArLaunch = () => arLaunch || (arLaunch = import('./alba-ar-launch.js?v=20261225f'));
 
 /* ---------- the element ---------- */
 const tmp = new THREE.Vector3();

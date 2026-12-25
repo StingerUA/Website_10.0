@@ -4,7 +4,7 @@
  *   data-file-prefix (default albaspace-neil-armstrong)
  *   data-title       (default NEIL ARMSTRONG)
  */
-import {openArCamera} from './alba-ar-camera.js?v=20261225e';
+import {openArCamera} from './alba-ar-camera.js?v=20261225f';
 
 const root = document.querySelector('[data-neil-experience]');
 if (root) {
