@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://albaspace.com.tr';
 const LANGS = ['tr', 'en', 'ru'];
 const IMG = '/assets/images/promo/';
-const V = '20261225-3';
+const V = '20261225-4';
 const FLEET = { sputnik: 'Sputnik', sojourner: 'Sojourner', rasat: 'RASAT', gokturk: 'Göktürk-1', opportunity: 'Opportunity' };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -125,12 +125,12 @@ function itemPage(it, lang) {
   if (t.feats.length) {
     const mod = it.tall ? ' pr-feats--tall' : it.phones ? ' pr-feats--phones' : '';
     out.push(`    <section class="pr-section pr-section--tight"><div class="pr-wrap pr-feats${mod}">
-${t.feats.map(([h, p], i) => `      <article class="pr-feat"><figure class="pr-shot">${img(`${it.slug}-${it.feats[i]}.webp`, h)}</figure><div><h2>${esc(h)}</h2><p>${esc(p)}</p></div></article>`).join('\n')}
+${t.feats.map(([h, p], i) => `      <article class="pr-feat"><figure class="pr-shot">${img(`${it.slug}-${it.feats[i]}${it.langShots && lang !== 'tr' ? `-${lang}` : ''}.webp`, h)}</figure><div><h2>${esc(h)}</h2><p>${esc(p)}</p></div></article>`).join('\n')}
     </div></section>`);
   }
   if (it.fleet) out.push(`    <section class="pr-section pr-section--tight"><div class="pr-wrap"><h2>${esc(t.fleet[0])}</h2><p class="pr-lede">${esc(t.fleet[1])}</p>
-      <ul class="pr-fleet${it.fleetPath ? ' pr-fleet--worlds' : ''}">${it.fleet.map((f, i) => (it.fleetPath
-    ? `<li><img src="${it.fleetPath}${f}.webp" alt="" width="224" height="224" loading="lazy" decoding="async">${esc(t.names[i])}</li>`
+      <ul class="pr-fleet${it.crew ? ' pr-fleet--crew' : it.fleetPath ? ' pr-fleet--worlds' : ''}">${it.fleet.map((f, i) => (it.fleetPath
+    ? `<li><img src="${it.fleetPath}${f}.webp" alt="" width="224" height="224" loading="lazy" decoding="async">${Array.isArray(t.names[i]) ? `${esc(t.names[i][0])}<span>${esc(t.names[i][1])}</span>` : esc(t.names[i])}</li>`
     : `<li>${img(`${it.slug}-${f}.webp`, FLEET[f])}${FLEET[f]}</li>`)).join('')}</ul></div></section>`);
   if (t.more) out.push(`    <section class="pr-section pr-section--tight"><div class="pr-wrap"><h2>${esc(t.more[0])}</h2>
       <ul class="pr-more">${t.more[1].map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ul></div></section>`);
