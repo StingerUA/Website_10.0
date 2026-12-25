@@ -49,6 +49,7 @@ def mr(rough, metal):                                     # glTF packs roughness
     rough = np.asarray(rough, np.float32); return np.dstack([np.ones_like(rough), rough, np.full_like(rough, metal) if np.isscalar(metal) else metal])
 
 MAT, TILE = {}, {}                                         # TILE = metres covered by one texture tile
+SMALL, BOLT = 1., 1.                                      # small vehicles: finer grain of the textures, smaller screws
 def material(name, color=(1, 1, 1), metal=0., rough=.5, tex=None, nrm=None, mrt=None, emit=None, tile=1., double=False, coat=0.):
     m = bpy.data.materials.new(name); m.use_nodes = True; m.use_backface_culling = not double
     nt = m.node_tree; p = nt.nodes['Principled BSDF']; L = nt.links.new
@@ -59,7 +60,7 @@ def material(name, color=(1, 1, 1), metal=0., rough=.5, tex=None, nrm=None, mrt=
     if nrm: k = nt.nodes.new('ShaderNodeNormalMap'); L(T(nrm), k.inputs['Color']); L(k.outputs['Normal'], p.inputs['Normal'])
     if mrt: s = nt.nodes.new('ShaderNodeSeparateColor'); L(T(mrt), s.inputs['Color']); L(s.outputs['Green'], p.inputs['Roughness']); L(s.outputs['Blue'], p.inputs['Metallic'])
     if emit: p.inputs['Emission Color'].default_value = (*emit, 1); p.inputs['Emission Strength'].default_value = 1
-    MAT[name] = m; TILE[name] = tile; return m
+    MAT[name] = m; TILE[name] = tile if isinstance(tile, tuple) else tile * SMALL; return m
 def lazy(name):                                            # heavy textures are made only for the materials a builder really uses
     if name in MAT: return MAT[name]
     LIB[name](name); return MAT[name]
@@ -294,7 +295,7 @@ def copies(key, make, M):
     """many copies of a small part: make() builds it once around the origin, M = list of (3x3, position)"""
     global CUR
     if key not in _inst:
-        old = CUR; CUR = '__tmp'; BUF[CUR] = {}; make(); _inst[key] = {m: [(v.copy(), f, uv) for v, f, uv in L] for m, L in BUF.pop('__tmp').items()}; CUR = old
+        old = CUR; tmp = '__tmp' + str(len(_inst)) + old[-60:]; CUR = tmp; BUF[CUR] = {}; make(); _inst[key] = {m: [(v.copy(), f, uv) for v, f, uv in L] for m, L in BUF.pop(tmp).items()}; CUR = old
     R = np.array([m[0] for m in M], float); T = np.array([m[1] for m in M], float); n = len(M)
     for mat, L in _inst[key].items():
         for v, f, uv in L:
@@ -307,7 +308,7 @@ def _bolt(r, mat):
         lt((0, 0, 0), (0, 0, 1), [(r * 1.75, 0), (r * 1.75, r * .3), (r * 1.2, r * .3)], mat, 14); lt((0, 0, 0), (0, 0, 1), [(r * 1.12, r * .3), (r * 1.12, r * 1.1), (r * .95, r * 1.35), (r * .55, r * 1.35), (r * .5, r * .8), (0, r * .8)], mat, 6)
     return make
 def bolt_at(P, N, r=.004, mat='Titanium'):
-    P = np.atleast_2d(P); N = np.broadcast_to(np.asarray(N, float), P.shape); copies(('bolt', r, mat), _bolt(r, mat), [(basis(n), p) for p, n in zip(P, N)])
+    r *= BOLT; P = np.atleast_2d(P); N = np.broadcast_to(np.asarray(N, float), P.shape); copies(('bolt', r, mat), _bolt(r, mat), [(basis(n), p) for p, n in zip(P, N)])
 def bolt_circle(c, d, R, n, r=.004, mat='Titanium', a0=0.):
     a = a0 + np.linspace(0, 2 * pi, n, endpoint=False); bolt_at(np.stack([R * np.cos(a), R * np.sin(a), 0 * a], 1) @ basis(d).T + np.asarray(c, float), unit(d), r, mat)
 def bolt_rect(c, u, v, w, h, nu, nv, r=.004, mat='Titanium', edge=True):

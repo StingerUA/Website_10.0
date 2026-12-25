@@ -351,7 +351,7 @@ function wireButtons(){
 /* AR: one tap, no extra window. On the home page the station lives in a frame, so AR is started by the page itself
    (a frame may not use the camera or open other apps). alba-ar-launch.js chooses the best AR of this phone. */
 const arHost=(()=>{try{return window.top.location.origin===location.origin?window.top:window;}catch(_){return window;}})();
-function loadAr(){if(!state.arReady)state.arReady=new Promise((ok,fail)=>{if(arHost.AlbaAR)return ok();const d=arHost.document,s=d.createElement('script');s.type='module';s.src='/assets/js/alba-ar-launch.js?v=20261225d';s.onload=()=>ok();s.onerror=()=>{state.arReady=null;fail();};d.head.appendChild(s);});state.arReady.catch(()=>{});return state.arReady;}
+function loadAr(){if(!state.arReady)state.arReady=new Promise((ok,fail)=>{if(arHost.AlbaAR)return ok();const d=arHost.document,s=d.createElement('script');s.type='module';s.src='/assets/js/alba-ar-launch.js?v=20261225e';s.onload=()=>ok();s.onerror=()=>{state.arReady=null;fail();};d.head.appendChild(s);});state.arReady.catch(()=>{});return state.arReady;}
 async function openAr(name,src,title){const o={name,src,title,placement:'float'};if(!arHost.AlbaAR){try{await loadAr();}catch(_){return;}}arHost.AlbaAR.launch(o);}
 const arBusy=()=>arHost.document.body.classList.contains('neil-portrait-open');
 let onScreen=true;

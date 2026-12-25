@@ -17,10 +17,10 @@ import {GLTFLoader} from '../vendor/three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from '../vendor/three/addons/loaders/DRACOLoader.js';
 import {OrbitControls} from '../vendor/three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from '../vendor/three/addons/environments/RoomEnvironment.js';
-import {hdAllowed, hdFailed, hdGuard, fetchFast, forced} from './alba-device.js?v=20261225d';
-import {studioScene} from './alba-studio.js?v=20261225d';
+import {hdAllowed, hdFailed, hdGuard, fetchFast, forced} from './alba-device.js?v=20261225e';
+import {studioScene} from './alba-studio.js?v=20261225e';
 
-const VERSION = '20261225d';
+const VERSION = '20261225e';
 const LANG = (() => {
   const l = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
   if (['tr', 'en', 'ru'].includes(l)) return l;
@@ -167,10 +167,20 @@ async function hdVersion(name, src) {
   if (!name || /zaglushka/i.test(src) || !hdAllowed()) return null;
   hdIndex = hdIndex || fetch(HD + 'index.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const e = (await hdIndex)[name];
-  return e ? {url: HD + name + '.glb?v=' + e.v, size: e.size, cfg: e.cfg} : null;
+  return e ? {url: HD + (e.file || name) + '.glb?v=' + e.v, size: e.size, cfg: e.cfg} : null;
+}
+/* glow of the air round a planet: bright along the edge of the disc, fading out into space (material extras "rim") */
+const isRim = m => m && m.userData && m.userData.rim;
+function rimMaterial(src) {
+  const q = src.userData.rim, m = new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+    uniforms: {c: {value: new THREE.Color().fromArray(q.c)}, k: {value: q.k}, s: {value: q.s}, p: {value: q.p}, b: {value: q.b || 0}, o: {value: 1}},
+    vertexShader: 'varying vec3 n, v; void main() { vec4 e = modelViewMatrix * vec4(position, 1.); n = normalMatrix * normal; v = -e.xyz; gl_Position = projectionMatrix * e; }',
+    fragmentShader: 'uniform vec3 c; uniform float k, s, p, b, o; varying vec3 n, v; void main() { float x = clamp(dot(normalize(n), normalize(v)), 0., 1.); float g = x < k ? pow(x / k, 2.2) : pow((1. - x) / (1. - k), p) + b; gl_FragColor = vec4(c, g * s * o * .8); }'});
+  m.name = src.name; m.userData = {...src.userData};
+  return m;
 }
 let arLaunch = null;                                       // one AR button: alba-ar-launch.js picks the way
-const loadArLaunch = () => arLaunch || (arLaunch = import('./alba-ar-launch.js?v=20261225d'));
+const loadArLaunch = () => arLaunch || (arLaunch = import('./alba-ar-launch.js?v=20261225e'));
 
 /* ---------- the element ---------- */
 const tmp = new THREE.Vector3();
@@ -456,6 +466,7 @@ class AlbaViewer extends HTMLElement {
         const mats = Array.isArray(o.material) ? o.material : [o.material];
         const an = Math.min(hd ? 16 : 8, this._renderer.capabilities.getMaxAnisotropy());
         mats.forEach(m => { if (m) for (const k of ['map', ...(hd ? ['normalMap', 'roughnessMap', 'metalnessMap'] : [])]) if (m[k]) m[k].anisotropy = an; });
+        if (!Array.isArray(o.material) && isRim(o.material)) { o.material = rimMaterial(o.material); o.renderOrder = 2; o.onBeforeRender = (r, sc, cam, geo, m) => { if (m.uniforms.o.value !== m.opacity) { m.uniforms.o.value = m.opacity; m.uniformsNeedUpdate = true; } }; }
         if (hd) { o.castShadow = !mats.some(m => m && (m.transparent || m.transmission)); o.receiveShadow = true; }
       }
     });
@@ -599,7 +610,7 @@ class AlbaViewer extends HTMLElement {
     this._setExplode(saved);
     obj.traverse(o => {
       if (o.isMesh && o.material) {
-        const restore = m => (m.userData && m.userData.base) ? Object.assign(m.clone(), {transparent: m.userData.base.t, opacity: m.userData.base.o, depthWrite: true}) : m;
+        const restore = m => (m.userData && m.userData.base) ? Object.assign(m.clone(), {transparent: m.userData.base.t, opacity: m.userData.base.o, depthWrite: m.userData.base.dw}) : m;
         o.material = Array.isArray(o.material) ? o.material.map(restore) : restore(o.material);
       }
     });
@@ -682,11 +693,9 @@ class AlbaViewer extends HTMLElement {
     const r = this._renderer.domElement.getBoundingClientRect();
     const ptr = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     const ray = new THREE.Raycaster(); ray.setFromCamera(ptr, this._camera);
-    const hits = ray.intersectObjects(this._meshes, false).filter(h => {
-      const m = Array.isArray(h.object.material) ? h.object.material[0] : h.object.material;
-      return !m.transparent || m.opacity > .5;
-    });
-    if (hits.length) this._select(this._partOf.get(hits[0].object));
+    const first = h => Array.isArray(h.object.material) ? h.object.material[0] : h.object.material, air = h => { const u = first(h).userData; return u.rim || u.air; };   // clouds and air do not cover what lies under them
+    const all = ray.intersectObjects(this._meshes, false).filter(h => { const m = first(h); return !m.transparent || m.opacity > .5; }), hits = all.filter(h => !air(h));
+    if (hits.length || all.length) this._select(this._partOf.get((hits[0] || all[0]).object));
     else if (this._selected) this._select(null);
   }
 

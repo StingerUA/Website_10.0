@@ -10,8 +10,8 @@
  * (tools/ar/iss-full.mjs); the telescopes have every part of the maximum-detail versions (tools/ar/telescopes.mjs).
  * Weaker phones get the light copies, without any message.
  */
-import {deviceTier, netTier} from './alba-device.js?v=20261225d';
-const V = '20261225d';
+import {deviceTier, netTier} from './alba-device.js?v=20261225e';
+const V = '20261225e';
 const NO_GOOGLE = '#alba-ar-camera', SV_KEY = 'alba-ar-google-failed', DAY = 864e5;
 const isAndroid = /Android/i.test(navigator.userAgent);
 const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

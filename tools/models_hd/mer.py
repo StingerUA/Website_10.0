@@ -1,0 +1,68 @@
+"""Spirit and Opportunity (2004): twins. Forward is -Y, ground at z = 0; wings of cells round the deck, white mast with four eyes, five-joint arm under the front."""
+from roverkit import *
+G = lambda x, y, z: (x, -z, y); Z0, Z1 = .335, .60; YF, YB = -.36, .36; WF, WB = .30, .26; DUST = 'Dusty gold'
+# --- warm electronics box
+part('Rover_Body', 'Body_Tray', (0, 0, 0)); warm_box(-.29, .29, YF, YB, Z0, Z1 - .02, 'Gold anodised', .012)
+for n, c, w in ((ex_, A3(.29, 0, .455), .72), (-ex_, A3(-.29, 0, .455), .72), (ey_, A3(0, YB, .455), .58), (-ey_, A3(0, YF, .455), .58)): u = np.cross(ez_, n); blanket(flat(c + n * .004, u, ez_, w * .97, .225, 60, 26), DUST, .006, .10, buttons=1)
+blanket(flat((0, 0, Z0 - .004), ex_, -ey_, .56, .70, 50, 60), DUST, .006, .10)
+for s in (-1, 1): lt((s * .294, .02, .47), (s, 0, 0), [(0, 0), (.05, 0), (.05, .014), (.038, .02), (.038, .05), (0, .05)], 'Titanium', 44); bolt_circle((s * .308, .02, .47), (s, 0, 0), .044, 10, .0022)
+for s in (-1, 1): camera(A3(s * .06, YF - .03, .40), unit(A3(0, -1, -.35)), (.035, .035, .045), .012, .028); camera(A3(s * .06, YB + .03, .40), unit(A3(0, 1, -.35)), (.035, .035, .045), .012, .028)
+wires([(-.30, -.3, .52), (-.31, 0, .55), (-.30, .3, .50)], .007, 6); wires([(.30, -.3, .52), (.31, 0, .55), (.30, .3, .50)], .007, 6)
+part('WEB_Insulation', ex=G(0, -.02, 0))
+for n, c, w in ((ex_, A3(.262, 0, .455), .66), (-ex_, A3(-.262, 0, .455), .66), (ey_, A3(0, .33, .455), .50), (-ey_, A3(0, -.33, .455), .50)): R_ = np.stack([np.cross(ez_, n), ez_, n], 1); bx(c, (w, .20, .022), 'Aerogel', R_, .003); bx(c - n * .0125, (w, .205, .0016), 'Gold plate', R_, .0004)
+bx((0, 0, Z0 + .022), (.50, .64, .018), 'Aerogel', None, .003)
+# --- deck and the wings of cells
+def cellplate(outline, o, u, v, seed, th=.012):
+    n = np.cross(u, v); slab(outline, o, u, v, th, 'CFRP', back='CFRP', b=.001); q = np.array(outline); x0, y0, x1, y1 = *q.min(0), *q.max(0); from matplotlib.path import Path
+    P_ = Path(q); cw, ch, g = .040, .060, .0022; lazy('Dark cells')
+    for i in range(int((x1 - x0) / (cw + g)) + 1):
+        for j in range(int((y1 - y0) / (ch + g)) + 1):
+            x, y = x0 + .008 + i * (cw + g), y0 + .008 + j * (ch + g)
+            if not P_.contains_points([(x - .004, y - .004), (x + cw + .004, y - .004), (x + cw + .004, y + ch + .004), (x - .004, y + ch + .004)]).all(): continue
+            grid(np.array([[o + u * x + v * y + n * (th / 2 + .0012), o + u * x + v * (y + ch) + n * (th / 2 + .0012)], [o + u * (x + cw) + v * y + n * (th / 2 + .0012), o + u * (x + cw) + v * (y + ch) + n * (th / 2 + .0012)]]), 'Dark cells', np.array([[[i * .04, j * .08], [i * .04, j * .08 + .08]], [[i * .04 + .04, j * .08], [i * .04 + .04, j * .08 + .08]]]))
+    m = len(q)
+    for k in range(m): a, b_ = q[k], q[(k + 1) % m]; e = (b_ - a) / np.linalg.norm(b_ - a); c = (a + b_) / 2; bolt_at([o + u * p[0] + v * p[1] + n * (th / 2) for p in (a * .5 + b_ * .5 - np.array([-e[1], e[0]]) * -.012,)], n, .0018)
+    [strut(o + u * p[0] - n * .012 + v * p[1], o + u * r_[0] - n * .012 + v * r_[1], .006, 'CFRP', 'Titanium', 10, False) for p, r_ in zip(q * .82 + q.mean(0) * .18, np.roll(q, -1, 0) * .82 + q.mean(0) * .18)]
+Zd = Z1 + .012; deck_ = [(-.30, -.38), (.30, -.38), (.47, -.10), (.34, .37), (-.34, .37), (-.47, -.10)]
+part('Solar_Arrays', 'Array_Deck', G(0, .55, 0)); cellplate(deck_, A3(0, 0, Zd), ex_, ey_, 1); slab([(-.29, -.36), (.29, -.36), (.29, .36), (-.29, .36)], (0, 0, Zd - .014), ex_, ey_, .010, 'Honeycomb', b=.001)
+def wingp(nm, h0, d, w0, L, w1, tilt, e, k2=None):
+    part('Solar_Arrays', nm, e); d = unit(d); t = unit(np.cross(ez_, d)); dd = unit(d * math.cos(tilt) - ez_ * math.sin(tilt)); o = np.asarray(h0, float) + dd * .012; cellplate([(0, -w0 / 2), (L * .72, -w1 / 2 * 1.08), (L, -w1 / 2 * .72), (L, w1 / 2 * .72), (L * .72, w1 / 2 * 1.08), (0, w0 / 2)], o, dd, t, 2); [hinge(np.asarray(h0, float) + t * s * w0 * .3 - ez_ * .006, t, -ez_, .07) for s in (-1, 1)]; motor(np.asarray(h0, float) - ez_ * .03 - t * .05, t, .018, .10)
+wingp('Array_Rear', (0, .385, Zd), (0, 1, 0), .66, .52, .60, deg(3), G(0, .75, -.35))
+for s, nm in ((1, 'Left'), (-1, 'Right')): d = unit(A3(s * .94, .34, 0)); wingp(f'Array_Side_{nm}', (s * .415, .135, Zd), d, .48, .60, .52, deg(5), G(s * .45, .75, -.1)); d = unit(A3(s * .855, -.52, 0)); wingp(f'Array_Front_{nm}', (s * .395, -.24, Zd), d, .32, .46, .46, deg(6), G(s * .40, .75, .25))
+# --- mast
+part('Pancam_Mast', 'Mast', G(0, .4, .45)); m = A3(0, -.30, Zd + .008); lt(m, ez_, [(0, 0), (.085, 0), (.085, .012), (.06, .02), (.06, .06), (0, .06)], 'Rover white', 48); bolt_circle(m + ez_ * .012, ez_, .074, 12, .0024); joint(m + ez_ * .085, ex_, .052, .13, 'Rover white'); lt(m + ez_ * .13, ez_, [(.046, -.02), (.055, 0), (.055, .05), (.050, .06), (.050, .46), (.056, .47), (.056, .53), (0, .53)], 'Rover white', 56); lt(m + ez_ * .19, ez_, [(.0505, 0), (.0535, .002), (.0535, .035), (.0505, .037)], 'Kapton tape', 56); [lt(m + ez_ * z, ez_, [(.050, -.005), (.054, -.004), (.054, .004), (.050, .005)], 'Titanium', 56) for z in (.30, .42, .54)]; lt(m + ez_ * .66, ez_, [(0, 0), (.075, 0), (.075, .05), (.06, .06), (0, .06)], 'Gold anodised', 52); arm_cable([m + A3(.06, .03, .06), m + A3(.062, .03, .3), m + A3(.066, .03, .62)], .008, 'Wire amber'); [limb(m + A3(s * .07, .06, .01), m + A3(s * .045, .03, .26), .007, 'Titanium', 0) for s in (-1, 1)]
+t = m + ez_ * .74; bx(t + ez_ * .05, (.10, .10, .10), 'Rover white', None, .006); cy(t + A3(-.12, 0, .06), t + A3(.12, 0, .06), .038, 'Rover white', 36); cy(t + A3(-.21, 0, .06), t + A3(-.12, 0, .06), .030, 'Rover white', 30); lt(t + A3(-.21, 0, .06), -ex_, [(.030, 0), (.024, .004), (0, .006)], 'Steel', 30)
+part('Pancam_Mast', 'Camera_Bar', G(0, .85, .45)); b = t + ez_ * .13; bx(b, (.33, .055, .020), 'Rover white', None, .003); bx(b + ez_ * .05, (.33, .012, .08), 'Aluminium', None, .002)
+for s in (-1, 1): camera(b + A3(s * .14, -.025, .045), -ey_, (.055, .055, .06), .018, .05, 'Rover white', 'Blue glass'); camera(b + A3(s * .068, -.025, .045), -ey_, (.045, .045, .05), .014, .030, 'Rover white', 'Blue glass'); lt(b + A3(s * .14, .035, .045), ey_, [(0, 0), (.030, 0), (.030, .016), (0, .018)], 'Gold anodised', 36); wires([b + A3(s * .13, .03, .02), b + A3(s * .08, .05, -.01), b + A3(s * .03, .05, -.06)], .005, 4)
+# --- antennas and little things on the deck
+part('Science_Instruments', 'High_Gain_Antenna', G(.25, .85, -.3)); q = A3(.27, .06, Zd + .008); motor(q, ez_, .034, .09, 'Rover white'); joint(q + ez_ * .105, ey_, .030, .08, 'Rover white'); limb(q + A3(.01, 0, .115), q + A3(.10, -.02, .16), .016, 'Rover white', 0); e = unit(A3(.35, -.85, .35)); p = q + A3(.13, -.03, .19); lt(p, e, [(0, -.012), (.135, -.012), (.140, -.008), (.140, .006), (.135, .010), (0, .010)], 'Gold anodised', 80); B = basis(e); [lt(p + e * .010 + B @ polar(r_, g), e, [(.0052, 0), (.0052, .0014), (0, .002)], 'Copper', 10) for r_, n_ in ((.025, 6), (.05, 13), (.075, 20), (.10, 26), (.122, 32)) for g in np.linspace(0, 2 * pi, n_, endpoint=False)]; lt(p - e * .012, -e, [(0, 0), (.05, 0), (.05, .03), (0, .034)], 'Rover white', 36)
+part('Science_Instruments', 'Low_Gain_Antenna', G(.05, .85, -.35)); q = A3(.10, .16, Zd + .008); lt(q, ez_, [(0, 0), (.028, 0), (.028, .008), (.013, .014), (.013, .20), (.016, .21), (.011, .22), (.011, .42), (.018, .43), (.022, .47), (0, .475)], 'Rover white', 32); [ring(q + ez_ * z, ez_, .0135, .002, 'Titanium', 28, 6) for z in (.08, .16, .30)]
+part('Science_Instruments', 'UHF_Antenna', G(-.25, .85, -.4)); q = A3(-.24, .20, Zd + .008); lt(q, ez_, [(0, 0), (.022, 0), (.022, .01), (.008, .014), (.006, .15), (0, .155)], 'Black anodised', 26); cy(q + ez_ * .15, q + ez_ * .26, .0022, 'Steel', 8)
+part('Science_Instruments', 'Calibration_Target', G(-.15, .85, -.15)); q = A3(-.20, .28, Zd + .008); bx(q + ez_ * .004, (.09, .09, .008), 'Aluminium', None, .001); [lt(q + ez_ * .008, ez_, [(a, 0), (b_, 0), (b_, .002), (a, .002)], mt, 48, closed=True) for a, b_, mt in ((.0, .010, 'White paint'), (.010, .020, 'Grey paint'), (.020, .032, 'Black paint'))]; cy(q + ez_ * .008, q + ez_ * .055, .0022, 'Gold plate', 10); sph(q + ez_ * .057, .005, 'Gold plate', 16); [bx(q + A3(x * .036, y * .036, .010), (.013, .013, .004), mt, None, .0006) for x, y, mt in ((-1, -1, 'Red paint'), (1, -1, 'Teal paint'), (1, 1, 'Blue paint'), (-1, 1, 'Yellow paint'))]
+[bx((x, y, Zd + .016), (.05, .035, .014), 'Aluminium', rotz(g), .002) for x, y, g in ((-.10, -.14, .3), (.12, -.15, -.2), (.02, .28, 0))]
+# --- arm: shoulder, elbow, four tools
+part('Robotic_Arm', ex=G(0, -.12, .6)); sh = A3(.12, YF - .05, .42); bx(sh + A3(0, .035, 0), (.10, .03, .10), 'Titanium'); motor(sh - ez_ * .05, ez_, .032, .10, 'Titanium'); joint(sh + A3(0, -.045, 0), ex_, .034, .09, 'Titanium'); el = sh + A3(-.26, -.15, .06); limb(sh + A3(-.02, -.06, .01), el, .017, 'Titanium', 2); joint(el, ez_, .030, .08, 'Titanium'); wr = el + A3(.16, -.17, -.12); limb(el + A3(.01, -.02, -.03), wr, .015, 'Titanium', 2); joint(wr, ex_, .027, .07, 'Titanium'); h = wr + A3(.03, -.05, -.05); motor(wr + A3(.01, -.02, -.02), unit(h - wr), .026, .07, 'Titanium'); arm_cable([sh + ez_ * .05, (sh + el) / 2 + ez_ * .035, el + ez_ * .05, (el + wr) / 2 + ez_ * .03, wr + ez_ * .035], .005, 'Kapton tape')
+lt(h, ez_, [(0, -.045), (.035, -.045), (.035, .045), (0, .045)], 'Titanium', 40)
+for g, mk in ((-pi / 2, 'mi'), (0, 'moss'), (pi / 2 + .5, 'rat'), (pi, 'apxs')):
+    d = polar(1, g); c = h + d * .04
+    if mk == 'mi': bx(c + d * .03, (.05, .06, .05), 'Black anodised', rotz(g + pi / 2), .003); lt(c + d * .06, d, [(.02, 0), (.02, .03), (.014, .034), (.012, .01), (0, .01)], 'Black anodised', 32); lt(c + d * .068, d, [(.012, 0), (0, .003)], 'Blue glass', 24)
+    elif mk == 'moss': lt(c, d, [(0, 0), (.026, 0), (.026, .07), (.020, .08), (.020, .095), (0, .095)], 'Gold anodised', 36); lt(c + d * .095, d, [(.008, 0), (.018, 0), (.018, .005), (.008, .005)], 'Steel', 32, closed=True)
+    elif mk == 'rat': lt(c, d, [(0, 0), (.034, 0), (.034, .06), (.030, .064), (.030, .10), (.026, .104), (0, .104)], 'Titanium', 44); [cy(c + d * .10 + basis(d) @ polar(.012, a), c + d * .125 + basis(d) @ polar(.012, a), .008, 'Steel', 20) for a in (0, pi)]; [cy(c + d * .10 + basis(d) @ polar(.026, a), c + d * .135 + basis(d) @ polar(.030, a), .003, 'Titanium', 10) for a in (.8, 2.9, 5.0)]
+    else: lt(c, d, [(0, 0), (.025, 0), (.025, .075), (.018, .085), (.016, .06), (0, .06)], 'Rover white', 36); [lt(c + d * .06 + basis(d) @ polar(.010, a), d, [(.003, 0), (.003, .003), (0, .003)], 'Copper', 10) for a in np.linspace(0, 2 * pi, 6, endpoint=False)]
+# --- rocker-bogie: titanium arms and six wheels
+R, W = .128, .16; XW = .53; Fy, My, Ry = -.68, .02, .58; TT = 'Titanium'
+for s, nm in ((1, 'Left'), (-1, 'Right')):
+    part('Rocker_Bogie_Wheels', f'Suspension_{nm}', G(s * .16, -.35, 0)); P = A3(s * .37, .02, .47); B_ = A3(s * .39, .27, .36); joint(P, ex_, .040, .07, TT); f = A3(s * (XW - .10), Fy, .34); k = A3(s * .40, -.30, .42); limb(P, k, .019, TT, 1); limb(k, f, .017, TT, 1); limb(P, B_, .019, TT, 0); joint(B_, ex_, .036, .07, TT); r = A3(s * (XW - .10), Ry, .34); limb(B_, r, .017, TT, 1); mm = A3(s * (XW - .10), My, R + .03); limb(B_, mm + A3(0, .03, .05), .017, TT, 1)
+    for y, st in ((Fy, 1), (My, 0), (Ry, 1)):
+        if st: q = A3(s * (XW - .10), y, .30); motor(q, ez_, .030, .09, TT); joint(q - ez_ * .01, ez_, .033, .03, TT); tb([q - ez_ * .03, q - ez_ * .09, A3(s * (XW - .10), y, R)], .016, TT, 16, 5)
+        else: tb([mm + A3(0, .03, .05), A3(s * (XW - .10), y, R)], .016, TT, 16)
+        motor(A3(s * (XW - .07), y, R), (-s, 0, 0), .026, .06, TT)
+    arm_cable([P + ez_ * .045, k + ez_ * .025, f + ez_ * .02], .004, 'White paint'); arm_cable([P + ez_ * .045, B_ + ez_ * .04, r + ez_ * .02], .004, 'White paint')
+    for y, wn in ((Fy, 'Front'), (My, 'Middle'), (Ry, 'Rear')): part('Rocker_Bogie_Wheels', f'Wheel_{wn}_{nm}', G(s * .42, -.42, {'Front': .14, 'Middle': 0, 'Rear': -.14}[wn])); placed(lambda: rover_wheel('mer', R, W), (s * XW, y, R), (s, 0, 0), ez_)
+# --- inside: electronics module, batteries, radios, inertial unit, Mini-TES
+part('Rover_Electronics_Module', ex=G(0, .42, 0)); computer((-.05, .02, Z0 + .15), (.26, .24, .17), rotz(pi), 9); [bx((-.05 + s * .145, .02, Z0 + .15), (.008, .24, .19), 'Gold anodised') for s in (-1, 1)]
+part('Li_Ion_Batteries', ex=G(0, .22, -.02)); battery((-.05, -.17, Z0 + .10), (.26, .12, .10), rotz(pi), 8, 3); battery((-.05, .21, Z0 + .10), (.26, .12, .10), None, 8, 3)
+part('Telecom_Radios', ex=G(0, .30, -.52)); ebox((.17, .20, Z0 + .13), (.10, .14, .10), 'Box white', rotz(pi / 2), 2, fins=True); ebox((.17, .20, Z0 + .22), (.10, .13, .06), 'Box alodine', rotz(pi / 2), 2, False); twt((-.05, .285, Z0 + .20), ex_, -ey_, .22)
+part('IMU_and_Heaters', ex=G(.45, .2, 0)); gyro((.18, .06, Z0 + .09), .075); [lt((.11 + k * .034, -.07, Z0 + .035), ez_, [(0, 0), (.013, 0), (.013, .032), (.010, .036), (0, .036)], 'Kapton tape', 24) for k in range(4)]; [lt((.11 + k * .034, -.11, Z0 + .035), ez_, [(0, 0), (.013, 0), (.013, .032), (.010, .036), (0, .036)], 'Kapton tape', 24) for k in range(4)]
+part('Mini_TES', ex=G(0, .2, .62)); c = A3(.12, -.24, Z0 + .13); bx(c, (.20, .13, .13), 'Black anodised', None, .005); bolt_rect(c + ez_ * .065, ex_, ey_, .17, .10, 5, 4, .002); lt(c + A3(-.12, -.05, .065), ez_, [(0, 0), (.042, 0), (.042, .05), (.036, .055), (.034, .02), (0, .02)], 'Aluminium', 44); lt(c + A3(-.12, -.05, .087), ez_, [(.034, 0), (0, .004)], 'Gold mirror', 36); bx(c + A3(.11, 0, 0), (.03, .10, .09), 'Circuit board'); lt(c + A3(.03, 0, .065), ez_, [(.03, 0), (.03, .04), (.02, .045), (0, .045)], 'Copper', 32)
+save(size_of('opportunity'))
