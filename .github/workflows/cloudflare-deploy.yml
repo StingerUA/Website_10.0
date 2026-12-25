@@ -2,7 +2,8 @@ name: Deploy AlbaSpace to Cloudflare R2 + Worker
 
 concurrency:
   group: albaspace-cloudflare-deploy
-  cancel-in-progress: true
+  # A started deploy always finishes; the next one waits. With true, frequent pushes kept cancelling each other.
+  cancel-in-progress: false
 
 on:
   push:
