@@ -55,8 +55,10 @@ function measure() {
   return 'high';
 }
 
+let measured = '';                                             // real speed, known after the first heavy file on this page
 export function netTier() {
   if (forced) return 'fast';
+  if (measured) return measured;
   const c = navigator.connection;
   if (!c) return 'unknown';
   if (c.saveData || /(^|-)[23]g$/.test(c.effectiveType || '')) return 'slow';
@@ -101,10 +103,11 @@ export async function fetchFast(url, {limit = 14, size = 0, signal, onProgress} 
     try {
       for (;;) { const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress?.(total ? got / total : 0); }
     } finally { clearInterval(check); }
+    if (got > 3e6) measured = 'fast';
     const out = new Uint8Array(got); let at = 0; for (const p of parts) { out.set(p, at); at += p.length; }
     return out.buffer;
   } catch (e) {
-    if (slow || (ctl.signal.aborted && !signal?.aborted)) throw new Error('slow after ' + Math.round(performance.now() - t0) + ' ms');
+    if (slow || (ctl.signal.aborted && !signal?.aborted)) { measured = 'slow'; throw new Error('slow after ' + Math.round(performance.now() - t0) + ' ms'); }
     throw e;
   } finally { clearTimeout(late); signal?.removeEventListener('abort', stop); }
 }

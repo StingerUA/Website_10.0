@@ -69,7 +69,7 @@ def _foilmat(col, seed, tile, rough=(.20, .30), n=2048, strength=1., metal=1., d
         nm, e = foil(n, seed, strength); t = noise(n, 3, 4, seed + 2)[..., None]; e3 = e[..., None]
         c = rgb(*col) * (.92 + .12 * t) * (1 - dark * (1 - e3) * .22)
         ro = rough[0] + rough[1] * noise(n, 8, 5, seed + 4) + .12 * (1 - e) * min(1, strength * 2 if strength < .2 else 1) * (strength > .1)
-        material(name, metal=metal, tex=image(name + ' colour', c), nrm=image(name + ' normal', nm, True), mrt=image(name + ' mr', mr(ro, metal)), tile=tile)
+        material(name, metal=metal, tex=image(name + ' colour', c), nrm=image(name + ' normal', nm, True) if strength > .05 else None, mrt=image(name + ' mr', mr(ro, metal)), tile=tile)   # a weaker relief than one step of an 8-bit picture shows as blocks
     return make
 def _paint(col, seed, rough=.55, metal=0., tile=1.2, grain=.05, n=1024):
     def make(name):

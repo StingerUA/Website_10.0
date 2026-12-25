@@ -5,11 +5,13 @@
  *  - iPhone / iPad: Apple AR Quick Look
  *  - computers, and any phone where the above did not open: the camera with the model over it (alba-ar-camera.js)
  * Scene Viewer and Quick Look read light copies of the models: /assets/models/ar/ (made by tools/ar/build.mjs).
- * map.json "_full": models with a rich copy for strong phones (glb for our own AR, usdz for the iPhone). The space station
- * there has the interiors of all modules inside: enlarge it and step in (tools/ar/iss-full.mjs).
+ * map.json "_full": models with a rich copy for strong phones with good internet: glb for our own AR, usdz for the iPhone, sv for
+ * Google Scene Viewer. The space station there has the interiors of all modules inside: enlarge it and step in
+ * (tools/ar/iss-full.mjs); the telescopes have every part of the maximum-detail versions (tools/ar/telescopes.mjs).
+ * Weaker phones get the light copies, without any message.
  */
-import {deviceTier, netTier} from './alba-device.js?v=20261225c';
-const V = '20261225c';
+import {deviceTier, netTier} from './alba-device.js?v=20261225d';
+const V = '20261225d';
 const NO_GOOGLE = '#alba-ar-camera', SV_KEY = 'alba-ar-google-failed', DAY = 864e5;
 const isAndroid = /Android/i.test(navigator.userAgent);
 const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -33,7 +35,7 @@ function lightUrl({src, name}) {
 function richUrl({src, name}, kind) {
   const f = map._full && (map._full[fileName(src)] || map._full[name]);
   if (!f) return '';
-  const strong = deviceTier() === 'high' && netTier() !== 'slow', file = strong ? f[kind] : f[kind + 'Light'];
+  const strong = deviceTier() === 'high' && netTier() !== 'slow', file = strong ? f[kind] : f[kind + 'Light'];   // not hdAllowed(): AR runs in the phone's own program, it can take more than the page
   return file ? base + file + '?v=' + V : '';
 }
 
@@ -56,7 +58,7 @@ async function openCamera(o) {
 /* Google Scene Viewer. If it does not open, or closes at once (known fault of some Google app versions), the camera opens instead. */
 let watching = null;
 function openSceneViewer(o) {
-  const src = lightUrl(o) || (/^https?:/.test(new URL(o.src || '', location.href).protocol) && o.src ? new URL(o.src, location.href).href : '');
+  const src = richUrl(o, 'sv') || lightUrl(o) || (/^https?:/.test(new URL(o.src || '', location.href).protocol) && o.src ? new URL(o.src, location.href).href : '');
   if (!src || Date.now() - store.get() < 7 * DAY) return openCamera(o);
   watching?.();
   const back = location.href.split('#')[0] + NO_GOOGLE;
@@ -81,7 +83,8 @@ export async function launchAR(o) {
   if (busy) return; busy = true; setTimeout(() => { busy = false; }, 1500);
   // keep everything synchronous when possible: the phone opens AR only right after a tap
   if (support === undefined) await supportReady;
-  if (!support) { if (!isAndroid) return openCamera(o); if (!Object.keys(map).length) await mapReady; return openSceneViewer(o); }
+  if (!Object.keys(map).length) await mapReady;            // without the list the phone would have to convert the heavy model of the page itself
+  if (!support) return isAndroid ? openSceneViewer(o) : openCamera(o);
   let ok = false;
   try {
     const {startAnchoredAR} = await anchorMod;

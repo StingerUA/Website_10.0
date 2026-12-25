@@ -17,3 +17,10 @@ weaker, the file comes too slowly, the page crashed last time or the picture is 
     python3 publish.py /tmp/hd hubble
 
 Card texts are shared by both versions. The models are our own reconstructions from public descriptions and pictures, not surveyed replicas.
+
+## AR copies (after publish.py)
+
+    node tools/ar/telescopes.mjs assets/models assets/models/ar <work> [names]      # <name>-sv.glb for Google Scene Viewer (< 15 MB)
+    python3 tools/ar/telescopes_usdz.py <work> assets/models/ar [names]             # <name>.usdz for iPhone (pip install usd-core numpy)
+
+`assets/models/ar/map.json` -> `_full` lists them; `alba-ar-launch.js` gives them to strong phones with good internet, others get the light copies.
