@@ -11,7 +11,7 @@
   <style>body{display:grid;grid-template-rows:auto 1fr}.gate{margin:auto;padding:24px 20px 80px}.gate h1{padding:0;font-size:clamp(26px,6vw,36px);text-wrap:balance}.btn{display:inline-grid;place-items:center;text-decoration:none}.home{padding:16px 20px}</style>
 </head>
 <body>
-  <a class="brand home" href="/games/index.html">←</a>
+  <a class="brand home" href="/apps/index.html">←</a>
   <main class="gate" id="view" aria-live="polite"><h1></h1><p></p></main>
   <script src="/assets/js/alba-access.js?v=20261225"></script>
   <script>
@@ -20,9 +20,9 @@
     const CODE = 'app-robot-dog', asked = new URLSearchParams(location.search).get('lang');
     if (['tr', 'en', 'ru'].includes(asked)) document.documentElement.lang = asked;
     const lang = document.documentElement.lang, T = {
-      tr: { back: 'Oyunlar', home: '/games/index.html', title: 'Robot Köpek Kontrolü', closed: 'Bu uygulama yalnızca satın alanlara açıktır.', get: 'Erişim al', soon: 'Erişiminiz açık. Uygulama dosyası hazırlanıyor, hazır olunca burada görünecek.', ready: 'Erişiminiz açık. Uygulamayı Android telefonunuza indirin.', load: 'Uygulamayı indir', loading: 'İndiriliyor…', fail: 'Olmadı. Bağlantınızı kontrol edip tekrar deneyin.' },
-      en: { back: 'Games', home: '/eng/games.html', title: 'Robot Dog Control', closed: 'This app is open only to those who bought it.', get: 'Get access', soon: 'Your access is open. The app file is being prepared and will appear here.', ready: 'Your access is open. Download the app to your Android phone.', load: 'Download the app', loading: 'Downloading…', fail: 'It did not work. Check your connection and try again.' },
-      ru: { back: 'Игры', home: '/rus/games.html', title: 'Управление роботом-собакой', closed: 'Это приложение открыто только тем, кто его купил.', get: 'Получить доступ', soon: 'Доступ открыт. Файл приложения готовится и появится здесь.', ready: 'Доступ открыт. Скачайте приложение на Android-телефон.', load: 'Скачать приложение', loading: 'Скачиваю…', fail: 'Не получилось. Проверьте связь и попробуйте ещё раз.' }
+      tr: { back: 'Uygulamalar', home: '/apps/index.html', title: 'Robot Köpek Kontrolü', closed: 'Bu uygulama yalnızca satın alanlara açıktır.', get: 'Erişim al', soon: 'Erişiminiz açık. Uygulama dosyası hazırlanıyor, hazır olunca burada görünecek.', ready: 'Erişiminiz açık. Uygulamayı Android telefonunuza indirin.', load: 'Uygulamayı indir', loading: 'İndiriliyor…', fail: 'Olmadı. Bağlantınızı kontrol edip tekrar deneyin.' },
+      en: { back: 'Apps', home: '/eng/apps/index.html', title: 'Robot Dog Control', closed: 'This app is open only to those who bought it.', get: 'Get access', soon: 'Your access is open. The app file is being prepared and will appear here.', ready: 'Your access is open. Download the app to your Android phone.', load: 'Download the app', loading: 'Downloading…', fail: 'It did not work. Check your connection and try again.' },
+      ru: { back: 'Приложения', home: '/rus/apps/index.html', title: 'Управление роботом-собакой', closed: 'Это приложение открыто только тем, кто его купил.', get: 'Получить доступ', soon: 'Доступ открыт. Файл приложения готовится и появится здесь.', ready: 'Доступ открыт. Скачайте приложение на Android-телефон.', load: 'Скачать приложение', loading: 'Скачиваю…', fail: 'Не получилось. Проверьте связь и попробуйте ещё раз.' }
     }[lang];
     const view = document.getElementById('view'), text = view.querySelector('p'), home = document.querySelector('.home');
     document.title = T.title + ' – Alba Space'; view.querySelector('h1').textContent = T.title; home.textContent = '← ' + T.back; home.href = T.home;
