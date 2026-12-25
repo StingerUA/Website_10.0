@@ -10,6 +10,7 @@ const root = join(here, "../..");
 const syntaxFiles = [
   join(root, "game/AlbaSpace/shared/engine.js"),
   join(root, "game/AlbaSpace/shared/game-client.js"),
+  join(root, "game/AlbaSpace/shared/class-question.js"),
   join(root, "cloudflare-worker/game-backend.js"),
 ];
 for (const lang of ["ru", "tr"]) {
@@ -45,8 +46,16 @@ for (const lang of ["ru", "tr", "en"]) {
   const classroom = readFileSync(join(root, `game/AlbaSpace/${lang}/assets/js/classroom.js`), "utf8");
   assert.match(player, /state\.results\?\.items\?\.find/);
   assert.match(player, /if \(!question\)/);
-  assert.match(player, /player\.lastAnswer \?\? draftAnswer/);
+  assert.match(player, /AlbaQuestion\.form\(question, draftAnswer, player\)/);
+  assert.doesNotMatch(player, /modeLabel|presentationMode === "AR"/);
   assert.match(classroom, /function classroomViewKey\(snapshot\)/);
+}
+
+assert.match(readFileSync(join(root, "game/AlbaSpace/shared/class-question.js"), "utf8"), /player\.lastAnswer \?\? draft/);
+for (const lang of ["ru", "tr", "en"]) for (const file of ["player.html", "teacher.html", "classroom.html"]) {
+  const html = readFileSync(join(root, "game", "AlbaSpace", lang, file), "utf8");
+  assert.match(html, /shared\/class\.css\?v=/);
+  assert.ok(html.indexOf("class-question.js") > html.indexOf("game-client.js") && html.indexOf("class-question.js") < html.indexOf("./assets/js/"), `${lang}/${file}: class-question.js must load between the client and the page script`);
 }
 
 const questionFiles = {
@@ -56,7 +65,7 @@ const questionFiles = {
 };
 const questions = Object.fromEntries(Object.entries(questionFiles).map(([lang,file]) => [lang, JSON.parse(readFileSync(file, "utf8"))]));
 for (const lang of ["ru", "tr", "en"]) {
-  assert.equal(questions[lang].length, 25, `${lang} question set must contain 25 questions`);
+  assert.equal(questions[lang].length, 150, `${lang} question set must contain 150 questions`);
   assert.equal(new Set(questions[lang].map(item => item.id)).size, questions[lang].length, `${lang} question ids must be unique`);
 }
 const canonicalIds = questions.ru.map(item => item.id).sort();

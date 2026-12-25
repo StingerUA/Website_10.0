@@ -25,7 +25,7 @@ assert.match(wrapper, /GameRoomDO.*\.\/game-backend-session\.js/);
 for (const lang of ["ru", "tr", "en"]) {
   for (const page of ["teacher", "classroom", "player"]) {
     const html = readFileSync(join(root, `game/AlbaSpace/${lang}/${page}.html`), "utf8");
-    assert.match(html, /\.\.\/shared\/session-timing-ux\.js\?v=20260910-time1/);
+    assert.match(html, /\.\.\/shared\/session-timing-ux\.js\?v=20261225a/);
     if (page === "teacher") assert.ok(html.indexOf("session-timing-ux.js") < html.indexOf("./assets/js/teacher.js"), `${lang} teacher timing script must load before teacher.js`);
   }
 }

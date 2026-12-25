@@ -76,10 +76,9 @@ function connect() {
 }
 
 function me() { return state?.players.find(player => player.id === state.viewerPlayerId); }
-function modeLabel() { return state?.presentationMode === "AR" ? "AR · мобильный fallback" : "3D · laptop station"; }
 function renderHud(player) {
   hud.innerHTML = player ? `<span class="kpi">ALBA Coins ${player.credits}</span><span class="kpi">🛰️ ${player.small + player.large}/10</span><span class="kpi">🎓 ${player.graduates}</span>` : "";
-  phaseLabel.textContent = state ? `${state.phase} · ${AlbaGame.esc(player?.company || "Игрок")} · ${modeLabel()}` : "Вход";
+  phaseLabel.textContent = state ? `${AlbaSpace.phaseName(state.phase)} · ${AlbaGame.esc(player?.company || "Игрок")}` : "Вход";
 }
 
 function render() {
@@ -113,22 +112,17 @@ function renderCadetSetup() {
 }
 
 function renderWaiting(player) {
-  app.innerHTML = `<section class="card hero"><div class="phase">Готово · ${modeLabel()}</div><h1>🚀 ${AlbaGame.esc(player.company)}</h1><p>Экипаж сформирован. Ожидаем учителя…</p><div class="kpis" style="justify-content:center"><span class="kpi">ALBA Coins ${player.credits}</span><span class="kpi">🛰️ ${player.small + player.large}/10</span><span class="kpi">👨‍🚀 ${player.cadets.length}/${player.seatCapacity}</span></div></section>`;
+  app.innerHTML = `<section class="card hero"><div class="phase">Готово</div><h1>🚀 ${AlbaGame.esc(player.company)}</h1><p>Экипаж сформирован. Ожидаем учителя…</p><div class="kpis" style="justify-content:center"><span class="kpi">ALBA Coins ${player.credits}</span><span class="kpi">🛰️ ${player.small + player.large}/10</span><span class="kpi">👨‍🚀 ${player.cadets.length}/${player.seatCapacity}</span></div></section>`;
 }
 
 function stationLayout(player, rightPanel) {
   const active = (player.cadets || []).filter(cadet => cadet.status === "ACTIVE");
   const moduleCount = player.small + player.large;
-  return `<div class="station-experience"><section class="station-stage card"><div class="station-stage-bar"><div><div class="phase">${state.phase === "QUESTION" ? "Вопрос · станция остаётся видимой" : state.phase === "RESULT" ? "Результат · станция остаётся видимой" : "Твоя орбитальная станция"}</div><strong>${AlbaGame.esc(player.company)}</strong></div><div class="station-stage-actions"><span class="kpi">${moduleCount}/10 модулей</span><button id="resetView" class="btn ghost compact">⌂ Сбросить вид</button></div></div><div id="station3d" class="station-viewport" aria-label="Интерактивная 3D станция"></div><div class="station-bottom"><span class="muted">${modeLabel()} · drag для вращения · wheel для zoom</span><span class="muted">${active.length}/${player.seatCapacity} мест занято</span></div></section>${rightPanel}</div>`;
+  return `<div class="station-experience"><section class="station-stage card"><div class="station-stage-bar"><div><div class="phase">${state.phase === "QUESTION" ? "Вопрос · станция остаётся видимой" : state.phase === "RESULT" ? "Результат · станция остаётся видимой" : "Твоя орбитальная станция"}</div><strong>${AlbaGame.esc(player.company)}</strong></div><div class="station-stage-actions"><span class="kpi">${moduleCount}/10 модулей</span><button id="resetView" class="btn ghost compact">⌂ Сбросить вид</button></div></div><div id="station3d" class="station-viewport" aria-label="Интерактивная 3D станция"></div><div class="station-bottom"><span class="muted">Тяни, чтобы повернуть, крути колёсико, чтобы приблизить</span><span class="muted">${active.length}/${player.seatCapacity} мест занято</span></div></section>${rightPanel}</div>`;
 }
 
 function mount3D(player) {
   const host = document.getElementById("station3d");
-  if (state.presentationMode === "AR") {
-    stationRenderer?.dispose(); stationRenderer = null; stationView = null;
-    host.innerHTML = `<div class="ar-development-fallback"><div class="phase">AR mode</div><h2>Мобильный режим подготовки</h2><p>Настоящий AR Renderer пока не подключён. Комната и multiplayer продолжают работать через лёгкий интерфейс.</p><p class="muted">Позже к этому месту подключится: AR Anchor → StationRoot.</p></div>`;
-    return;
-  }
   if (!window.AlbaStation3D || !host) return;
   if (stationRenderer?.ready && stationRenderer.canvas) {
     // Keep the Babylon engine and ArcRotateCamera alive while the HTML side panel re-renders.
@@ -153,15 +147,12 @@ function openSelection(selection) {
 
 function renderQuestion(player) {
   const question = state.currentQuestion;
-  if (!question) { app.innerHTML = `<section class="card center"><h2>Ожидаем вопрос…</h2></section>`; return; }
+  if (!question) { app.innerHTML = `<section class="card center"><h2>${AlbaQuestion.waiting}</h2></section>`; return; }
   if (draftRound !== state.round) { draftRound = state.round; draftAnswer = ""; }
-  const already = player.answered;
-  const safe = AlbaGame.esc(draftAnswer);
-  const questionPanel = `<aside class="question-panel card"><div class="phase">${AlbaGame.esc(question.topicLabel)} · ${AlbaGame.esc(question.difficulty || "")}</div><h2>${AlbaGame.esc(question.text)}</h2>${already ? `<div class="notice"><strong>🔒 Ответ принят</strong><p class="muted">Твой ответ: ${AlbaGame.esc(player.lastAnswer ?? draftAnswer ?? "—")}</p><p class="muted">Ожидаем остальных игроков.</p></div>` : `<input id="answer" class="input" ${question.type === "NUMBER" ? 'inputmode="decimal"' : ""} value="${safe}" autocomplete="off" placeholder="${question.type === "NUMBER" ? "Введите число" : "Введите ответ"}">${question.unit ? `<p class="muted">${AlbaGame.esc(question.unit)}</p>` : ""}<button id="submit" class="btn primary" style="width:100%">Ответить</button>`}</aside>`;
+  const questionPanel = `<aside class="question-panel card"><div class="phase">${AlbaGame.esc(question.topicLabel)}</div><div class="cq-head"><h2>${AlbaGame.esc(question.text)}</h2>${AlbaQuestion.picture(question)}</div>${AlbaQuestion.form(question, draftAnswer, player)}</aside>`;
   app.innerHTML = stationLayout(player, questionPanel);
   mount3D(player);
-  const input = document.getElementById("answer");
-  if (input) { input.addEventListener("input", () => { draftAnswer = input.value; }); if (document.activeElement !== input) input.focus(); document.getElementById("submit").onclick = () => { draftAnswer = input.value; send("SUBMIT_ANSWER", { value: draftAnswer }); }; }
+  AlbaQuestion.bind(question, value => { draftAnswer = value; }, value => send("SUBMIT_ANSWER", { value }));
 }
 
 function renderResult(player) {
@@ -170,7 +161,7 @@ function renderResult(player) {
   if (!item || !question || !state.results) return renderStation(player);
   const cls = item.isWinner || item.valid ? "result-good" : item.submitted ? "result-warn" : "result-bad";
   const title = item.isWinner ? "🏆 Лучший ответ" : item.valid ? "✅ Верно" : item.submitted ? "🌌 Не совсем" : "⌛ Ответ не отправлен";
-  const resultPanel = `<aside class="question-panel result-panel card"><div class="phase">${AlbaGame.esc(question.topicLabel)}</div><h2 class="${cls}">${title}</h2><p>Твой ответ: <strong>${item.submitted ? AlbaGame.esc(item.answer) : "—"}</strong></p><p>Правильный: <strong>${AlbaGame.esc(state.results.correct)}${question.unit ? ` ${AlbaGame.esc(question.unit)}` : ""}</strong></p><div class="grid two"><div class="reward"><strong>ALBA Coins +${item.credits}</strong><span>ALBA Coins</span></div><div class="reward"><strong>🧠 +${item.knowledge}</strong><span>знания</span></div></div><div class="notice" style="margin-top:14px">🤖 ${AlbaGame.esc(state.results.explanation || "Каждый вопрос помогает экипажу учиться.")}</div><p class="muted small-note">Ожидаем следующую фазу…</p></aside>`;
+  const resultPanel = `<aside class="question-panel result-panel card"><div class="phase">${AlbaGame.esc(question.topicLabel)}</div><h2 class="${cls}">${title}</h2><p>Твой ответ: <strong>${item.submitted ? AlbaGame.esc(AlbaQuestion.answer(question, item.answer)) : "—"}</strong></p><p>Правильный: <strong>${AlbaGame.esc(AlbaQuestion.answer(question, state.results.correct))}</strong></p><div class="grid two"><div class="reward"><strong>ALBA Coins +${item.credits}</strong><span>ALBA Coins</span></div><div class="reward"><strong>🧠 +${item.knowledge}</strong><span>знания</span></div></div><div class="notice" style="margin-top:14px">🤖 ${AlbaGame.esc(state.results.explanation || "Каждый вопрос помогает экипажу учиться.")}</div><p class="muted small-note">Ожидаем следующую фазу…</p></aside>`;
   app.innerHTML = stationLayout(player, resultPanel);
   mount3D(player);
 }
@@ -179,7 +170,7 @@ function renderStation(player) {
   const free = AlbaSpace.freeSeats(player);
   const active = (player.cadets || []).filter(cadet => cadet.status === "ACTIVE");
   const crew = active.map(cadet => `<button class="drawer-row recruit-like" data-cadet="${AlbaGame.esc(cadet.id)}"><span>${AlbaGame.esc(cadet.name || AlbaSpace.TOPICS[cadet.topic]?.label || "Кадет")}</span><span>${AlbaSpace.TOPICS[cadet.topic]?.label || cadet.topic} · ${cadet.knowledge}/4</span></button>`).join("");
-  const panel = `<aside class="station-controls card"><div class="control-tabs"><button class="btn ghost compact" data-drawer="crew">Экипаж ▾</button><button class="btn ghost compact" data-drawer="ranking">Рейтинг ▾</button></div><div id="drawer" class="drawer hidden"></div><div class="phase">Станция · ${modeLabel()}</div><div class="notice">Свободных мест: <strong>${free}</strong></div><h2>+ Модуль</h2><div class="grid two"><button id="small" class="btn" ${player.small >= AlbaSpace.MAX.small || player.credits < AlbaSpace.ECON.small ? "disabled" : ""}>SMALL<br><strong>650 ALBA Coins</strong><br>+2 места</button><button id="large" class="btn" ${player.large >= AlbaSpace.MAX.large || player.credits < AlbaSpace.ECON.large ? "disabled" : ""}>LARGE<br><strong>950 ALBA Coins</strong><br>+3 места</button></div><p class="muted small-note">После подтверждения сервером доступные docking ports подсветятся в Build View.</p><div class="sep"></div><h2>Принять кадета</h2>${free > 0 ? `<div class="grid two">${Object.entries(AlbaSpace.TOPICS).map(([key, topic]) => `<button class="btn ghost recruit" data-topic="${key}">${topic.label}</button>`).join("")}</div>` : `<p class="muted">Свободных мест нет.</p>`}</aside>`;
+  const panel = `<aside class="station-controls card"><div class="control-tabs"><button class="btn ghost compact" data-drawer="crew">Экипаж ▾</button><button class="btn ghost compact" data-drawer="ranking">Рейтинг ▾</button></div><div id="drawer" class="drawer hidden"></div><div class="phase">Станция</div><div class="notice">Свободных мест: <strong>${free}</strong></div><h2>+ Модуль</h2><div class="grid two"><button id="small" class="btn" ${player.small >= AlbaSpace.MAX.small || player.credits < AlbaSpace.ECON.small ? "disabled" : ""}>SMALL<br><strong>${AlbaSpace.ECON.small} ALBA Coins</strong><br>+2 места</button><button id="large" class="btn" ${player.large >= AlbaSpace.MAX.large || player.credits < AlbaSpace.ECON.large ? "disabled" : ""}>LARGE<br><strong>${AlbaSpace.ECON.large} ALBA Coins</strong><br>+3 места</button></div><p class="muted small-note">После подтверждения сервером доступные docking ports подсветятся в Build View.</p><div class="sep"></div><h2>Принять кадета</h2>${free > 0 ? `<div class="grid two">${Object.entries(AlbaSpace.TOPICS).map(([key, topic]) => `<button class="btn ghost recruit" data-topic="${key}">${topic.label}</button>`).join("")}</div>` : `<p class="muted">Свободных мест нет.</p>`}</aside>`;
   app.innerHTML = stationLayout(player, panel) + `<section class="card station-summary"><div class="phase">Состояние станции</div><div class="kpis"><span class="kpi">LARGE ${player.large}/3</span><span class="kpi">SMALL ${player.small}/7</span><span class="kpi">Экипаж ${active.length}/${player.seatCapacity}</span></div>${player.small + player.large === 9 ? `<div class="milestone">🚨 Остался один модуль!</div>` : ""}</section>`;
   mount3D(player);
   document.getElementById("small")?.addEventListener("click", () => send("BUY_MODULE", { type: "SMALL" }));

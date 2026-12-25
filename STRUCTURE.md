@@ -3,6 +3,9 @@
 ## Runtime
 
 - `game/AlbaSpace/ru/` — Russian static game entry points (`index.html`, `teacher.html`, `player.html`, `classroom.html`, `anchors.html`).
+- `game/AlbaSpace/*/solo.html` + `game/AlbaSpace/shared/solo/` — solo mission (no sign-in): `rules.js` pure rules, `scene.js` 3D ISS, `main.js` screens, `copy.js` texts.
+- `tools/academy/` — question bank source; run `node tools/academy/build-questions.mjs` after editing it.
+- `game/AlbaSpace/shared/answers.js` — answer checking shared by the browser and the Worker; `class-question.js` — question view of the class mode.
 - `game/AlbaSpace/tr/` — Turkish static mirror with localized UI and question database.
 - `assets/js/worker-auth.js` and account-menu templates — site-wide browser auth bridge and email/Google account UI.
 - `game/AlbaSpace/*/assets/js/engine.js` — immutable game constants, topics, economy and ranking helpers.
