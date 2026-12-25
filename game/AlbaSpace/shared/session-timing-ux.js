@@ -45,9 +45,9 @@
   function patchCreate(){
     if(SURFACE!=="teacher"||!window.AlbaGame?.createRoom||AlbaGame.createRoom.__albaTime)return;
     const original=AlbaGame.createRoom.bind(AlbaGame);
-    const patched=async(presentationMode,timingMode="STANDARD")=>{
+    const patched=async(...args)=>{
       const minutes=Number(document.getElementById("plannedDuration")?.value||60);
-      const created=await original(presentationMode,timingMode);
+      const created=await original(...args);
       if(!created?.state?.roomId)return created;
       return AlbaGame.command(created.state.roomId,"SET_SESSION_DURATION",{minutes});
     };
@@ -56,7 +56,7 @@
 
   function durationControl(){
     if(SURFACE!=="teacher"||gs()||document.getElementById("albaDurationControl"))return;
-    const create=document.getElementById("create"),select=document.getElementById("presentationMode");if(!create||!select)return;
+    const create=document.getElementById("create"),ages=document.querySelector(".cq-ages");if(!create||!ages)return;
     const el=document.createElement("div");el.id="albaDurationControl";el.className="alba-duration-control";el.innerHTML=`<div class="alba-duration-head"><label for="plannedDuration">⏱ ${C.duration}</label><span id="plannedDurationValue" class="alba-duration-value">60 ${C.min}</span></div><input id="plannedDuration" type="range" min="45" max="85" step="5" value="60"><div class="alba-duration-help">${C.durationHelp}</div>`;
     (create.closest(".grid")||create).before(el);const slider=el.querySelector("#plannedDuration"),out=el.querySelector("#plannedDurationValue");slider.oninput=()=>out.textContent=`${slider.value} ${C.min}`;
   }

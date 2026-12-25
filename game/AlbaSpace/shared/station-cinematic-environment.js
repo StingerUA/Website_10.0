@@ -78,11 +78,11 @@
     const scene = renderer.scene;
     scene.lights.slice().forEach(light => { if (["soft-space-light", "cyan-rim", "earth-light"].includes(light.name)) light.dispose(); });
     const sun = new BABYLON.DirectionalLight("OrbitalSun", new BABYLON.Vector3(-0.72, -0.46, 0.5), scene);
-    sun.diffuse = color("#fff4df"); sun.specular = color("#ffffff"); sun.intensity = 2.2; sun.position = new BABYLON.Vector3(16, 13, -12);
+    sun.diffuse = color("#fff4df"); sun.specular = color("#ffffff"); sun.intensity = 3.4; sun.position = new BABYLON.Vector3(16, 13, -12);
     const earthBounce = new BABYLON.HemisphericLight("EarthBounce", new BABYLON.Vector3(0.2, -1, 0.35), scene);
-    earthBounce.diffuse = color("#66b8e8"); earthBounce.groundColor = color("#06101b"); earthBounce.intensity = 0.46;
+    earthBounce.diffuse = color("#66b8e8"); earthBounce.groundColor = color("#3a5a7c"); earthBounce.intensity = 1.05;
     const coolRim = new BABYLON.PointLight("StationCoolRim", new BABYLON.Vector3(-6, 7, -8), scene);
-    coolRim.diffuse = color("#62dff5"); coolRim.specular = color("#86ecff"); coolRim.intensity = 1.4; coolRim.range = 24;
+    coolRim.diffuse = color("#62dff5"); coolRim.specular = color("#86ecff"); coolRim.intensity = 3.2; coolRim.range = 24;
     const shadowGenerator = new BABYLON.ShadowGenerator(1024, sun);
     shadowGenerator.usePercentageCloserFiltering = true; shadowGenerator.filteringQuality = BABYLON.ShadowGenerator.QUALITY_MEDIUM;
     shadowGenerator.bias = 0.0008; shadowGenerator.normalBias = 0.02; renderer.__albaShadowGenerator = shadowGenerator;
@@ -147,7 +147,7 @@
   if (!proto.__albaCinematicEnvironmentPatched) {
     proto.material = function (hex, alpha = 1, emissive = false) {
       const material = new BABYLON.PBRMaterial(`pbr_${hex}_${alpha}_${emissive}_${Math.random()}`, this.scene);
-      material.albedoColor = color(hex); material.metallic = emissive ? 0.05 : 0.28; material.roughness = emissive ? 0.48 : 0.58; material.alpha = alpha; material.environmentIntensity = 0.7;
+      material.albedoColor = color(hex); material.metallic = emissive ? 0.05 : 0.28; material.roughness = emissive ? 0.48 : 0.58; material.alpha = alpha; material.environmentIntensity = 1;
       if (emissive) { material.emissiveColor = color(hex).scale(0.72); material.emissiveIntensity = 0.85; }
       return material;
     };
@@ -162,5 +162,5 @@
     proto.__albaCinematicEnvironmentPatched = true;
   }
 
-  window.AlbaStationCinematicEnvironment = { version: "20260909-cinematic1" };
+  window.AlbaStationCinematicEnvironment = { version: "20261225a" };
 })();

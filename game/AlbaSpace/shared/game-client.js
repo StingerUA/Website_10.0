@@ -51,7 +51,7 @@
     login();
   }
   function requestId() { return `${REQUEST_PREFIX}${makeId()}`; }
-  async function createRoom(presentationMode, timingMode = "STANDARD") { return request("/api/game/rooms", { method:"POST", body:JSON.stringify({ presentationMode, mode:timingMode, locale:GAME_LOCALE }) }); }
+  async function createRoom(presentationMode, timingMode = "STANDARD", ageGroup = "ALL") { return request("/api/game/rooms", { method:"POST", body:JSON.stringify({ presentationMode, mode:timingMode, ageGroup, locale:GAME_LOCALE }) }); }
   async function joinRoom(code) { return request("/api/game/rooms/join", { method:"POST", body:JSON.stringify({ code }) }); }
   async function snapshot(roomId) { return request(`/api/game/rooms/${encodeURIComponent(roomId)}/snapshot`); }
   async function command(roomId, type, payload = {}) { return request(`/api/game/rooms/${encodeURIComponent(roomId)}/command`, { method:"POST", body:JSON.stringify({ type, payload, requestId:requestId() }) }); }

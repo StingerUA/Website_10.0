@@ -16,6 +16,7 @@
     TURKISH_SATELLITES: { color: "#ffd166", icon: "★", ru: "Турецкие спутники", tr: "Türk uyduları", en: "Turkish satellites" }
   };
   const MODULE_ACCENT = { COMMAND: "#73e8ff", SCIENCE: "#b58cff", OPERATIONS: "#71e0a1", SMALL: "#ffd166" };
+  const MODULE_NAME = { ru: { COMMAND: "Командный", SCIENCE: "Научный", OPERATIONS: "Рабочий" }, tr: { COMMAND: "Komuta", SCIENCE: "Bilim", OPERATIONS: "Operasyon" }, en: { COMMAND: "Command", SCIENCE: "Science", OPERATIONS: "Operations" } }[LOCALE];
   const DEBUG = new URLSearchParams(location.search).has("debug3d");
   const StationAssetRegistry = {
     large: { COMMAND: "large-command.glb", SCIENCE: "large-science.glb", OPERATIONS: "large-operations.glb" },
@@ -253,7 +254,7 @@
           ];
           this.anchor(root, `RadialPort_0${n}`, positions[index], "#63e7ff");
         });
-        this.label(root, meta.name, new BABYLON.Vector3(0, 0.72, -diameter * 0.46));
+        this.label(root, MODULE_NAME[meta.name] || meta.name, new BABYLON.Vector3(0, 1.36, -diameter * 0.46));
       } else {
         this.anchor(root, "PrimaryPort", new BABYLON.Vector3(0, radius, 0), "#63e7ff");
         this.anchor(root, "ExtensionPort", new BABYLON.Vector3(0, -radius, 0), "#63e7ff");
@@ -412,18 +413,22 @@
     label(parent, text, position) {
       const safeText = String(text || "").slice(0, 28);
       const key = safeText.replace(/[^a-z0-9]/gi, "_");
-      const plate = BABYLON.MeshBuilder.CreateBox(`LabelPlate_${key}_${Math.random()}`, { width: 3.05, height: 0.62, depth: 0.08 }, this.scene);
-      plate.position = position.clone ? position.clone() : new BABYLON.Vector3(position.x, position.y, position.z);
-      plate.parent = parent; plate.material = this.material("#5fe2f3", 0.94, false);
-      const plane = BABYLON.MeshBuilder.CreatePlane(`Label_${key}_${Math.random()}`, { width: 3.0, height: 0.56 }, this.scene);
+      const plane = BABYLON.MeshBuilder.CreatePlane(`Label_${key}_${Math.random()}`, { width: 1.5, height: 0.28 }, this.scene);
       plane.position = new BABYLON.Vector3(position.x, position.y, position.z - 0.06);
-      plane.parent = parent; plane.billboardMode = BABYLON.Mesh.BILLBOARDMODE_ALL;
-      const texture = new BABYLON.DynamicTexture(`LabelTexture_${Math.random()}`, { width: 1024, height: 192 }, this.scene, true);
+      plane.parent = parent; plane.billboardMode = BABYLON.Mesh.BILLBOARDMODE_ALL; plane.isPickable = false; plane.renderingGroupId = 1;
+      const texture = new BABYLON.DynamicTexture(`LabelTexture_${Math.random()}`, { width: 768, height: 144 }, this.scene, true);
+      const ctx = texture.getContext();
       texture.hasAlpha = true;
-      texture.drawText(safeText, 28, 132, "bold 60px Arial", "#020914", "#5fe2f3", true);
+      ctx.clearRect(0, 0, 768, 144);
+      ctx.font = "800 66px Inter, Arial, sans-serif";
+      const width = Math.min(752, ctx.measureText(safeText).width + 76), left = (768 - width) / 2;
+      ctx.fillStyle = "rgba(3,16,32,.84)"; ctx.beginPath();
+      if (typeof ctx.roundRect === "function") ctx.roundRect(left, 14, width, 116, 58); else ctx.rect(left, 14, width, 116);
+      ctx.fill(); ctx.strokeStyle = "#62ecff"; ctx.lineWidth = 5; ctx.stroke();
+      ctx.fillStyle = "#e9fbff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(safeText, 384, 75);
+      texture.update();
       const material = new BABYLON.StandardMaterial(`LabelMaterial_${Math.random()}`, this.scene);
-      material.diffuseTexture = texture; material.emissiveColor = BABYLON.Color3.FromHexString("#1b6e7a");
-      material.opacityTexture = texture; material.backFaceCulling = false; plane.material = material;
+      material.diffuseTexture = texture; material.opacityTexture = texture; material.emissiveColor = BABYLON.Color3.White(); material.disableLighting = true; material.backFaceCulling = false; plane.material = material;
     }
 
     material(hex, alpha = 1, emissive = false) {

@@ -30,12 +30,12 @@ for (const locale of ['ru', 'tr', 'en']) {
   assert.match(classroom, /classroom-teacher-endgame\.js\?v=20260910-classfinal1/);
   assert.match(teacher, /classroom-teacher-endgame\.js\?v=20260910-classfinal1/);
   assert.match(classroom, /https:\/\/cdn\.babylonjs\.com\/babylon\.js/);
-  assert.match(classroom, /station-3d\.js\?v=20260905-layout1/);
+  assert.match(classroom, /station-3d\.js\?v=20261225a/);
   assert.match(classroom, /station-visual-polish\.js\?v=20260906-visual1/);
   assert.match(classroom, /station-structural-polish\.js\?v=20260908-structure1/);
   assert.match(classroom, /station-connections-polish\.js\?v=20260909-connections1/);
   assert.match(classroom, /station-external-equipment\.js\?v=20260909-external1/);
-  assert.match(classroom, /station-cinematic-environment\.js\?v=20260909-cinematic1/);
+  assert.match(classroom, /station-cinematic-environment\.js\?v=20261225a/);
 
   const classroomBase = classroom.indexOf('./assets/js/classroom.js');
   const classroomEnd = classroom.indexOf('classroom-teacher-endgame.js');
