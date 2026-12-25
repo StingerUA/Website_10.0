@@ -170,6 +170,13 @@ jobs:
           node scripts/tryon-math.test.mjs
           python scripts/check-glb-extensions.py ring_01.glb ring_02.glb ar-shop-demo/cap1.glb ar-shop-demo/glasses1.glb ar-shop-demo/glasses2.glb
 
+      - name: Validate AR maze (rules, every maze can be finished, texts)
+        run: |
+          node --check --input-type=module < games/labirint/app.js
+          node --check --input-type=module < games/labirint/view.js
+          node --check --input-type=module < games/labirint/sound.js
+          node scripts/labirint-core.test.mjs
+
       - name: Validate restaurant AR engine and mobile models
         run: |
           node --check assets/js/restaurant-explorer.js

@@ -155,7 +155,7 @@ function mapView() {
     const s = stars(t.id), lock = !isOpen(t.id);
     html += `<button class="stop ${lock ? 'locked' : ''} ${s.total === 3 ? 'full' : ''} ${nt?.id === t.id ? 'now' : ''}" data-act="stop" data-id="${t.id}" aria-label="${esc(name(t.id))}, ${s.total}/3${lock ? ', ' + esc(T.locked) : ''}">${port(t.id)}${lock ? `<span class="lock">${icon('lock')}</span>` : ''}${starRow(s.total)}<b>${esc(name(t.id))}</b></button>`;
   });
-  return `${head()}<section class="hero"><img class="hero-man" src="assets/ui/albamen-fly.webp" alt="" fetchpriority="high"><div class="hero-say"><p tabindex="-1" class="focus">${esc(hello)}</p></div><div class="hero-go">${main}${rev}</div></section>
+  return `${head()}<section class="hero"><img class="hero-man" src="assets/ui/albamen-fly.webp?v=2" alt="" fetchpriority="high"><div class="hero-say"><p tabindex="-1" class="focus">${esc(hello)}</p></div><div class="hero-go">${main}${rev}</div></section>
     ${dailyBox()}<section class="route"><svg class="path" aria-hidden="true"><path class="p-all"/><path class="p-done"/></svg>${html}<img class="ship" src="assets/ui/starsheep.webp" alt=""></section>`;
 }
 function dailyBox() {
@@ -271,7 +271,7 @@ function resultView({ title, sub, main = '', gain = 0, dots = false, extra = '' 
   const s = view.id ? stars(view.id) : null, b = view.start?.stars;
   const won = s && b ? ['cards', 'quiz', 'game'].find(k => s[k] && !b[k]) : null;
   view.wonStar = won;
-  return `${playHead('')}<section class="result">${won ? `<div class="big-star">${icon('star', 'on')}</div><p class="won">${esc(T.starFor[won])}</p>` : view.id ? port(view.id, 'mid') : `<img class="res-man" src="assets/ui/albamen-fly.webp" alt="">`}
+  return `${playHead('')}<section class="result">${won ? `<div class="big-star">${icon('star', 'on')}</div><p class="won">${esc(T.starFor[won])}</p>` : view.id ? port(view.id, 'mid') : `<img class="res-man" src="assets/ui/albamen-fly.webp?v=2" alt="">`}
     <h1 tabindex="-1" class="focus">${esc(title)}</h1><p>${esc(sub)}</p>${dots ? `<div class="dots big">${view.marks.map(m => `<i class="${m}"></i>`).join('')}</div>` : ''}${gain ? `<p class="gain">${esc(fmt(T.earned, gain))}</p>` : ''}${extra}
     <div class="res-go">${view.sticker ? `<button class="btn" data-act="sticker">${icon('album')}${esc(T.newSticker)}</button>` : main}<button class="btn ghost" data-act="up">${esc(view.id ? T.toStop : view.mode === 'review' ? T.toMap : T.back)}</button></div></section>`;
 }
@@ -279,7 +279,7 @@ function stickerView() {
   const t = topic(view.id);
   return `<section class="party"><div class="rays" aria-hidden="true"></div>${confetti()}<p class="party-t">${esc(T.newSticker)}</p><div class="sticker huge">${port(t.id)}</div><h1 tabindex="-1" class="focus">${esc(name(t.id))}</h1><p>${esc(fmt(T.stickerText, name(t.id)))}</p>
     <div class="res-go"><button class="btn" data-act="tab" data-to="map">${esc(T.flyOn)}</button><a class="btn alt" href="${t.href[LANG]}">${icon('cube')}${esc(T.link[t.link])}</a><button class="btn ghost" data-act="tab" data-to="album">${esc(T.toAlbum)}</button></div>
-    <img class="party-man" src="assets/ui/albamen-fly.webp" alt=""><img class="party-girl" src="assets/ui/lara.webp" alt=""></section>`;
+    <img class="party-man" src="assets/ui/albamen-fly.webp?v=2" alt=""><img class="party-girl" src="assets/ui/lara.webp" alt=""></section>`;
 }
 const confetti = () => `<div class="confetti" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 9) * 0.22}s;--r:${(i * 53) % 360}deg" class="k${i % 4}"></i>`).join('')}</div>`;
 
