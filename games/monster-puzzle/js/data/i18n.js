@@ -12,7 +12,7 @@ export const I18N = {
     dailySub: 'Her gün yeni bir bulmaca', dailyDone: 'Bugünkü görev tamam. Yarın yenisi gelecek!', streak: n => `${n} gün üst üste`,
     sound: 'Sesler', music: 'Müzik', guides: 'Yol işaretleri', pad: 'Ekranda oklar', lang: 'Dil', reset: 'İlerlemeyi sil', resetAsk: 'Bütün yıldızlar, arkadaşlar ve kristaller silinecek. Emin misin?', yes: 'Evet, sil', no: 'Vazgeç', saveNote: 'İlerlemen bu cihazda saklanır.', keys: 'Klavye: oklar yürütür, boşluk süper güç, 1–5 canavar seçer, Z geri alır.',
     cert: 'Diploma', certAsk: 'Diplomaya hangi ismi yazalım?', certGet: 'Diplomayı indir', certTitle: 'UZAY KÂŞİFİ DİPLOMASI', certText: w => `“${w}” dünyasındaki 8 bulmacayı çözdü ve uzay arkadaşlarını kurtardı.`, certName: 'İsim', certWho: 'Uzay Kâşifi', sign: 'Albamen ve Lara',
-    soon: 'Önce önceki seviyeyi bitir', allDone: 'Bütün dünyaları kurtardın! Sırada günlük görevler var.', loading: 'Yükleniyor…', noGL: 'Oyun için 3D destekli bir tarayıcı gerekiyor. Chrome ya da Safari’yi güncelleyip tekrar dene.',
+    soon: 'Önce önceki seviyeyi bitir', allDone: 'Bütün dünyaları kurtardın! Sırada günlük görevler var.', loading: 'Yükleniyor…', noNet: 'İnternet bağlantısı koptu, oyun yüklenemedi. Bağlantını kontrol edip tekrar dene.', again2: 'Tekrar dene', noGL: 'Oyun için 3D destekli bir tarayıcı gerekiyor. Chrome ya da Safari’yi güncelleyip tekrar dene.',
     items: { capsule: 'Albaris kapsülü', telescope: 'Uzay teleskobu', tree: 'Mars elma ağacı', rover: 'Azim gezgini', voyager: 'Voyager altın plağı', dome: 'Sera', dish: 'Radyo anteni', rocket: 'Roket' }
   },
   en: {
@@ -27,7 +27,7 @@ export const I18N = {
     dailySub: 'A new puzzle every day', dailyDone: 'Today’s mission is done. A new one comes tomorrow!', streak: n => n === 1 ? '1 day in a row' : `${n} days in a row`,
     sound: 'Sounds', music: 'Music', guides: 'Move markers', pad: 'On-screen arrows', lang: 'Language', reset: 'Erase progress', resetAsk: 'All stars, friends and crystals will be erased. Are you sure?', yes: 'Yes, erase', no: 'Cancel', saveNote: 'Your progress is stored on this device.', keys: 'Keyboard: arrows walk, Space uses the power, 1–5 pick a monster, Z undoes.',
     cert: 'Diploma', certAsk: 'What name goes on the diploma?', certGet: 'Download diploma', certTitle: 'SPACE EXPLORER DIPLOMA', certText: w => `solved all 8 puzzles of “${w}” and rescued the space friends.`, certName: 'Name', certWho: 'Space Explorer', sign: 'Albaman and Lara',
-    soon: 'Finish the previous level first', allDone: 'You saved every world! Daily missions are waiting.', loading: 'Loading…', noGL: 'This game needs a browser with 3D support. Update Chrome or Safari and try again.',
+    soon: 'Finish the previous level first', allDone: 'You saved every world! Daily missions are waiting.', loading: 'Loading…', noNet: 'The connection dropped and the game didn’t load. Check your internet and try again.', again2: 'Try again', noGL: 'This game needs a browser with 3D support. Update Chrome or Safari and try again.',
     items: { capsule: 'Albaris capsule', telescope: 'Space telescope', tree: 'Mars apple tree', rover: 'Perseverance rover', voyager: 'Voyager golden record', dome: 'Greenhouse', dish: 'Radio dish', rocket: 'Rocket' }
   },
   ru: {
@@ -42,7 +42,7 @@ export const I18N = {
     dailySub: 'Новая головоломка каждый день', dailyDone: 'Миссия на сегодня выполнена. Завтра будет новая!', streak: n => `Дней подряд: ${n}`,
     sound: 'Звуки', music: 'Музыка', guides: 'Метки ходов', pad: 'Стрелки на экране', lang: 'Язык', reset: 'Стереть прогресс', resetAsk: 'Все звёзды, друзья и кристаллы пропадут. Точно стереть?', yes: 'Да, стереть', no: 'Отмена', saveNote: 'Прогресс хранится на этом устройстве.', keys: 'Клавиатура: стрелки — ходить, пробел — суперсила, 1–5 — выбор монстрика, Z — отмена.',
     cert: 'Диплом', certAsk: 'Какое имя написать в дипломе?', certGet: 'Скачать диплом', certTitle: 'ДИПЛОМ ИССЛЕДОВАТЕЛЯ КОСМОСА', certText: w => `Пройдены все 8 головоломок мира «${w}», космические друзья спасены.`, certName: 'Имя', certWho: 'Исследователь космоса', sign: 'Альбамэн и Лара',
-    soon: 'Сначала пройди предыдущий уровень', allDone: 'Все миры спасены! Впереди миссии дня.', loading: 'Загрузка…', noGL: 'Для игры нужен браузер с поддержкой 3D. Обнови Chrome или Safari и попробуй снова.',
+    soon: 'Сначала пройди предыдущий уровень', allDone: 'Все миры спасены! Впереди миссии дня.', loading: 'Загрузка…', noNet: 'Связь прервалась, игра не загрузилась. Проверь интернет и попробуй ещё раз.', again2: 'Попробовать ещё раз', noGL: 'Для игры нужен браузер с поддержкой 3D. Обнови Chrome или Safari и попробуй снова.',
     items: { capsule: 'Капсула Альбариса', telescope: 'Космический телескоп', tree: 'Марсианская яблоня', rover: 'Марсоход «Персеверанс»', voyager: 'Золотая пластинка «Вояджера»', dome: 'Теплица', dish: 'Радиоантенна', rocket: 'Ракета' }
   }
 };

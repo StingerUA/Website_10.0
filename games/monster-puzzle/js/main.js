@@ -113,9 +113,11 @@ function certSheet(w) { openSheet(`<h2>${t.cert}</h2><p class="lead">${t.certAsk
 
 // ---------- игра ----------
 let scene = null, G = null, worker = null, hintId = 0;
+let tries = 0;
 async function getScene() {
   if (scene) return scene;
-  const { createScene } = await import('./scene.js'); scene = createScene(stage); bindCanvas(scene.canvas); return scene;
+  const { createScene } = await import('./scene.js' + (tries++ ? `?${tries}` : '')); // неудачную загрузку браузер запоминает, поэтому повтор идёт по новому адресу
+  scene = createScene(stage); bindCanvas(scene.canvas); return scene;
 }
 const dailyLevel = () => { const n = dayNo() % DAILY.length, d = DAILY[n]; return { ...d, id: 0, daily: true, world: n % 5, title: { [lang]: t.daily } }; };
 // Уровни 1 и 2 открыты всем; с третьего и для миссии дня решает сайт (вход или доступ).
@@ -126,13 +128,15 @@ async function allowed(level) {
   await AlbaAccess.state().finally(() => { clearTimeout(wait); toast(); });
   return AlbaAccess.require('game-monster-puzzle', { name: 'Monster Puzzle 3D', lang });
 }
-let going = false;
+let going = false, retry = null;
+const has3D = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
 async function start(level, quiet) {
   if (going) return; going = true;
   const ok = await allowed(level).catch(() => false); going = false;
   if (!ok) { if (G?.over) show('map'); return; }
   closeSheet(); view = 'game'; const w = level.daily ? level.world : Math.ceil(level.id / PER) - 1; sky(w, 'game'); ui.className = 'game'; ui.innerHTML = `<div class="boot"><p>${t.loading}</p></div>`;
-  let sc; try { sc = await getScene(); } catch (e) { console.error(e); ui.innerHTML = `<div class="boot"><p>${t.noGL}</p><button class="small" data-go="home">${t.toHome}</button></div>`; return; }
+  let sc; try { sc = await getScene(); } catch (e) { console.error(e); retry = level; // нет 3D или просто оборвалась загрузка — это разные советы
+    ui.innerHTML = `<div class="boot"><p>${has3D() ? t.noNet : t.noGL}</p>${has3D() ? `<button class="small" data-act="retry">${t.again2}</button>` : ''}<button class="link" data-go="home">${t.toHome}</button></div>`; return; }
   if (view !== 'game') return;
   const { L, s } = parse(level);
   G = { level, w, L, s, start: s, past: [], i: 0, busy: 0, queue: [], aim: null, over: false, hint: null };
@@ -263,7 +267,7 @@ function pause() { if (!G || G.over) return; openSheet(`<h2>${t.pause}</h2><p cl
 // ---------- события ----------
 const ACT = {
   play: () => { const c = current(); c ? start(c) : show('map'); }, daily: () => save.daily === today() ? toast(`${t.dailyDone} ${save.streak > 1 ? t.streak(save.streak) : ''}`, 3500) || start(dailyLevel(), true) : start(dailyLevel()),
-  level: b => { const n = +b.dataset.n; open(n) ? start(LEVELS[n - 1]) : toast(t.soon, 2000); }, settings, close: closeSheet, pause, undo: () => undo(), hint: askHint, power: usePower, sel: b => select(+b.dataset.i),
+  level: b => { const n = +b.dataset.n; open(n) ? start(LEVELS[n - 1]) : toast(t.soon, 2000); }, settings, retry: () => start(retry), close: closeSheet, pause, undo: () => undo(), hint: askHint, power: usePower, sel: b => select(+b.dataset.i),
   goback: () => undo(G.back), restart: () => { const l = G.level; onClose = null; start(l, true); }, next: () => { const n = G.level.id; onClose = null; start(LEVELS[n]); },
   hero: b => heroSheet(b.dataset.id), friend: b => friendSheet(+b.dataset.i), cert: b => { onClose = null; certSheet(+b.dataset.w); },
   certget: () => { const a = document.createElement('a'); a.download = 'monster-puzzle-diploma.png'; a.href = $('#dip').toDataURL('image/png'); a.click(); },
