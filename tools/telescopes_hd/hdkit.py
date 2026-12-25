@@ -49,8 +49,9 @@ def mr(rough, metal):                                     # glTF packs roughness
     rough = np.asarray(rough, np.float32); return np.dstack([np.ones_like(rough), rough, np.full_like(rough, metal) if np.isscalar(metal) else metal])
 
 MAT, TILE = {}, {}                                         # TILE = metres covered by one texture tile
+SEE = set()                                               # see-through materials cast no baked shade
 SMALL, BOLT = 1., 1.                                      # small vehicles: finer grain of the textures, smaller screws
-def material(name, color=(1, 1, 1), metal=0., rough=.5, tex=None, nrm=None, mrt=None, emit=None, tile=1., double=False, coat=0.):
+def material(name, color=(1, 1, 1), metal=0., rough=.5, tex=None, nrm=None, mrt=None, emit=None, tile=1., double=False, coat=0., alpha=None):
     m = bpy.data.materials.new(name); m.use_nodes = True; m.use_backface_culling = not double
     nt = m.node_tree; p = nt.nodes['Principled BSDF']; L = nt.links.new
     p.inputs['Base Color'].default_value = (*color, 1); p.inputs['Metallic'].default_value = metal; p.inputs['Roughness'].default_value = rough
@@ -59,6 +60,7 @@ def material(name, color=(1, 1, 1), metal=0., rough=.5, tex=None, nrm=None, mrt=
     if tex: L(T(tex), p.inputs['Base Color'])
     if nrm: k = nt.nodes.new('ShaderNodeNormalMap'); L(T(nrm), k.inputs['Color']); L(k.outputs['Normal'], p.inputs['Normal'])
     if mrt: s = nt.nodes.new('ShaderNodeSeparateColor'); L(T(mrt), s.inputs['Color']); L(s.outputs['Green'], p.inputs['Roughness']); L(s.outputs['Blue'], p.inputs['Metallic'])
+    if alpha is not None: SEE.add(name); p.inputs['Alpha'].default_value = alpha; m.surface_render_method = 'BLENDED'
     if emit: p.inputs['Emission Color'].default_value = (*emit, 1); p.inputs['Emission Strength'].default_value = 1
     MAT[name] = m; TILE[name] = tile if isinstance(tile, tuple) else tile * SMALL; return m
 def lazy(name):                                            # heavy textures are made only for the materials a builder really uses
@@ -623,15 +625,20 @@ def shells(V, F):
 def put(V, F, mat):
     if len(F): u, i = np.unique(F, return_inverse=True); emit(V[u], i.reshape(F.shape), mat)
 
+CUSTOM = {}                                                # (node, material, number of the piece) -> normals per polygon corner of imported bodywork
+def emit_n(v, f, n, mat, uv=None): emit(v, f, mat, uv); CUSTOM[CUR, mat, len(BUF[CUR][mat]) - 1] = np.asarray(n, np.float32)
 # ================================================================ finish
 def _mesh(name, L, parent):
-    V, loops, counts, uvs, mi = [], [], [], [], []; base = 0; mats = list(L)
+    V, loops, counts, uvs, mi, nn = [], [], [], [], [], []; base = 0; mats = list(L)
     for k, m in enumerate(mats):
-        for v, f, uv in L[m]: V.append(v); loops.append((f + base).ravel()); counts.append(np.full(len(f), f.shape[1])); uvs.append(uv.reshape(-1, 2)); mi.append(np.full(len(f), k)); base += len(v)
+        for q, (v, f, uv) in enumerate(L[m]): nn.append(CUSTOM.get((name, m, q), np.zeros((f.size, 3), np.float32)).reshape(-1, 3)); V.append(v); loops.append((f + base).ravel()); counts.append(np.full(len(f), f.shape[1])); uvs.append(uv.reshape(-1, 2)); mi.append(np.full(len(f), k)); base += len(v)
     V, loops, counts, uvs, mi = map(np.concatenate, (V, loops, counts, uvs, mi)); me = bpy.data.meshes.new(name); me.vertices.add(len(V)); me.vertices.foreach_set('co', V.ravel()); me.loops.add(len(loops)); me.loops.foreach_set('vertex_index', loops.astype(np.int32)); me.polygons.add(len(counts)); me.polygons.foreach_set('loop_start', np.concatenate([[0], np.cumsum(counts)[:-1]]).astype(np.int32)); me.polygons.foreach_set('material_index', mi.astype(np.int32))
     for m in mats: me.materials.append(MAT[m])
     me.uv_layers.new(name='UVMap').data.foreach_set('uv', uvs.astype(np.float32).ravel()); me.validate(); me.update(calc_edges=True); me.polygons.foreach_set('use_smooth', np.ones(len(me.polygons), bool)); me.set_sharp_from_angle(angle=deg(33))
-    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); o.parent = parent; return o
+    nn = np.concatenate(nn); own = nn.any()
+    if own and len(nn) == len(me.loops): me.normals_split_custom_set(nn.tolist())
+    elif own: print('!! normals lost', name, len(nn), len(me.loops))
+    o = bpy.data.objects.new(name, me); o['own'] = int(own); bpy.context.collection.objects.link(o); o.parent = parent; return o
 def _split_long(o, L):
     import bmesh
     bm = bmesh.new(); bm.from_mesh(o.data)
@@ -647,7 +654,9 @@ def save(size, orbit=None, extra=(), ao=24, cut=None):
         if BUF.get(node): obs.append(_mesh(node, BUF[node], root))
     lo = np.min([np.min([v.min(0) for L in BUF[n].values() for v, _, _ in L], 0) for _, n, _ in NODES if BUF.get(n)], 0); hi = np.max([np.max([v.max(0) for L in BUF[n].values() for v, _, _ in L], 0) for _, n, _ in NODES if BUF.get(n)], 0); big = max(hi - lo); k = size / big
     print('real size, m', np.round(hi - lo, 2), 'scale', round(k, 4)); L = cut or big / 26
-    for o in obs: _split_long(o, L)
+    for o in obs:
+        if not o['own']: _split_long(o, L)
+        del o['own']
     tris = 0
     for o in obs: o.data.calc_loop_triangles(); tris += len(o.data.loop_triangles)
     print('triangles', tris, 'nodes', len(obs), 'materials', len({m for n in BUF.values() for m in n}))
@@ -656,7 +665,10 @@ def save(size, orbit=None, extra=(), ao=24, cut=None):
         sc.render.bake.target = 'VERTEX_COLORS'
         D = []                                             # one joined copy is baked twice: assembled, and with the nodes far apart (own shadows only)
         for o in obs:
-            me = o.data; V = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', V); L_ = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', L_); S_ = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_start', S_); D.append((V.reshape(-1, 3), L_, S_))
+            me = o.data; V = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', V); L_ = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', L_); S_ = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_start', S_)
+            if SEE:                                        # lamps and windows: only what is behind the glass gets shade, from solid parts
+                mi = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('material_index', mi); keep = ~np.isin(mi, [i for i, m in enumerate(me.materials) if m.name in SEE]); cnt = np.diff(np.append(S_, len(L_))); L_ = L_[np.repeat(keep, cnt)]; S_ = np.concatenate([[0], np.cumsum(cnt[keep])[:-1]]).astype(np.int32) if keep.any() else S_[:0]
+            D.append((V.reshape(-1, 3), L_, S_))
         def bake(offset):
             nv = np.cumsum([0] + [len(d[0]) for d in D]); nl = np.cumsum([0] + [len(d[1]) for d in D]); V = np.concatenate([d[0] + offset(i) for i, d in enumerate(D)]); L_ = np.concatenate([d[1] + nv[i] for i, d in enumerate(D)]); S_ = np.concatenate([d[2] + nl[i] for i, d in enumerate(D)])
             me = bpy.data.meshes.new('all'); me.vertices.add(len(V)); me.vertices.foreach_set('co', V.astype(np.float32).ravel()); me.loops.add(len(L_)); me.loops.foreach_set('vertex_index', L_.astype(np.int32)); me.polygons.add(len(S_)); me.polygons.foreach_set('loop_start', S_.astype(np.int32)); me.update(calc_edges=True); me.materials.append(bpy.data.materials.new('m')); me.color_attributes.new('AO', 'FLOAT_COLOR', 'POINT'); me.color_attributes.active_color_index = 0
@@ -666,7 +678,8 @@ def save(size, orbit=None, extra=(), ao=24, cut=None):
             e = np.empty(len(o.data.edges) * 2, np.int32); o.data.edges.foreach_get('vertices', e); e = e.reshape(-1, 2); n = np.zeros(len(a)); np.add.at(n, e.ravel(), 1); n = np.maximum(n, 1)
             for k in range(4): m = np.zeros(len(a)); np.add.at(m, e[:, 0], a[e[:, 1]]); np.add.at(m, e[:, 1], a[e[:, 0]]); m /= n; a = np.maximum(a, m * .92) if k < 2 else a * .5 + m * .5
             return np.clip(a, 0, 1)
-        for o, own, full in zip(obs, OWN, FULL):
+        for o, own, full, d in zip(obs, OWN, FULL, D):
+            if SEE: free = np.ones(len(own), bool); free[d[1]] = False; own[free] = full[free] = 1.
             v = calm(o, own * .6 + full * .4) * .8 + .2; c = np.ones((len(v), 4), np.float32); c[:, :3] = v[:, None]; o.data.color_attributes.new('AO', 'BYTE_COLOR', 'POINT'); o.data.color_attributes.active_color_index = 0; o.data.color_attributes['AO'].data.foreach_set('color', c.ravel())
     c = (lo + hi) / 2; root.scale = (k, k, k); root.location = Vector(-c * k); bpy.context.view_layer.update(); G = lambda e: [round(e[0] * k, 4), round(e[2] * k, 4), round(-e[1] * k, 4)]
     for o in bpy.data.objects: o.hide_render = False
