@@ -191,7 +191,7 @@ function finish() {
   sheet(`<div class="stars">${[0, 1, 2].map(i => star.replace('class="st"', `class="st ${i < s ? 'on' : ''}" style="--i:${i}"`)).join('')}</div>
   <h2>${t('win')}</h2>
   <dl><div><dt>${t('time')}</dt><dd>${clock(T)}</dd></div>${id === 'deep' ? `<div><dt>${t('depth', {n: ''}).trim()}</dt><dd>${depth}</dd></div>` : `<div><dt>${rec ? t('record') : t('best')}</dt><dd>${clock(save.best[id].t)}</dd></div>`}<div><dt>${t('falls')}</dt><dd>${sim.falls}</dd></div></dl>
-  ${fact ? `<figure><img src="/games/albamen-cosmos/assets/ui/albamen-happy.webp" alt="" width="74" height="80"><figcaption><b>${t('tells')}</b>${fact}</figcaption></figure>` : ''}
+  ${fact ? `<figure><img src="${new URL('img/albamen.webp?v=1', import.meta.url)}" alt="" width="74" height="80"><figcaption><b>${t('tells')}</b>${fact}</figcaption></figure>` : ''}
   ${opened ? `<p class="new">${t('opened')}</p>` : ''}
   <div class="acts">${nx ? `<button class="go" data-a="next">${nx}</button>` : ''}<button class="go ${nx ? 'alt' : ''}" data-a="again">${t('again')}</button></div>
   <div class="links"><button data-a="home">${t('worlds')}</button></div>`, 'win'); st = 'won';
