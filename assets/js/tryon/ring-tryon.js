@@ -9,7 +9,7 @@
  *   • is sized from the hand's own knuckle span,
  *   • is partly hidden by the finger and its neighbours (depth occluders).
  */
-import { TryOnApp, THREE, T, loc, DEBUG, loadModel, occluderMaterial, prefetchModels, showPhotoPreview } from './tryon-engine.js';
+import { TryOnApp, THREE, T, loc, DEBUG, loadModel, occluderMaterial, prefetchModels, showPhotoPreview, guardItems } from './tryon-engine.js?v=20261225';
 import { similarityTransform, imagePoint, worldPointCm, fingerFrame, FINGERS, HAND_FIT_IDS, HAND_FIT_WEIGHTS, OneEuro, OneEuroVec, OneEuroQuat, v3, quat, clamp } from './tryon-math.js';
 
 const V = '?v=20261216-tryon-1';
@@ -239,8 +239,9 @@ function boot() {
   const showFinger = () => { fingerBtn.textContent = `☝ ${T.fingers[tryon.finger]}`; fingerBtn.setAttribute('aria-label', `${T.finger}: ${T.fingers[tryon.finger]}`); };
   $('scale-down').addEventListener('click', () => showSize(tryon.changeScale(-1)));
   $('scale-up').addEventListener('click', () => showSize(tryon.changeScale(1)));
-  $('prev-btn').addEventListener('click', () => tryon.setItem(tryon.index - 1));
-  $('next-btn').addEventListener('click', () => tryon.setItem(tryon.index + 1));
+  const go = guardItems(tryon, RING_CATALOG.length, 'app-ring-tryon');
+  $('prev-btn').addEventListener('click', () => go(-1));
+  $('next-btn').addEventListener('click', () => go(1));
   fingerBtn.addEventListener('click', () => { tryon.nextFinger(); showFinger(); });
   $('btn-switch').addEventListener('click', () => app.switchCamera());
   $('btn-retry').addEventListener('click', () => location.reload());

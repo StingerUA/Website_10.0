@@ -23,11 +23,6 @@ const LANG = (() => {
   const l = (html.lang || 'tr').slice(0, 2).toLowerCase();
   return ['tr', 'ru', 'en'].includes(l) ? l : 'tr';
 })();
-const AUTH_MODE = html.dataset.authMode || 'required';
-const MAIN_API = 'https://api.albaspace.com.tr';
-const AUTH_TOKEN_KEY = 'albaspace_access_token';
-const AUTH_FRAGMENT_KEYS = ['access_token', AUTH_TOKEN_KEY];
-const AUTH_RETURN_KEY = 'albaspace_auth_return_to';
 const MODEL_VIEWER_SRC = '/assets/js/model-viewer.min.js';
 const DRACO_PATH = 'https://www.gstatic.com/draco/versioned/decoders/1.5.6/';
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -129,32 +124,6 @@ function plural(n, one, few, many) {
   return many;
 }
 
-/* --------------------------------------------- auth compatibility (kept) */
-// Carried over unchanged in behaviour from restaurant-model-viewer.js:
-// quick Uzaydaş accounts intentionally have no e-mail, while the restaurant
-// gate uses `user.email` as its logged-in flag. Only /me responses are touched.
-(() => {
-  if (window.__albaRestaurantFetchPatched) return;
-  window.__albaRestaurantFetchPatched = true;
-  const nativeFetch = window.fetch.bind(window);
-  window.fetch = async function restaurantAuthCompatibleFetch(input, init) {
-    const response = await nativeFetch(input, init);
-    let requestUrl = '';
-    try { requestUrl = typeof input === 'string' ? input : (input && input.url) || String(input || ''); } catch (_) {}
-    if (!response.ok || requestUrl !== `${MAIN_API}/me`) return response;
-    try {
-      const user = await response.clone().json();
-      if (user && !user.email && (user.id || user.name || user.google_id)) {
-        const compatibilityIdentity = user.quick_username || user.name || `user-${user.id || 'quick'}`;
-        return new Response(JSON.stringify({ ...user, email: compatibilityIdentity }), {
-          status: response.status, statusText: response.statusText, headers: response.headers
-        });
-      }
-    } catch (_) {}
-    return response;
-  };
-})();
-
 /* ----------------------------------------------------------------- helpers */
 const $ = (id) => document.getElementById(id);
 const loc = (value) => (value && (value[LANG] || value.tr || value.en)) || '';
@@ -227,7 +196,7 @@ const el = {
   menu: $('dx-menu'), menuClose: $('dx-menu-close'), menuCats: $('dx-menu-cats'), menuItems: $('dx-menu-items'),
   ar: $('dx-ar'), arTitle: $('dx-ar-title'), arClose: $('dx-ar-close'), arMount: $('dx-ar-mount'),
   arLaunch: $('dx-ar-launch'), arStatus: $('dx-ar-status'), arNote: $('dx-ar-note'),
-  gate: $('auth-gate'), gateChecking: $('auth-checking'), gateRequired: $('auth-required'), loginLink: $('login-link')
+  gate: $('auth-gate')
 };
 
 /* ------------------------------------------------------------------- state */
@@ -1522,6 +1491,13 @@ function renderSheet() {
   document.title = `${loc(item.name)} — AR ${T.menu} · Alba Space`;
 }
 
+// The first dish is open to everyone; the others open for those the site allows (sign-in or access).
+let dishAccess = false;
+async function dishAllowed(cat, idx) {
+  if ((cat === 0 && idx === 0) || dishAccess || !window.AlbaAccess) return true;
+  dishAccess = await AlbaAccess.require('app-restaurant', { name: 'AR Menu' });
+  return dishAccess;
+}
 function selectDish(cat, idx, opts = {}) {
   if (!CATEGORIES[cat] || !CATEGORIES[cat].items[idx]) return;
   state.cat = cat; state.idx = idx;
@@ -1530,12 +1506,12 @@ function selectDish(cat, idx, opts = {}) {
   updateUrl();
   if (opts.load !== false) loadDish(currentItem());
 }
-function stepDish(dir) {
+async function stepDish(dir) {
   const flat = [];
   CATEGORIES.forEach((c, ci) => c.items.forEach((_, ii) => flat.push([ci, ii])));
   const i = flat.findIndex(([c, ii]) => c === state.cat && ii === state.idx);
   const [c, ii] = flat[(i + dir + flat.length) % flat.length];
-  selectDish(c, ii);
+  if (await dishAllowed(c, ii)) selectDish(c, ii);
 }
 
 function updateUrl() {
@@ -1578,7 +1554,7 @@ function renderMenu() {
     main.append(name, desc, kcal);
     const price = document.createElement('span'); price.className = 'dx-menu-price'; price.textContent = item.price || '';
     b.append(img, main, price);
-    b.addEventListener('click', () => { closeMenu(); selectDish(state.menuCat, ii); });
+    b.addEventListener('click', async () => { closeMenu(); const c = state.menuCat; if (await dishAllowed(c, ii)) selectDish(c, ii); });
     el.menuItems.append(b);
   });
 }
@@ -1834,47 +1810,13 @@ function wireUi() {
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { lastFrame = 0; invalidate(); } });
 
-  el.loginLink.addEventListener('click', () => {
-    try { sessionStorage.setItem(AUTH_RETURN_KEY, `${location.pathname}${location.search}${location.hash}`); } catch (_) {}
-  });
-
   const ro = window.ResizeObserver ? new ResizeObserver(() => resize()) : null;
   if (ro) { ro.observe(root); ro.observe(el.sheet); ro.observe(el.ingPanel); }
   window.addEventListener('resize', resize, { passive: true });
 }
 
-/* -------------------------------------------------------------------- auth */
-function consumeAuthToken() {
-  const hash = location.hash.replace(/^#/, '');
-  const parts = hash ? hash.split('&') : [];
-  const tokenPart = parts.find((part) => AUTH_FRAGMENT_KEYS.some((key) => part.startsWith(`${key}=`)));
-  if (!tokenPart) return;
-  const token = decodeURIComponent(tokenPart.slice(tokenPart.indexOf('=') + 1));
-  if (token) { try { localStorage.setItem(AUTH_TOKEN_KEY, token); } catch (_) {} }
-  const rest = parts.filter((part) => !AUTH_FRAGMENT_KEYS.some((key) => part.startsWith(`${key}=`)));
-  history.replaceState(null, document.title, `${location.pathname}${location.search}${rest.length ? `#${rest.join('&')}` : ''}`);
-}
-async function checkLogin() {
-  consumeAuthToken();
-  let token = '';
-  try { token = localStorage.getItem(AUTH_TOKEN_KEY) || ''; } catch (_) {}
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
-  try {
-    const response = await fetch(`${MAIN_API}/me`, {
-      credentials: 'include', mode: 'cors', signal: controller.signal,
-      headers: token ? { Authorization: `Bearer ${token}` } : {}
-    });
-    return response.ok ? await response.json() : null;
-  } catch (_) {
-    return null;
-  } finally { clearTimeout(timer); }
-}
-// The compatibility wrapper above gives quick accounts an e-mail field.
-const isSignedIn = (user) => Boolean(user && user.email);
-
 /* -------------------------------------------------------------------- boot */
-function start() {
+async function start() {
   if (state.started) return;
   state.started = true;
   state.hd = initialHd();
@@ -1885,9 +1827,12 @@ function start() {
   const found = params.get('dish') ? findDish(params.get('dish')) : null;
   state.pendingIngredients = params.get('view') === 'ingredients';
   const at = found || { c: 0, i: 0 };
-  state.menuCat = at.c;
-  selectDish(at.c, at.i);
+  // a link to a certain dish: guests start with the open one and are asked to sign in
+  const open = (at.c === 0 && at.i === 0) || !window.AlbaAccess || (dishAccess = await AlbaAccess.can('app-restaurant'));
+  state.menuCat = open ? at.c : 0;
+  selectDish(state.menuCat, open ? at.i : 0);
   requestAnimationFrame(frame);
+  if (!open && await dishAllowed(at.c, at.i)) selectDish(at.c, at.i);
 }
 
 async function boot() {
@@ -1901,12 +1846,7 @@ async function boot() {
   }
   wireUi();
   renderSheet();
-  if (AUTH_MODE === 'guest') { el.gate.hidden = true; start(); return; }
-  el.gate.hidden = false; el.gateChecking.hidden = false; el.gateRequired.hidden = true;
-  const user = await checkLogin();
-  el.gateChecking.hidden = true;
-  if (!isSignedIn(user)) { el.gateRequired.hidden = false; return; }
-  el.gate.hidden = true;
+  el.gate.hidden = true;                     // everybody starts with the first dish
   start();
 }
 

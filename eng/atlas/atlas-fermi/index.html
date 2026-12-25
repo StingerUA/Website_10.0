@@ -65,7 +65,7 @@ Fermi has no mirror, because gamma rays pass straight through one. It has sixtee
 When two neutron stars collided in 2017, Fermi saw the flash. At almost the same moment, detectors on Earth felt space itself tremble. For the first time people both “heard” and “saw” the same event!<br><br>
 
 Vael-khrun — May the light of knowledge guide children to the stars.</p>
-<model-viewer id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="fermi" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
+<model-viewer data-access="atlas-fermi" id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="fermi" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
 </div>
 
   <!-- ═══════════════════════════════════════
@@ -158,20 +158,8 @@ Vael-khrun — May the light of knowledge guide children to the stars.</p>
     })();
   </script>
 
-    <script>
-      (function(){
-        var viewer = document.getElementById("mainViewer");
-        var m = window.location.pathname.match(/atlas-[^\/]+/);
-        var slug = m ? m[0] : null;
-        async function load() {
-          try {
-            var r = await fetch("https://albaspace-api.nncdecdgc.workers.dev/product-access?slug="+slug,{credentials:"include"});
-            if(r.ok){var d=await r.json();if(d.access==="premium"){var mr=await fetch("https://albaspace-api.nncdecdgc.workers.dev/model?slug="+slug,{credentials:"include"});viewer.setAttribute("src",URL.createObjectURL(await mr.blob()));}}
-          } catch(e){}
-        }
-        document.readyState==="loading"?document.addEventListener("DOMContentLoaded",load):load();
-      })();
-    </script>
   <script src="/assets/js/particles.js"></script>
+  <script src="/assets/js/alba-access.js?v=20261225" defer></script>
+  <script src="/assets/js/atlas-access.js?v=20261225" defer></script>
 </body>
 </html>

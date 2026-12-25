@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ALBA SPACE — Monster Puzzle 3D</title>
 <meta name="description" content="Monster Puzzle 3D: Alba Space'in tarayıcıda oynanan, canavarlarla dolu 3D bulmaca oyunu.">
+  <script src="/assets/js/alba-access.js?v=20261225"></script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Three.js r128 -->
@@ -1656,8 +1657,10 @@
       useEffect(() => { sound.sfxEnabled = sfx; }, [sfx]);
       useEffect(() => { sound.toggleMusic(music); return () => sound.toggleMusic(false); }, [music]);
 
-      const launch = useCallback((nextLevel) => {
+      // Levels 1 and 2 are open to everyone; from level 3 and for the daily mission the site decides (sign-in or access).
+      const launch = useCallback(async (nextLevel) => {
         sound.playClick();
+        if (window.AlbaAccess && (nextLevel.isDaily || nextLevel.id > 2) && !(await AlbaAccess.require("game-monster-puzzle", { name: "Monster Puzzle 3D" }))) return;
         setLevel(nextLevel);
         setLevelState(cloneLevelState(nextLevel));
         setHistory([]);

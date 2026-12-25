@@ -145,13 +145,6 @@
   <h2>Giriş kontrol ediliyor…</h2>
 </div>
 
-<div class="overlay" id="auth-required">
-  <div class="big-emoji">🔒</div>
-  <h2>Giriş Yapman Gerekiyor</h2>
-  <p>ORBI AR sadece giriş yapmış oyunculara açıktır. Site hesabınla giriş yap, sonra bu sayfaya geri dön.</p>
-  <a class="action-btn" href="/account-menu.html">Giriş Yap</a>
-</div>
-
 <div id="game-content" style="display:none">
   <header>
     <div>
@@ -172,6 +165,7 @@
 
 <div data-include="/footer-tr.html"></div>
 
+<script src="/assets/js/alba-access.js?v=20261225"></script>
 <script>
 const API_BASE = "https://albaspace-game-api.nncdecdgc.workers.dev";
 const MAIN_API = "https://api.albaspace.com.tr";
@@ -256,13 +250,16 @@ async function init() {
 
   // A valid Uzaydash quick account intentionally has an empty email address.
   // Authentication is established by a successful /me response, not by email.
-  if (!currentUser) {
-    document.getElementById('auth-required').classList.add('show');
-    return;
-  }
-
+  // Guests see the map and the zones; searching, hiding and the collection need an account.
   document.getElementById('game-content').style.display = 'block';
+  document.getElementById('game-content').addEventListener('click', async (event) => {
+    const link = event.target.closest('a[href^="game-"], a[href^="found-"]');
+    if (!link || link.classList.contains('disabled')) return;
+    event.preventDefault();
+    if (await AlbaAccess.require('game-orbi', { lang: 'tr', name: 'ORBI AR', back: new URL(link.href).pathname + new URL(link.href).search, text: 'Haritaya herkes bakabilir. Model aramak ve gizlemek için Alba Space hesabı gerekir, ücretsizdir.' })) location.href = link.href;
+  });
   const chip = document.getElementById('user-chip');
+  if (!currentUser) currentUser = { name: 'Misafir' };
   const displayName = currentUser.name || currentUser.quick_username || currentUser.email || 'Uzaydash';
   chip.innerHTML = `${currentUser.avatar ? `<img src="${currentUser.avatar}">` : ''}<span>${displayName}</span>`;
 

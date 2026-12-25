@@ -564,7 +564,21 @@ function updateListener() {
 //  AKIŞ
 // =====================================================================
 let state = 'idle', T = 0, startedAt = 0, doneFor = 0, clockIdle = 0, manual = null, paused = false, wake = null;
+const FREE_UNTIL = 62.9;                 // ilk dört nefes herkese açık, devamı giriş yapanlar için
+let full = !window.AlbaAccess, asking = false, stopVR = false;
+const checkAccess = () => { if (!full) AlbaAccess.can('game-moon').then((ok) => { full = full || ok; }); };
+checkAccess();
+async function endOfFree() {
+  if (asking) return; asking = true;
+  setPaused(true);
+  if (renderer.xr.isPresenting) { stopVR = true; await renderer.xr.getSession().end().catch(() => {}); }
+  if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+  const ok = await AlbaAccess.require('game-moon', { lang: 'tr', name: "Ay'da Meditasyon VR", text: 'İlk dört nefes herkese açık. Yolculuğun devamı Alba Space hesabı olanlar için ücretsiz.' });
+  asking = false; full = ok; const vr = stopVR; stopVR = false;
+  if (!ok || vr) { ac.resume(); paused = false; toStart(); } else setPaused(false);
+}
 function begin(at = 0) {
+  checkAccess();
   state = 'play'; startedAt = at; T = at; doneFor = 0; paused = false; held.clear(); holding = 0;
   bstars.forEach((s) => { s.k = 0.6; s.from.set(0, 0.62, -0.75); }); score.i = -1; subA = 0; subText = '';
   ac.resume(); playAudio(at);
@@ -645,7 +659,7 @@ let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
   if (!paused) clockIdle += dt;
-  if (manual !== null) { T = manual; } else if (state === 'play') { T = clamp(ac.currentTime - t0Audio, startedAt, DURATION); if (T >= DURATION - 0.02) finish(); } else if (state === 'done') doneFor += dt;
+  if (manual !== null) { T = manual; } else if (state === 'play') { T = clamp(ac.currentTime - t0Audio, startedAt, DURATION); if (!full && !asking && T >= FREE_UNTIL) endOfFree(); else if (T >= DURATION - 0.02) finish(); } else if (state === 'done') doneFor += dt;
   const xr = renderer.xr.isPresenting;
   U.uPx.value = xr ? 1.35 : renderer.getPixelRatio() * innerHeight / 900;
   if (align > 0 && --align === 0) alignRig();
@@ -660,7 +674,7 @@ async function enterVR() {
   try {
     ac.resume();
     const s = await navigator.xr.requestSession('immersive-vr', { requiredFeatures: ['local-floor'], optionalFeatures: ['hand-tracking', 'layers'] });
-    s.addEventListener('end', () => { rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0); hands.forEach((H) => { H.src = null; }); toStart(); setTimeout(layout, 50); });
+    s.addEventListener('end', () => { rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0); hands.forEach((H) => { H.src = null; }); if (!stopVR) toStart(); setTimeout(layout, 50); });
     s.addEventListener('visibilitychange', () => { if (state === 'play') setPaused(s.visibilityState === 'hidden'); });
     await renderer.xr.setSession(s); renderer.xr.setFoveation(0.8);
     renderer.xr.getReferenceSpace()?.addEventListener('reset', () => { align = 3; });

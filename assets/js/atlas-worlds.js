@@ -77,6 +77,24 @@
   });
   window.addEventListener('pageshow', paint); paint();
 
+  /* ── free for everybody / opened on this account: the server knows, the administrator changes it ── */
+  if (window.AlbaAccess) AlbaAccess.state().then(state => {
+    if (!state || !state.items) return;
+    items.forEach(el => {
+      const rule = state.items['atlas-' + el.dataset.id]; if (!rule) return;
+      const free = rule.mode === 'open', mine = !free && rule.allowed && state.authenticated;
+      const link = $('.aw-link', el), cart = $('.aw-cart', el); let badge = $('.aw-free', el);
+      if (!free && 'free' in el.dataset) link.href = root.dataset.base + '/atlas/atlas-' + el.dataset.id + '/';   // no longer a free demo
+      el.toggleAttribute('data-free', free);
+      if (cart) cart.hidden = free || mine;
+      if (free || mine) {
+        if (!badge) { badge = document.createElement('span'); badge.className = 'aw-free'; $('.aw-text', el).append(badge); }
+        badge.textContent = free ? root.dataset.free : root.dataset.yours;
+      } else if (badge) badge.remove();
+    });
+    if (root.classList.contains('is-filtered')) apply();
+  });
+
   /* ── add to cart (same cart, ids and price as before) ── */
   const toast = name => {
     let t = $('#albaCartToast');

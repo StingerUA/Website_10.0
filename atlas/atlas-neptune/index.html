@@ -85,36 +85,7 @@ Meraklı çocuklara not: teleskoplar ve uzay araçlarıyla daha fazla görüntü
 Bana sorularınızı sorun, birlikte keşfedelim. Her soru bir yolculuktur ve ben Lara ile birlikte sizinle yol arkadaşlığı yapmaktan mutluluk duyarım. 🔵💨<br><br>
 
 Vael-khrun — Işığın bilgisi çocukları yıldızlara götürsün.</p>
-    <model-viewer id="mainViewer" data-track="model_view" data-model-name="neptune" src="/assets/models/zaglushka.glb" camera-controls ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
-    <!-- Проверка доступа к premium-модели -->
-    <script>
-      async function loadProtectedModel() {
-        const viewer = document.getElementById('mainViewer');
-        const modelSlug = "neptune";
-
-        viewer.src = "/assets/models/zaglushka.glb";
-
-        try {
-          const response = await fetch(`https://albaspace-api.nncdecdgc.workers.dev/product-access?slug=${modelSlug}`, {
-            credentials: "include"
-          });
-
-          if (response.ok) {
-            const data = await response.json();
-            if (data.access === "premium") {
-              console.log("✅ Доступ разрешен! Загружаем", modelSlug);
-              viewer.src = `https://albaspace-api.nncdecdgc.workers.dev/model?slug=${modelSlug}`;
-            } else {
-              console.log("🔒 Нет доступа, показываем заглушку.");
-            }
-          }
-        } catch (err) {
-          console.error("Ошибка при проверке доступа:", err);
-        }
-      }
-
-      document.addEventListener('DOMContentLoaded', loadProtectedModel);
-    </script>
+    <model-viewer data-access="atlas-neptune" id="mainViewer" data-track="model_view" data-model-name="neptune" src="/assets/models/zaglushka.glb" camera-controls ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
 
   </div>
 
@@ -187,5 +158,7 @@ Vael-khrun — Işığın bilgisi çocukları yıldızlara götürsün.</p>
 
   <div data-include="/footer-tr.html"></div>
   <script src="/assets/js/particles.js"></script>
+  <script src="/assets/js/alba-access.js?v=20261225" defer></script>
+  <script src="/assets/js/atlas-access.js?v=20261225" defer></script>
 </body>
 </html>

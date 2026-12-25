@@ -7,7 +7,7 @@
  * mesh + head ellipsoid write depth only, so temples and the inside of a cap
  * disappear behind the head the way they do in a mirror.
  */
-import { TryOnApp, THREE, T, loc, DEBUG, loadModel, normalizeModel, occluderMaterial, prefetchModels, showPhotoPreview } from './tryon-engine.js';
+import { TryOnApp, THREE, T, loc, DEBUG, loadModel, normalizeModel, occluderMaterial, prefetchModels, showPhotoPreview, guardItems } from './tryon-engine.js?v=20261225';
 import { FACE_VERTICES, FACE_TRIANGLES, PROCRUSTES_IDS, PROCRUSTES_WEIGHTS } from './face-geometry.js';
 import { similarityTransform, imagePoint, OneEuroVec, OneEuro, OneEuroQuat, quat, clamp } from './tryon-math.js';
 
@@ -196,8 +196,9 @@ function boot() {
   const showSize = (v) => { if (sizeEl) sizeEl.textContent = `${Math.round(v * 100)}%`; };
   $('btn-scale-down').addEventListener('click', () => showSize(tryon.changeScale(-1)));
   $('btn-scale-up').addEventListener('click', () => showSize(tryon.changeScale(1)));
-  $('btn-prev').addEventListener('click', () => tryon.setItem(tryon.index - 1));
-  $('btn-next').addEventListener('click', () => tryon.setItem(tryon.index + 1));
+  const go = guardItems(tryon, FACE_CATALOG.length, 'app-face-tryon');
+  $('btn-prev').addEventListener('click', () => go(-1));
+  $('btn-next').addEventListener('click', () => go(1));
   $('btn-switch').addEventListener('click', () => app.switchCamera());
   $('btn-retry').addEventListener('click', () => location.reload());
   $('photo_button').addEventListener('click', async () => {

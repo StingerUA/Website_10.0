@@ -80,7 +80,7 @@
 Лара и я всегда рады вашим вопросам. Пробуйте, придумывайте и создавайте — так рождаются исследователи.<br><br>
 
 Vael-khrun — да свет знаний ведёт детей к звёздам.</p>
-<model-viewer ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="toyota" data-track="model_view" src="/assets/models/toyota.glb"></model-viewer>
+<model-viewer data-access="atlas-toyota" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="toyota" data-track="model_view" src="/assets/models/toyota.glb"></model-viewer>
 </div>
 
   <!-- ═══════════════════════════════════════
@@ -181,20 +181,8 @@ Vael-khrun — да свет знаний ведёт детей к звёзда�
     })();
   </script>
 
-    <script>
-      (function(){
-        var viewer = document.getElementById("mainViewer");
-        var m = window.location.pathname.match(/atlas-[^\/]+/);
-        var slug = m ? m[0] : null;
-        async function load() {
-          try {
-            var r = await fetch("https://albaspace-api.nncdecdgc.workers.dev/product-access?slug="+slug,{credentials:"include"});
-            if(r.ok){var d=await r.json();if(d.access==="premium"){var mr=await fetch("https://albaspace-api.nncdecdgc.workers.dev/model?slug="+slug,{credentials:"include"});viewer.setAttribute("src",URL.createObjectURL(await mr.blob()));}}
-          } catch(e){}
-        }
-        document.readyState==="loading"?document.addEventListener("DOMContentLoaded",load):load();
-      })();
-    </script>
   <script src="/assets/js/particles.js"></script>
+  <script src="/assets/js/alba-access.js?v=20261225" defer></script>
+  <script src="/assets/js/atlas-access.js?v=20261225" defer></script>
 </body>
 </html>

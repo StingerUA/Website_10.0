@@ -1,5 +1,6 @@
 import baseWorker, { GameRoomDO } from './worker-auth.quick.index.js';
 import { isAccountSettingsRoute, handleAccountSettingsRequest } from './account-settings-backend.js';
+import { isAccessRoute, handleAccessRequest, modelAccess, modelPath, canOpen, accessState } from './access-backend.js';
 
 export { GameRoomDO };
 
@@ -8,8 +9,23 @@ export default {
     const url = new URL(request.url);
     const cors = buildCors(request, env);
 
-    if (request.method === 'OPTIONS' && (isAccountSettingsPath(url.pathname) || isBookAccessPath(url.pathname))) {
+    if (request.method === 'OPTIONS' && (isAccountSettingsPath(url.pathname) || isBookAccessPath(url.pathname) || isAccessRoute(url.pathname))) {
       return new Response(null, { status: 204, headers: cors });
+    }
+
+    // Paid model pages, games, apps and the administrator's section share one access system.
+    if (isAccessRoute(url.pathname)) {
+      try {
+        return await handleAccessRequest(request, env, { getUser: () => getBookSessionUser(request, env, ctx), json, cors });
+      } catch (error) {
+        const status = Number(error?.status || 500);
+        if (status >= 500) console.error('Access route failed', url.pathname, error);
+        return json({ error: status < 500 ? error.code || 'REQUEST_FAILED' : 'ACCESS_UNAVAILABLE' }, status, cors);
+      }
+    }
+    if ((url.pathname === '/product-access' || url.pathname === '/model') && request.method === 'GET') {
+      const answer = await handleModelAccess(request, env, ctx, cors, url);
+      if (answer) return answer;
     }
 
     if (url.pathname === '/api/book-access' && request.method === 'GET') {
@@ -73,14 +89,40 @@ async function getBookSessionUser(request, env, ctx) {
   try { return await response.json(); } catch { return null; }
 }
 
+// null = this slug is not in the catalogue or the tables are unavailable: the older code answers.
+async function handleModelAccess(request, env, ctx, cors, url) {
+  const slug = url.searchParams.get('slug');
+  try {
+    const user = await getBookSessionUser(request, env, ctx);
+    const answer = await modelAccess(env, user, slug);
+    if (!answer) return null;
+    if (url.pathname === '/product-access') {
+      if (answer.access !== 'premium' && user) {
+        // accounts listed by hand in the older code keep their models
+        const older = await baseWorker.fetch(request.clone(), env, ctx).then(r => r.ok ? r.json() : null).catch(() => null);
+        if (older && older.access === 'premium') return json({ access: 'premium', mode: answer.mode, authenticated: true, model: modelPath(slug) }, 200, cors);
+      }
+      return json(answer, 200, cors);
+    }
+    if (answer.access !== 'premium' || !env.MODELS) return null;
+    const object = await env.MODELS.get(answer.model.slice('/assets/models/'.length));
+    if (!object) return null;
+    return new Response(object.body, { headers: { ...cors, 'Content-Type': 'model/gltf-binary', 'Content-Length': String(object.size), 'Cache-Control': 'private, no-store' } });
+  } catch (error) {
+    console.error('Model access lookup failed', error);
+    return null;
+  }
+}
+
+const BOOK_LANGS = ['tr', 'en', 'ru'];
+
 async function handleBookAccessCheck(request, env, ctx, cors) {
   const user = await getBookSessionUser(request, env, ctx);
-  if (!user) return json({ authenticated: false, allowed: false, fallback: '/iss/' }, 200, cors);
+  const lang = String(new URL(request.url).searchParams.get('lang') || '').toLowerCase();
   try {
-    const grant = await env.DB.prepare(
-      'SELECT 1 AS allowed FROM albamen_book_access WHERE user_id = ? LIMIT 1'
-    ).bind(user.id).first();
-    return json({ authenticated: true, allowed: !!grant, fallback: '/iss/' }, 200, cors);
+    const { items } = await accessState(env, user);
+    const langs = BOOK_LANGS.filter(code => items['book-' + code].allowed);
+    return json({ authenticated: !!user, allowed: BOOK_LANGS.includes(lang) ? langs.includes(lang) : langs.length > 0, langs, fallback: '/iss/' }, 200, cors);
   } catch (error) {
     console.error('Albamen book access lookup failed', error);
     return json({ error: 'BOOK_ACCESS_UNAVAILABLE' }, 503, cors);
@@ -88,31 +130,21 @@ async function handleBookAccessCheck(request, env, ctx, cors) {
 }
 
 async function handleAlbamenBookFile(request, env, ctx, cors) {
+  const url = new URL(request.url);
+  const lang = String(url.searchParams.get('lang') || '').toLowerCase();
+  if (!BOOK_LANGS.includes(lang)) return json({ error: 'INVALID_BOOK_LANGUAGE' }, 400, cors);
   const user = await getBookSessionUser(request, env, ctx);
-  if (!user) return json({ error: 'AUTH_REQUIRED' }, 401, cors);
-
-  let grant;
+  let allowed;
   try {
-    grant = await env.DB.prepare(
-      'SELECT 1 AS allowed FROM albamen_book_access WHERE user_id = ? LIMIT 1'
-    ).bind(user.id).first();
+    allowed = await canOpen(env, user, 'book-' + lang);
   } catch (error) {
     console.error('Albamen book grant lookup failed', error);
     return json({ error: 'BOOK_ACCESS_UNAVAILABLE' }, 503, cors);
   }
-  if (!grant) return json({ error: 'BOOK_ACCESS_DENIED' }, 403, cors);
+  if (!allowed) return json({ error: user ? 'BOOK_ACCESS_DENIED' : 'AUTH_REQUIRED' }, user ? 403 : 401, cors);
   if (!env.BOOKS) return json({ error: 'BOOK_STORAGE_UNAVAILABLE' }, 503, cors);
 
-  const url = new URL(request.url);
-  const lang = String(url.searchParams.get('lang') || '').toLowerCase();
-  const filenames = {
-    tr: 'albamen_and_lara_tr.pdf',
-    en: 'albamen_and_lara_en.pdf',
-    ru: 'albamen_and_lara_ru.pdf'
-  };
-  const filename = filenames[lang];
-  if (!filename) return json({ error: 'INVALID_BOOK_LANGUAGE' }, 400, cors);
-
+  const filename = `albamen_and_lara_${lang}.pdf`;
   const key = 'albamen-books/' + filename;
   const rangeHeader = request.headers.get('Range');
   let object;

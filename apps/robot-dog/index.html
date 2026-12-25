@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Robot Köpek Kontrolü – Alba Space</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a1130">
+  <link rel="icon" type="image/png" href="/assets/icons/AlbaLogo.png">
+  <link rel="stylesheet" href="/assets/css/admin-access.css?v=20261225">
+  <style>body{display:grid;grid-template-rows:auto 1fr}.gate{margin:auto;padding:24px 20px 80px}.gate h1{padding:0;font-size:clamp(26px,6vw,36px);text-wrap:balance}.btn{display:inline-grid;place-items:center;text-decoration:none}.home{padding:16px 20px}</style>
+</head>
+<body>
+  <a class="brand home" href="/games/index.html">←</a>
+  <main class="gate" id="view" aria-live="polite"><h1></h1><p></p></main>
+  <script src="/assets/js/alba-access.js?v=20261225"></script>
+  <script>
+  (async () => {
+    'use strict';
+    const CODE = 'app-robot-dog', asked = new URLSearchParams(location.search).get('lang');
+    if (['tr', 'en', 'ru'].includes(asked)) document.documentElement.lang = asked;
+    const lang = document.documentElement.lang, T = {
+      tr: { back: 'Oyunlar', home: '/games/index.html', title: 'Robot Köpek Kontrolü', closed: 'Bu uygulama yalnızca satın alanlara açıktır.', get: 'Erişim al', soon: 'Erişiminiz açık. Uygulama dosyası hazırlanıyor, hazır olunca burada görünecek.', ready: 'Erişiminiz açık. Uygulamayı Android telefonunuza indirin.', load: 'Uygulamayı indir', loading: 'İndiriliyor…', fail: 'Olmadı. Bağlantınızı kontrol edip tekrar deneyin.' },
+      en: { back: 'Games', home: '/eng/games.html', title: 'Robot Dog Control', closed: 'This app is open only to those who bought it.', get: 'Get access', soon: 'Your access is open. The app file is being prepared and will appear here.', ready: 'Your access is open. Download the app to your Android phone.', load: 'Download the app', loading: 'Downloading…', fail: 'It did not work. Check your connection and try again.' },
+      ru: { back: 'Игры', home: '/rus/games.html', title: 'Управление роботом-собакой', closed: 'Это приложение открыто только тем, кто его купил.', get: 'Получить доступ', soon: 'Доступ открыт. Файл приложения готовится и появится здесь.', ready: 'Доступ открыт. Скачайте приложение на Android-телефон.', load: 'Скачать приложение', loading: 'Скачиваю…', fail: 'Не получилось. Проверьте связь и попробуйте ещё раз.' }
+    }[lang];
+    const view = document.getElementById('view'), text = view.querySelector('p'), home = document.querySelector('.home');
+    document.title = T.title + ' – Alba Space'; view.querySelector('h1').textContent = T.title; home.textContent = '← ' + T.back; home.href = T.home;
+    const button = (label, act) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = label; b.onclick = () => act(b); view.querySelector('.btn')?.remove(); view.append(b); };
+    const file = q => { let key = ''; try { key = localStorage.getItem('albaspace_access_token') || ''; } catch (_) {} return fetch('https://api.albaspace.com.tr/api/access/file?item=' + CODE + q, { credentials: 'include', headers: key ? { Authorization: 'Bearer ' + key } : {} }); };
+    async function open() {
+      const info = await file('&info=1').then(r => r.ok ? r.json() : null).catch(() => null);
+      if (!info) { view.querySelector('.btn')?.remove(); text.textContent = T.soon; return; }
+      text.textContent = T.ready;
+      button(`${T.load} (${Math.max(1, Math.round(info.size / 1048576))} MB)`, async b => {
+        const was = b.textContent; b.disabled = true; b.textContent = T.loading;
+        try { const r = await file(''); if (!r.ok) throw new Error(r.status); const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = info.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); }
+        catch (e) { console.warn(e); text.textContent = T.fail; }
+        b.disabled = false; b.textContent = was;
+      });
+    }
+    if (await AlbaAccess.can(CODE)) return open();
+    text.textContent = T.closed;
+    button(T.get, async () => { if (await AlbaAccess.require(CODE, { lang, name: T.title })) open(); });
+  })();
+  </script>
+</body>
+</html>

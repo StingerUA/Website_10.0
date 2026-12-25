@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr" data-auth-mode="required">
+<html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,7 +17,8 @@
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
   <script defer src="/assets/js/restaurant-explorer-data.js?v=20261216-explorer-1"></script>
-  <script defer src="/assets/js/restaurant-explorer.js?v=20261216-explorer-1"></script>
+  <script defer src="/assets/js/alba-access.js?v=20261225"></script>
+  <script defer src="/assets/js/restaurant-explorer.js?v=20261225"></script>
 </head>
 <body>
   <main id="dish-explorer" class="dx" aria-label="Alba Space AR restoran menüsü">
@@ -122,21 +123,7 @@
     </div>
   </main>
 
-  <section id="auth-gate" class="dx-gate" aria-live="polite">
-    <div class="dx-gate-card">
-      <div id="auth-checking">
-        <div class="dx-spinner" aria-hidden="true"></div>
-        <h1 data-t="authChecking">Giriş kontrol ediliyor</h1>
-        <p data-t="authWait">Lütfen bekleyin.</p>
-      </div>
-      <div id="auth-required" hidden>
-        <div class="dx-gate-icon" aria-hidden="true">🔒</div>
-        <h1 data-t="authRequired">Giriş yapmanız gerekiyor</h1>
-        <p data-t="authText">AR Menü yalnızca Alba Space hesabına giriş yapan kullanıcılar tarafından kullanılabilir.</p>
-        <a id="login-link" class="dx-gate-action" href="/account-menu.html" data-t="login">Giriş yap veya hesap oluştur</a>
-      </div>
-    </div>
-  </section>
+  <div id="auth-gate" hidden></div>
   <noscript><p style="padding:24px;color:#fff">AR Menü için JavaScript gereklidir.</p></noscript>
 </body>
 </html>

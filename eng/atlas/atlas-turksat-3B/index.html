@@ -78,7 +78,7 @@ Turkish engineers designed and operate these systems, creating real tools that s
 Stay curious with Lara and me; every satellite has a story and every question is a path to discovery.<br><br>
 
 Vael-khrun — may the light of knowledge guide children to the stars.</p>
-<model-viewer id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="turksat-3b" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
+<model-viewer data-access="atlas-turksat-3B" id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="turksat-3b" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
 </div>
 
   <!-- ═══════════════════════════════════════
@@ -179,20 +179,8 @@ Vael-khrun — may the light of knowledge guide children to the stars.</p>
     })();
   </script>
 
-    <script>
-      (function(){
-        var viewer = document.getElementById("mainViewer");
-        var m = window.location.pathname.match(/atlas-[^\/]+/);
-        var slug = m ? m[0] : null;
-        async function load() {
-          try {
-            var r = await fetch("https://albaspace-api.nncdecdgc.workers.dev/product-access?slug="+slug,{credentials:"include"});
-            if(r.ok){var d=await r.json();if(d.access==="premium"){var mr=await fetch("https://albaspace-api.nncdecdgc.workers.dev/model?slug="+slug,{credentials:"include"});if(mr.ok)viewer.setAttribute("src",URL.createObjectURL(await mr.blob()));}}
-          } catch(e){}
-        }
-        document.readyState==="loading"?document.addEventListener("DOMContentLoaded",load):load();
-      })();
-    </script>
   <script src="/assets/js/particles.js"></script>
+  <script src="/assets/js/alba-access.js?v=20261225" defer></script>
+  <script src="/assets/js/atlas-access.js?v=20261225" defer></script>
 </body>
 </html>

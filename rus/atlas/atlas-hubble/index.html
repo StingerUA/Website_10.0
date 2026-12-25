@@ -62,7 +62,7 @@
 Пусть ваша любознательность будет как телескоп: направленной, терпеливой и тёплой. Исследуйте, задавайте вопросы, обсуждайте и работайте в команде — именно так растут знания.<br><br>
 
 До новых небесных открытий, космодрузья. Vael-khrun — пусть свет знания ведёт детей к звёздам. 🚀</p>
-<model-viewer id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="hubble" data-track="model_view" src="/assets/models/zaglushka.glb">
+<model-viewer data-access="atlas-hubble" id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="hubble" data-track="model_view" src="/assets/models/zaglushka.glb">
 </model-viewer>
 </div>
 
@@ -164,20 +164,8 @@
     })();
   </script>
 
-    <script>
-      (function(){
-        var viewer = document.getElementById("mainViewer");
-        var m = window.location.pathname.match(/atlas-[^\/]+/);
-        var slug = m ? m[0] : null;
-        async function load() {
-          try {
-            var r = await fetch("https://albaspace-api.nncdecdgc.workers.dev/product-access?slug="+slug,{credentials:"include"});
-            if(r.ok){var d=await r.json();if(d.access==="premium"){var mr=await fetch("https://albaspace-api.nncdecdgc.workers.dev/model?slug="+slug,{credentials:"include"});if(mr.ok)viewer.setAttribute("src",URL.createObjectURL(await mr.blob()));}}
-          } catch(e){}
-        }
-        document.readyState==="loading"?document.addEventListener("DOMContentLoaded",load):load();
-      })();
-    </script>
   <script src="/assets/js/particles.js"></script>
+  <script src="/assets/js/alba-access.js?v=20261225" defer></script>
+  <script src="/assets/js/atlas-access.js?v=20261225" defer></script>
 </body>
 </html>

@@ -77,7 +77,7 @@ Every map and radiation reading is a clue that helps answer bigger questions abo
 If you love puzzles, try collecting tiny clues, test hypotheses, and work with friends — science grows with teamwork and patience.<br><br>
 
 Vael-khrun — May the light of knowledge guide children to the stars.</p>
-<model-viewer id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="marsodyssey" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
+<model-viewer data-access="atlas-marsodyssey" id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="marsodyssey" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
 </div>
 
   <!-- ═══════════════════════════════════════
@@ -178,20 +178,8 @@ Vael-khrun — May the light of knowledge guide children to the stars.</p>
     })();
   </script>
 
-    <script>
-      (function(){
-        var viewer = document.getElementById("mainViewer");
-        var m = window.location.pathname.match(/atlas-[^\/]+/);
-        var slug = m ? m[0] : null;
-        async function load() {
-          try {
-            var r = await fetch("https://albaspace-api.nncdecdgc.workers.dev/product-access?slug="+slug,{credentials:"include"});
-            if(r.ok){var d=await r.json();if(d.access==="premium"){var mr=await fetch("https://albaspace-api.nncdecdgc.workers.dev/model?slug="+slug,{credentials:"include"});if(mr.ok)viewer.setAttribute("src",URL.createObjectURL(await mr.blob()));}}
-          } catch(e){}
-        }
-        document.readyState==="loading"?document.addEventListener("DOMContentLoaded",load):load();
-      })();
-    </script>
   <script src="/assets/js/particles.js"></script>
+  <script src="/assets/js/alba-access.js?v=20261225" defer></script>
+  <script src="/assets/js/atlas-access.js?v=20261225" defer></script>
 </body>
 </html>

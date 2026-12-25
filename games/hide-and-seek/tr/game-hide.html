@@ -224,6 +224,7 @@
 
 <div data-include="/footer-tr.html"></div>
 
+<script src="/assets/js/alba-access.js?v=20261225"></script>
 <script>
 const API_BASE = "https://albaspace-game-api.nncdecdgc.workers.dev";
 const MAIN_API = "https://api.albaspace.com.tr";
@@ -353,6 +354,7 @@ function checkReady() {
 document.getElementById('zone-name').addEventListener('input', checkReady);
 
 async function init() {
+  if (!(await AlbaAccess.require('game-orbi', { lang: 'tr', name: 'ORBI AR' }))) { location.href = 'game-zones.html'; return; }
   currentUser = await checkLogin();
   document.getElementById('auth-checking').classList.remove('show');
 

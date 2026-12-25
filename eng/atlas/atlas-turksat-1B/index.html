@@ -74,7 +74,7 @@ Lara and I love to watch how technology helps people share songs, emergency aler
 Keep exploring the model, ask questions, and imagine the engineers who made it. Curiosity leads to discoveries and to helping others.<br><br>
 
 Vael-khrun — may the light of knowledge guide children to the stars. 🌟📡</p>
-<model-viewer id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="turksat-1b" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
+<model-viewer data-access="atlas-turksat-1B" id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" camera-controls="" data-model-name="turksat-1b" data-track="model_view" src="/assets/models/zaglushka.glb"></model-viewer>
 </div>
 
   <!-- ADD TO CART — 50 TL -->
@@ -166,39 +166,8 @@ Vael-khrun — may the light of knowledge guide children to the stars. 🌟📡<
     })();
   </script>
 
-    <script>
-      (function(){
-        var viewer = document.getElementById('mainViewer');
-        if (!viewer) return;
-        var m = window.location.pathname.match(/atlas-[^\/]+/);
-        var modelSlug = m ? m[0] : null;
-        if (!modelSlug) return;
-
-        async function load() {
-          try {
-            var resp = await fetch(
-              'https://albaspace-api.nncdecdgc.workers.dev/product-access?slug=' + modelSlug,
-              { credentials: 'include' }
-            );
-            if (resp.ok) {
-              var data = await resp.json();
-              if (data.access === 'premium') {
-                var modelRes = await fetch(
-                  'https://albaspace-api.nncdecdgc.workers.dev/model?slug=' + modelSlug,
-                  { credentials: 'include' }
-                );
-                var blob = await modelRes.blob();
-                viewer.setAttribute('src', URL.createObjectURL(blob));
-              }
-            }
-          } catch(e) { console.error(e); }
-        }
-
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', load);
-        } else { load(); }
-      })();
-    </script>
   <script src="/assets/js/particles.js"></script>
+  <script src="/assets/js/alba-access.js?v=20261225" defer></script>
+  <script src="/assets/js/atlas-access.js?v=20261225" defer></script>
 </body>
 </html>

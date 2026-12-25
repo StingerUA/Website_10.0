@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Управление доступом – Alba Space</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a1130">
+  <link rel="icon" type="image/png" href="/assets/icons/AlbaLogo.png">
+  <link rel="stylesheet" href="/assets/css/admin-access.css?v=20261225">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/rus/account.html" aria-label="Назад в аккаунт"><span aria-hidden="true">←</span> Аккаунт</a>
+    <h1>Управление доступом</h1>
+    <nav class="tabs" aria-label="Разделы" hidden>
+      <a href="#people" data-tab="people">Люди</a>
+      <a href="#orders" data-tab="orders">Заявки <b class="count" hidden></b></a>
+      <a href="#items" data-tab="items">Что открыто</a>
+      <a href="#log" data-tab="log">Журнал</a>
+    </nav>
+  </header>
+  <main id="view" tabindex="-1"><p class="wait">Проверяю ваш аккаунт…</p></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/js/alba-access.js?v=20261225"></script>
+  <script src="/assets/js/admin-access.js?v=20261225"></script>
+</body>
+</html>

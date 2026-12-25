@@ -356,6 +356,11 @@
     hide(spinner);
     var loggedIn = !!(user && (user.name || user.email));
     if (loggedIn) {
+      // signed in here because a game, model or order asked for it: go back there
+      try {
+        var back = sessionStorage.getItem('albaspace_auth_return_to') || '';
+        if (/^\/[^\/\\]/.test(back) && back.split(/[?#]/)[0] !== location.pathname) { sessionStorage.removeItem('albaspace_auth_return_to'); location.replace(back); return; }
+      } catch (e) {}
       show(secIn); hide(secOut);
       var av = document.getElementById('amPageAvatar');
       var nm = document.getElementById('amPageName');

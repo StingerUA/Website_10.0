@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 D = json.loads((HERE / 'data.json').read_text(encoding='utf-8'))
 T = {l: json.loads((HERE / f'i18n/{l}.json').read_text(encoding='utf-8')) for l in ('tr', 'en', 'ru', 'ar')}
-V = '20261225'
+V = '20261225b'
 SITE = 'https://albaspace.com.tr'
 # folder of the page and of the object pages; Arabic has no object pages of its own (except the ISS) and opens the English ones
 LANGS = {

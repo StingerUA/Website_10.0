@@ -76,7 +76,7 @@
 Лара и я радуемся каждому новому кадру. Смотрите изображения, рисуйте и пусть ваше любопытство ведёт к новым открытиям.<br><br>
 
 Vael-khrun — Пусть свет знаний ведёт детей к звёздам.</p>
-<model-viewer id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" auto-rotate="" camera-controls="" loading="eager" reveal="auto" src="/assets/models/zaglushka.glb">
+<model-viewer data-model-name="gokturk-2" data-access="atlas-gokturk-2" id="mainViewer" ar="" ar-modes="webxr scene-viewer quick-look" auto-rotate="" camera-controls="" loading="eager" reveal="auto" src="/assets/models/zaglushka.glb">
 </model-viewer>
 </div>
 </main>
@@ -171,39 +171,8 @@ Vael-khrun — Пусть свет знаний ведёт детей к звё�
     })();
   </script>
 
-    <script>
-      (function(){
-        var viewer = document.getElementById('mainViewer');
-        if (!viewer) return;
-        var m = window.location.pathname.match(/atlas-[^\/]+/);
-        var modelSlug = m ? m[0] : null;
-        if (!modelSlug) return;
-
-        async function load() {
-          try {
-            var resp = await fetch(
-              'https://albaspace-api.nncdecdgc.workers.dev/product-access?slug=' + modelSlug,
-              { credentials: 'include' }
-            );
-            if (resp.ok) {
-              var data = await resp.json();
-              if (data.access === 'premium') {
-                var modelRes = await fetch(
-                  'https://albaspace-api.nncdecdgc.workers.dev/model?slug=' + modelSlug,
-                  { credentials: 'include' }
-                );
-                var blob = await modelRes.blob();
-                viewer.setAttribute('src', URL.createObjectURL(blob));
-              }
-            }
-          } catch(e) { console.error(e); }
-        }
-
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', load);
-        } else { load(); }
-      })();
-    </script>
   <script src="/assets/js/particles.js"></script>
+  <script src="/assets/js/alba-access.js?v=20261225" defer></script>
+  <script src="/assets/js/atlas-access.js?v=20261225" defer></script>
 </body>
 </html>

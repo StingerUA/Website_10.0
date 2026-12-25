@@ -998,7 +998,7 @@ html[dir="rtl"] .timeline-item:nth-child(even)::after {
   try{
     const token=localStorage.getItem('albaspace_access_token')||'';
     const headers=token?{Authorization:'Bearer '+token}:{};
-    const response=await fetch('https://api.albaspace.com.tr/api/book-access',{credentials:'include',headers,cache:'no-store'});
+    const response=await fetch('https://api.albaspace.com.tr/api/book-access?lang=ar',{credentials:'include',headers,cache:'no-store'});
     if(!response.ok)return;
     const access=await response.json();
     if(access.allowed===true){link.href=link.dataset.bookUrl;link.textContent=link.dataset.bookLabel;}

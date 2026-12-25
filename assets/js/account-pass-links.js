@@ -58,6 +58,7 @@
     customer.insertAdjacentElement('afterend',settings);
     addLogoutAction(main);
 
+    addCollection(customer);
     try{
       if(!window.AlbaPassApi)return;
       const me=await window.AlbaPassApi.request('/api/staff/me');
@@ -69,6 +70,35 @@
       staff.innerHTML=`<h2>${esc(copy.staffTitle)}</h2><p>${esc(copy.staffDesc)}</p><div class="account-pass-actions"><a class="account-pass-link primary" href="${prefix}/staff-pass.html">🧑‍🚀 ${esc(copy.staff)}</a>${adminLink}</div>`;
       settings.insertAdjacentElement('afterend',staff);
     }catch{}
+  }
+
+  // everything opened on this account: bought or received as a gift
+  async function addCollection(after){
+    if(!window.AlbaPassApi)return;
+    const words={
+      tr:{title:'Koleksiyonum',desc:'Hesabınıza açılan modeller, kitaplar ve oyunlar.',empty:'Satın aldığınız modeller ve dijital kitap burada görünür.',atlas:'Uzay Atlası’nı aç',admin:'Erişim yönetimi',adminDesc:'Kişilere oyun, kitap ve model erişimi verin.',adminBtn:'Yönetimi aç'},
+      en:{title:'My collection',desc:'Models, books and games opened on your account.',empty:'Models and the digital book you buy will appear here.',atlas:'Open the Space Atlas',admin:'Access management',adminDesc:'Give people access to games, books and models.',adminBtn:'Open management'},
+      ru:{title:'Моя коллекция',desc:'Модели, книги и игры, открытые на вашем аккаунте.',empty:'Здесь появятся купленные модели и электронная книга.',atlas:'Открыть Космический атлас',admin:'Управление доступом',adminDesc:'Выдавайте людям доступ к играм, книге и моделям.',adminBtn:'Открыть админку'},
+      ar:{title:'مجموعتي',desc:'النماذج والكتب والألعاب المفتوحة في حسابك.',empty:'ستظهر هنا النماذج والكتاب الرقمي بعد الشراء.',atlas:'افتح أطلس الفضاء',admin:'إدارة الوصول',adminDesc:'امنح الأشخاص الوصول إلى الألعاب والكتاب والنماذج.',adminBtn:'افتح الإدارة'}
+    }[lang];
+    const pick=lang==='ar'?'en':lang;
+    try{
+      const state=await window.AlbaPassApi.request('/api/access/me');
+      if(!state.authenticated)return;
+      const own=(state.granted||[]).filter(item=>item.url&&item.url[pick]);
+      const card=document.createElement('section');
+      card.className='account-card account-section account-pass-section account-collection';
+      card.innerHTML=`<h2>${esc(words.title)}</h2><p>${esc(own.length?words.desc:words.empty)}</p><div class="account-pass-actions">${own.length
+        ?own.map(item=>`<a class="account-pass-link" href="${esc(item.url[pick])}">${esc(item.title[pick])}</a>`).join('')
+        :`<a class="account-pass-link" href="${accountPrefix}/atlas.html">${esc(words.atlas)}</a>`}</div>`;
+      after.insertAdjacentElement('beforebegin',card);
+      if(state.admin){
+        const admin=document.createElement('section');
+        admin.className='account-card account-section account-pass-section staff-access';
+        admin.innerHTML=`<h2>${esc(words.admin)}</h2><p>${esc(words.adminDesc)}</p><div class="account-pass-actions"><a class="account-pass-link primary" href="/admin/">${esc(words.adminBtn)}</a></div>`;
+        card.insertAdjacentElement('beforebegin',admin);
+      }
+    }catch(error){console.warn('Collection is unavailable',error);}
   }
 
   function esc(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}

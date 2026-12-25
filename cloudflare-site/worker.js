@@ -44,6 +44,13 @@ export default {
     if (!key || key.endsWith("/")) key += "index.html";
     if (key.split("/").includes("..")) return new Response("Bad Request", { status: 400 });
 
+    // The former atlas/pro pages are gone: their addresses lead to the usual atlas pages.
+    const pro = key.match(/^((?:eng\/|rus\/)?atlas)\/pro\/(?:(atlas-[\w-]+)(?:\/.*)?)?/);
+    if (pro) {
+      const target = pro[2] ? `/${pro[1]}/${pro[2]}/` : `/${pro[1]}.html`;
+      return new Response(null, { status: 301, headers: { location: target, "cache-control": "public, max-age=86400" } });
+    }
+
     const isModelAsset = key.startsWith("assets/models/");
     const corsHeaders = isModelAsset ? {
       "Access-Control-Allow-Origin": "*",

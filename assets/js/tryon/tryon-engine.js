@@ -481,3 +481,17 @@ export function showPhotoPreview(blob, { filename, dialog, image, saveBtn, cance
     setTimeout(close, 400);
   };
 }
+
+/* The first product is open to everyone, the rest after sign-in or access (the site decides, see alba-access.js). */
+export function guardItems(tryon, count, code, free = 1) {
+  let busy = false;
+  return async (step) => {
+    const next = (tryon.index + step + count) % count;
+    if (next >= free && window.AlbaAccess) {
+      if (busy) return; busy = true;
+      const ok = await window.AlbaAccess.require(code, { name: document.title });
+      busy = false; if (!ok) return;
+    }
+    tryon.setItem(next);
+  };
+}
