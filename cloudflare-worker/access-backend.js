@@ -8,6 +8,7 @@
  *         GET  /api/access/file?item=app-*    private file of an app (R2 bucket BOOKS, apps/<code>/)
  * Admin:  GET  /api/admin/access/overview | users | user | requests | log
  *         POST /api/admin/access/grant | revoke | mode | request
+ *         POST /api/admin/access/file?item=app-*   the app's file itself is the body (see APP_FILES)
  */
 import { CATALOG } from './access-catalog.js';
 
@@ -16,6 +17,12 @@ const SOURCES = new Set(['sale', 'gift']);
 const BY_CODE = new Map(CATALOG.map(item => [item.code, item]));
 const BY_LOWER = new Map(CATALOG.map(item => [item.code.toLowerCase(), item]));
 const MAX_OPEN_REQUESTS = 20;                 // unanswered orders one account can have
+// Files the administrator uploads. The app must carry the marker of the buyers' version (repo StingerUA/dog,
+// signed "satis" build): the personal version has the owner's robot key inside and must never get here.
+const APP_FILES = {
+  'app-robot-dog': { name: 'ALBA-Go2-Kontrol.apk', marker: 'assets/satis-imzali.txt', trial: 'assets/satis.txt' }
+};
+const MAX_FILE = 60 * 1048576;
 const now = () => Math.floor(Date.now() / 1000);
 const find = code => BY_LOWER.get(String(code || '').trim().toLowerCase()) || null;
 
@@ -131,8 +138,7 @@ export async function handleAccessRequest(request, env, { getUser, json, cors })
     const user = await getUser();
     if (!(await canOpen(env, user, item.code))) throw new AccessError(user ? 403 : 401, user ? 'ACCESS_DENIED' : 'AUTH_REQUIRED');
     if (!env.BOOKS) throw new AccessError(503, 'STORAGE_UNAVAILABLE');
-    const listed = await env.BOOKS.list({ prefix: `apps/${item.code}/`, limit: 10 });
-    const entry = (listed.objects || []).sort((a, b) => b.uploaded - a.uploaded)[0];
+    const entry = await appFile(env, item.code);
     if (!entry) throw new AccessError(404, 'FILE_NOT_READY');
     const name = entry.key.split('/').pop().replace(/[^\w.-]+/g, '_');
     if (url.searchParams.get('info') === '1') return json({ name, size: entry.size }, 200, cors);
@@ -153,16 +159,18 @@ async function adminRoute(request, env, url, { getUser, json, cors }) {
   const action = url.pathname.slice('/api/admin/access/'.length), key = request.method + ' ' + action;
 
   if (key === 'GET overview') {
-    const [modes, counts, people, requests] = await Promise.all([
+    const [modes, counts, people, requests, files] = await Promise.all([
       loadModes(env),
       env.DB.prepare('SELECT item_code, count(*) AS n FROM access_grants GROUP BY item_code').all(),
       env.DB.prepare('SELECT count(*) AS n FROM users').first(),
-      env.DB.prepare("SELECT count(*) AS n FROM access_requests WHERE status = 'new'").first()
+      env.DB.prepare("SELECT count(*) AS n FROM access_requests WHERE status = 'new'").first(),
+      Promise.all(Object.keys(APP_FILES).map(async code => [code, await appFile(env, code).catch(() => null)]))
     ]);
     const have = new Map((counts.results || []).map(row => [row.item_code, row.n]));
     return json({
       me: { id: user.id, name: user.name || '', email: user.email || '' }, people: people.n, newRequests: requests.n,
-      items: CATALOG.map(item => ({ ...publicItem(item), group: item.group || '', mode: modes.get(item.code), people: have.get(item.code) || 0 }))
+      items: CATALOG.map(item => ({ ...publicItem(item), group: item.group || '', mode: modes.get(item.code), people: have.get(item.code) || 0 })),
+      files: Object.fromEntries(files.map(([code, entry]) => [code, entry ? fileInfo(entry) : null]))
     }, 200, cors);
   }
 
@@ -212,6 +220,7 @@ async function adminRoute(request, env, url, { getUser, json, cors }) {
 
   if (request.method !== 'POST') throw new AccessError(404, 'NOT_FOUND');
   requireSiteOrigin(request, env);
+  if (action === 'file') return uploadFile(request, env, url, user, { json, cors });
   const body = await readJson(request);
 
   if (action === 'grant' || action === 'revoke') {
@@ -255,6 +264,47 @@ async function adminRoute(request, env, url, { getUser, json, cors }) {
     return json({ ok: true }, 200, cors);
   }
   throw new AccessError(404, 'NOT_FOUND');
+}
+
+/* ── app files ── */
+async function appFile(env, code) {
+  const listed = await env.BOOKS.list({ prefix: `apps/${code}/`, limit: 100 });
+  return (listed.objects || []).sort((a, b) => b.uploaded - a.uploaded)[0] || null;
+}
+const fileInfo = entry => ({ size: entry.size, at: Math.floor(new Date(entry.uploaded).getTime() / 1000) });
+
+async function uploadFile(request, env, url, admin, { json, cors }) {
+  const item = find(url.searchParams.get('item')), rule = item && APP_FILES[item.code];
+  if (!rule) throw new AccessError(404, 'ITEM_NOT_FOUND');
+  if (!env.BOOKS) throw new AccessError(503, 'STORAGE_UNAVAILABLE');
+  if (Number(request.headers.get('Content-Length') || 0) > MAX_FILE) throw new AccessError(413, 'TOO_LARGE');
+  const bytes = await request.arrayBuffer();
+  if (bytes.byteLength > MAX_FILE) throw new AccessError(413, 'TOO_LARGE');
+  const names = zipNames(bytes);
+  if (!names) throw new AccessError(400, 'NOT_AN_APP');
+  if (!names.has('AndroidManifest.xml')) throw new AccessError(400, [...names].some(name => /\.apk$/i.test(name)) ? 'UNPACK_FIRST' : 'NOT_AN_APP');
+  if (!names.has(rule.marker)) throw new AccessError(400, names.has(rule.trial) ? 'TRIAL_APP' : 'PERSONAL_APP');
+  const saved = await env.BOOKS.put(`apps/${item.code}/${rule.name}`, bytes, {
+    httpMetadata: { contentType: 'application/vnd.android.package-archive' }, customMetadata: { uploadedBy: String(admin.id) }
+  });
+  await env.DB.batch([logEntry(env, 'access.file', admin.id, 'item', item.code, { size: bytes.byteLength })]);
+  return json({ ok: true, file: fileInfo(saved) }, 200, cors);
+}
+
+/** Names of the files inside a zip (an .apk is one); null when it is not a complete zip. */
+export function zipNames(buffer) {
+  const view = new DataView(buffer), size = buffer.byteLength, text = new TextDecoder(), names = new Set();
+  let end = size - 22;
+  for (const stop = Math.max(0, size - 65557); end >= stop && view.getUint32(end, true) !== 0x06054b50; end--);
+  if (end < 0 || view.getUint32(end, true) !== 0x06054b50) return null;
+  let at = view.getUint32(end + 16, true);
+  for (let left = view.getUint16(end + 10, true); left > 0; left--) {
+    if (at + 46 > end || view.getUint32(at, true) !== 0x02014b50) return null;
+    const length = view.getUint16(at + 28, true);
+    names.add(text.decode(new Uint8Array(buffer, at + 46, Math.min(length, size - at - 46))));
+    at += 46 + length + view.getUint16(at + 30, true) + view.getUint16(at + 32, true);
+  }
+  return names;
 }
 
 /* ── helpers ── */

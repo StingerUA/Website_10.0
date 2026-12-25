@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0a1130">
   <link rel="icon" type="image/png" href="/assets/icons/AlbaLogo.png">
-  <link rel="stylesheet" href="/assets/css/admin-access.css?v=20261225">
+  <link rel="stylesheet" href="/assets/css/admin-access.css?v=20261225b">
   <style>body{display:grid;grid-template-rows:auto 1fr}.gate{margin:auto;padding:24px 20px 80px}.gate h1{padding:0;font-size:clamp(26px,6vw,36px);text-wrap:balance}.btn{display:inline-grid;place-items:center;text-decoration:none}.home{padding:16px 20px}</style>
 </head>
 <body>
@@ -20,14 +20,30 @@
     const CODE = 'app-robot-dog', asked = new URLSearchParams(location.search).get('lang');
     if (['tr', 'en', 'ru'].includes(asked)) document.documentElement.lang = asked;
     const lang = document.documentElement.lang, T = {
-      tr: { back: 'Oyunlar', home: '/games/index.html', title: 'Robot Köpek Kontrolü', closed: 'Bu uygulama yalnızca satın alanlara açıktır.', get: 'Erişim al', soon: 'Erişiminiz açık. Uygulama dosyası hazırlanıyor, hazır olunca burada görünecek.', ready: 'Erişiminiz açık. Uygulamayı Android telefonunuza indirin.', load: 'Uygulamayı indir', loading: 'İndiriliyor…', fail: 'Olmadı. Bağlantınızı kontrol edip tekrar deneyin.' },
-      en: { back: 'Games', home: '/eng/games.html', title: 'Robot Dog Control', closed: 'This app is open only to those who bought it.', get: 'Get access', soon: 'Your access is open. The app file is being prepared and will appear here.', ready: 'Your access is open. Download the app to your Android phone.', load: 'Download the app', loading: 'Downloading…', fail: 'It did not work. Check your connection and try again.' },
-      ru: { back: 'Игры', home: '/rus/games.html', title: 'Управление роботом-собакой', closed: 'Это приложение открыто только тем, кто его купил.', get: 'Получить доступ', soon: 'Доступ открыт. Файл приложения готовится и появится здесь.', ready: 'Доступ открыт. Скачайте приложение на Android-телефон.', load: 'Скачать приложение', loading: 'Скачиваю…', fail: 'Не получилось. Проверьте связь и попробуйте ещё раз.' }
+      tr: { back: 'Oyunlar', home: '/games/index.html', title: 'Robot Köpek Kontrolü', closed: 'Bu uygulama yalnızca satın alanlara açıktır.', get: 'Erişim al', soon: 'Erişiminiz açık. Uygulama dosyası hazırlanıyor, hazır olunca burada görünecek.', ready: 'Erişiminiz açık. Uygulamayı Android telefonunuza indirin.', load: 'Uygulamayı indir', loading: 'İndiriliyor…', fail: 'Olmadı. Bağlantınızı kontrol edip tekrar deneyin.', need: 'Unitree Go2 (yazılım 1.1.15 veya üstü) ve Android 8 veya üstü bir telefon gerekir.',
+        steps: ['İndirdiğiniz dosyayı açın. Telefon sorarsa bu kaynaktan yüklemeye izin verin.', 'Uygulamada “Anahtarı gir” düğmesine basın ve kendi robotunuzun 32 karakterli anahtarını yapıştırın. Bir kez yeterli.', 'Telefonu robotun Wi-Fi ağına bağlayın, sonra “Bağlan” düğmesine basın.'],
+        safe: 'İlk denemede robotun çevresini boş tutun ve kendi kumandasını elinizde bulundurun. Wi-Fi koparsa telefondaki durdurma düğmesi çalışmaz.',
+        key: 'Robot anahtarını nereden alırım?', keyText: 'Anahtar, robotun kayıtlı olduğu Unitree hesabından alınır. Python yüklü bir bilgisayarda şu iki komutu çalıştırın:', mail: 'E-POSTA', pass: 'ŞİFRE', keyNote: 'Bu açık kaynaklı bir programdır, Alba Space’e ait değildir. Unitree şifrenizi ve anahtarı kimseyle paylaşmayın.' },
+      en: { back: 'Games', home: '/eng/games.html', title: 'Robot Dog Control', closed: 'This app is open only to those who bought it.', get: 'Get access', soon: 'Your access is open. The app file is being prepared and will appear here.', ready: 'Your access is open. Download the app to your Android phone.', load: 'Download the app', loading: 'Downloading…', fail: 'It did not work. Check your connection and try again.', need: 'You need a Unitree Go2 (firmware 1.1.15 or newer) and a phone with Android 8 or newer. The app is in Turkish.',
+        steps: ['Open the downloaded file. If the phone asks, allow installing from this source.', 'In the app press “Anahtarı gir” (enter key) and paste the 32-character key of your own robot. Once is enough.', 'Connect the phone to the robot’s Wi-Fi, then press “Bağlan” (connect).'],
+        safe: 'For the first try keep the area around the robot clear and its own remote in your hand. If the Wi-Fi drops, the stop button on the phone does not work.',
+        key: 'Where do I get the robot’s key?', keyText: 'The key comes from the Unitree account your robot is registered to. On a computer with Python run these two commands:', mail: 'EMAIL', pass: 'PASSWORD', keyNote: 'This is an open-source program, not made by Alba Space. Do not share your Unitree password or the key with anyone.' },
+      ru: { back: 'Игры', home: '/rus/games.html', title: 'Управление роботом-собакой', closed: 'Это приложение открыто только тем, кто его купил.', get: 'Получить доступ', soon: 'Доступ открыт. Файл приложения готовится и появится здесь.', ready: 'Доступ открыт. Скачайте приложение на Android-телефон.', load: 'Скачать приложение', loading: 'Скачиваю…', fail: 'Не получилось. Проверьте связь и попробуйте ещё раз.', need: 'Нужны Unitree Go2 (прошивка 1.1.15 или новее) и телефон с Android 8 или новее. Приложение на турецком языке.',
+        steps: ['Откройте скачанный файл. Если телефон спросит, разрешите установку из этого источника.', 'В приложении нажмите «Anahtarı gir» (ввести ключ) и вставьте 32-значный ключ своего робота. Достаточно одного раза.', 'Подключите телефон к Wi-Fi робота и нажмите «Bağlan» (подключить).'],
+        safe: 'При первом запуске освободите место вокруг робота и держите в руке его собственный пульт. Если Wi-Fi пропадёт, кнопка остановки на телефоне не сработает.',
+        key: 'Где взять ключ робота?', keyText: 'Ключ берётся из аккаунта Unitree, на который записан робот. На компьютере с Python выполните две команды:', mail: 'ПОЧТА', pass: 'ПАРОЛЬ', keyNote: 'Это открытая программа, её сделала не Alba Space. Никому не передавайте пароль Unitree и ключ.' }
     }[lang];
     const view = document.getElementById('view'), text = view.querySelector('p'), home = document.querySelector('.home');
     document.title = T.title + ' – Alba Space'; view.querySelector('h1').textContent = T.title; home.textContent = '← ' + T.back; home.href = T.home;
     const button = (label, act) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = label; b.onclick = () => act(b); view.querySelector('.btn')?.remove(); view.append(b); };
     const file = q => { let key = ''; try { key = localStorage.getItem('albaspace_access_token') || ''; } catch (_) {} return fetch('https://api.albaspace.com.tr/api/access/file?item=' + CODE + q, { credentials: 'include', headers: key ? { Authorization: 'Bearer ' + key } : {} }); };
+    const node = (tag, value, kids = []) => { const n = document.createElement(tag); n.textContent = value; n.append(...kids); return n; };
+    function guide() {
+      view.querySelector('.guide')?.remove();
+      const box = node('section', '', [node('ol', '', T.steps.map(step => node('li', step))), node('p', T.safe),
+        node('details', '', [node('summary', T.key), node('p', T.keyText), node('pre', `pip install unitree_webrtc_connect\nunitree-fetch-aes-key --email ${T.mail} --password '${T.pass}' --device-type Go2`), node('p', T.keyNote)]), node('p', T.need)]);
+      box.className = 'guide'; view.append(box);
+    }
     async function open() {
       const info = await file('&info=1').then(r => r.ok ? r.json() : null).catch(() => null);
       if (!info) { view.querySelector('.btn')?.remove(); text.textContent = T.soon; return; }
@@ -38,9 +54,10 @@
         catch (e) { console.warn(e); text.textContent = T.fail; }
         b.disabled = false; b.textContent = was;
       });
+      guide();
     }
     if (await AlbaAccess.can(CODE)) return open();
-    text.textContent = T.closed;
+    text.textContent = T.closed + ' ' + T.need;
     button(T.get, async () => { if (await AlbaAccess.require(CODE, { lang, name: T.title })) open(); });
   })();
   </script>
