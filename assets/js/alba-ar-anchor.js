@@ -11,13 +11,13 @@ const LANG = (() => { const l = (document.documentElement.lang || 'tr').slice(0,
 const T = {
   tr: {scan: 'Telefonu yavaşça hareket ettirip zemini tarayın', tap: 'Yerleştirmek için ekrana dokunun', placed: 'Model sabitlendi — etrafında dolaşabilirsiniz',
     move: 'Yeniden yerleştir', close: 'Kapat', bigger: 'Büyüt', smaller: 'Küçült', rotL: 'Sola döndür', rotR: 'Sağa döndür', real: 'Gerçek boyut',
-    shot: 'Fotoğraf veya video için telefonun ekran görüntüsü / ekran kaydı özelliğini kullanın', fail: 'AR başlatılamadı', prep: 'AR hazırlanıyor…', cam: 'Fotoğraf ve video kamerası'},
+    shot: 'Fotoğraf veya video için telefonun ekran görüntüsü / ekran kaydı özelliğini kullanın', dive: 'Bir modüle bakın ve iki parmakla büyütün: istasyonun içine girin', fail: 'AR başlatılamadı', prep: 'AR hazırlanıyor…', cam: 'Fotoğraf ve video kamerası'},
   en: {scan: 'Move the phone slowly to scan the floor', tap: 'Tap the screen to place', placed: 'Model fixed in place — walk around it',
     move: 'Place again', close: 'Close', bigger: 'Bigger', smaller: 'Smaller', rotL: 'Rotate left', rotR: 'Rotate right', real: 'Real size',
-    shot: 'Use your phone screenshot / screen recording for photos and videos', fail: 'AR could not start', prep: 'Preparing AR…', cam: 'Photo and video camera'},
+    shot: 'Use your phone screenshot / screen recording for photos and videos', dive: 'Look at a module and spread two fingers: you will step inside the station', fail: 'AR could not start', prep: 'Preparing AR…', cam: 'Photo and video camera'},
   ru: {scan: 'Медленно поводите телефоном, чтобы найти пол', tap: 'Нажмите на экран, чтобы поставить модель', placed: 'Модель закреплена — можно обойти вокруг',
     move: 'Переставить', close: 'Закрыть', bigger: 'Больше', smaller: 'Меньше', rotL: 'Повернуть влево', rotR: 'Повернуть вправо', real: 'Реальный размер',
-    shot: 'Для фото и видео используйте скриншот или запись экрана телефона', fail: 'Не удалось запустить AR', prep: 'Готовим AR…', cam: 'Камера для фото и видео'}
+    shot: 'Для фото и видео используйте скриншот или запись экрана телефона', dive: 'Посмотрите на модуль и раздвиньте пальцы: вы окажетесь внутри станции', fail: 'Не удалось запустить AR', prep: 'Готовим AR…', cam: 'Камера для фото и видео'}
 }[LANG];
 
 const isIOS = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -53,7 +53,8 @@ export async function startAnchoredAR(opts) {
 }
 
 /* ---------------- iPhone: AR Quick Look ---------------- */
-async function startQuickLook({object, title}) {
+async function startQuickLook({object, title, usdz}) {
+  if (usdz) return openQuickLook(usdz, title);              // ready-made file: opens at once, straight from the tap
   const note = document.createElement('div');
   note.textContent = T.prep;
   note.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483600;padding:14px 22px;border-radius:999px;background:rgba(6,14,28,.85);color:#fff;font:600 15px system-ui;border:1px solid rgba(255,255,255,.2)';
@@ -68,12 +69,15 @@ async function buildQuickLook(source, title) {
   scene.updateMatrixWorld(true);
   const data = await new USDZExporter().parse(scene, {quickLookCompatible: true, ar: {anchoring: {type: 'plane'}, planeAnchoring: {alignment: 'horizontal'}}});
   const url = URL.createObjectURL(new Blob([data], {type: 'model/vnd.usdz+zip'}));
+  setTimeout(() => URL.revokeObjectURL(url), 120000);
+  return openQuickLook(url, title);
+}
+function openQuickLook(url, title) {
   const a = document.createElement('a');
   a.rel = 'ar';
   a.href = url + '#allowsContentScaling=1' + (title ? '&checkoutTitle=' + encodeURIComponent(title) : '');
   a.appendChild(document.createElement('img'));   // Quick Look needs an <img> child
   document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 120000);
   return true;
 }
 
@@ -145,12 +149,40 @@ async function startWebXR({object, onCamera}) {
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({map: shadowTex, transparent: true, depthWrite: false}));
   const holder = new THREE.Group(); holder.add(shadow); holder.visible = false; scene.add(holder);
   let userScale = 1, yaw = 0, placed = false, anchor = null;
-  const apply = () => { if (!model) return; model.scale.setScalar(model.userData.baseScale * userScale); shadow.scale.set(base * 1.4 * userScale, 1, base * 1.4 * userScale); holder.rotation.y = yaw; };
+  /* a model with rooms inside (the space station): it grows around the module you are looking at, up to its real size */
+  let rooms = [], maxScale = 12;
+  const shift = new THREE.Vector3(), v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), q1 = new THREE.Quaternion();
+  const eye = () => { const m = renderer.xr.getCamera().matrixWorld; v1.setFromMatrixPosition(m); return {p: v1.clone(), d: v2.set(0, 0, -1).transformDirection(m).clone()}; };
+  const pivot = () => {                                     // in the holder: the room in view, or the visitor when already inside
+    if (!rooms.length || !placed) return null;
+    const e = eye(); let best = null, score = .42, inside = false;
+    for (const r of rooms) {
+      r.node.getWorldPosition(v1); const to = v1.clone().sub(e.p), dist = to.length();
+      if (dist < r.size * model.scale.x * .3) { best = e.p.clone().addScaledVector(e.d, .1); inside = true; break; }
+      const a = to.angleTo(e.d); if (a < score) { score = a; best = v1.clone(); }
+    }
+    return best && {at: holder.worldToLocal(best), eye: holder.worldToLocal(e.p), inside};
+  };
+  const setScale = s => {
+    s = Math.min(maxScale, Math.max(.05, s)); const p = pivot();
+    if (p) {
+      const k = s / userScale; shift.sub(p.at).multiplyScalar(k).add(p.at);
+      if (!p.inside && k > 1 && s > 1.5) shift.add(p.eye.sub(p.at).multiplyScalar(1 - Math.pow(k, -.7)));      // the room comes to the visitor while it grows
+    }
+    userScale = s; if (s <= 1) shift.multiplyScalar(.9); apply();
+  };
+  const showRooms = () => {                                 // interiors are drawn only near the visitor
+    const e = eye();
+    for (const r of rooms) { r.node.getWorldPosition(v1); r.node.visible = r.open || v1.distanceTo(e.p) < r.size * model.scale.x * 1.6; }
+  };
+  const apply = () => { if (!model) return; model.scale.setScalar(model.userData.baseScale * userScale); model.position.copy(shift); shadow.visible = userScale < 3; shadow.scale.set(base * 1.4 * userScale, 1, base * 1.4 * userScale); holder.rotation.y = yaw; };
 
   // the model may still be loading while the phone looks for the floor
   const loading = Promise.resolve(object).then(o => {
     const m = prepare(o), sz = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3());
     base = Math.max(sz.x, sz.z); model = m; holder.add(m); apply();
+    m.traverse(n => { if (/^interior_/.test(n.name)) { const s = new THREE.Box3().setFromObject(n).getSize(new THREE.Vector3()); rooms.push({node: n, size: Math.max(s.x, s.y, s.z) / m.scale.x, open: n.name === 'interior_cupola'}); } });
+    if (rooms.length) { maxScale = 40; T.shot = T.dive; m.getObjectByName('exterior')?.traverse(n => { if (n.isMesh) n.material.side = THREE.DoubleSide; }); }
   });
   loading.catch(() => {});
 
@@ -192,19 +224,22 @@ async function startWebXR({object, onCamera}) {
   session.addEventListener('select', () => { if (!placed) place(); });
 
   const step = (fn) => { let iv = 0; return [() => { fn(); iv = setInterval(fn, 70); }, () => clearInterval(iv)]; };
-  [['[data-plus]', () => { userScale = Math.min(userScale * 1.05, 12); apply(); }], ['[data-minus]', () => { userScale = Math.max(userScale / 1.05, .05); apply(); }],
+  [['[data-plus]', () => { setScale(userScale * 1.05); }], ['[data-minus]', () => { setScale(userScale / 1.05); }],
    ['[data-rl]', () => { yaw += .07; apply(); }], ['[data-rr]', () => { yaw -= .07; apply(); }]].forEach(([sel, fn]) => {
     const [start, stop] = step(fn), b = $(sel);
     b.addEventListener('pointerdown', e => { e.preventDefault(); start(); });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stop));
   });
-  $('[data-real]').addEventListener('click', () => { userScale = 1 / model.userData.baseScale; apply(); });
-  $('[data-move]').addEventListener('click', () => { placed = false; holder.visible = false; msg.hidden = false; msg.textContent = T.tap; $('[data-rail]').hidden = true; $('[data-bottom]').hidden = true; });
+  $('[data-real]').addEventListener('click', () => { shift.set(0, 0, 0); userScale = 1 / model.userData.baseScale; apply(); });
+  $('[data-move]').addEventListener('click', () => { shift.set(0, 0, 0); if (rooms.length) userScale = 1; apply(); placed = false; holder.visible = false; msg.hidden = false; msg.textContent = T.tap; $('[data-rail]').hidden = true; $('[data-bottom]').hidden = true; });
   // two fingers on empty space: pinch = size, twist = rotate (after placing)
-  const pts = new Map(); let g0 = null;
+  const pts = new Map(); let g0 = null, last = null;
   const info = () => { const [a, b] = [...pts.values()]; return {d: Math.hypot(b.x - a.x, b.y - a.y), ang: Math.atan2(b.y - a.y, b.x - a.x)}; };
-  ui.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); if (pts.size === 2) g0 = {...info(), s: userScale, yaw}; });
-  ui.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); if (pts.size === 2 && g0 && placed) { const n = info(); userScale = Math.min(12, Math.max(.05, g0.s * n.d / g0.d)); yaw = g0.yaw - (n.ang - g0.ang); apply(); } });
+  ui.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); last = pts.size === 1 ? {x: e.clientX, y: e.clientY} : null; if (pts.size === 2) g0 = {...info(), s: userScale, yaw}; });
+  ui.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); if (pts.size === 2 && g0 && placed) { const n = info(); setScale(g0.s * n.d / g0.d); if (userScale < 4) yaw = g0.yaw - (n.ang - g0.ang); apply(); }
+    else if (pts.size === 1 && placed && rooms.length && last) {          // one finger: move the station up, down and sideways
+      const m = renderer.xr.getCamera().matrixWorld, k = .0016 * Math.max(1, Math.min(6, userScale * .5)); v1.setFromMatrixColumn(m, 0).multiplyScalar((e.clientX - last.x) * k); v2.setFromMatrixColumn(m, 1).multiplyScalar(-(e.clientY - last.y) * k); v1.add(v2).applyQuaternion(holder.getWorldQuaternion(q1).invert()); shift.add(v1); apply(); last = {x: e.clientX, y: e.clientY};
+    } });
   const up = e => { pts.delete(e.pointerId); if (pts.size < 2) g0 = null; };
   ui.addEventListener('pointerup', up); ui.addEventListener('pointercancel', up);
   ui.style.pointerEvents = 'auto';
@@ -224,6 +259,7 @@ async function startWebXR({object, onCamera}) {
       const p = frame.getPose(anchor.anchorSpace, refSpace);
       if (p) holder.position.setFromMatrixPosition(new THREE.Matrix4().fromArray(p.transform.matrix));
     }
+    if (rooms.length && placed) showRooms();
     renderer.render(scene, camera);
   });
 

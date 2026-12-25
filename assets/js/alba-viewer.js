@@ -9,14 +9,18 @@
  * Features: orbit / pinch zoom / two-finger pan (right-drag or Shift-drag on desktop),
  * full screen, AR camera (photo / video with the model), parts mode when
  * /assets/models/details/<name>.json exists (open by default).
+ * Maximum-detail versions: /assets/models/hd/index.json lists them; strong phones and computers with good internet get
+ * them first, everybody else (or when the file arrives too slowly, or does not open) gets the usual model. See alba-device.js.
  */
 import * as THREE from '../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../vendor/three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from '../vendor/three/addons/loaders/DRACOLoader.js';
 import {OrbitControls} from '../vendor/three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from '../vendor/three/addons/environments/RoomEnvironment.js';
+import {hdAllowed, hdFailed, hdGuard, fetchFast, forced} from './alba-device.js?v=20261225c';
+import {studioScene} from './alba-studio.js?v=20261225c';
 
-const VERSION = '20261225';
+const VERSION = '20261225c';
 const LANG = (() => {
   const l = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
   if (['tr', 'en', 'ru'].includes(l)) return l;
@@ -143,6 +147,12 @@ function fetchDetails(name) {
   }
   return detailsCache.get(name);
 }
+/* cards stay the same; the heavy version may move its nodes differently and bring extra parts */
+function mergeCfg(cfg, hd) {
+  const parts = cfg.parts.map(p => hd.nodes && hd.nodes[p.id] ? {...p, nodes: hd.nodes[p.id]} : p);
+  for (const e of hd.parts || []) { const at = parts.findIndex(p => p.id === e.after); parts.splice(at < 0 ? parts.length : at + 1, 0, e); }
+  return {...cfg, orbit: hd.orbit || cfg.orbit, parts};
+}
 function loadClassic(src) {
   return new Promise((res, rej) => {
     if (document.querySelector('script[data-av-src="' + src + '"]')) return res();
@@ -150,10 +160,20 @@ function loadClassic(src) {
     s.onload = res; s.onerror = rej; document.head.appendChild(s);
   });
 }
+/* maximum-detail version of a model, if there is one: {url, size, cfg} */
+const HD = '/assets/models/hd/';
+let hdIndex = null;
+async function hdVersion(name, src) {
+  if (!name || /zaglushka/i.test(src) || !hdAllowed()) return null;
+  hdIndex = hdIndex || fetch(HD + 'index.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  const e = (await hdIndex)[name];
+  return e ? {url: HD + name + '.glb?v=' + e.v, size: e.size, cfg: e.cfg} : null;
+}
 let arLaunch = null;                                       // one AR button: alba-ar-launch.js picks the way
-const loadArLaunch = () => arLaunch || (arLaunch = import('./alba-ar-launch.js?v=20261225'));
+const loadArLaunch = () => arLaunch || (arLaunch = import('./alba-ar-launch.js?v=20261225c'));
 
 /* ---------- the element ---------- */
+const tmp = new THREE.Vector3();
 class AlbaViewer extends HTMLElement {
   static get observedAttributes() { return ['src', 'auto-rotate', 'exposure', 'poster']; }
 
@@ -256,9 +276,9 @@ class AlbaViewer extends HTMLElement {
     this._st.prepend(renderer.domElement);
     const scene = this._scene = new THREE.Scene();
     const pm = new THREE.PMREMGenerator(renderer);
-    scene.environment = pm.fromScene(new RoomEnvironment(renderer), .04).texture;
+    this._room = scene.environment = pm.fromScene(new RoomEnvironment(renderer), .04).texture;
     pm.dispose();
-    const key = new THREE.DirectionalLight(0xfff4e6, 1.1); key.position.set(3, 5, 4); scene.add(key);
+    const key = this._key = new THREE.DirectionalLight(0xfff4e6, 1.1); key.position.set(3, 5, 4); scene.add(key, key.target);
     const cam = this._camera = new THREE.PerspectiveCamera(30, 1, .01, 1000);
     const c = this._controls = new OrbitControls(cam, renderer.domElement);
     c.enableDamping = true; c.dampingFactor = .09;
@@ -268,7 +288,7 @@ class AlbaViewer extends HTMLElement {
     c.autoRotate = this.hasAttribute('auto-rotate'); c.autoRotateSpeed = .8;
     c.addEventListener('start', () => { this._userActive = true; this._idleAt = 0; this._camAnim = null; this._hideHint(); });
     c.addEventListener('end', () => { this._userActive = false; this._idleAt = performance.now(); });
-    c.addEventListener('change', () => this._clampTarget());
+    c.addEventListener('change', () => { this._flyThrough(); this._clampTarget(); });
     // Shift + left drag = move (desktop)
     renderer.domElement.addEventListener('pointerdown', e => {
       c.mouseButtons.LEFT = e.shiftKey ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
@@ -282,8 +302,26 @@ class AlbaViewer extends HTMLElement {
     this._io = new IntersectionObserver(es => { this._visible = es[0].isIntersecting; if (this._visible) this._resume(); }, {rootMargin: '100px'});
     this._io.observe(this);
     renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); this._lost = true; });
-    renderer.domElement.addEventListener('webglcontextrestored', () => { this._lost = false; this._resume(); });
+    renderer.domElement.addEventListener('webglcontextrestored', () => { this._lost = false; this._onLost?.(); this._resume(); });
     this._resize();
+  }
+
+  /* the maximum-detail version is lit like in a studio: one strong lamp with real shadows */
+  _lights(hd) {
+    const r = this._renderer, key = this._key;
+    r.shadowMap.enabled = hd; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false;
+    key.castShadow = hd; key.intensity = hd ? 2.6 : 1.1;
+    if (hd && !this._studio) { const pm = new THREE.PMREMGenerator(r); this._studio = pm.fromScene(studioScene(), .01).texture; pm.dispose(); }
+    this._scene.environment = hd ? this._studio : this._room;
+    if (hd) { key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; key.shadow.radius = 3; }
+  }
+  _aimKey() {
+    if (!this._hd) return;
+    const b = this._explodedBox && this._explode > .02 ? this._explodedBox : this._homeBox || this._bounds(), c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() / 2, s = this._key.shadow.camera;
+    this._key.position.set(3, 5, 4).normalize().multiplyScalar(r * 2.2).add(c); this._key.target.position.copy(c);
+    s.left = s.bottom = -r; s.right = s.top = r; s.near = r * .5; s.far = r * 4; s.updateProjectionMatrix();
+    this._key.shadow.normalBias = r * .0012;
+    this._renderer.shadowMap.needsUpdate = true;
   }
 
   _resize() {
@@ -322,6 +360,10 @@ class AlbaViewer extends HTMLElement {
     // model-viewer style: auto-rotate resumes a few seconds after the user lets go
     if (this.hasAttribute('auto-rotate') && !this._selected) c.autoRotate = !this._userActive && (!this._idleAt || now - this._idleAt > 3500);
     c.update();
+    if (this._hd) {                                         // fine depth steps: thin foils on a 20-metre spacecraft must not flicker
+      const cam = this._camera, b = this._explodedBox || this._homeBox;
+      if (b) { const n = Math.max(this._radius * .0012, (cam.position.distanceTo(b.getCenter(tmp)) - b.getSize(tmp).length() / 2) * .9); if (Math.abs(n / cam.near - 1) > .05) { cam.near = n; cam.updateProjectionMatrix(); } }
+    }
     this._render();
   }
 
@@ -339,19 +381,55 @@ class AlbaViewer extends HTMLElement {
     this._ui.bar.style.width = '0%';
     this._ui.arb.hidden = true;
     this._emit('progress', {totalProgress: 0});
-    const detailsP = fetchDetails(this.getAttribute('data-model-name'));
-    loader().load(url, gltf => {
+    const name = this.getAttribute('data-model-name'), detailsP = fetchDetails(name);
+    const show = (gltf, hd) => detailsP.then(cfg => { if (seq === this._seq) this._onModel(gltf, cfg, hd); });
+    const progress = p => {
       if (seq !== this._seq) return;
-      detailsP.then(cfg => { if (seq === this._seq) this._onModel(gltf, cfg); });
-    }, e => {
-      if (seq !== this._seq) return;
-      const p = e.total ? e.loaded / e.total : 0;
       if (p) this._ui.bar.style.width = (p * 100).toFixed(0) + '%';
       this._emit('progress', {totalProgress: Math.min(.99, p)});
-    }, err => {
+    };
+    const simple = () => { this._abort = null; loader().load(url, gltf => { if (seq === this._seq) show(gltf); },
+      e => progress(e.total ? e.loaded / e.total : 0), err => { if (seq === this._seq) this._fail(err); }); };
+    this._abort?.abort(); this._abort = null;
+    if (this._noHd === url) return simple();
+    hdVersion(name, url).then(async hd => {
       if (seq !== this._seq) return;
-      this._fail(err);
+      if (!hd) return simple();
+      const ctl = this._abort = new AbortController();
+      let guard;
+      try {
+        const data = await fetchFast(hd.url, {size: hd.size, signal: ctl.signal, onProgress: progress});
+        if (seq !== this._seq) return;
+        guard = hdGuard();
+        const gltf = await loader().parseAsync(data, '');
+        if (seq !== this._seq) { guard(); return; }
+        await show(gltf, hd);
+        this._watchHd(guard, url);
+      } catch (e) {
+        guard?.();
+        if (seq !== this._seq) return;
+        console.info('[alba-viewer] simple version:', e.message || e);
+        progress(0); this._ui.bar.style.width = '0%';
+        simple();
+      }
     });
+  }
+
+  /* the heavy version must stay smooth; otherwise the usual model takes its place without a word */
+  _watchHd(guard, url) {
+    const back = () => { hdFailed(); this._noHd = url; if (this._hd && this.src === url) this._load(); };
+    this._onLost = () => { if (this._hd) { guard(); back(); } };
+    let n = 0, slow = 0, last = 0;
+    const seq = this._seq, t0 = performance.now();
+    const look = now => {
+      if (seq !== this._seq || !this.isConnected) return guard();
+      if (last && !document.hidden && this._raf) { n++; if (now - last > 70) slow++; }
+      last = now;
+      if (n < 60 && now - t0 < 12000) return requestAnimationFrame(look);
+      guard();
+      if (!forced && n > 12 && slow / n > .5) back();
+    };
+    setTimeout(() => requestAnimationFrame(look), 900);           // the first frames upload textures
   }
 
   _fail(err) {
@@ -367,20 +445,24 @@ class AlbaViewer extends HTMLElement {
     this._emit('error', {type: 'loadfailure', sourceError: err});
   }
 
-  _onModel(gltf, cfg) {
+  _onModel(gltf, cfg, hd) {
+    this._hd = hd || null; this._lights(!!hd);
+    if (hd && hd.cfg && cfg) cfg = mergeCfg(cfg, hd.cfg);
     if (this._model) { this._scene.remove(this._model); this._disposeTree(this._model); }
     this._select(null);
     const root = this._model = gltf.scene;
     root.traverse(o => {
       if (o.isMesh) {
         const mats = Array.isArray(o.material) ? o.material : [o.material];
-        mats.forEach(m => { if (m && m.map) m.map.anisotropy = Math.min(8, this._renderer.capabilities.getMaxAnisotropy()); });
+        const an = Math.min(hd ? 16 : 8, this._renderer.capabilities.getMaxAnisotropy());
+        mats.forEach(m => { if (m) for (const k of ['map', ...(hd ? ['normalMap', 'roughnessMap', 'metalnessMap'] : [])]) if (m[k]) m[k].anisotropy = an; });
+        if (hd) { o.castShadow = !mats.some(m => m && (m.transparent || m.transmission)); o.receiveShadow = true; }
       }
     });
     this._scene.add(root);
     root.updateMatrixWorld(true);
     this._setupParts(cfg);
-    this._frame(false);
+    this._frame(false); this._aimKey();
     this._loaded = true;
     this._ui.load.hidden = true;
     this._ui.poster.style.opacity = '0';
@@ -433,11 +515,22 @@ class AlbaViewer extends HTMLElement {
     if (useBox) dir = cam.position.clone().sub(c.target).normalize();   // keep the current viewing angle
     const pos = dir.multiplyScalar(dist).add(center);
     cam.near = Math.max(r / 1000, 1e-4); cam.far = r * 200; cam.updateProjectionMatrix();
-    c.minDistance = r * .02; c.maxDistance = r * 10;
+    c.minDistance = r * .008; c.maxDistance = r * 10; this._pivot = r * .07;
     if (useBox) { this._center = this._homeCenter || center; this._radius = Math.max(this._homeRadius || r, r); }
     else { this._homeCenter = center; this._homeRadius = r; }
     if (animate) this._camAnim = {t0: performance.now(), ms: 700, fromT: c.target.clone(), toT: center, fromP: cam.position.clone(), toP: pos};
     else { c.target.copy(center); cam.position.copy(pos); c.update(); }
+  }
+
+  /* zooming in does not stop at the orbit point: the camera goes on through the hull and between the parts */
+  _flyThrough() {
+    if (this._camAnim || !this._pivot) return;
+    const c = this._controls, d = c.target.distanceTo(this._camera.position);
+    if (d < this._pivot && d < (this._lastDist || 0) - 1e-9) {
+      const v = this._camera.getWorldDirection(new THREE.Vector3());
+      c.target.addScaledVector(v, this._pivot - d); this._lastDist = this._pivot; return;
+    }
+    this._lastDist = d;
   }
 
   _clampTarget() {
@@ -571,6 +664,7 @@ class AlbaViewer extends HTMLElement {
 
   _setExplode(k) {
     this._explode = k;
+    if (this._hd && this._loaded) this._aimKey();
     this._parts.forEach(p => p.items.forEach(i => i.node.position.copy(i.p0).addScaledVector(i.d, k)));
     if (this._ui) {
       this._ui.rng.value = Math.round(k * 1000);
@@ -602,15 +696,17 @@ class AlbaViewer extends HTMLElement {
     this._ui.chips.querySelectorAll('.chip').forEach((c, i) => c.classList.toggle('on', p ? c === p.chip : i === 0));
     this._meshes.forEach(m => {
       const mine = !p || this._partOf.get(m) === p;
+      if (this._hd) m.castShadow = mine && !(Array.isArray(m.material) ? m.material[0] : m.material).userData.base.t;
       (Array.isArray(m.material) ? m.material : [m.material]).forEach(mat => {
         const b = mat.userData.base;
         mat.transparent = mine ? b.t : true;
         mat.opacity = mine ? b.o : Math.min(.12, b.o);
         mat.depthWrite = mine ? b.dw : false;
-        if (mat.emissive) mat.emissive.copy(p && mine && !(b.e && b.e.getHex()) ? new THREE.Color(0x0a1a2e) : (b.e || new THREE.Color(0)));   // glowing parts keep their own glow
+        if (mat.emissive) mat.emissive.copy(p && mine && !this._hd && !(b.e && b.e.getHex()) ? new THREE.Color(0x0a1a2e) : (b.e || new THREE.Color(0)));   // glowing parts keep their own glow
         mat.needsUpdate = true;
       });
     });
+    if (this._hd) this._renderer.shadowMap.needsUpdate = true;
     const card = this._ui.card;
     if (p) {
       card.querySelector('h3').textContent = tr(p.cfg.name);
@@ -639,6 +735,7 @@ class AlbaViewer extends HTMLElement {
     const c = b.getCenter(new THREE.Vector3()), r = Math.max(b.getSize(new THREE.Vector3()).length() / 2, this._radius * .04);
     const dir = this._camera.position.clone().sub(this._controls.target).normalize();
     const f = (this._fsHost || this).clientWidth < (this._fsHost || this).clientHeight ? 3.6 : 2.6;
+    this._pivot = Math.min(this._radius * .07, r * .5);
     this._camAnim = {t0: performance.now(), ms: 900, fromT: this._controls.target.clone(), toT: c,
       fromP: this._camera.position.clone(), toP: c.clone().addScaledVector(dir, r * f / Math.tan(this._camera.fov * Math.PI / 360) * .6)};
   }

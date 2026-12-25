@@ -5,8 +5,11 @@
  *  - iPhone / iPad: Apple AR Quick Look
  *  - computers, and any phone where the above did not open: the camera with the model over it (alba-ar-camera.js)
  * Scene Viewer and Quick Look read light copies of the models: /assets/models/ar/ (made by tools/ar/build.mjs).
+ * map.json "_full": models with a rich copy for strong phones (glb for our own AR, usdz for the iPhone). The space station
+ * there has the interiors of all modules inside: enlarge it and step in (tools/ar/iss-full.mjs).
  */
-const V = '20261225';
+import {deviceTier, netTier} from './alba-device.js?v=20261225c';
+const V = '20261225c';
 const NO_GOOGLE = '#alba-ar-camera', SV_KEY = 'alba-ar-google-failed', DAY = 864e5;
 const isAndroid = /Android/i.test(navigator.userAgent);
 const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -26,6 +29,14 @@ function lightUrl({src, name}) {
   return key ? base + key + '.glb?v=' + V : '';
 }
 
+/* rich copy, if this phone and its internet can take it (always: 'usdz' files that replace building one in the browser) */
+function richUrl({src, name}, kind) {
+  const f = map._full && (map._full[fileName(src)] || map._full[name]);
+  if (!f) return '';
+  const strong = deviceTier() === 'high' && netTier() !== 'slow', file = strong ? f[kind] : f[kind + 'Light'];
+  return file ? base + file + '?v=' + V : '';
+}
+
 let loaderTools = null;
 async function loadGlb(url) {
   loaderTools = loaderTools || Promise.all([import('../vendor/three/addons/loaders/GLTFLoader.js'), import('../vendor/three/addons/loaders/DRACOLoader.js')]);
@@ -34,11 +45,11 @@ async function loadGlb(url) {
   d.setDecoderPath(new URL('../vendor/three/draco/', import.meta.url).href); loader.setDRACOLoader(d);
   return (await loader.loadAsync(url)).scene;
 }
-const objectOf = (o, light) => light && lightUrl(o) ? loadGlb(lightUrl(o)) : o.getObject ? Promise.resolve(o.getObject()) : loadGlb(o.src);
+const objectOf = (o, light) => richUrl(o, 'glb') ? loadGlb(richUrl(o, 'glb')).catch(() => loadGlb(lightUrl(o))) : light && lightUrl(o) ? loadGlb(lightUrl(o)) : o.getObject ? Promise.resolve(o.getObject()) : loadGlb(o.src);
 
 async function openCamera(o) {
   const {openArCamera} = await import('./alba-ar-camera.js?v=' + V);
-  const object = await objectOf(o, isAndroid || isIOS).catch(() => null);
+  const object = await (lightUrl(o) && (isAndroid || isIOS) ? loadGlb(lightUrl(o)) : objectOf(o, false)).catch(() => null);
   return openArCamera({...(object ? {object} : {modelUrl: o.src}), title: o.title, filePrefix: 'albaspace-' + (o.name || 'model'), placement: o.placement || 'float', facing: isAndroid || isIOS ? 'environment' : 'user'});
 }
 
@@ -74,7 +85,8 @@ export async function launchAR(o) {
   let ok = false;
   try {
     const {startAnchoredAR} = await anchorMod;
-    ok = await startAnchoredAR({object: objectOf(o, support === 'quicklook' || !o.getObject), title: o.title, placement: o.placement, onCamera: () => openCamera({...o})});
+    const usdz = support === 'quicklook' ? richUrl(o, 'usdz') : '';
+    ok = await startAnchoredAR({usdz, object: usdz ? null : objectOf(o, support === 'quicklook' || !o.getObject), title: o.title, placement: o.placement, onCamera: () => openCamera({...o})});
   } catch (e) { console.warn('[AR]', e); }
   if (!ok) return isAndroid ? openSceneViewer(o) : openCamera(o);
 }

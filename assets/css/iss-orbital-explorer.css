@@ -164,6 +164,8 @@
 .iss-orbital-zoom{position:absolute;z-index:18;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;width:42px;padding:10px 7px;border-radius:16px;pointer-events:auto}
 .iss-orbital-zoom label{font-size:9px;font-weight:800;color:#dbeafe;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.08em}
 .iss-orbital-zoom input{appearance:slider-vertical;-webkit-appearance:slider-vertical;writing-mode:vertical-lr;direction:rtl;width:24px;height:150px;accent-color:#38bdf8;cursor:pointer;touch-action:pan-y}
+.iss-orbital-zoom-btn{width:30px;height:30px;padding:0;border:1px solid rgba(125,211,252,.45);border-radius:50%;background:rgba(14,45,74,.85);color:#e0f2fe;font:800 18px/1 system-ui,sans-serif;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;flex:none}
+.iss-orbital-zoom-btn:active{background:#0ea5e9}
 .iss-orbital-zoom output{font-size:10px;color:#7dd3fc;font-variant-numeric:tabular-nums}
 .iss-orbital-bottom{z-index:15;pointer-events:none}
 .iss-orbital-module-launch{position:absolute;z-index:22;bottom:14px;left:50%;transform:translateX(-50%);min-height:40px;padding:9px 17px;border-radius:999px;background:linear-gradient(135deg,#0284c7,#2563eb);border:1px solid rgba(125,211,252,.6);color:#fff;font-weight:800;box-shadow:0 8px 24px rgba(0,80,180,.4);pointer-events:auto}

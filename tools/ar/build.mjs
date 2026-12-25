@@ -8,8 +8,9 @@ import {weld, simplify, flatten, join, prune, dedup, unpartition, dequantize} fr
 import {MeshoptDecoder, MeshoptSimplifier} from 'meshoptimizer';
 import draco from 'draco3dgltf'; import sharp from 'sharp'; import fs from 'fs'; import crypto from 'crypto';
 const [src, out, only] = process.argv.slice(2);
-const SKIP = /^(zaglushka|maze1|structure_truss_panels|marsrover|byd)$/;
-const LIMIT = {iss: 110000, 'neil-armstrong-plss': 80000};
+const SKIP = /^(iss|zaglushka|maze1|structure_truss_panels|marsrover|byd)$/;
+// iss: see iss-full.mjs (it has the module interiors inside)
+const LIMIT = {'neil-armstrong-plss': 80000};
 const OK_EXT = new Set(['KHR_materials_unlit', 'KHR_texture_transform']);
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'draco3d.decoder': await draco.createDecoderModule(), 'meshopt.decoder': MeshoptDecoder});
 await MeshoptSimplifier.ready; fs.mkdirSync(out, {recursive: true});
@@ -44,4 +45,5 @@ for (const f of fs.readdirSync(src).filter(f => f.endsWith('.glb')).sort()) {
   const bin = await io.writeBinary(doc); fs.writeFileSync(`${out}/${f}`, bin); seen.set(h, name); map[name] = name;
   console.log(name, Math.round(before), '->', Math.round(tris(root)), (bin.length / 1048576).toFixed(2) + ' MB', 'size', size.map(v => (v * k).toFixed(2)).join('x'), root.listExtensionsUsed().map(e => e.extensionName).join());
 }
-fs.writeFileSync(mapFile, JSON.stringify(map));
+const old = fs.existsSync(mapFile) ? JSON.parse(fs.readFileSync(mapFile)) : {};
+fs.writeFileSync(mapFile, JSON.stringify({...map, iss: 'iss', ...(old._full ? {_full: old._full} : {})}));

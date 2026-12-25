@@ -197,11 +197,31 @@ function fitInterior(modelRoot,entry,mod){
  controls.minDistance=.005;controls.maxDistance=.5;
  controls.syncFromCamera();controls.update();camera.lookAt(target);
  interiorCameraHome={position:camera.position.clone(),target:target.clone()};
+ startInside(size);
 }
+/* Zoom inside a module: "closer" first moves the visitor through the room up to the wall in front, then narrows the lens
+   so labels and screws can be read; "further" undoes this, walks backwards and at the back wall widens the lens. */
+const LENS={min:17,base:44,max:82},STEP=1.7,interiorRay=new THREE.Raycaster();
+let interiorMeshes=[],interiorFree={at:0,front:0,back:0,key:''};
+function setLens(v){camera.fov=Math.max(LENS.min,Math.min(LENS.max,v));camera.updateProjectionMatrix();}
+function startInside(size){interiorMeshes=[];interiorGroup.traverse(o=>{if(o.isMesh&&o.name!=='AlbaSpaceInteriorLightSeal')interiorMeshes.push(o);});
+ const half=size.clone().multiplyScalar(.5).subScalar(.22);half.x=Math.max(half.x,.05);half.y=Math.max(half.y,.05);half.z=Math.max(half.z,.05);
+ controls.inside={box:new THREE.Box3(half.clone().negate(),half)};controls.inside.box.expandByPoint(controls.target);controls.pending=0;interiorFree.key='';setLens(LENS.base);}
+function endInside(){controls.inside=null;controls.pending=0;interiorMeshes=[];if(camera.fov!==LENS.base)setLens(LENS.base);}
+function freeWay(dir,sign){const d=dir.clone().multiplyScalar(sign),p=controls.target,b=controls.inside.box;let far=Infinity;
+ ['x','y','z'].forEach(k=>{if(Math.abs(d[k])>1e-5)far=Math.min(far,((d[k]>0?b.max[k]:b.min[k])-p[k])/d[k]);});far=Math.max(0,far);
+ interiorRay.set(p,d);interiorRay.near=.02;interiorRay.far=far+.4;const hit=interiorRay.intersectObjects(interiorMeshes,false)[0];return Math.max(0,Math.min(far,hit?hit.distance-.42:far));}
+function interiorSpace(){const dir=camera.getWorldDirection(new THREE.Vector3()),p=controls.target,key=[p.x,p.y,p.z,dir.x,dir.y,dir.z].map(v=>v.toFixed(2)).join(),now=performance.now();
+ if(key!==interiorFree.key&&now-interiorFree.at>90){interiorFree={at:now,key,front:freeWay(dir,1),back:freeWay(dir,-1)};}interiorFree.dir=dir;return interiorFree;}
+function interiorDolly(a){if(!controls.inside)return;const f=interiorSpace(),sign=a>0?1:-1;let rest=Math.abs(a);const lens=to=>{const need=Math.abs(Math.log(camera.fov/to)),use=Math.min(rest,need);if(use>0){setLens(camera.fov*Math.exp(-sign*use));rest-=use;}};
+ if((sign>0&&camera.fov>LENS.base)||(sign<0&&camera.fov<LENS.base))lens(LENS.base);
+ const room=sign>0?f.front:f.back,move=Math.min(rest*STEP,room);if(move>0){controls.target.addScaledVector(f.dir,sign*move);f.front-=sign*move;f.back+=sign*move;rest-=move/STEP;}
+ if(rest>1e-4&&room-move<.01)lens(sign>0?LENS.min:LENS.max);}
+function interiorZoomSpan(){const f=interiorSpace(),wide=Math.log(LENS.max/LENS.base),tele=Math.log(LENS.base/LENS.min),walk=(f.front+f.back)/STEP,total=wide+walk+tele,now=wide-Math.max(0,Math.log(camera.fov/LENS.base))+f.back/STEP+Math.max(0,Math.log(LENS.base/camera.fov));return {total,q:total>0?now/total:.5};}
 async function enterInterior(mod){
  if(!mod)return;
  const seq=++requestSeq;
- state.mode='interior';state.selectedId=mod.id;flyAnim=null;interiorCameraHome=null;
+ state.mode='interior';state.selectedId=mod.id;flyAnim=null;interiorCameraHome=null;endInside();
  updateUI();showLoading(t().interiorLoading+mod.name[state.lang],12);clearGroup(interiorGroup);
  try{
   const catalog=await getInteriorCatalog();
@@ -226,7 +246,7 @@ async function enterInterior(mod){
   if(seq!==requestSeq)return;
   console.error('[ISS] Interior load failed:',mod.id,error);
   clearGroup(interiorGroup);interiorGroup.visible=false;exteriorGroup.visible=true;
-  state.mode='exterior';controls.minDistance=.16;controls.maxDistance=6;interiorCameraHome=null;
+  state.mode='exterior';endInside();controls.minDistance=.16;controls.maxDistance=6;interiorCameraHome=null;
   updateUI();hideLoading();
   const selected=module(state.selectedId);if(selected)flyTo(selected);
   showToast(t().fallback);
@@ -264,13 +284,14 @@ class SmoothOrbitController{
  syncFromCamera(){const offset=this.camera.position.clone().sub(this.target);this.spherical.setFromVector3(offset);this.targetSpherical.copy(this.spherical);}
  bind(){
   this.dom.addEventListener('pointerdown',e=>{this.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});try{this.dom.setPointerCapture(e.pointerId);}catch(_){}this.panMode=e.pointerType==='mouse'&&(e.button===2||e.shiftKey);if(this.pointers.size===1)this.lastPos={x:e.clientX,y:e.clientY};else if(this.pointers.size===2){const p=Array.from(this.pointers.values());this.prevPinchDist=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);this.prevMid={x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2};}});this.dom.addEventListener('contextmenu',e=>e.preventDefault());
-  this.dom.addEventListener('pointermove',e=>{if(!this.pointers.has(e.pointerId))return;this.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(this.pointers.size===1&&this.lastPos){const dx=e.clientX-this.lastPos.x,dy=e.clientY-this.lastPos.y;this.lastPos={x:e.clientX,y:e.clientY};if(this.panMode){this.pan(dx,dy);return;}this.targetSpherical.theta-=dx*.0062;this.targetSpherical.phi=Math.max(.14,Math.min(Math.PI-.14,this.targetSpherical.phi-dy*.0062));}else if(this.pointers.size===2){const p=Array.from(this.pointers.values()),d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);if(this.prevPinchDist){const scale=this.prevPinchDist/Math.max(d,1);this.targetSpherical.radius=Math.max(this.minDistance,Math.min(this.maxDistance,this.targetSpherical.radius*scale));}this.prevPinchDist=d;const mid={x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2};if(this.prevMid)this.pan(mid.x-this.prevMid.x,mid.y-this.prevMid.y);this.prevMid=mid;}});
+  this.dom.addEventListener('pointermove',e=>{if(!this.pointers.has(e.pointerId))return;this.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(this.pointers.size===1&&this.lastPos){const dx=e.clientX-this.lastPos.x,dy=e.clientY-this.lastPos.y;this.lastPos={x:e.clientX,y:e.clientY};if(this.panMode){this.pan(dx,dy);return;}this.targetSpherical.theta-=dx*.0062;this.targetSpherical.phi=Math.max(.14,Math.min(Math.PI-.14,this.targetSpherical.phi-dy*.0062));}else if(this.pointers.size===2){const p=Array.from(this.pointers.values()),d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);if(this.prevPinchDist&&this.inside)this.dolly(Math.log(Math.max(d,1)/Math.max(this.prevPinchDist,1))*1.35);else if(this.prevPinchDist){const scale=this.prevPinchDist/Math.max(d,1);this.targetSpherical.radius=Math.max(this.minDistance,Math.min(this.maxDistance,this.targetSpherical.radius*scale));}this.prevPinchDist=d;const mid={x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2};if(this.prevMid)this.pan(mid.x-this.prevMid.x,mid.y-this.prevMid.y);this.prevMid=mid;}});
   const up=e=>{this.pointers.delete(e.pointerId);if(this.pointers.size<2){this.prevPinchDist=null;this.prevMid=null;}if(!this.pointers.size)this.panMode=false;if(this.pointers.size===1){const p=Array.from(this.pointers.values())[0];this.lastPos={x:p.x,y:p.y};}else this.lastPos=null;};
   this.dom.addEventListener('pointerup',up);this.dom.addEventListener('pointercancel',up);
-  this.dom.addEventListener('wheel',e=>{e.preventDefault();const factor=e.deltaY>0?1.09:.92;this.targetSpherical.radius=Math.max(this.minDistance,Math.min(this.maxDistance,this.targetSpherical.radius*factor));},{passive:false});
+  this.dom.addEventListener('wheel',e=>{e.preventDefault();if(this.inside){this.dolly(Math.max(-.5,Math.min(.5,-e.deltaY*(e.deltaMode?16:1)*(e.ctrlKey?.012:.0024))));return;}const factor=e.deltaY>0?1.09:.92;this.targetSpherical.radius=Math.max(this.minDistance,Math.min(this.maxDistance,this.targetSpherical.radius*factor));},{passive:false});
  }
- pan(dx,dy){/* two-finger drag, right-drag or Shift-drag moves the view left/right/up/down (station and module interiors) */const h=Math.max(this.dom.clientHeight,1),k=2*this.spherical.radius*Math.tan(THREE.MathUtils.degToRad(this.camera.fov/2))/h;this.camera.updateMatrixWorld();const right=new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld,0),up=new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld,1);this.target.addScaledVector(right,-dx*k).addScaledVector(up,dy*k);}
- update(){this.spherical.theta+=(this.targetSpherical.theta-this.spherical.theta)*this.damping;this.spherical.phi+=(this.targetSpherical.phi-this.spherical.phi)*this.damping;this.spherical.radius+=(this.targetSpherical.radius-this.spherical.radius)*this.damping;const offset=new THREE.Vector3().setFromSpherical(this.spherical);this.camera.position.copy(this.target).add(offset);this.camera.lookAt(this.target);}
+ pan(dx,dy){/* two-finger drag, right-drag or Shift-drag moves the view left/right/up/down (station and module interiors) */const h=Math.max(this.dom.clientHeight,1),k=2*(this.inside?1.6:this.spherical.radius)*Math.tan(THREE.MathUtils.degToRad(this.camera.fov/2))/h;this.camera.updateMatrixWorld();const right=new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld,0),up=new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld,1);this.target.addScaledVector(right,-dx*k).addScaledVector(up,dy*k);if(this.inside)this.inside.box.clampPoint(this.target,this.target);}
+ dolly(a){this.pending=Math.max(-3,Math.min(3,(this.pending||0)+a));}
+ update(){if(this.inside&&Math.abs(this.pending||0)>.0005){const a=this.pending*.17;this.pending-=a;interiorDolly(a);}this.spherical.theta+=(this.targetSpherical.theta-this.spherical.theta)*this.damping;this.spherical.phi+=(this.targetSpherical.phi-this.spherical.phi)*this.damping;this.spherical.radius+=(this.targetSpherical.radius-this.spherical.radius)*this.damping;const offset=new THREE.Vector3().setFromSpherical(this.spherical);this.camera.position.copy(this.target).add(offset);this.camera.lookAt(this.target);}
 }
 function initScene(){
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(44,1,.01,120);camera.position.set(1.65,.92,1.85);
@@ -306,15 +327,21 @@ function wireButtons(){
  $('btn-fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement===root)await document.exitFullscreen();else if(root.requestFullscreen)await root.requestFullscreen();else showToast(t().fullscreenUnavailable);}catch(_){showToast(t().fullscreenUnavailable);}});
  document.addEventListener('fullscreenchange',()=>{$('btn-fullscreen').textContent=document.fullscreenElement===root?'⤢':'⛶';$('btn-fullscreen').title=document.fullscreenElement===root?t().exitFullscreen:t().fullscreen;});
  document.getElementById('iss-story-toggle').addEventListener('click',()=>{const panel=document.getElementById('iss-story-content'),button=document.getElementById('iss-story-toggle'),label=document.getElementById('iss-story-toggle-label'),open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));panel.classList.toggle('is-open',open);panel.style.maxHeight=open?panel.scrollHeight+'px':'0px';label.textContent=open?t().storyHide:t().storyShow;});
- $('btn-back-station').addEventListener('click',()=>{requestSeq++;state.mode='exterior';interiorCameraHome=null;interiorGroup.visible=false;clearGroup(interiorGroup);exteriorGroup.visible=true;controls.minDistance=.16;controls.maxDistance=6;updateUI();const m=module(state.selectedId);if(m)flyTo(m);else resetCamera();});
+ $('btn-back-station').addEventListener('click',()=>{requestSeq++;state.mode='exterior';endInside();interiorCameraHome=null;interiorGroup.visible=false;clearGroup(interiorGroup);exteriorGroup.visible=true;controls.minDistance=.16;controls.maxDistance=6;updateUI();const m=module(state.selectedId);if(m)flyTo(m);else resetCamera();});
  $('btn-enter-interior').addEventListener('click',()=>enterInterior(module(state.selectedId)));
  $('btn-close-sheet').addEventListener('click',()=>{state.selectedId=null;highlight();updateSheet();updateStrip();updatePinSelection();});
  $('btn-prev-mod').addEventListener('click',()=>{const i=MODULES.findIndex(m=>m.id===state.selectedId);enterInterior(MODULES[(i-1+MODULES.length)%MODULES.length]);});
  $('btn-next-mod').addEventListener('click',()=>{const i=MODULES.findIndex(m=>m.id===state.selectedId);enterInterior(MODULES[(i+1)%MODULES.length]);});
  $('btn-pins').addEventListener('click',()=>{state.showPins=!state.showPins;$('btn-pins').classList.toggle('active',state.showPins);});
  
- $('btn-reset').addEventListener('click',()=>{if(state.mode==='interior'&&interiorCameraHome){camera.position.copy(interiorCameraHome.position);controls.target.copy(interiorCameraHome.target);controls.syncFromCamera();controls.update();}else resetCamera();});
- zoomSlider.addEventListener('input',()=>{const q=Number(zoomSlider.value)/100;controls.targetSpherical.radius=controls.maxDistance*Math.pow(controls.minDistance/controls.maxDistance,q);controls.spherical.radius=controls.targetSpherical.radius;});
+ $('btn-reset').addEventListener('click',()=>{if(state.mode==='interior'&&interiorCameraHome){camera.position.copy(interiorCameraHome.position);controls.target.copy(interiorCameraHome.target);controls.pending=0;setLens(LENS.base);controls.syncFromCamera();controls.update();}else resetCamera();});
+ const zoomBox=zoomSlider.parentElement,mark=zoomBox.querySelector('output');if(mark)mark.remove();
+ [['＋',1],['−',-1]].forEach(([sign,dir])=>{const b=document.createElement('button');b.type='button';b.className='iss-orbital-zoom-btn';b.textContent=sign;b.setAttribute('aria-label',dir>0?'Zoom in':'Zoom out');let timer=0;
+  const step=()=>{flyAnim=null;if(controls.inside)controls.dolly(dir*.16);else controls.targetSpherical.radius=Math.max(controls.minDistance,Math.min(controls.maxDistance,controls.targetSpherical.radius*(dir>0?.92:1.087)));};
+  const stop=()=>{clearInterval(timer);timer=0;};b.addEventListener('pointerdown',e=>{e.preventDefault();stop();step();timer=setInterval(step,70);});['pointerup','pointerleave','pointercancel'].forEach(n=>b.addEventListener(n,stop));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();step();}});b.addEventListener('contextmenu',e=>e.preventDefault());
+  if(dir>0)zoomSlider.before(b);else zoomSlider.after(b);});
+ let sliderQ=null;['change','pointerup','pointercancel','blur'].forEach(n=>zoomSlider.addEventListener(n,()=>{sliderQ=null;zoomSlider.blur();}));
+ zoomSlider.addEventListener('input',()=>{const q=Number(zoomSlider.value)/100;if(controls.inside){const s=interiorZoomSpan();interiorDolly((q-(sliderQ===null?s.q:sliderQ))*s.total);sliderQ=q;return;}controls.targetSpherical.radius=controls.maxDistance*Math.pow(controls.minDistance/controls.maxDistance,q);controls.spherical.radius=controls.targetSpherical.radius;});
  $('btn-open-modules').addEventListener('click',()=>{state.modulesOpen=!state.modulesOpen;updateUI();});
  $('btn-close-modules').addEventListener('click',()=>{state.modulesOpen=false;updateUI();});
  $('btn-ar').addEventListener('click',()=>openAr('iss',CONFIG.stationModelUrl,t().arTitle));
@@ -324,12 +351,12 @@ function wireButtons(){
 /* AR: one tap, no extra window. On the home page the station lives in a frame, so AR is started by the page itself
    (a frame may not use the camera or open other apps). alba-ar-launch.js chooses the best AR of this phone. */
 const arHost=(()=>{try{return window.top.location.origin===location.origin?window.top:window;}catch(_){return window;}})();
-function loadAr(){if(!state.arReady)state.arReady=new Promise((ok,fail)=>{if(arHost.AlbaAR)return ok();const d=arHost.document,s=d.createElement('script');s.type='module';s.src='/assets/js/alba-ar-launch.js?v=20261225';s.onload=()=>ok();s.onerror=()=>{state.arReady=null;fail();};d.head.appendChild(s);});state.arReady.catch(()=>{});return state.arReady;}
+function loadAr(){if(!state.arReady)state.arReady=new Promise((ok,fail)=>{if(arHost.AlbaAR)return ok();const d=arHost.document,s=d.createElement('script');s.type='module';s.src='/assets/js/alba-ar-launch.js?v=20261225c';s.onload=()=>ok();s.onerror=()=>{state.arReady=null;fail();};d.head.appendChild(s);});state.arReady.catch(()=>{});return state.arReady;}
 async function openAr(name,src,title){const o={name,src,title,placement:'float'};if(!arHost.AlbaAR){try{await loadAr();}catch(_){return;}}arHost.AlbaAR.launch(o);}
 const arBusy=()=>arHost.document.body.classList.contains('neil-portrait-open');
 let onScreen=true;
 if('IntersectionObserver' in window)new IntersectionObserver(entries=>{onScreen=entries[entries.length-1].isIntersecting;},{rootMargin:'120px'}).observe(root);
-function animate(now){requestAnimationFrame(animate);if((!onScreen&&!document.fullscreenElement)||arBusy()||!renderer||!renderer.getContext()||renderer.getContext().isContextLost())return;if(zoomSlider&&document.activeElement!==zoomSlider){const q=Math.log(controls.targetSpherical.radius/controls.maxDistance)/Math.log(controls.minDistance/controls.maxDistance);zoomSlider.value=String(Math.round(Math.max(0,Math.min(1,q))*100));}if(flyAnim){const p=Math.min(1,(now-flyAnim.start)/flyAnim.duration),e=1-Math.pow(1-p,3);camera.position.lerpVectors(flyAnim.from,flyAnim.to,e);controls.target.lerpVectors(flyAnim.fromTarget,flyAnim.toTarget,e);controls.syncFromCamera();camera.lookAt(controls.target);if(p>=1)flyAnim=null;}else controls.update();renderer.render(scene,camera);updatePins();}
+function animate(now){requestAnimationFrame(animate);if((!onScreen&&!document.fullscreenElement)||arBusy()||!renderer||!renderer.getContext()||renderer.getContext().isContextLost())return;if(zoomSlider&&document.activeElement!==zoomSlider){const q=controls.inside?interiorZoomSpan().q:Math.log(controls.targetSpherical.radius/controls.maxDistance)/Math.log(controls.minDistance/controls.maxDistance);zoomSlider.value=String(Math.round(Math.max(0,Math.min(1,q))*100));}if(flyAnim){const p=Math.min(1,(now-flyAnim.start)/flyAnim.duration),e=1-Math.pow(1-p,3);camera.position.lerpVectors(flyAnim.from,flyAnim.to,e);controls.target.lerpVectors(flyAnim.fromTarget,flyAnim.toTarget,e);controls.syncFromCamera();camera.lookAt(controls.target);if(p>=1)flyAnim=null;}else controls.update();renderer.render(scene,camera);updatePins();}
 function init(){initScene();buildPins();buildStrip();wireButtons();updateUI();const ro=window.ResizeObserver?new ResizeObserver(()=>resize()):null;if(ro){ro.observe(root);ro.observe(viewport);}window.addEventListener('resize',resize,{passive:true});document.addEventListener('fullscreenchange',()=>requestAnimationFrame(resize));requestAnimationFrame(()=>requestAnimationFrame(resize));if(CONFIG.autoLoadRemoteStation){fileExists(CONFIG.stationModelUrl).then(exists=>{if(exists)loadStation(CONFIG.stationModelUrl);else{buildProceduralStation();frameStation(exteriorGroup);hideLoading();showToast(t().ready);}});}else{buildProceduralStation();hideLoading();}setTimeout(()=>showToast(t().tap),700);requestAnimationFrame(animate);}
 try{init();}catch(error){console.error('[ISS] 3D viewer could not start:',error);showLoading({ru:'⚠️ 3D не запускается в этом браузере.',en:'⚠️ 3D cannot start in this browser.',ar:'⚠️ تعذّر تشغيل العرض ثلاثي الأبعاد في هذا المتصفح.',tr:'⚠️ 3D bu tarayıcıda başlatılamadı.'}[state.lang],100);loading.classList.add('is-error');}
 })();
