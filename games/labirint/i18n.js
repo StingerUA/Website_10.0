@@ -1,7 +1,7 @@
 /* AR Labirent — all texts. The language comes from <html lang>. */
 const T = {
   tr: {
-    title: 'AR Labirent', rest: 'Ay herkese açık. Diğer dünyalar ve Derin Uzay, ücretsiz Alba Space hesabıyla açılır.', games: 'Oyunlar', gamesUrl: '/games/', camera: 'Kamerayla oyna', table: 'Masaya yerleştir', plain: 'Kamerasız oyna', play: 'Oyna', onPhone: 'Telefonda açarsan telefonu eğerek ve kamerayla oynanır.', loading: 'Yükleniyor…', retry: 'Tekrar dene', failed: 'Labirent yüklenemedi. İnternet bağlantını kontrol et.',
+    title: 'AR Labirent', rest: 'Ay herkese açık. Diğer dünyalar ve Derin Uzay, ücretsiz Alba Space hesabıyla açılır.', games: 'Oyunlar', gamesUrl: '/games/', camera: 'Kamerayla oyna', table: 'Masaya yerleştir', plain: 'Kamerasız oyna', play: 'Oyna', onPhone: 'Telefonda açarsan telefonu eğerek ve kamerayla oynanır.', loading: 'Yükleniyor…', retry: 'Tekrar dene', noGL: 'Bu tarayıcıda 3D açılmıyor', noGLText: 'Oyunu Chrome veya Safari’nin güncel sürümünde aç.', failed: 'Labirent yüklenemedi. İnternet bağlantını kontrol et.',
     gravity: 'Yerçekimi', unit: 'm/s²', ratio: 'Dünya’nın {x} katı', earth: 'Dünya ile aynı', locked: '12 yıldız toplayınca açılır. Şu an {n} yıldızın var.', depth: 'Derinlik {n}', deepest: 'En derin: {n}', stars: '{n} / 3 yıldız', pick: 'Dünya seç',
     hintTilt: 'Telefonu tepsi gibi tut ve yavaşça eğ', hintStick: 'Parmağını sürükle, tahta o yöne eğilsin', hintKeys: 'Ok tuşlarıyla ya da fareyle sürükleyerek eğ', scan: 'Telefonu masanın üzerinde yavaşça gezdir', tap: 'Yerleştirmek için ekrana dokun',
     level: 'Tutuşu sıfırla', levelDone: 'Şu anki tutuşun düz sayılıyor', gateOpen: 'Anahtar sende, kapı açıldı',
@@ -21,7 +21,7 @@ const T = {
     }
   },
   en: {
-    title: 'AR Maze', rest: 'The Moon is open to everyone. The other worlds and Deep Space open with a free Alba Space account.', games: 'Games', gamesUrl: '/eng/games/', camera: 'Play with camera', table: 'Place on a table', plain: 'Play without camera', play: 'Play', onPhone: 'Open it on a phone to play by tilting, over your camera.', loading: 'Loading…', retry: 'Try again', failed: 'The maze did not load. Check your internet connection.',
+    title: 'AR Maze', rest: 'The Moon is open to everyone. The other worlds and Deep Space open with a free Alba Space account.', games: 'Games', gamesUrl: '/eng/games/', camera: 'Play with camera', table: 'Place on a table', plain: 'Play without camera', play: 'Play', onPhone: 'Open it on a phone to play by tilting, over your camera.', loading: 'Loading…', retry: 'Try again', noGL: '3D does not work in this browser', noGLText: 'Open the game in an up-to-date Chrome or Safari.', failed: 'The maze did not load. Check your internet connection.',
     gravity: 'Gravity', unit: 'm/s²', ratio: '{x} of Earth’s', earth: 'Same as Earth', locked: 'Opens when you collect 12 stars. You have {n}.', depth: 'Depth {n}', deepest: 'Deepest: {n}', stars: '{n} of 3 stars', pick: 'Choose a world',
     hintTilt: 'Hold the phone like a tray and tilt it gently', hintStick: 'Drag your finger to tilt the board that way', hintKeys: 'Tilt with the arrow keys, or drag with the mouse', scan: 'Move the phone slowly above the table', tap: 'Tap the screen to place the maze',
     level: 'Reset grip', levelDone: 'The way you hold it now counts as level', gateOpen: 'You have the key, the gate is open',
@@ -41,7 +41,7 @@ const T = {
     }
   },
   ru: {
-    title: 'AR-лабиринт', rest: 'Луна открыта всем. Остальные миры и Дальний космос открываются с бесплатным аккаунтом Alba Space.', games: 'Игры', gamesUrl: '/rus/games/', camera: 'Играть с камерой', table: 'Поставить на стол', plain: 'Играть без камеры', play: 'Играть', onPhone: 'На телефоне можно играть наклоном и с камерой.', loading: 'Загрузка…', retry: 'Попробовать снова', failed: 'Лабиринт не загрузился. Проверьте интернет.',
+    title: 'AR-лабиринт', rest: 'Луна открыта всем. Остальные миры и Дальний космос открываются с бесплатным аккаунтом Alba Space.', games: 'Игры', gamesUrl: '/rus/games/', camera: 'Играть с камерой', table: 'Поставить на стол', plain: 'Играть без камеры', play: 'Играть', onPhone: 'На телефоне можно играть наклоном и с камерой.', loading: 'Загрузка…', retry: 'Попробовать снова', noGL: 'В этом браузере не работает 3D', noGLText: 'Откройте игру в свежей версии Chrome или Safari.', failed: 'Лабиринт не загрузился. Проверьте интернет.',
     gravity: 'Гравитация', unit: 'м/с²', ratio: '{x} от земной', earth: 'Как на Земле', locked: 'Откроется, когда соберёшь 12 звёзд. Сейчас: {n}.', depth: 'Глубина {n}', deepest: 'Рекорд глубины: {n}', stars: 'Звёзды: {n} из 3', pick: 'Выбор мира',
     hintTilt: 'Держи телефон как поднос и плавно наклоняй', hintStick: 'Веди пальцем: поле наклонится в ту же сторону', hintKeys: 'Наклоняй стрелками или тяни мышью', scan: 'Медленно поводи телефоном над столом', tap: 'Нажми на экран, чтобы поставить лабиринт',
     level: 'Сбросить наклон', levelDone: 'Теперь это положение считается ровным', gateOpen: 'Ключ у тебя, ворота открыты',
@@ -61,7 +61,7 @@ const T = {
     }
   },
   ar: {
-    title: 'متاهة الواقع المعزز', rest: 'القمر مفتوح للجميع. أما بقية العوالم والفضاء العميق فتُفتح بحساب Alba Space مجاني.', games: 'الألعاب', gamesUrl: '/ar/games.html', camera: 'العب بالكاميرا', table: 'ضعها على الطاولة', plain: 'العب بدون كاميرا', play: 'العب', onPhone: 'على الهاتف يمكنك اللعب بالإمالة وبالكاميرا.', loading: 'جارٍ التحميل…', retry: 'حاول مرة أخرى', failed: 'لم يتم تحميل المتاهة. تحقق من اتصال الإنترنت.',
+    title: 'متاهة الواقع المعزز', rest: 'القمر مفتوح للجميع. أما بقية العوالم والفضاء العميق فتُفتح بحساب Alba Space مجاني.', games: 'الألعاب', gamesUrl: '/ar/games.html', camera: 'العب بالكاميرا', table: 'ضعها على الطاولة', plain: 'العب بدون كاميرا', play: 'العب', onPhone: 'على الهاتف يمكنك اللعب بالإمالة وبالكاميرا.', loading: 'جارٍ التحميل…', retry: 'حاول مرة أخرى', noGL: 'لا يعمل العرض ثلاثي الأبعاد في هذا المتصفح', noGLText: 'افتح اللعبة في إصدار حديث من Chrome أو Safari.', failed: 'لم يتم تحميل المتاهة. تحقق من اتصال الإنترنت.',
     gravity: 'الجاذبية', unit: 'م/ث²', ratio: '{x} من جاذبية الأرض', earth: 'مثل الأرض', locked: 'يُفتح عندما تجمع 12 نجمة. لديك الآن {n}.', depth: 'العمق {n}', deepest: 'أعمق نقطة: {n}', stars: '{n} من 3 نجوم', pick: 'اختر عالماً',
     hintTilt: 'أمسك الهاتف كالصينية وأمِله برفق', hintStick: 'اسحب بإصبعك لتميل اللوحة في الاتجاه نفسه', hintKeys: 'أمِل اللوحة بالأسهم أو بالسحب بالفأرة', scan: 'حرّك الهاتف ببطء فوق الطاولة', tap: 'المس الشاشة لوضع المتاهة',
     level: 'إعادة ضبط الميل', levelDone: 'أصبحت وضعية الهاتف الحالية هي المستوية', gateOpen: 'المفتاح معك والبوابة مفتوحة',

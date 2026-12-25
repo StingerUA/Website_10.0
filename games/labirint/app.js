@@ -1,7 +1,7 @@
 /* AR Labirent — screens, controls and the game loop. */
 import {WORLDS, Maze, Sim, Pilot, deepSpec, MAX_TILT} from './core.js?v=1';
 import {View, THEMES} from './view.js?v=1';
-import {t, world, num, LANG} from './i18n.js?v=1';
+import {t, world, num, LANG} from './i18n.js?v=2';
 import * as snd from './sound.js?v=1';
 
 const TOUCH = matchMedia('(pointer:coarse)').matches;
@@ -44,7 +44,11 @@ $('#ui').innerHTML = `
 <div id="veil" hidden></div>
 <section id="sheet" role="dialog" aria-modal="true" hidden></section>`;
 
-const view = new View($('#gl')), video = $('#cam');
+let view;
+try { view = new View($('#gl')); } catch (e) {                            // 3D graphics are switched off in this browser
+  $('#sheet').innerHTML = `<h2>${t('noGL')}</h2><p>${t('noGLText')}</p><div class="acts"><a class="go" href="${t('gamesUrl')}">${t('games')}</a></div>`; $('#sheet').hidden = $('#veil').hidden = false; throw e;
+}
+const video = $('#cam');
 let st = 'home', sel = 0, maze = null, sim = null, pilot = null, depth = 1, mode = 'plain', ctl = 'stick', stream = null, token = 0, wake = null, shown = -1;
 let tilt = [0, 0], grav = null, neutral = null, lastTilt = 0, stick = null, keys = new Set(), queue = [];
 

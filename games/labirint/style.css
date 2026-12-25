@@ -69,6 +69,7 @@ h2{margin:0;font:600 clamp(27px,8.4vw,40px)/1.06 var(--head);letter-spacing:-.02
 #sheet{position:absolute;inset:auto 0 0;margin:auto;max-width:460px;max-height:94%;overflow:auto;padding:24px 22px calc(var(--b) + 4px);border-radius:28px 28px 0 0;background:var(--paper);color:var(--ink);animation:rise .38s cubic-bezier(.2,.9,.25,1)}
 #sheet h2{font-size:28px}
 #sheet .go{background:var(--ink);color:#fff}
+#sheet>p{margin:10px 0 0;font-size:16px;line-height:1.42}#sheet a.go{display:grid;place-items:center}
 #sheet .go.alt{flex-basis:100%;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 #sheet :focus-visible{outline-color:var(--ink)}
 .seg{display:flex;gap:4px;margin-top:18px;padding:4px;border-radius:17px;background:rgba(17,20,27,.07)}
