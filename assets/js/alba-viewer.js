@@ -17,10 +17,10 @@ import {GLTFLoader} from '../vendor/three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from '../vendor/three/addons/loaders/DRACOLoader.js';
 import {OrbitControls} from '../vendor/three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from '../vendor/three/addons/environments/RoomEnvironment.js';
-import {hdAllowed, hdFailed, hdGuard, fetchFast, forced} from './alba-device.js?v=20261225c';
-import {studioScene} from './alba-studio.js?v=20261225c';
+import {hdAllowed, hdFailed, hdGuard, fetchFast, forced} from './alba-device.js?v=20261225d';
+import {studioScene} from './alba-studio.js?v=20261225d';
 
-const VERSION = '20261225c';
+const VERSION = '20261225d';
 const LANG = (() => {
   const l = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
   if (['tr', 'en', 'ru'].includes(l)) return l;
@@ -170,7 +170,7 @@ async function hdVersion(name, src) {
   return e ? {url: HD + name + '.glb?v=' + e.v, size: e.size, cfg: e.cfg} : null;
 }
 let arLaunch = null;                                       // one AR button: alba-ar-launch.js picks the way
-const loadArLaunch = () => arLaunch || (arLaunch = import('./alba-ar-launch.js?v=20261225c'));
+const loadArLaunch = () => arLaunch || (arLaunch = import('./alba-ar-launch.js?v=20261225d'));
 
 /* ---------- the element ---------- */
 const tmp = new THREE.Vector3();

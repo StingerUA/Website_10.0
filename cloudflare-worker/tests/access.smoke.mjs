@@ -106,4 +106,34 @@ env.apk = true;
 assert.equal((await call(2, 'GET', '/api/access/file?item=app-robot-dog&info=1')).body.name, 'app_v1.apk');
 assert.equal(await (await call(2, 'GET', '/api/access/file?item=app-robot-dog')).text(), 'APK');
 assert.equal((await accessState(env, null)).admin, false);
+// the administrator uploads the app: only the signed buyers' version is accepted
+function zip(names) {
+  const enc = new TextEncoder(), parts = [], dir = []; let at = 0;
+  for (const name of names) {
+    const n = enc.encode(name), head = new DataView(new ArrayBuffer(30)), row = new DataView(new ArrayBuffer(46));
+    head.setUint32(0, 0x04034b50, true); head.setUint16(26, n.length, true); parts.push(head, n);
+    row.setUint32(0, 0x02014b50, true); row.setUint16(28, n.length, true); row.setUint32(42, at, true); dir.push(row, n); at += 30 + n.length;
+  }
+  const end = new DataView(new ArrayBuffer(22)); end.setUint32(0, 0x06054b50, true); end.setUint16(8, names.length, true); end.setUint16(10, names.length, true);
+  end.setUint32(12, dir.reduce((sum, d) => sum + d.byteLength, 0), true); end.setUint32(16, at, true);
+  return new Blob([...parts, ...dir, end]).arrayBuffer();
+}
+const stored = []; env.BOOKS.put = async (key, body) => { stored.push(key); return { key, size: body.byteLength, uploaded: new Date(1.76e12) }; };
+async function upload(userId, body, item = 'app-robot-dog', origin = 'https://albaspace.com.tr') {
+  const request = new Request('https://api.albaspace.com.tr/api/admin/access/file?item=' + item, { method: 'POST', headers: { Origin: origin }, body });
+  try { return await handleAccessRequest(request, env, { getUser: async () => person(userId) || null, json, cors: {} }); } catch (e) { if (!e.status) throw e; return { status: e.status, body: { error: e.code } }; }
+}
+const good = await zip(['AndroidManifest.xml', 'assets/satis.txt', 'assets/satis-imzali.txt']);
+assert.equal((await upload(0, good)).status, 401); assert.equal((await upload(2, good)).status, 403);
+assert.equal((await upload(1, good, 'app-robot-dog', 'https://evil.example')).body.error, 'BAD_ORIGIN');
+assert.equal((await upload(1, good, 'atlas-mars')).status, 404);
+assert.equal((await upload(1, 'hello')).body.error, 'NOT_AN_APP'); assert.equal((await upload(1, good.slice(0, 60))).body.error, 'NOT_AN_APP');
+assert.equal((await upload(1, await zip(['ALBA.apk']))).body.error, 'UNPACK_FIRST');
+assert.equal((await upload(1, await zip(['AndroidManifest.xml', 'assets/index.html']))).body.error, 'PERSONAL_APP');
+assert.equal((await upload(1, await zip(['AndroidManifest.xml', 'assets/satis.txt']))).body.error, 'TRIAL_APP');
+assert.equal(stored.length, 0);
+assert.deepEqual((await upload(1, good)).body.file, { size: good.byteLength, at: 1.76e9 });
+assert.deepEqual(stored, ['apps/app-robot-dog/ALBA-Go2-Kontrol.apk']);
+assert.equal((await call(1, 'GET', '/api/admin/access/overview')).body.files['app-robot-dog'].size, 3);
+assert.equal((await call(1, 'GET', '/api/admin/access/log')).body.log[0].event_type, 'access.file');
 console.log('access system: all checks passed');

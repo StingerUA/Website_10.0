@@ -7,7 +7,7 @@
   const SIGN = { book: '📖', game: '🎮', app: '📱', model: '🛰️' };
   const MODE = { open: 'Всем', login: 'Вошедшим', grant: 'По доступу' };
   const SOURCE = { sale: 'оплачено', gift: 'подарок', earlier: 'было раньше' };
-  let items = [], how = { source: 'sale', note: '' };
+  let items = [], files = {}, how = { source: 'sale', note: '' };
 
   /* ── helpers ── */
   const el = (tag, props = {}, ...kids) => {
@@ -26,7 +26,9 @@
     toastBox.replaceChildren(text, undo ? el('button', { type: 'button', onclick: () => { toastBox.classList.remove('show'); undo(); } }, 'Вернуть') : '');
     toastBox.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastBox.classList.remove('show'), undo ? 7000 : 3500);
   }
-  const PROBLEM = { AUTH_REQUIRED: 'Вы вышли из аккаунта. Войдите снова.', ADMIN_ONLY: 'Нужен аккаунт администратора.', ALREADY_HANDLED: 'Эта заявка уже обработана.', USER_NOT_FOUND: 'Такого аккаунта нет.' };
+  const PROBLEM = { AUTH_REQUIRED: 'Вы вышли из аккаунта. Войдите снова.', ADMIN_ONLY: 'Нужен аккаунт администратора.', ALREADY_HANDLED: 'Эта заявка уже обработана.', USER_NOT_FOUND: 'Такого аккаунта нет.',
+    PERSONAL_APP: 'Не загружено: это личная версия, внутри неё ключ вашего робота. Нужен файл ALBA-Go2-Kontrol.apk для покупателей.', TRIAL_APP: 'Не загружено: это пробная версия с временной подписью. Для продажи нужна версия с постоянной подписью.',
+    UNPACK_FIRST: 'Это архив. Распакуйте его и выберите файл .apk внутри.', NOT_AN_APP: 'Это не приложение для Android, или файл скачался не полностью.', TOO_LARGE: 'Файл больше 60 МБ.' };
   async function api(path, body) {
     let key = ''; try { key = localStorage.getItem('albaspace_access_token') || ''; } catch (_) {}
     let r;
@@ -38,6 +40,17 @@
     if (!r.ok) throw Object.assign(new Error(PROBLEM[data.error] || `Не получилось (${data.error || r.status}).`), { status: r.status });
     return data;
   }
+  /* the app's file goes up as it is, with progress: it is large and the connection may be slow */
+  const sendFile = (code, file, progress) => new Promise((done, fail) => {
+    let key = ''; try { key = localStorage.getItem('albaspace_access_token') || ''; } catch (_) {}
+    const x = new XMLHttpRequest(), lost = () => fail(new Error('Связь прервалась, файл не загружен. Попробуйте ещё раз.'));
+    x.open('POST', API + 'file?item=' + encodeURIComponent(code)); x.withCredentials = true; x.responseType = 'json';
+    x.setRequestHeader('Content-Type', 'application/octet-stream'); if (key) x.setRequestHeader('Authorization', 'Bearer ' + key);
+    x.upload.onprogress = e => { if (e.lengthComputable) progress(Math.floor(e.loaded / e.total * 100)); };
+    x.onerror = x.onabort = lost;
+    x.onload = () => { const d = x.response || {}; if (x.status === 200 && d.file) done(d.file); else fail(new Error(PROBLEM[d.error] || `Не получилось (${d.error || x.status}).`)); };
+    x.send(file);
+  });
   const failed = e => { console.warn(e); toast(e.message); };
   const broken = (e, again) => view.replaceChildren(el('div', { className: 'gate' }, el('h2', {}, 'Не загрузилось'), el('p', {}, e.message), el('button', { className: 'btn', type: 'button', onclick: again }, 'Попробовать ещё раз')));
   const orders = n => { badge.textContent = n; badge.hidden = !n; };
@@ -140,7 +153,22 @@
       const li = el('li', { className: 'item mode', 'data-code': item.code }, picture(item), el('span', { className: 'name' }, el('b', {}, item.title.ru), el('span', {}, item.people ? `выдан ${plural(item.people, 'человеку', 'людям', 'людям')}` : 'никому не выдан')));
       const modes = item.kind === 'model' || item.kind === 'book' ? ['open', 'grant'] : ['open', 'login', 'grant'];
       li.append(el('span', { className: 'seg', role: 'group', ariaLabel: 'Кому открыто: ' + item.title.ru }, modes.map(m => el('button', { type: 'button', ariaPressed: String(item.mode === m), onclick: () => set(item, m, li) }, MODE[m]))));
+      if (item.code in files) li.append(fileBox(item));
       return li;
+    };
+    const fileBox = item => {
+      const text = el('p', {}), problem = el('p', { className: 'problem', role: 'alert' }), input = el('input', { type: 'file', hidden: true }), button = el('button', { className: 'btn ghost', type: 'button', onclick: () => input.click() });
+      const paint = () => { const f = files[item.code]; text.textContent = f ? `Файл для покупателей: ${Math.max(1, Math.round(f.size / 1048576))} МБ, загружен ${when(f.at)}` : 'Файла для покупателей пока нет. На странице они видят, что он готовится.'; button.textContent = f ? 'Заменить файл' : 'Загрузить файл'; button.disabled = false; };
+      input.onchange = async () => {
+        const file = input.files[0]; input.value = ''; if (!file) return;
+        problem.textContent = ''; button.disabled = true; button.textContent = 'Загружаю…';
+        try {
+          if (file.size > 60 * 1048576) throw new Error(PROBLEM.TOO_LARGE);
+          files[item.code] = await sendFile(item.code, file, n => { button.textContent = n < 100 ? `Загружаю ${n}%` : 'Проверяю…'; }); toast('Файл загружен. Покупатели уже могут его скачать.');
+        } catch (e) { console.warn(e); problem.textContent = e.message; }
+        paint();
+      };
+      paint(); return el('div', { className: 'file' }, text, button, input, problem);
     };
     view.replaceChildren(el('p', { className: 'hint' }, 'У игр это про часть после бесплатного начала: само начало открыто всегда.'),
       ...grouped(items).flatMap(([name, list]) => [el('h3', {}, name), el('ul', { className: 'rows', style: 'margin-top:0' }, list.map(line))]));
@@ -154,6 +182,7 @@
     const names = codes => (codes || []).length > 4 ? `${codes.slice(0, 3).map(title).join(', ')} и ещё ${codes.length - 3}` : (codes || []).map(title).join(', ');
     const text = r => { const p = r.payload || {}, who = r.person || r.person_email || '№' + r.target_id;
       return r.event_type === 'access.grant' ? `${who}: открыто ${names(p.items)} (${SOURCE[p.source] || p.source}${p.note ? ', ' + p.note : ''})` : r.event_type === 'access.revoke' ? `${who}: закрыто ${names(p.items)}`
+        : r.event_type === 'access.file' ? `«${title(r.target_id)}»: загружен новый файл, ${Math.max(1, Math.round((p.size || 0) / 1048576))} МБ`
         : r.event_type === 'access.mode' ? `«${title(r.target_id)}» теперь: ${(MODE[p.mode] || p.mode).toLowerCase()}` : `${who}: заявка №${p.request} отклонена`; };
     view.replaceChildren(el('ul', { className: 'rows log', style: 'margin-top:0' }, list.length ? list.map(r => el('li', {}, el('p', {}, text(r)), el('time', {}, [when(r.created_at), r.actor].filter(Boolean).join(' · ')))) : el('li', { className: 'none' }, 'Здесь будет видно, кому и что вы открывали.')));
   }
@@ -168,8 +197,8 @@
   }
   async function start() {
     try {
-      const o = await api('overview'); items = o.items; orders(o.newRequests); tabs.hidden = false;
-      addEventListener('hashchange', async () => { if (location.hash === '#items') { try { items = (await api('overview')).items; } catch (_) {} } route(); });
+      const o = await api('overview'); items = o.items; files = o.files || {}; orders(o.newRequests); tabs.hidden = false;
+      addEventListener('hashchange', async () => { if (location.hash === '#items') { try { const o = await api('overview'); items = o.items; files = o.files || {}; } catch (_) {} } route(); });
       route();
     } catch (e) {
       if (e.status === 401) view.replaceChildren(el('div', { className: 'gate' }, el('h2', {}, 'Войдите как администратор'), el('p', {}, 'Этот раздел открывается только с вашего аккаунта.'), el('button', { className: 'btn', type: 'button', onclick: () => AlbaAccess.login('/admin/' + location.hash) }, 'Войти')));
