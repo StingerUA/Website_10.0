@@ -23,6 +23,8 @@ html body.pr-body > div[data-include*="header"]:not(#x) { margin-bottom: 0 !impo
 body.pr-body .footer { margin-top: 0 !important; }
 
 /* ───────── resets inside the page ───────── */
+/* the site's reveal script turns the header's box into a layer of its own, so lift it: its drop-down menus must open over the page */
+html body.pr-body > div:first-child { position: relative; z-index: 1000; }
 html body.pr-body main.pr { width: 100%; max-width: none; margin: 0 !important; padding: 0 !important; background: transparent !important; color: var(--ice) !important; }
 .pr *, .pr *::before, .pr *::after { box-sizing: border-box; }
 .pr .reveal, .pr.reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
