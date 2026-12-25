@@ -65,19 +65,30 @@ addEventListener('resize', layout); addEventListener('orientationchange', () => 
 
 /* ------------------------------------------------------------------ worlds */
 const spec = (id, d = depth) => id === 'deep' ? deepSpec(d, save.seed) : WORLDS.find(w => w.id === id);
-const lockedDeep = () => total() < NEED && !debug.has('open');
+const lockedDeep = () => total() < NEED;
+/* The first world is open to everyone, the rest as the site decides: assets/js/alba-access.js, rules are set at /admin/ */
+const FREE = 1, CODE = 'game-labirint'; let full = window.AlbaAccess ? null : true;       // null = the answer has not come yet
+const closed = i => i >= FREE && !full;
+/* true: play now. A window was shown: false, even after signing in, because camera and sensors need a new tap */
+async function gate(i) {
+  if (!closed(i) || (full = await AlbaAccess.can(CODE))) return true;
+  full = await AlbaAccess.require(CODE, {name: t('title'), text: t('rest'), back: `${location.pathname}?w=${IDS[i]}`}); rail(); return false;
+}
 async function show(id, d) {
   const my = ++token, m = new Maze(spec(id, d)); document.body.style.setProperty('--accent', THEMES[id].accent); document.body.dataset.world = id;
   try { await view.load(m); } catch (e) { if (my === token) fail(); throw e; }
   if (my !== token) return false; maze = m; sim = new Sim(m); view.fit(rect(), elev()); return true;
 }
 function fail() { sheet(`<h2>${t('failed')}</h2><div class="acts"><button class="go" data-a="reload">${t('retry')}</button></div>`); }
+function rail() {
+  document.querySelectorAll('.rail button').forEach((b, k) => { b.setAttribute('aria-selected', k === sel); const s = save.best[IDS[k]]?.s || 0; b.lastElementChild.innerHTML = full === false && k >= FREE || IDS[k] === 'deep' && lockedDeep() ? svg('lock') : star.repeat(s); });
+}
 async function pick(i) {
   sel = i; const id = IDS[i], w = world(id), g = id === 'deep' ? 9.8 : WORLDS[i].g, lock = id === 'deep' && lockedDeep();
   $('#wName').textContent = w[0]; $('#wG').textContent = num(g); $('#wRatio').textContent = id === 'deep' ? t('earth') : t('ratio', {x: num(g / 9.8, 2)});
   $('#wRule').textContent = lock ? t('locked', {n: total()}) : w[1] + (id === 'deep' && save.deep ? ' ' + t('deepest', {n: save.deep}) : '');
   for (const b of ['#bCam', '#bTable', '#bPlain']) $(b).disabled = lock;
-  document.querySelectorAll('.rail button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); const s = save.best[IDS[k]]?.s || 0; b.lastElementChild.innerHTML = IDS[k] === 'deep' ? (lockedDeep() ? svg('lock') : '') : star.repeat(s); });
+  rail();
   const r = document.querySelector('.rail'), b = r.children[i]; r.scrollTo({left: b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: shown < 0 ? 'auto' : 'smooth'}); shown = i;
   if (await show(id, Math.max(1, save.deep)).catch(() => false)) pilot = new Pilot(sim, {speed: 1.25});
 }
@@ -150,7 +161,7 @@ async function camera() {
 function stopCamera() { stream?.getTracks().forEach(q => q.stop()); stream = null; video.srcObject = null; document.body.classList.remove('live'); }
 
 async function begin(m) {
-  snd.wake(); const phone = TOUCH; busy(true); let tiltOK = false, cam = false; const notes = [];
+  snd.wake(); if (closed(sel) && !await gate(sel)) return; const phone = TOUCH; busy(true); let tiltOK = false, cam = false; const notes = [];
   try {
     if (phone && m !== 'table' && save.ctl === 'tilt') tiltOK = await askTilt();
     if (m === 'camera') { cam = await camera(); if (!cam) notes.push(t('noCam')); }
@@ -201,7 +212,12 @@ $('#sheet').addEventListener('click', async e => {
   if (a === 'resume') { closeSheet(); st = 'play'; if (ctl === 'tilt') flat(); }
   else if (a === 'restart') { closeSheet(); st = 'play'; sim.reset(); marks(); if (ctl === 'tilt') flat(); }
   else if (a === 'again') start(); else if (a === 'home') home(); else if (a === 'reload') location.reload();
-  else if (a === 'next') { if (IDS[sel] === 'deep') depth++; else { sel++; if (IDS[sel] === 'deep') depth = Math.max(1, save.deep); } start(); }
+  else if (a === 'next') {
+    if (closed(sel + 1)) {
+      if (mode === 'table') { sel++; home(); gate(sel); return; }          // the site window is not visible inside table AR
+      if (!await gate(sel + 1) && !full) return;
+    }
+    if (IDS[sel] === 'deep') depth++; else { sel++; if (IDS[sel] === 'deep') depth = Math.max(1, save.deep); } start(); }
   else if (a === 'big' || a === 'small') view.zoom(a === 'big' ? 1.2 : 1 / 1.2);
   else if (a === 'move') { closeSheet(); view.replace(); scan(); }
   else if (a === 'tilt' || a === 'stick') { let c = a; if (a === 'tilt' && !(await askTilt() && await hasTilt())) { toast(t('noTilt')); c = 'stick'; } save.ctl = c; store(); ctl = c; if (c === 'tilt') flat(); document.querySelectorAll('.seg [aria-pressed]').forEach(b => b.setAttribute('aria-pressed', b.dataset.a === c)); st = 'play'; useCtl(c); st = 'pause'; }
@@ -214,7 +230,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 /* ------------------------------------------------------------------ table AR */
 navigator.xr?.isSessionSupported?.('immersive-ar').then(ok => { if (ok && !/OculusBrowser|Quest/i.test(navigator.userAgent)) $('#bTable').hidden = false; }).catch(() => {});
 $('#bTable').onclick = async () => {
-  snd.wake();
+  snd.wake(); if (closed(sel) && !await gate(sel)) return;
   try {
     const s = await navigator.xr.requestSession('immersive-ar', {requiredFeatures: ['hit-test', 'dom-overlay'], domOverlay: {root: $('#ui')}});
     mode = 'table'; ctl = 'stick'; onTable = false; if (IDS[sel] === 'deep') depth = Math.max(1, save.deep); document.body.classList.add('live'); await view.enterXR(s, () => { document.body.classList.remove('live'); if (st !== 'home') home(); }); pilot = null; $('#home').hidden = true; document.body.classList.add('playing'); scan();
@@ -254,6 +270,6 @@ function react(e) {
   else if (e.type === 'win') { buzz([30, 50, 30, 50, 80]); view.burst(m.cx(m.exit), m.cy(m.exit), '#4df0b4', 60, 2.6, 5); view.burst(m.cx(m.exit), m.cy(m.exit), '#ffe2a0', 40, 2, 6); }
 }
 
-setMute(save.mute); layout();
+setMute(save.mute); layout(); if (full === null) AlbaAccess.can(CODE).then(v => { full = v; rail(); });
 pick(Math.max(0, debug.get('w') ? IDS.indexOf(debug.get('w')) : WORLDS.findIndex(w => !save.best[w.id]))).finally(() => { layout(); document.body.classList.add('ready'); });
 if (debug.has('test') || debug.has('peek')) { if (debug.has('test')) view.renderer.setAnimationLoop(null); window.__maze = {view, get sim() { return sim; }, get st() { return st; }, frame: frameStep, Pilot, begin, pick, IDS, save, setTilt: v => { grav = v; }, relative, finish, get tilt() { return tilt; }}; }

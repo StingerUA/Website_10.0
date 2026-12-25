@@ -39,5 +39,5 @@ for (const w of WORLDS) {
 const src = readFileSync(dir + 'i18n.js', 'utf8'); const T = new Function(src.slice(src.indexOf('const T ='), src.indexOf('export const LANG')) + 'return T')(); const keys = Object.keys(T.tr).sort();
 for (const l of ['en', 'ru', 'ar']) { assert.deepEqual(Object.keys(T[l]).sort(), keys, l); assert.deepEqual(Object.keys(T[l].w), Object.keys(T.tr.w), l); }
 for (const id of Object.keys(T.tr.w)) for (const f of [id, 'w-' + id]) assert.ok(existsSync(`${dir}img/${f}.webp`), f);
-for (const p of ['games/labirint/tr/game.html', 'games/labirint/en/game.html', 'games/labirint/ru/game.html', 'ar/games/labirint/ar/game.html']) { const h = readFileSync(root + p, 'utf8'); assert.ok(h.includes('/games/labirint/app.js') && !/aframe|debug-console|ammo/.test(h), p); }
+for (const p of ['games/labirint/tr/game.html', 'games/labirint/en/game.html', 'games/labirint/ru/game.html', 'ar/games/labirint/ar/game.html']) { const h = readFileSync(root + p, 'utf8'); assert.ok(h.includes('/games/labirint/app.js') && h.includes('/assets/js/alba-access.js') && !/aframe|debug-console|ammo/.test(h), p); }
 console.log('LABIRINT_OK');
