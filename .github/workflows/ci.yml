@@ -45,6 +45,9 @@ jobs:
           test -f ar/account.html
           grep -q "localizedAccountPage" assets/js/worker-auth.js
 
+      - name: Validate ALBAMEN Cosmos game
+        run: node --test games/albamen-cosmos/tests/progress.test.mjs games/albamen-cosmos/tests/content.test.mjs
+
       - name: Validate multilingual AlbaSpace game
         run: node cloudflare-worker/tests/albaspace.audit.mjs
 
